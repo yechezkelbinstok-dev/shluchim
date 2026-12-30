@@ -98,7 +98,7 @@ test('a minyan and a yachid, and the days that differ', async t => {
   await page.click('[data-mode=yachid]'); assert.equal(await time('שמע'), 240); await page.click('#change'); await page.reload(); assert.equal((await names()).length, PARTS.filter(n => !MINYAN.test(n)).length);
   // Changing over in the middle keeps the place, or goes on to the next part that is said.
   await page.click('[data-mode=minyan]'); await page.click('#go'); await tap('שמע'); await pass(10); await page.click('[data-mode=yachid]'); assert.equal((await see())[0], 'שמע');
-  await page.click('[data-mode=minyan]'); await tap('חזרת הש"ץ'); await pass(5); await page.click('[data-mode=yachid]'); assert.equal((await see())[0], 'תחנון'); assert.equal(await page.innerText('#go'), 'Pause');
+  await page.click('[data-mode=minyan]'); await tap('חזרת הש"ץ'); await pass(5); await page.click('[data-mode=yachid]'); assert.equal((await see())[0], 'תחנון'); assert.equal(await page.innerText('#go'), 'Next'); assert.equal(await page.innerText('#skip'), 'Pause');
   // No Tachanun is for today only, and leining can be pressed on any day.
   await page.click('[data-mode=minyan]'); await page.click('#change'); await page.check('#notach'); assert.equal(await total(), '46:25'); await page.click('#change');
   assert.deepEqual((await off()).filter(x => /no Tachanun/.test(x)).map(x => x.replace(' no Tachanun', '')), ['תחנון', 'והוא רחום', 'שומר ישראל', 'למנצח', 'תפלה לדוד']); await shot('notach');
@@ -161,41 +161,48 @@ const YACHID = ['hodu', 'mizmorshir', 'boruch', 'sodah', 'yehi', 'ashrei', 'hal1
 const row = (name, at, each, more = {}, way = 'yachid') => ({ name, at, way, parts: { ...Object.fromEntries(YACHID.map(p => [p, each])), ...more } });
 const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('chazan-davenings') || '[]'));
 
-test('the leaderboard is timed by pressing Next, and saved at once', async t => {
+const LIST = ['Sample Alef', 'Sample Beis', 'Other Gimmel', 'Sample Tes'];
+test('a yachid is timed by pressing Next, and the name comes at the end', async t => {
   const { page, errors, see, pass, tap, shot } = await open(t), jump = s => page.clock.fastForward(s * 1000);
   assert.equal((fs.readFileSync(path.join(root, 'davening/index.html'), 'utf8').match(/const NAMES = (.*);/)[1].match(/'[^']+'/g)).length, 7);
-  assert.deepEqual(await page.locator('#me option').allInnerTexts(), ['Nobody (not timed)', 'Sample Alef', 'Sample Beis', 'Other Gimmel', 'Sample Tes'], 'by last name');
-  await page.click('#tops'); assert.equal(await page.locator('#board .who').count(), 4); assert.equal(await page.locator('#board input').count(), 0); await shot('board-empty'); await page.click('#tops');
-  // Nobody chosen: it moves on by itself, and nothing is saved.
-  await page.click('[data-mode=yachid]'); await page.click('#go'); await pass(170); assert.equal((await see())[0], 'קרבנות'); await page.click('#go'); await page.click('#over');
-
-  await page.selectOption('#me select', 'Sample Beis'); assert.equal(await page.innerText('#me span'), 'Sample Beis'); assert.equal(await page.getAttribute('#go', 'data-who'), 'Sample Beis'); await shot('timed-start');
-  await tap('הודו'); await page.click('#go'); assert.equal(await page.innerText('#go'), 'Next'); assert.equal(await page.innerText('#skip'), 'Pause'); assert.equal(await page.getAttribute('#go', 'data-who'), '');
-  await jump(140); assert.deepEqual(await see(), ['הודו', '+0:15'], 'it waits for him'); await shot('timed-over');
+  await page.click('#tops'); assert.equal(await page.locator('#board .who').count(), 4); assert.match(await page.innerText('.hint'), /At the end, tap your name/); await shot('board-empty'); await page.click('#tops');
+  await page.click('[data-mode=yachid]'); assert.equal(await page.locator('select, [data-name]').count(), 0, 'no names before the end'); await shot('timed-start');
+  await tap('הודו'); await page.click('#go'); assert.equal(await page.innerText('#go'), 'Next'); assert.equal(await page.innerText('#skip'), 'Pause');
+  await jump(140); assert.deepEqual(await see(), ['הודו', '+0:15'], 'it waits'); await shot('timed-over');
   await page.click('#go'); await jump(30); await page.click('#skip'); await jump(500); assert.equal(await page.innerText('#go'), 'Continue'); await page.click('#go'); await jump(10);
   await page.click('#go'); assert.equal((await see())[0], 'ברוך שאמר'); await jump(5); await page.reload(); await jump(5);
   // Back carries on with the part where it was.
   await page.click('#back'); assert.deepEqual(await see(), ['מזמור שיר', '0:25']); await jump(3); await page.click('#go'); assert.deepEqual(await see(), ['ברוך שאמר', '0:15']); await jump(10);
-  // The computer still had the name of whoever was here before: changing it in the middle keeps the times.
-  await page.selectOption('#me select', 'Other Gimmel');
   for (let i = 0; i < 40 && await page.innerText('#go') !== 'Finish'; i++) { await page.click('#go'); await jump(20); }
-  await page.click('#go'); let all = await saved(page); assert.equal(all.length, 1);
+  await page.click('#go'); assert.deepEqual(await page.locator('[data-name]').allInnerTexts(), LIST, 'by last name'); assert.equal((await saved(page)).length, 0); assert.equal(await page.innerText('#next'), ''); await shot('timed-names'); await page.setViewportSize({ width: 1280, height: 720 }); await pass(1); await shot('names-computer'); assert.ok(await page.evaluate(() => { const l = document.querySelector('#list'); return l.scrollHeight <= l.clientHeight && l.scrollWidth <= l.clientWidth; }), 'all the names at once on a computer'); await page.setViewportSize({ width: 412, height: 840 });
+  await page.reload(); await page.click('[data-name="Other Gimmel"]'); let all = await saved(page); assert.equal(all.length, 1);
   assert.equal(all[0].name, 'Other Gimmel'); assert.equal(all[0].way, 'yachid');
   assert.equal(all[0].parts.hodu, 140); assert.equal(all[0].parts.mizmorshir, 43, 'without the pause'); assert.equal(all[0].parts.boruch, 20); assert.equal(all[0].parts.brachos, undefined); assert.equal(all[0].parts.shmone, undefined, '20 seconds is not Shemoneh Esrei');
-  assert.match(await page.innerText('#next'), /^Parts saved\. \d+ missing for the whole davening\.$/); await shot('timed-done');
-  await page.reload(); assert.equal((await saved(page)).length, 1); await page.click('#tops'); assert.match(await page.innerText('[data-part=hodu]'), /2:20\s+Other Gimmel/); await page.click('#tops');
-  // The next one, on the same computer.
-  await page.selectOption('#me select', 'Sample Beis'); assert.equal((await saved(page))[0].name, 'Other Gimmel'); await page.click('#go'); assert.equal(await page.innerText('#go'), 'Next'); await page.click('#skip'); await page.click('#over'); assert.equal((await saved(page)).length, 1, 'Start over saves nothing');
-  // Left in the middle: what was finished counts, once.
-  await tap('שמונה עשרה'); await page.click('#go'); await jump(200); await page.click('#go'); await jump(5); await jump(20 * 3600); await pass(1);
-  all = await saved(page); assert.equal(all.length, 2); assert.deepEqual(all[1].parts, { shmone: 200 }); assert.equal(all[1].name, 'Sample Beis'); assert.equal(new Date(all[1].at).getDate(), 29); assert.equal(await page.innerText('#go'), 'Start');
-  await page.reload(); await pass(1); assert.equal((await saved(page)).length, 2);
+  assert.match(await page.innerText('#next'), /^Parts saved\. \d+ missing for the whole davening\.$/); assert.equal(await page.getAttribute('[data-name="Other Gimmel"]', 'aria-pressed'), 'true'); await shot('timed-done');
+  // The wrong name: another one moves it, and the same one again takes it off.
+  await page.click('[data-name="Sample Beis"]'); all = await saved(page); assert.deepEqual(all.map(x => x.name), ['Sample Beis']);
+  await page.click('[data-name="Sample Beis"]'); assert.equal((await saved(page)).length, 0); assert.equal(await page.innerText('#next'), '');
+  await page.click('[data-mode=minyan]'); await page.click('[data-name="Sample Beis"]'); await page.click('[data-mode=yachid]'); await page.reload(); all = await saved(page); assert.deepEqual(all.map(x => [x.name, x.way]), [['Sample Beis', 'yachid']]);
+  await page.click('#tops'); assert.match(await page.innerText('[data-part=hodu]'), /2:20\s+Sample Beis/); assert.equal(await page.locator('.hint').count(), 0); await page.click('#tops');
+  // The next one, on the same computer. Nothing is saved without a name, or when it is left in the middle.
+  await page.click('#go'); assert.equal(await page.innerText('#go'), 'Next'); assert.equal(await page.locator('[data-name]').count(), 0);
+  await jump(200); await page.click('#go'); await jump(5); await page.click('#skip'); await page.click('#over'); await page.click('#go'); await jump(200); await page.click('#go'); await jump(20 * 3600); await pass(1);
+  assert.equal(await page.innerText('#go'), 'Start'); assert.equal((await saved(page)).length, 1);
+  assert.deepEqual(errors, []);
+});
+
+test('moving on by itself, or not, is a choice for each', async t => {
+  const { page, errors, see, pass, tap, shot } = await open(t); const column = () => page.locator('#edit tbody tr:first-child td:first-child').isVisible();
+  await page.click('#change'); assert.equal(await page.isChecked('#auto'), true); assert.equal(await column(), true); await page.click('[data-mode=yachid]'); assert.equal(await page.isChecked('#auto'), false); assert.equal(await column(), false); await shot('edit-yachid');
+  await page.check('#auto'); assert.equal(await column(), true); await page.click('#change'); await page.click('#go'); assert.equal(await page.innerText('#go'), 'Pause'); await pass(170); assert.equal((await see())[0], 'קרבנות');
+  await tap('אל תירא'); await pass(12); assert.equal((await see())[0], 'סיום'); assert.equal(await page.locator('[data-name]').count(), 0, 'nothing was timed'); await page.reload(); await page.click('#change'); assert.equal(await page.isChecked('#auto'), true);
+  await page.click('[data-mode=minyan]'); await page.uncheck('#auto'); await page.click('#change'); await page.click('#go'); await page.click('#go'); assert.equal(await page.innerText('#go'), 'Next');
   assert.deepEqual(errors, []);
 });
 
 test('a whole davening counts', async t => {
-  const { page, errors, tap } = await open(t); await page.click('[data-mode=yachid]'); await page.selectOption('#me select', 'Sample Tes');
-  await tap('הודו'); await page.click('#go'); let n = 0; while (await page.innerText('#go') !== 'Finish') { await page.clock.fastForward(90e3); await page.click('#go'); n++; } await page.clock.fastForward(90e3); await page.click('#go');
+  const { page, errors, tap } = await open(t); await page.click('[data-mode=yachid]');
+  await tap('הודו'); await page.click('#go'); let n = 0; while (await page.innerText('#go') !== 'Finish') { await page.clock.fastForward(90e3); await page.click('#go'); n++; } await page.clock.fastForward(90e3); await page.click('#go'); await page.click('[data-name="Sample Tes"]');
   const total = YACHID.length * 90, says = `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
   assert.ok(n >= YACHID.length); assert.equal(await page.innerText('#next'), `Saved: הודו to עלינו in ${says}`); await page.click('#tops'); assert.match(await page.locator('#board .who').first().innerText(), new RegExp(`Sample Tes[^]*${says}`));
   assert.deepEqual(errors, []);
@@ -206,7 +213,7 @@ test('the boards: whole davening and each part, today, this week and all time', 
   const times = [row('Sample Alef', day(29, 6), 30), row('Sample Beis', day(27), 25, { shmone: 300 }), row('Other Gimmel', day(20), 20), row('Sample Alef', day(28), 40, { hodu: 10 }), row('Sample Beis', day(29, 5), 90, { aleinu: undefined }),
     row('Sample Tes', day(29), 9, {}, 'minyan'), row('Somebody Gone', day(29), 5)];
   const { page, errors, shot } = await open(t, { times });
-  await page.click('[data-mode=yachid]'); await page.selectOption('#me select', 'Sample Alef'); await page.click('#tops');
+  await page.click('[data-mode=yachid]'); await page.click('#tops');
   const board = async () => (await page.locator('#board ol').first().locator('.who').allInnerTexts()).map(x => x.replace(/\s+/g, ' ').trim());
   const part = async p => (await page.innerText(`[data-part=${p}]`)).replace(/\s+/g, ' ').trim();
   assert.equal(await page.getAttribute('[data-since=all]', 'aria-pressed'), 'true');
@@ -217,11 +224,11 @@ test('the boards: whole davening and each part, today, this week and all time', 
   await page.click('[data-since=all]'); await page.click('[data-part=shmone]'); assert.match(await page.innerText('#boards h2'), /שמונה עשרה/);
   assert.deepEqual((await board()).map(x => x.match(/^(\d?) ?(\w+ \w+)/).slice(1).join(' ').trim() + ' ' + x.split(' ').at(-1)), ['1 Other Gimmel 0:20', '2 Sample Alef 0:30', '3 Sample Beis 1:30', 'Sample Tes –']);
   await page.click('.back'); await page.click('[data-mode=minyan]'); assert.match((await board()).join(), /^Sample Alef –/, 'Sample Tes had no parts of a minyan, so not the whole davening'); assert.equal(await part('hodu'), '0:09 Sample Tes הודו');
-  for (const [w, h] of [[320, 560], [412, 840], [840, 412], [1280, 720]]) {
+  for (const [w, h] of [[320, 560], [412, 840], [840, 412], [1280, 720], [1920, 1000]]) {
     await page.setViewportSize({ width: w, height: h }); await shot('board-' + w);
     assert.equal(await page.evaluate(() => [document.documentElement, document.querySelector('#board')].some(e => e.scrollWidth > e.clientWidth)), false, `board at ${w}`);
     await page.click('#tops'); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight + 1), false, `clock at ${w}`); await shot('named-' + w);
-    assert.ok(await page.evaluate(() => { const [a, b, c] = ['total', 'clock', 'ends'].map(i => document.getElementById(i).getBoundingClientRect()); return b.left - a.right > 6 && c.left - b.right > 6; }), `the line under the time at ${w}`); await page.click('#tops');
+    assert.ok(await page.evaluate(() => { const [a, b] = ['total', 'ends'].map(i => document.getElementById(i).getBoundingClientRect()); return b.left - a.right > 6; }), `the line under the time at ${w}`); await page.click('#tops');
   }
   assert.deepEqual(errors, []);
 });

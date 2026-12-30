@@ -256,14 +256,15 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   there. It is behind the site's lock, works without internet (sw.js), and keeps everything in localStorage (the names there
   still start with `chazan-`, so that nobody's changes are lost). chazan/ only leads to it.
 - **Its leaderboard (owner, Dec 29: "There are 7 of us ... in terms of the whole davening, and then there's how fast you
-  finish different parts of davening"; "all time, whatever"):** a person picks his name (by last name) and is then timed: no
-  part moves on by itself, he presses Next when he has finished it. Boards for the whole davening and for each part; today,
+  finish different parts of davening"; "all time, whatever"):** a yachid presses Next when he has finished a part (the clock waits for him), and at the end the
+  seven names come up and he taps his; another name moves it, the same one again takes it off. No name is chosen before
+  (owner, Dec 30, of a name picker at the top: "No profiles, it's weird"). For a minyan the clock moves on by itself, so
+  nothing is timed; "Move on by itself" on the Times page changes that for either. Boards for the whole davening and for each part; today,
   this week (from Sunday), all time; yachid and minyan apart. The whole davening is הודו to עלינו without what isn't said
-  every day, and only when none of it was passed over; a part done in under a fifth of its usual time doesn't count. With no
-  name picked the clock runs by itself. The names are `NAMES` in the page (owner, Dec 30: "you can have the names in this
+  every day, and only when none of it was passed over; a part done in under a fifth of its usual time doesn't count. The names are `NAMES` in the page (owner, Dec 30: "you can have the names in this
   repo. I don't mind").
-- **The times stay on the device they were timed on** (localStorage `chazan-davenings`), so one computer in the office has
-  everybody's. Two devices don't see each other's: that needs a place the page can write to. A first version with a GitHub
+- **The times stay on the device they were timed on** (localStorage `chazan-davenings`), and one computer in the office has
+  everybody's (owner, Dec 30: "we're just using the computer for everything"). A first version with a GitHub
   key pasted in was taken out (owner: "Why can't you make the leaderboard properly?"). Don't use the map's edit key for it.
 - **Test:** `node --test --test-concurrency=4 scripts/davening.test.cjs` (Playwright, about 40 s).
 
