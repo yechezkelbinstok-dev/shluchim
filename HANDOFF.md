@@ -171,6 +171,9 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   say where they're from or whatever. Because it's also in all the l'chaim and stuff and weddings and stuff, and you have all
   that data ... so maybe you can add more like fathers and place they're from and etc." The card's line is now
   "from Columbia, Maryland · bas Rabbi Hillel Baron ›" (Hebrew "מקולומביה, מרילנד · בת הרב ..."). Never "son of"/"daughter of".
+  - It's folded (owner, Dec 30: "it should be a collapsible thing like the father and stuff but a small little subtle thing to
+    expand when press"): each person with a hometown or a father has a tiny grey arrow after the name and job (`.cc-fam`), and
+    pressing it opens the line under them (`.cc-father`). Shut on every card at first. `glue` holds an arrow to the last word.
   - Hometowns: data/hometowns.json (`person`, `spouse`, `centers`, `from`, `fromHe`, `source`); the build puts `from`/`fromHe` on
     the person. Two sources: the l'chaim and wedding posts ("of [town]"), for couples matched to them by both first names, his
     last name and her maiden name; and Chabadpedia's own articles (born, or grew up, there). Not listed where it's the town the
