@@ -4757,7 +4757,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const S = P.spouse;
     if (!S) return '';
     const w = mainL(S).p;
-    return P.male ? `${HE ? 'אשתו' : 'His wife'} ${esc(firstOf(w))}${esc(neeOf(w))}` : `${HE ? 'בעלה' : 'Her husband'} ${esc([firstOf(w), lastOf(w)].filter(Boolean).join(' '))}`;
+    // (owner, Dec 30, of "His wife Libby (née Goodfriend)" under a son: "should be married to")
+    return P.male ? `${HE ? 'נשוי ל' : 'Married to '}${esc(firstOf(w))}${esc(neeOf(w))}` : `${HE ? 'נשואה ל' : 'Married to '}${esc([firstOf(w), lastOf(w)].filter(Boolean).join(' '))}`;
   };
   // (a couple: the man, "and" his wife's first name after him; the house once)
   const coupleRow = (P) => {
