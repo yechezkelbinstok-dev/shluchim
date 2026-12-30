@@ -879,3 +879,6 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
      - The whole film clip by clip, about 90 s each: Part 1 12.4 min, Part 2 13.2, Part 3 6.9 = about 22 clips, 21 after this one. Measured on the first: first version 30 min, then ten rounds of 8 to 34 min, about 3.5 hours of work in all (sent times in the transcript). A clip they have approved is left alone; if a later fix would change it, they are told first.
      - The owner agreed (Dec 30): "Unfortunately I think that's the only way this works even tho it sucks". They asked how long the whole film is: about 32 and a half minutes.
      - v11 (Part1_piece1_v11.mp4) checked and sent Dec 30: begin/end inside the picture 0; 58 jumps, all in the corner date; joins without a shift; 5400 frames, 60 fps; 12 frames of the finished video looked at: on both rides the dot leaves as the words come up, and 5526 is there before he sets out back. Waiting for their word on it.
+
+332. (Dec 30, on v11.) "Also, I think I approve this clip."
+     - The first clip (alter_rebbe frames 0 to 5400, v11) is approved and left alone from here on: the code and plans it was made with are in test_dec27/ (film.py, w1.json, o1.json). If a later fix would change it, they are told first.
