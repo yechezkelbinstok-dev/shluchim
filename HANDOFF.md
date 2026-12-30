@@ -936,7 +936,8 @@ though obviously if you find new moisdois then of course they get added").
     Syria's until 8 December 2024 (HELD_FROM). The US's states and Canada's provinces are today's in every year.
   - **Names:** data/growth-past-names.json, by CShapes' code, English and Hebrew, each from the day it took the name;
     without an entry, the name of the area of today's map it is most of. **Judea and Samaria is CShapes' unit 6631 and
-    is never given another name; Mandatory Palestine is the Land of Israel (ארץ ישראל).** Raw CShapes names never go into
+    is never given another name; Mandatory Palestine (CShapes 665, 26 Apr 1920 to 13 May 1948) is the British Mandate (המנדט
+    הבריטי): owner, Dec 30, "*British Mandate" (it was the Land of Israel before).** Raw CShapes names never go into
     the output.
   - **Drawn as today in every year:** today's areas CShapes leaves out (Monaco, Andorra, Greenland, the small islands:
     `old` 1 in growth-world-geo.json); Hong Kong and Macau until 1 July 1997 and 20 December 1999 (their centers are
