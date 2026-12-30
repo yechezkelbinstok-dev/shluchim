@@ -916,3 +916,8 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
 341. (Dec 30) On my proposal in 340 (region names only in the far views, none up close): "What do you mean like fading it out? The problem is that means fading..."
      - So that proposal is OUT: a name that is there from far away and not up close has to fade in the middle of the picture. No region name is ever faded or switched off by the zoom.
      - Proposed instead: a region's name stays on the whole time at one fixed place on the land, grows with the land as the camera comes in, and is gone only when the camera itself leaves it at the edge. WHITE RUSSIA in its real middle between Minsk and Liozna (about 29.2 E 54.6 N, to be tried; the ride Liozna to Minsk of 1783 passes close by, to be checked). Not drawn yet; waiting for the owner's word.
+
+342. (Dec 30) "Try that / Just send me a part where it zooms in tho so as to not waste render time unless it makes no diff how big the video you're rendering is"
+     - Tests are short parts from now on (the time goes by the seconds; where only names change, only the names are drawn again).
+     - Test part: alter_rebbe 8500 to 9500 (the ride to Minsk of 1783 and the zoom back in to Liozna). WHITE RUSSIA at one place, 29.3 E 54.83 N, over both sides of the border of 1772; letters 25.7 px at 2.1 px/km, 41 px at 3.9 (RGROW .75 in film.spread). Clear of all the towns and of his line in the part.
+     - For the whole of clip 2, if they like it: POLAND-LITHUANIA stands right under the name on the ride to Vilna (frame 5800) and has to move; Mohilev small; OTTOMAN EMPIRE centered with the view at the border 60 px lower (tried in scratchpad w/q335/film_try.py, part1_try.json).
