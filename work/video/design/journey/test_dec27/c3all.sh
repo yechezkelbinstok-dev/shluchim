@@ -1,0 +1,3 @@
+# clip 3: countries, towns, names plan, edges; all in one
+S=/tmp/claude-0/s/744041121381/scratchpad; cd $S/ex; bash $S/w/st3.sh | cut -c1-110; python3 $S/w/mk3.py >/dev/null; timeout 100 python3 $S/w/whole.py alter_rebbe 10160 14526 $S/w/w3.json $S/w/o3.json 2>&1 | grep -v "Font\|^push\|names pl\|{}$" | cut -c1-170 > $S/w/l3; sed -n '/towns$/,$p;/REGION/p' $S/w/l3
+timeout 60 python3 $S/w/frames.py alter_rebbe 0 10160 14526 $S/w/w3.json 2>&1 | grep -i "error"; timeout 60 python3 $S/w/putw.py 1 0 10160 14526 $S/w/w3.json $S/w/o3.json east alter_rebbe 2>&1 | grep -v "Font\|^push\|names pl" | tail -2 | cut -c1-300

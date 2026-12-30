@@ -40,7 +40,7 @@ print('ready',round(time.time()-t0,1),n,flush=True); IT=[]; why={}
 for nm,q in J['towns'].items():
     P=scr(G[nm]); wt=q['w']; lk=q['look']; look=lambda d:[k for g,k in lk if g<=d][-1]; ks=[look(d)+'+'*q.get('stop',0) for d in D]; U={k:np.array(s.boxes(nm,k,0.,0.))[:, :4] for k in set(ks)}
     al=np.stack([U[k] for k in ks]); al=al+np.concatenate([P,P],1)[:,None,:]                                   # look, side, box
-    big=np.stack([al[...,0].min(1),al[...,1].min(1),al[...,2].max(1),al[...,3].max(1)],1); on=(big[:,2]>0)&(big[:,0]<W)&(big[:,3]>0)&(big[:,1]<H); e=np.flatnonzero(np.diff(np.r_[0,on.astype(int),0])); yr=q.get('years',['0','9'])
+    ak=al[:,q['sides']] if 'sides' in q else al; big=np.stack([ak[...,0].min(1),ak[...,1].min(1),ak[...,2].max(1),ak[...,3].max(1)],1); on=(big[:,2]>0)&(big[:,0]<W)&(big[:,3]>0)&(big[:,1]<H); e=np.flatnonzero(np.diff(np.r_[0,on.astype(int),0])); yr=q.get('years',['0','9'])
     for a,b in zip(e[::2],e[1::2]):
         if not any(yr[k]<=D[a]<yr[k+1] for k in range(0,len(yr),2)): why.setdefault(nm,[]).append((int(F[a]),int(F[b-1]),'not its years')); continue
         # the look is that at its start, but for the towns the Rebbeim led from

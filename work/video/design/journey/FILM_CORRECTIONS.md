@@ -896,3 +896,8 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
      - One flicker of the map at a seam (frame 9000), because one piece was drawn before the last change of the camera. New check: joins.py. After a change of the camera draw every piece again whose frames, or the 80 frames beside them, are touched.
      - The camera in the last half second of clip 1 differs by at most 0.015 px (not visible); the approved file itself is untouched.
      - Sent as Part1_clip2_v4.mp4 (Dec 30); its code: test_dec27/film_clip2.py, names: names_plan of commit bfd57eab. Waiting for the owner's word. Clip 3 (frames 10160 to 14520) is begun meanwhile.
+
+336, 337. (Dec 30, on Part1_clip2_v4.mp4; the owner stopped the work on clip 3 for it.) "Why is Ottoman empire not centered also maybe stuff like White Russia, shouldn't it be bigger? / It's like basically the size of a city that's a problem no?"
+     - Looked at, nothing changed yet. 336: OTTOMAN EMPIRE stands in the upper left of the Ottoman land one sees, because its middle lies behind the two lines of the caption. Way out: the view at the border a little lower, so that the middle comes free above the caption.
+     - 337: in the close views WHITE RUSSIA has letters of 22 px, a town 23 to 26, Liozna 42: a region's name grows only a little as the camera comes in (film.py spread: scale to the power of .16). Way out: it grows with the land in the close views, still thin and grey, its letters together (notes 313, 314, 320, 322). It touches clip 1 (approved) too, from frame 3958 on and in its close views: tell the owner first.
+     - Asked; waiting for the owner's word. Clip 3 is stopped until they say so (its state: test_dec27/film.py, camera.py, mk3.py, st3.sh, c3all.sh, c3chk.sh).

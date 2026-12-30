@@ -49,7 +49,8 @@ def glide(ck, sc, rot, R, holds=(), skip=(), straight=(), thru=(), least=(), res
     n = len(sc); l = np.log(sc); C, L, r = ck.copy(), l.copy(), rot.copy(); see = {}
     def put(x, y, k, f): q = l[f] + np.log(k); s = np.exp(q); dx, dy = -x / s, -y / s; t = rot[f]; return ck[f] + np.array([np.cos(t) * dx + np.sin(t) * dy, -np.sin(t) * dx + np.cos(t) * dy]), float(q), float(t)
     V = [(int(a), int(b), put(x, y, k, (int(a) + int(b)) // 2), k) for a, b, x, y, k in R if a not in skip]
-    for a, b, f in holds: w = next(v for v in V if v[0] <= f <= v[1]); V = [v for v in V if v[1] < a or v[0] > b] + [(a, b, w[2], w[3])]
+    old = [(int(a), int(b), put(x, y, k, (int(a) + int(b)) // 2), k) for a, b, x, y, k in R]
+    for a, b, f in holds: w = next(v for v in V + old if v[0] <= f <= v[1]); V = [v for v in V if v[1] < a or v[0] > b] + [(a, b, w[2], w[3])]
     mine = set()
     for a, b, z, p, X, Y in see_:                                          # (by hand, note 308: from, to, px a km, a place on the map and where on the picture it stands: what the scene is about, as close as it can be; between two of these the zoom goes one way only)
         t = float(rot[(a + b) // 2]); dx, dy = (X - 960) / z, (Y - 540) / z; q = np.asarray(p, float) - np.array([np.cos(t) * dx + np.sin(t) * dy, -np.sin(t) * dx + np.cos(t) * dy]); V = [v for v in V if v[1] < a or v[0] > b] + [(a, b, (q, float(np.log(z)), t), 1.)]; mine.add(a)
