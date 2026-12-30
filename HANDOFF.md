@@ -245,28 +245,27 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - **Mrs. Chani Hertzel** at the Shluchim Office (117979), principal of the Nigri Jewish Online School (Anash.org, Aug 2021),
   through a new `staff` list in added-shluchim.json (build-data adds them at the end of the list). Her husband isn't known.
 
-## ▶ Dec 29: the chazan clock, chazan/ (LIVE)
+## ▶ Dec 30: the davening clock, davening/ (LIVE)
 
-- **chazan/index.html (owner, Dec 29: "I want to make a chazan clock"):** a timer for each part of weekday Shacharis, for a
-  yachid (what it opens on: "it's mainly in the shluchim office") or a minyan. It was first put on the Mivtza Tanya site by
-  mistake (owner: "It was meant to be on another site") and moved here; nothing of it uses the mivtza or its spreadsheet.
-  The parts, their usual times and where the times come from are at `PARTS`. A total he sets is split between the parts.
-  Six quick taps on the map's title open it (end of web/index.html). It is behind the site's lock, works without internet
-  (sw.js), and keeps a device's changes in localStorage (`chazan-*`).
+- **davening/index.html (owner, Dec 29: "I want to make a chazan clock"; Dec 30: "rename this. I don't like" the word
+  chazan):** a timer for each part of weekday Shacharis, for a yachid (what it opens on: "it's mainly in the shluchim
+  office") or a minyan. Call it the davening clock, never the chazan clock, in anything the site shows. It was first put on
+  the Mivtza Tanya site by mistake (owner: "It was meant to be on another site") and moved here; nothing of it uses the
+  mivtza or its spreadsheet. The parts, their usual times and where the times come from are at `PARTS`. A total he sets is
+  split between the parts. Six quick taps on the map's title open it (end of web/index.html), and it is in the directory
+  there. It is behind the site's lock, works without internet (sw.js), and keeps everything in localStorage (the names there
+  still start with `chazan-`, so that nobody's changes are lost). chazan/ only leads to it.
 - **Its leaderboard (owner, Dec 29: "There are 7 of us ... in terms of the whole davening, and then there's how fast you
   finish different parts of davening"; "all time, whatever"):** a person picks his name (by last name) and is then timed: no
   part moves on by itself, he presses Next when he has finished it. Boards for the whole davening and for each part; today,
   this week (from Sunday), all time; yachid and minyan apart. The whole davening is הודו to עלינו without what isn't said
   every day, and only when none of it was passed over; a part done in under a fifth of its usual time doesn't count. With no
-  name picked the clock runs by itself as before.
-- **Where the times are:** `times.json` (`{names: [...], times: [{id, at, name, way, parts: {id: seconds}}]}`) in a private
-  repo of its own, `yechezkelbinstok-dev/davening-times`, never in this one, which is public: **no names of the seven in any
-  file or commit here.** The page reads and writes it with a GitHub fine-grained key for that repo alone (Contents, read and
-  write), pasted in once on the Leaderboard page (localStorage `chazan-key`; never in chat). "Copy the link for another
-  phone" makes a link with the key in it (`#key=`); a device with the key isn't asked for the site's password on the clock,
-  but still is on the map. Not the Google Sheet: that is the mivtza's (owner: "Don't touch the spreadsheet").
-  **To do, once the owner says so:** the private repo with the seven names, and his key. Until then the page only asks for it.
-- **Test:** `node --test --test-concurrency=4 scripts/chazan.test.cjs` (Playwright, about 40 s; GitHub is a stand-in).
+  name picked the clock runs by itself. The names are `NAMES` in the page (owner, Dec 30: "you can have the names in this
+  repo. I don't mind").
+- **The times stay on the device they were timed on** (localStorage `chazan-davenings`), so one computer in the office has
+  everybody's. Two devices don't see each other's: that needs a place the page can write to. A first version with a GitHub
+  key pasted in was taken out (owner: "Why can't you make the leaderboard properly?"). Don't use the map's edit key for it.
+- **Test:** `node --test --test-concurrency=4 scripts/davening.test.cjs` (Playwright, about 40 s).
 
 ## ▶ Dec 27 (later still): Hebrew spelling in edit mode; "disputed" in the label's size (LIVE)
 
