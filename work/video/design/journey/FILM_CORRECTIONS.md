@@ -887,3 +887,11 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
 
 334. (Dec 30, while the second clip was being planned.) "Wasn't there a point when you decided it didn't make sense to have every country name be the same size? Or is that only later on, like when, for example, the Friedrirke Rebbe is going through Europe?"
      - A question. The answer, from countries.py: the sizes differ over the whole film, by country, also in the first clip: RUSSIAN EMPIRE 30, AUSTRIA 28, POLAND–LITHUANIA 27, OTTOMAN EMPIRE 20, PRUSSIA 19; later from FRANCE 30 down to ALBANIA, PORTUGAL and LEBANON 17. A name keeps its size through every zoom.
+
+335. (Dec 30, clip 2 of Part 1, my own review before sending; nothing here was asked by the owner, all of it follows notes 296 to 330.)
+     - Views: Vilna 2.7 px/km, Horodok 9.5, setting out 1.75 and down with him to 1.4 at the border, Minsk 2.1, then in to 3.9 on Liozna for the nesius and the Tzemach Tzedek's birth (before, the last 20 seconds stood far out with Liozna in a corner). OTTOMAN EMPIRE is named at the border.
+     - Pace: the rides went at 330 to 400 px/s with peaks over 700; now 200 to 271 on average, 302 at most (the approved clip 1: 130 to 236, 304 at most).
+     - A town that changes its size no longer goes grey for a moment (film.py: one of the two sizes always stands there in full); only from frame 5400 on, clip 1 keeps its picture.
+     - Polotzk went half under the year as the camera left Horodok: its name stands to the lower right there. New check: under.py.
+     - One flicker of the map at a seam (frame 9000), because one piece was drawn before the last change of the camera. New check: joins.py. After a change of the camera draw every piece again whose frames, or the 80 frames beside them, are touched.
+     - The camera in the last half second of clip 1 differs by at most 0.015 px (not visible); the approved file itself is untouched.
