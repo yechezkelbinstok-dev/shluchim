@@ -167,6 +167,10 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   back on a names tile loading or the whole map going idle; zoomed back in, their tiles were in memory (no load) while
   the base map's were still coming, so they stayed off. Now they come back the first frame they're laid out (a `render`
   check), within 1.5 s at most, with a 180 ms fade. Tested by making the base map's tiles hang: old code stuck, new back.
+- **Nussi Gurary** (owner, Dec 30: "Nussi Gurary not Nossom Gurary head shliach before Avremel"): Upstate New York's former head
+  is Nussi Gurary (נוסי גוראריה) on his line, in the politics, on the history and growth maps, and on the Buffalo card
+  (extra-centers.json fixes `rename` for 117976, Avremel there too; their entries in fathers.json and marriages.json go by the
+  new names). Printed titles and quotes stay as printed. Simi Valley's Nosson Gurary is another man.
 - **"ben"/"bas", hometowns, and more fathers (Dec 30).** Owner: "Ben and Bas not daughter and son of. You can also maybe even
   say where they're from or whatever. Because it's also in all the l'chaim and stuff and weddings and stuff, and you have all
   that data ... so maybe you can add more like fathers and place they're from and etc." The card's line is now

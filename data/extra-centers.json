@@ -5399,6 +5399,18 @@
     }
   ],
   "fixes": {
+    "117976": {
+      "rename": {
+        "Nosson Gurary": {
+          "firstName": "Nussi"
+        },
+        "Avrohom Gurary": {
+          "firstName": "Avremel",
+          "firstNameHe": "אברמל"
+        }
+      },
+      "why": "owner (Dec 30, 2026): \"Nussi Gurary not Nossom Gurary head shliach before Avremel\"; and before, \"avremel not avrohom gurary\". Simi Valley's Nosson Gurary (118316) is another man"
+    },
     "119338": {
       "type": "Beis Medrash",
       "why": "chabad.org files Tomchei Tmimim Migdal HaEmek as \"High School - Boys\"; it's a zal, a yeshiva gedola (owner, Dec 29: \"I meant to say migdal is a Zal\"; Chabadpedia (תומכי תמימים מגדל העמק): \"ישיבה גדולה\", founded Elul 5737, shiurim א–ג, about 280 bochurim)"

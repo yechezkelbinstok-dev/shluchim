@@ -2184,8 +2184,8 @@
   },
   {
    "id": "buffalo-gurary-greenberg",
-   "title": "Noson Gurary kicks Heschel Greenberg off shlichus",
-   "title_he": "הרב נתן גוראריה מוציא את הרב העשל גרינברג מהשליחות",
+   "title": "Nussi Gurary kicks Heschel Greenberg off shlichus",
+   "title_he": "הרב נוסי גוראריה מוציא את הרב העשל גרינברג מהשליחות",
    "kinds": [
     "head-v-shliach",
     "ouster",
@@ -2201,12 +2201,12 @@
    ],
    "start": "1972-10",
    "end": "1993",
-   "about": "Heschel Greenberg was the first shliach Noson Gurary brought down to Buffalo, in 5733, and for twenty years they ran the Chabad House at UB together. Then they fell out, and Gurary kicked him off shlichus. At the Kinus Hashluchim in 5753 they announced in front of everyone that Greenberg had to get out of the group picture, and they wouldn't take it until he left. Greenberg stayed in Buffalo as a mushroom and opened the Jewish Discovery Center.",
-   "about_he": "הרב העשל גרינברג היה השליח הראשון שהרב נתן גוראריה הביא לבאפלו, בתשל״ג, ועשרים שנה הם ניהלו יחד את בית חב״ד באוניברסיטה. אחר כך הסתכסכו, וגוראריה הוציא אותו מהשליחות. בכינוס השלוחים בתשנ״ג הכריזו לפני כולם שגרינברג צריך לצאת מהתמונה הקבוצתית, ולא צילמו עד שיצא. גרינברג נשאר בבאפלו כפטרייה ופתח את מרכז הגילוי היהודי.",
+   "about": "Heschel Greenberg was the first shliach Nussi Gurary brought down to Buffalo, in 5733, and for twenty years they ran the Chabad House at UB together. Then they fell out, and Gurary kicked him off shlichus. At the Kinus Hashluchim in 5753 they announced in front of everyone that Greenberg had to get out of the group picture, and they wouldn't take it until he left. Greenberg stayed in Buffalo as a mushroom and opened the Jewish Discovery Center.",
+   "about_he": "הרב העשל גרינברג היה השליח הראשון שהרב נוסי גוראריה הביא לבאפלו, בתשל״ג, ועשרים שנה הם ניהלו יחד את בית חב״ד באוניברסיטה. אחר כך הסתכסכו, וגוראריה הוציא אותו מהשליחות. בכינוס השלוחים בתשנ״ג הכריזו לפני כולם שגרינברג צריך לצאת מהתמונה הקבוצתית, ולא צילמו עד שיצא. גרינברג נשאר בבאפלו כפטרייה ופתח את מרכז הגילוי היהודי.",
    "sides": [
     {
      "who": [
-      "Rabbi Noson Gurary"
+      "Rabbi Nussi Gurary"
      ],
      "role": "Opened the Chabad House at UB; kicked Greenberg off shlichus",
      "with": []
@@ -2285,8 +2285,8 @@
    "related": [
     "buffalo-greenberg-labkovski"
    ],
-   "short": "Noson Gurary kicked Heschel Greenberg, his first shliach in Buffalo, off shlichus after twenty years together, and at the kinus they made Greenberg leave the group picture. Greenberg stayed in Buffalo as a mushroom.",
-   "short_he": "הרב נתן גוראריה הוציא מהשליחות את הרב העשל גרינברג, השליח הראשון שלו בבאפלו, אחרי עשרים שנה יחד, ובכינוס השלוחים הוציאו את גרינברג מהתמונה הקבוצתית. גרינברג נשאר בבאפלו כפטרייה."
+   "short": "Nussi Gurary kicked Heschel Greenberg, his first shliach in Buffalo, off shlichus after twenty years together, and at the kinus they made Greenberg leave the group picture. Greenberg stayed in Buffalo as a mushroom.",
+   "short_he": "הרב נוסי גוראריה הוציא מהשליחות את הרב העשל גרינברג, השליח הראשון שלו בבאפלו, אחרי עשרים שנה יחד, ובכינוס השלוחים הוציאו את גרינברג מהתמונה הקבוצתית. גרינברג נשאר בבאפלו כפטרייה."
   },
   {
    "id": "buffalo-greenberg-labkovski",
@@ -4983,15 +4983,15 @@
    ]
   },
   {
-   "name": "Rabbi Noson Gurary",
+   "name": "Rabbi Nussi Gurary",
    "heads": [
     "upstate-new-york"
    ],
    "centers": [
     "117976"
    ],
-   "label": "Rabbi Noson Gurary, the founder",
-   "label_he": "הרב נתן גוראריה, המייסד",
+   "label": "Rabbi Nussi Gurary, the founder",
+   "label_he": "הרב נוסי גוראריה, המייסד",
    "former": true
   },
   {
@@ -5325,7 +5325,7 @@
   "Rabbi Yossi Engel": "הרב יוסי אנגל",
   "Adelaide Hebrew Congregation": "הקהילה העברית של אדלייד",
   "Rabbi Shmuley Boteach": "הרב שמולי בוטח",
-  "Rabbi Noson Gurary": "הרב נתן גוראריה",
+  "Rabbi Nussi Gurary": "הרב נוסי גוראריה",
   "Rabbi Heschel Greenberg": "הרב העשל גרינברג",
   "Lea Greenberg": "לאה גרינברג",
   "Rabbi Laizer Labkovski": "הרב לייזר לבקובסקי",
