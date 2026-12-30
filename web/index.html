@@ -556,7 +556,17 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 .ed-toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 3000; padding: 6px 12px; border-radius: 14px; background: rgba(0, 0, 0, .76); color: #fff; font: 600 13px/1.4 system-ui, sans-serif; pointer-events: none; }
 #card .cc-flaglink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #card .cc-parents { color: var(--muted); font-size: 12px; font-weight: 400; white-space: nowrap; pointer-events: auto; } /* (a wife's "her parents": quieter still) */
-#card .cc-father { color: var(--muted); font-size: 12px; font-weight: 400; } /* ("daughter of Rabbi X": after the name and job, quiet) */
+/* ("from X · bas Rabbi Y": folded behind a tiny arrow after the name and job, on a line of its own once pressed; owner,
+   Dec 30: "it should be a collapsible thing ... a small little subtle thing to expand when press") */
+#card .cc-fam { position: relative; display: inline-block; width: 13px; height: 12px; margin: 0; margin-inline-start: 5px; padding: 0; border: 0; background: none; color: var(--muted); opacity: .6; vertical-align: -1px; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+#card .cc-fam::before { content: ''; position: absolute; inset: -6px -12px; } /* (bigger under a finger than it looks) */
+#card .cc-fam::after { content: ''; position: absolute; left: 4px; top: 2px; width: 4.5px; height: 4.5px; border-right: 1.3px solid currentColor; border-bottom: 1.3px solid currentColor; transform: rotate(45deg); }
+#card .cc-fam[aria-expanded="true"]::after { top: 5px; transform: rotate(-135deg); }
+#card .cc-fam:hover, #card .cc-fam[aria-expanded="true"] { opacity: 1; }
+#card .cc-fam:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+#card .cc-father { display: block; color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.4; }
+#card .cc-father[hidden] { display: none; }
+#card .cc-nb { white-space: nowrap; } /* (the last word and the arrow after it: never the arrow alone on a line) */
 #card .cc-father .cc-parents { white-space: normal; }
 #card .cc-countrow { align-items: center; color: var(--muted); }
 #card .cc-countrow span { color: var(--muted); }
@@ -4345,7 +4355,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const obm = passed.filter((p) => !p.hyd);
     const others = living.filter((p) => p !== primary && p !== hisWife && !(woman && !widowed && p === woman));
     // (the one leading it has his father on his own line too, a link to his house where he's on the map)
-    return `<div class="cc-people" style="--t:${t}">${name ? personRow(widowed ? lastOf(woman).trim().slice(0, 1) : initials(firstOf(who), lastOf(who)), `${esc(name)}${widowed ? '' : fatherPart(who)}`, pos, t, '', false, primary ? photo : '', hisWife ? wifeLine(hisWife) : '') : ''}${
+    return `<div class="cc-people" style="--t:${t}">${name ? personRow(widowed ? lastOf(woman).trim().slice(0, 1) : initials(firstOf(who), lastOf(who)), widowed ? esc(name) : withFather(who, name), pos, t, '', false, primary ? photo : '', hisWife ? wifeLine(hisWife) : '') : ''}${
       others.length ? fold(`+${others.length} ${HE ? 'נוספים' : 'more'}`, others, true) : ''}${obm.length ? fold(`${HE ? 'נפטרו' : 'Deceased'} (${obm.length})`, obm) : ''}</div>`;
   }
   // the shetach a place is in, under its people: its colour, its name bold, its vaad and head
@@ -4432,19 +4442,36 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // (a man's too, "his parents": Rabbi Mendel Azimov's, in South Brunswick; owner, Dec 27: "you can do the parent link
   // thing to his parents in New Jersey")
   const parentsLink = (p) => (p.parentsAt && (dotOfCenter.get(p.parentsAt) || centerAnywhere(p.parentsAt)) ? ` <a class="cc-flaglink cc-parents" href="#" role="button" data-center="${esc(p.parentsAt)}" title="${esc(p.father || '')}">${isMale(p) ? (HE ? 'הוריו' : 'his parents') : HE ? 'הוריה' : 'her parents'}<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></a>` : '');
-  // the person's father, on the map or not, quietly at the end of the line: "daughter of Rabbi X" / "בת הרב X", his name
-  // a link to his house where he's on the map (data/fathers.json, maiden-names.json; owner, Dec 29: "even if someone's
-  // father isn't necessarily on shluchus, I think you should still have people's father")
+  // where the person is from (data/hometowns.json) and the father, on the map or not, behind a tiny arrow at the end of the
+  // line (owner, Dec 30: "a collapsible thing ... a small little subtle thing to expand when press"):
+  // "from Columbia, Maryland · bas Rabbi X" / "מקולומביה · בת הרב X", the father's name a link to his house where he's on
+  // the map (data/fathers.json, maiden-names.json; owner, Dec 29: "even if someone's father isn't necessarily on
+  // shluchus, I think you should still have people's father"; Dec 30: "Ben and Bas not daughter and son of. You can also
+  // maybe even say where they're from"). With no town known, the father's own town where he's on the map somewhere else
+  // (the build's `away`): "ben Rabbi X of Phoenix"
   const GO_SVG = '<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>';
-  const fatherPart = (p) => {
-    if (!p.father) return parentsLink(p);
-    const rel = isMale(p) ? (HE ? 'בן' : 'son of') : HE ? 'בת' : 'daughter of';
-    const name = `${rel} ${HE ? p.fatherHe || p.father : p.father}`;
-    const at = p.parentsAt && (dotOfCenter.get(p.parentsAt) || centerAnywhere(p.parentsAt));
-    return at ? `<span class="cc-father"> · <a class="cc-flaglink cc-parents" href="#" role="button" data-center="${esc(p.parentsAt)}" title="${esc((centerAnywhere(p.parentsAt) || {}).name || '')}">${esc(name)}${GO_SVG}</a></span>`
-      : `<span class="cc-father"> · ${esc(name)}</span>`;
+  const heFrom = (t) => `מ${/^[א-ת]/.test(t) ? '' : '-'}${t}`;
+  // (html put after a text, held to its last word)
+  const glue = (text, html) => { if (!html) return esc(text); const i = String(text).lastIndexOf(' ') + 1; return `${esc(text.slice(0, i))}<span class="cc-nb">${esc(text.slice(i))}${html}</span>`; };
+  // a person's name (and job) with the arrow at its end, and what the arrow opens under it
+  const withFather = (p, name, pos = '') => {
+    const f = fatherPart(p), btn = f ? f.btn : '';
+    return `${pos ? `${esc(name)}<span class="meta">${glue(`, ${pos}`, btn)}</span>` : glue(name, btn)}${f ? f.box : ''}`;
   };
-  const personLine = (p) => { const pos = positionOf(p); return `${esc(personName(p))}${pos ? `<span class="meta">, ${esc(pos)}</span>` : ''}${fatherPart(p)}`; };
+  const fatherPart = (p) => {
+    const bits = [];
+    if (p.from) bits.push(esc(HE ? heFrom(p.fromHe || p.from) : `from ${p.from}`));
+    if (p.father) {
+      const rel = isMale(p) ? (HE ? 'בן' : 'ben') : HE ? 'בת' : 'bas';
+      const at = p.parentsAt && (dotOfCenter.get(p.parentsAt) || centerAnywhere(p.parentsAt)), house = at && (centerAnywhere(p.parentsAt) || {});
+      const name = `${rel} ${HE ? p.fatherHe || p.father : p.father}${p.away && house && house.city ? (HE ? ` ${heFrom(house.city)}` : ` of ${house.city}`) : ''}`;
+      bits.push(at ? `<a class="cc-flaglink cc-parents" href="#" role="button" data-center="${esc(p.parentsAt)}" title="${esc(house.name || '')}">${glue(name, GO_SVG)}</a>` : esc(name));
+    } else if (parentsLink(p)) bits.push(parentsLink(p).trim());
+    if (!bits.length) return null;
+    const label = HE ? 'מוצא ומשפחה' : 'Where from, and family';
+    return { btn: `<button type="button" class="cc-fam" aria-expanded="false" aria-label="${label}"></button>`, box: `<span class="cc-father" hidden>${bits.join(' · ')}</span>` };
+  };
+  const personLine = (p) => withFather(p, personName(p), positionOf(p));
   // A wife whose husband is known (the build's `husband`, his name as listed there: data/marriages.json, maiden-names,
   // added-shluchim) is shown right under him, a line joining them (owner, Dec 24: "there should be some sort of visual
   // indicator that she's married to him"; the rings taken off Dec 27); wives not known to be his stay in the list as they are
@@ -4862,10 +4889,12 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     const who = POL.people.filter((p) => keep(p) && (p[key] || []).some((x) => ids.includes(x))).map((p) => ({ p, rows: polFights(p) })).filter((x) => x.rows.length);
     const n = who.reduce((a, x) => a + x.rows.length, 0);
     if (!n) return null;
+    // (the card has the short version, `short`, and links to the whole one on the politics page: owner, Dec 29, "this is so
+    // convoluted ... You can make where you can link to this full, long paragraph version")
     // (each fight under its own title, what it's about, not only the other side's name: owner, Dec 29, on Kalmanson's,
     // "why is the title of that politics Mangel rather than who it is actually about")
     const row = ({ t }) => `<div class="pol-e"><div class="pol-top"><b>${esc(HE ? t.title_he || t.title : t.title)}</b><span class="pol-y">${esc(polYears(t))}</span></div>${
-      `<p class="pol-a">${esc(HE ? t.about_he || t.about || '' : t.about || '')}</p>`}${
+      `<p class="pol-a">${esc(HE ? t.short_he || t.about_he || t.short || t.about || '' : t.short || t.about || '')}</p>`}${
       `<a class="pol-go" href="politics.html#${esc(t.id)}" target="_blank" rel="noopener">${HE ? 'לסיפור המלא' : 'The whole story'}</a>`}</div>`;
     return { n, html: who.map((x) => `${who.length > 1 || (x.p.label && !own) ? `<p class="pol-who">${esc(x.p.label ? (HE ? x.p.label_he || x.p.label : x.p.label).replace(/^(Rabbi|הרב) /, '') : polName(x.p.name))}</p>` : ''}${x.rows.map(row).join('')}`).join('') };
   }
@@ -5261,6 +5290,8 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
   if (EDITS.pending) EDITS.sync();
   card.addEventListener('click', (e) => {
     if (e.target.closest('.close')) { hideCard(); return; }
+    const fam = e.target.closest('.cc-fam');
+    if (fam) { let n = fam; while (!(n.nextElementSibling && n.nextElementSibling.classList.contains('cc-father'))) n = n.parentElement; const box = n.nextElementSibling; box.hidden = !box.hidden; fam.setAttribute('aria-expanded', String(!box.hidden)); return; }
     const ns = e.target.closest('.net-show');
     if (ns) { const n = networks().get(ns.dataset.net); if (n && netPinned === n) unpinNet(); else if (n) pinNet(n); return; }
     const go = e.target.closest('.cc-flaglink');

@@ -51,7 +51,7 @@
 {"name":"Cali","region":"COL","country":"COL","lat":3.43722,"lon":-76.5225,"pop":2392877,"centers":1,"piece":"COL:colombia"},
 {"name":"Belo Horizonte","region":"BRA","country":"BRA","lat":-19.92083,"lon":-43.93778,"pop":2373224,"centers":2,"piece":"BRA:brazil"},
 {"name":"Rome","region":"ITA","country":"ITA","lat":41.89193,"lon":12.51133,"pop":2318895,"centers":9,"piece":"ITA:italy"},
-{"name":"Brooklyn","region":"US-NY","country":"US","lat":40.6501,"lon":-73.94958,"pop":2300664,"centers":110,"mushrooms":2,"piece":"US-NY:new-york-city"},
+{"name":"Brooklyn","region":"US-NY","country":"US","lat":40.6501,"lon":-73.94958,"pop":2300664,"centers":111,"mushrooms":3,"piece":"US-NY:new-york-city"},
 {"name":"Houston","region":"US-TX","country":"US","lat":29.76328,"lon":-95.36327,"pop":2296224,"centers":13,"piece":"US-TX:texas"},
 {"name":"Queens","region":"US-NY","country":"US","lat":40.68149,"lon":-73.83652,"pop":2272771,"centers":2,"piece":"US-NY:new-york-city"},
 {"name":"Brasília","region":"BRA","country":"BRA","lat":-15.77972,"lon":-47.92972,"pop":2207718,"centers":1,"piece":"BRA:brazil"},

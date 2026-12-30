@@ -169,6 +169,36 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   back on a names tile loading or the whole map going idle; zoomed back in, their tiles were in memory (no load) while
   the base map's were still coming, so they stayed off. Now they come back the first frame they're laid out (a `render`
   check), within 1.5 s at most, with a 180 ms fade. Tested by making the base map's tiles hang: old code stuck, new back.
+- **Nussi Gurary** (owner, Dec 30: "Nussi Gurary not Nossom Gurary head shliach before Avremel"): Upstate New York's former head
+  is Nussi Gurary (נוסי גוראריה) on his line, in the politics, on the history and growth maps, and on the Buffalo card
+  (extra-centers.json fixes `rename` for 117976, Avremel there too; their entries in fathers.json and marriages.json go by the
+  new names). Printed titles and quotes stay as printed. Simi Valley's Nosson Gurary is another man.
+- **"ben"/"bas", hometowns, and more fathers (Dec 30).** Owner: "Ben and Bas not daughter and son of. You can also maybe even
+  say where they're from or whatever. Because it's also in all the l'chaim and stuff and weddings and stuff, and you have all
+  that data ... so maybe you can add more like fathers and place they're from and etc." The card's line is now
+  "from Columbia, Maryland · bas Rabbi Hillel Baron ›" (Hebrew "מקולומביה, מרילנד · בת הרב ..."). Never "son of"/"daughter of".
+  - It's folded (owner, Dec 30: "it should be a collapsible thing like the father and stuff but a small little subtle thing to
+    expand when press"): each person with a hometown or a father has a tiny grey arrow after the name and job (`.cc-fam`), and
+    pressing it opens the line under them (`.cc-father`). Shut on every card at first. `glue` holds an arrow to the last word.
+  - Hometowns: data/hometowns.json (`person`, `spouse`, `centers`, `from`, `fromHe`, `source`); the build puts `from`/`fromHe` on
+    the person. Two sources: the l'chaim and wedding posts ("of [town]"), for couples matched to them by both first names, his
+    last name and her maiden name; and Chabadpedia's own articles (born, or grew up, there). Not listed where it's the town the
+    house is in. Big cities alone, others with the state or country; Tzfas, Yerushalayim, S. Paulo. The owner's own three
+    (`from` in maiden-names.json: Matusof, Groner, Greenberg) are in it too.
+  - With no hometown known, a father who's on the map in another town shows it: "ben Rabbi Zalman Levertov of Phoenix ›" (the
+    build's `away`).
+  - More fathers: the other way around from way 1 below. A father's Chabadpedia article lists his sons, daughters and
+    sons-in-law and where they are; the line has to fit the person on the map (last name, first names, town; in the big Chabad
+    towns a job at that house). Two different fathers, mothers' articles and doubtful spellings were left out. Dead against
+    alive is checked too, so a grandson isn't given for his grandfather's namesake. Also a few by the town rule (way 2) and four
+    that the posts name themselves ("bas R' Levi").
+  - The line often calls the town something else than the map does (Hunter College for New York, Karkur for Pardes Chana),
+    so about 155 more were picked by eye from the lines whose name fits exactly one man on the map: Yossi Groner, Avrohom
+    Altein, Yisroel Rosenfeld and so on. Where the town could be another man's, it was left out.
+  - Maiden names came with them, and from posts held back before, now that the town or an uncommon first name settles whose they
+    are; and 48 wives chabad.org doesn't list, whom their father's article names (`add` in maiden-names.json).
+  - The posts themselves (COLlive category 46, Anash.org category 7, 5,869 of them) aren't in the repo; they were pulled again
+    into the session's scratchpad.
 - **Fathers (data/fathers.json, 591 people; 709 on the map with a father in all).** Owner, Dec 29: "even if someone's
   father isn't necessarily on shluchus, I think you should still have people's father. And I'm sure you can easily do it
   from all the people you have over there." The card shows it quietly at the end of the line, after the job: "· son of
@@ -6905,7 +6935,7 @@ only what both sides agree on, and a story line that rests on them says whose te
   - Every paragraph written again by hand, English and Hebrew (owner, Dec 29: "What's hersons man? Hersons shliach!!!!!!!!! ... You have to rewrite each one non-slop in a normal way", and "It should write like a proper human wrote them"). The script is in the scratchpad (pol/rewrite3.py); what it settled, for next time:
     - Say what someone is to the fight, never "his man" or "his people": Herson's shliach in Monroe was Zaklikovsky; Spritzer is the one Carlebach put there. No titles tacked on after a well-known name; an obscure one gets a word (Barron's, "a Wall Street paper").
     - Say plainly who was kicked off or mushroomized, and why where it's known (Hadjadj "over the conviction"; Boteach over the goyim in L'Chaim and the Rabin talk). Don't call someone kicked off a shliach "still running" something.
-    - Rumor is said plainly, the way a person would: "The rumor is that Benjy had been trying to push his father out ..." Not "It's only a rumor, and nobody has printed it, but people say ..." (owner, Dec 29: "That is as AI slop as it gets"). No talk in a paragraph about what reports say or don't say (Carlebach's "though no report says when or why" went out too); that belongs in the sources fold. A line that rests on Chabadpedia alone still says "Chabadpedia says" (Tzfas, the Kfar Chabad letters).
+    - Rumor is said plainly, the way a person would: "The rumor is that Benjy had been trying to push his father out ..." Not "It's only a rumor, and nobody has printed it, but people say ..." (owner, Dec 29: "That is as AI slop as it gets"). No talk in a paragraph about what reports say or don't say (Carlebach's "though no report says when or why" went out too); that belongs in the sources fold. No source is named in a paragraph at all, Chabadpedia included (owner, Dec 29, on the Tzfas card: "How the hell did you think it was normal to leave Chabadpedia in the description? How many times have we spoken about that doesn't make sense to just be citing sources in line like that"). Story lines don't name the paper either ("Chabadpedia's account:", "Chabad.info's account:", "The Forward:", "COL reported" all went): they say what happened, or which side says so ("Aharonov's opponents say ..."). Which line rests on a mishichist or one-sided source goes in the thread's `open` note, in the sources fold, and nowhere else.
     - Buffalo goes in the owner's order: Gurary kicked Greenberg off, then at the kinus of 5753 they made him leave the picture.
     - Poway's pen told so it's understood: Fradkin's side unscrewed a pen Goldstein's side left on the table and found a hidden transmitter; they were recording the hearing.
     - Boteach is 5754, not 5753: after Gimmel Tammuz Lubavitch UK told him to throw the goyim out of L'Chaim, then to cancel a talk for Rabin; he was suspended, went ahead, was called to a beis din at 770 and was kicked off (Wikipedia, and Slate 2001: "In 1994 Shmuley was officially rejected by Crown Heights after inviting Yitzhak Rabin to speak at L'Chaim").
@@ -6913,6 +6943,7 @@ only what both sides agree on, and a story line that rests on them says whose te
     - The Yechi sign's "18 years" was Gutnick's seat in the shul, not the sign: dropped. Aguch's four added in 5776: three were from Tzach, not four.
     - One Hebrew spelling each: בערל שם טוב, נפרסטק, פינחס פלדמן, הרב יוסף גוטניק, הערסאן, וילשנסקי (Wilschanski, one spelling in English too), סרבריאנסקי, בן ציון פיל.
     - Titles say who it's about: Rostov is "Berel Lazar is accused of informing on Aharonov's yeshiva in Rostov" (not Ashkenazi: owner, Dec 29, "why is ashkenazi anyways the title"); Aguch is "Aharonov's takeover of Aguch in Eretz Yisroel".
+  - The card shows a short version (Dec 29, owner on the Tzfas card: "stuff like this are extremely convoluted. You can make where you can link to this full, long paragraph version, but this is so convoluted and so crazy. Nobody reading this will fully understand what it says at all"). Each thread has `short` and `short_he`: one or two plain sentences, who did what to whom and where it stands now; no years (the card shows the span beside the title), no sources, nothing a Lubavitcher knows already. The card (`polList` in web/index.html) shows `short`, then "The whole story" to politics.html#id, where the long `about` stays with the story lines. A new thread needs both. Tzfas's long paragraph was taken apart into plain sentences in order (each mosad went its own way; the second yeshiva; the roshei yeshiva's letter; the Kfar Chabad letters; Beis Chana's seminary).
   - Second pass, all 44 again (Dec 29, owner: "Be the head????? Head SHLIACH!!!" on Florida's "so Benjy would never really be the head", and "this still reads as AI slop. Not even just what I just pointed out, just overall"). The script is pol/rewrite4.py in the scratchpad. What it settled:
     - Head shliach in full, every time. Florida says it the owner's way: Benjy had been running the LEC for about twenty years and everyone hated him; the rumor is he was trying to push his father out, and his father made the vaad to get back at him; Merkos made Benjy head shliach in 5785, "but because of the vaad he has no real power, other than the LEC, which he still runs". Never "Merkos made Benjy head shliach anyway" (owner, Dec 29: "implies his father didn't want it. Making it didn't mean he wouldn't be headed ... Making it just meant that being head didn't really have real power"): the vaad was never meant to keep Benjy from the title, only to leave the title without power. Don't say what a shluchim vaad does (owner: "you don't have to explain. Most people know what a shulchan vad does"), and not "the vaad still has the say" (owner: "what's the say. You could say more like, but he has no actual power ... Besides for the school, which he continue runs").
     - Not every paragraph in one mold. Fewer sentences that open with a year; no colons or semicolons inside a paragraph; and the endings told differently instead of "X kept going as a mushroom" ten times over (Poway: "Mendel didn't leave, so Chabad of Poway is a mushroom now"; Marina: his Chabad house became a mushroom, the Living Judaism Center; UCSD: "Hadjadj still set up his table on campus as Chabad"; Westborough: "Green kept the shul, and it's been a mushroom since"). "Kicked off shlichus" and "took him off shlichus" both.
