@@ -153,6 +153,21 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   page's year letters (gem in growth, history, politics, tanya; polGem in index): 5672 תער״ב, 5698 תרח״צ, 5744 תשד״מ,
   5751 תנש״א, the four years 5500-5799 that Chabadpedia writes mostly rearranged (counted over all its articles; the
   usual order for every other year). Our own text in data/history-records.json too; quotes keep the source's spelling.
+- **Profiles: a name on a card opens the person's profile.** Owner, Dec 30: "So let's say I press a shliach, it would
+  say, and in a very nicely, beautifully made, properly made way ... where their parents are on shluchos, if applicable
+  ... Where their sons are on shluchos, or daughters, including who their daughters married ... if you anyways have
+  the data of other stuff, even not relating to shluchos". web/index.html, "a person's profile" (peopleIndex,
+  profileHTML, showProfile): a panel at the side (a sheet from below on a phone) with the person's house and position,
+  where from, age and the shetach he heads (with his photo), wife or husband, parents, the wife's or husband's parents,
+  children (a son with his wife, a daughter with her husband), grandchildren, brothers and sisters, grandparents, other
+  houses, politics. Each relative's row opens their profile (Back returns); the pin by a house goes to it on the map.
+  Worked out in the page from the map's own data, nothing new: a child is one whose father (fathers.json,
+  maiden-names.json) matches a man listed at the house given as the parents' (parentsAt); brothers and sisters share
+  that father, or the same father's full name (three words or more) where he isn't on the map; one name at several
+  houses is one person unless the father or the wife's name differs, or the houses are more than 60 km apart with
+  nothing else to go by. A name is pressable (a dotted line under it) where the profile has more than the card. Head
+  shluchim's names on the shetach and sub-shetach cards open theirs too. About 880 parents with children found, 1,200
+  people with brothers or sisters.
 - **"Yossel", two s.** Owner, Dec 30: "Yossel two s". Yossel Gutnick (Australia) and Yossel Aharonov (Israel), in
   every file that had "Yosel" (shetachim, head-ages, head-photos, world-shetach-history, research, former-heads.mjs).
 - **Seven more Israeli cities with their head shliach (25 in all).** Owner, Dec 29: "is holon under gurary ? Look it up
