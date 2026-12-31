@@ -155,6 +155,14 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - **No counts of shlichus on the tree** (owner: "it makes it like this is what it's all about. This is also just overall a
   Gezhe family tree"): none under the title or in the Families list, which goes by the size of the family, in alphabetical
   order.
+- **Chabadpedia's own family charts** (charts.py, after wives.py): 36 families drawn there with characters in a grid, read
+  as parents, children and couples. They add whoever and whatever link the tree lacks, join a man who was in twice, and put
+  back a generation the tree had skipped. Where an article says otherwise, the article stays (listed in work/family/c.log).
+- **Whether others have done this** (Dec 31; owner: "there's no way other people didn't do this"): yes, on Geni: the projects
+  "Major Chabad Families" (geni.com/projects/Major-Chabad-Families/14202, tagged Gezhe, by the families' progenitors),
+  "Chabad Worldwide" (/760) and "CHABAD ADMORS" (/32). A Geni download covers only the people one added oneself, and its pages
+  have a bot check, so the way in is a key from the owner's own account. Living people are mostly hidden there: it would help
+  with the older generations.
 - **How it's made.** `scripts/family/run.sh` (30 s; needs /home/user/chabadpedia; "fast" skips reading it again; working
   files in work/family, not committed). In order: parse (family facts from every article: infobox, family section, the
   prose), graph, match (a listing to its article: name, wife, father, city), apply, tree (persons joined), fixtree (the
@@ -171,7 +179,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   mother). The Families sheet opens it; a straight line of more than three reads "X to Y, N generations" and starts from
   its top, with each one's wife beside him where Tanach, Chazal or the booklet name her (sources in line.py; owner: "you
   can add wives in that long lineage"). Chabadpedia's own list differs between Zerubavel and Rav Hai Gaon; the booklet's is used.
-- **State:** 11,743 people, 4,961 of the map's. Fathers now 3,340 people, maiden names 2,014. Everything from Chabadpedia
+- **State:** 11,841 people, 4,961 of the map's. Fathers now 3,340 people, maiden names 2,014. Everything from Chabadpedia
   alone is LOW as everywhere. One whose name isn't known is shown as "Wife", "Daughter" and so on. Born after 5765:
   nobody. check.py: no loops, no marriages told one way, no child older than a parent.
 - **12 people (13 listings) the map showed as living have passed away** (Dec 31; found by the tree, each confirmed on a news site):
