@@ -1,0 +1,195 @@
+articles gone []
+
+ lost parents 3
+('Gittel Leah Stolik', ['Tzvi Hirsh Spritzer', 'Rivka Spritzer'])
+('Nehama Dina Cohen', ['Yehoshua Shlomo Zirkind', '?'])
+('Chana Gurkow', ['Shlomo Shabtay'])
+
+ fewer children 7
+('Dov Gruzman', 11, 10)
+('Boruch Tzadok Posner', 5, 4)
+('Shterna Gruzman', 11, 10)
+('Miryam Segal', 4, 0)
+('Yisroel Meir Rodal', 1, 0)
+('Baila Rodal', 1, 0)
+('Yossef Lewin', 8, 0)
+
+ lost spouse 2
+Nehama Dina Cohen
+Yosef Yitzchok Okunov
+bad links 0 | photos 3341 3340
+
+names gone 97 new 72
+Adel Miriam Cunin | אדל מרים קונין | was: ben/bas ['Mordechai Dovber Lokshin', 'Bluma Leah Lokshin']
+Avrohom Matusof | אברהם מטוסוב | was: ben/bas []
+Batya Muller | בתיה מילר | was: ben/bas []
+Betty Muller | בטי מילר | was: ben/bas []
+Blumie Okunov | בלומי אוקונוב | was: ben/bas ['Yeruchem Raskin', 'Esther Raskin']
+Boruch Cunin | ברוך קונין | was: ben/bas []
+Boruch Lebkivker | ברוך לפקיבקר | was: ben/bas []
+Boruch Sholom Jacobson | ברוך שלום ג'ייקובסון | was: ben/bas []
+Chaim Boruch Halberstam | חיים ברוך הלברשטאם | was: ben/bas []
+Chaim Greisman | חיים גרייזמן | was: ben/bas ['Shmuel Greisman', 'Nechama Greisman']
+Chaim Loschak | חיים לושק | was: ben/bas []
+Chaim Muller | חיים מילר | was: ben/bas []
+Chana Gourarie | חנה גוררי | was: ben/bas []
+Chana Liba Raichik | חנה ליבא רייטשיק | was: ben/bas ['Yaakov Gansburg', 'Rivka Gansburg']
+Chana Muller | חנה מילר | was: ben/bas []
+Chanale Dechter | חנה׳לה דעכטער | was: ben/bas ['Shimon Hillel Posner', 'Chaya Posner']
+Chani Okunov | חני אוקינוב | was: ben/bas []
+Chaya Marelus | חיה מרלוס | was: ben/bas []
+Chaya Mushka Weinfeld | חיה מושקא ויינפלד | was: ben/bas []
+Daniel Muller | דניאל מילר | was: ben/bas []
+Devorah Leah Bloy | דבורה לאה בלוי | was: ben/bas ['Yehuda Leib Zalmanov', 'Henya Malka Zalmanov']
+Devorah Loschak | דבורה לושק | was: ben/bas []
+Dovber Dechter | דובער דעכטער | was: ben/bas []
+Dovid Muller | דוד מילר | was: ben/bas []
+Efraim Blau | אפרים בלוי | was: ben/bas []
+Freida Andrusier | פריידא אנדרוזיער | was: ben/bas ['Binyomin Levitin', 'Shaindel Zelda Levitin']
+Goldie Slavin | גאלדי סלאווין | was: ben/bas []
+Kaila Sasonkin | קיילא סוסונקין | was: ben/bas []
+Kayla Polter | קיילא פולטר | was: ben/bas []
+Kreina Lebkivker | קריינא לפקיבקר | was: ben/bas ['Chaim Schneur Zalman Shur', 'Esther Shur']
+Leah Jacobson | לאה ג'ייקובסון | was: ben/bas ['Avrohom Korf', 'Chana Korf']
+Leah Markovitch | לאה מרקוביץ׳ | was: ben/bas ['Emanuel Carlebach']
+Leah Sarah Muller | לאה שרה מילר | was: ben/bas []
+Leibel Andrusier | לייבל אנדרוזיער | was: ben/bas []
+Levi Yitzchok Greisman | לוי יצחק גרייזמן | was: ben/bas ['Shmuel Greisman', 'Nechama Greisman']
+Liba Sheva Sputz | ליבא שבע שפוץ | was: ben/bas []
+Masha Vogel | משא פוגל | was: ben/bas ['Shmuel Meir Silberstein', 'Bat Sheva Silberstein']
+Menachem Mendel Amar | מנחם מענדל עמר | was: ben/bas []
+Mendel Mochkin | מענדל מוצקין | was: ben/bas []
+Mendel Zhurba | מענדל ז׳ורבה | was: ben/bas []
+Mendi Sasonkin | מענדל סוסונקין | was: ben/bas []
+Mendi Vaknin | מענדל ווקנין | was: ben/bas []
+Michoel Gluckowsky | מיכאל גולכובסקי | was: ben/bas []
+Mina Greisman | מינה גרייזמן | was: ben/bas ['Menachem Mendel Gurevitch', 'Esther Gurevitch']
+Miri Sudak | מירי סודק | was: ben/bas []
+Miriam Muller | מרים מילר | was: ben/bas ['Ben Tzion Gershuni', 'Rochel Ita Gershuni']
+Moshe Greisman | משה גרייזמן | was: ben/bas ['Shmuel Greisman', 'Nechama Greisman']
+Moshe Raichik | משה רייטשיק | was: ben/bas ['Shimon Raichik', 'Chana Liba Raichik']
+Moshe Yitzchok Gurkov | משה יצחק גורקוב | was: ben/bas ['Yaakov Yosef Gurkov', 'Sonia Gurkov']
+Mottel Greisman | מאטל גרייזמן | was: ben/bas ['Chaim Greisman', 'Mina Greisman']
+Mushka Silberstein | מושקא סילברשטיין | was: ben/bas ['Shmuel Rodal', 'Devorah Rodal']
+Mushke Pinson | פינסון | was: ben/bas []
+Mushkie Loschak | מושקי לושק | was: ben/bas []
+Mussia Mochkin | מוסיא מוצקין | was: ben/bas ['Avrohom Kievman', 'Golda Kievman']
+Mussie Sasonkin | מוסי סוסונקין | was: ben/bas []
+Nechama Dina Taizi | נחמה דינה תעיזי | was: ben/bas ['Shlomo Taizi', 'Ayala Sarah Taizi']
+Nechama Greisman | נחמה גרייזמן | was: ben/bas ['Mordechai Shusterman', 'Henya Chasha Shusterman']
+Pessi Levy | פעסי לוי | was: ben/bas []
+Raizel Greisman | רייזל גרייזמן | was: ben/bas ['Eliezer Lazaroff', 'Rochel Lazaroff']
+Reuven Roth | ראובן רות | was: ben/bas []
+Riky Raichik | ריקי רייטשיק | was: ben/bas ['Avrahom Simpson']
+Rivka Roth | רבקה רות | was: ben/bas ['Yitzchok Goldstein', 'Meyta Shifra Goldstein']
+Rivki Sasonkin | רבקי סוסונקין | was: ben/bas ['Zalman Eidelman', 'Chanie Eidelman']
+Rivkie Raichik | רבקי רייטשיק | was: ben/bas ['Yosef Itkin', 'Nechoma Itkin']
+Rivky Serebryanski | רבקי סרבריאנסקי | was: ben/bas ['Mordechai Kanelsky', 'Shterna Sarah Kanelsky']
+Rochel Ashkenazi | רחל אשכנזי | was: ben/bas ['Shimon Eisenbach', 'Leah Eisenbach']
+Sheva Rapoport | שבע רפופורט | was: ben/bas []
+Shlomo Cunin | שלמה קונין | was: ben/bas ['Dovid Cunin', 'Rochel Cunin']
+Shlomo Taizi | שלמה טייזי | was: ben/bas []
+Shmarya Plotkin | שמריה פלוטקין | was: ben/bas []
+Shmuel Greisman | שמואל גרייזמן | was: ben/bas []
+Shmuel Menachem Mendel Butman | שמואל מנחם מענדל בוטמן | was: ben/bas ['Schneur Zalman Butman', 'Yehudis Butman']
+Shmuel Muller | שמואל מילר | was: ben/bas []
+Shmulik Serebryanski | שמוליק סרבריאנסקי | was: ben/bas []
+Shmulik Shur | שמוליק שור | was: ben/bas []
+Shneor Zalman Blau | שניאור זלמן בלוי | was: ben/bas []
+Sholemke Scharf | שלומקה שארף | was: ben/bas []
+Sholom Muller | שלום מילר | was: ben/bas ['Moshe Muller', 'Leah Sarah Muller']
+Shulamit Chaya Taizi | שולמית חיה תעיזי | was: ben/bas ['Shlomo Taizi', 'Ayala Sarah Taizi']
+Simcha Krief | שמחה קריאף | was: ben/bas ['Yaakov Benagou', 'Mazal Tov Benagou']
+Slava Yacobovitch | סלוי יעקובוביץ | was: ben/bas ['Moshe Aharon Teichman', 'Shterna Sarah Teichman']
+Tamar Muller | תמר מילר | was: ben/bas ['Moshe Muller', 'Leah Sarah Muller']
+Tiferet Vaknin | ווקנין | was: ben/bas ['Shmuel Chever', 'Sarah Chever']
+Tzvi Hirsh Sputz | צבי הירש שפוץ | was: ben/bas ['Aharon Sputz']
+Yaakov Greisman | יעקב גרייזמן | was: ben/bas ['Shmuel Greisman', 'Nechama Greisman']
+Yaakov Meir Bloy | יעקב מאיר בלוי | was: ben/bas []
+Yaakov Yosef Krief | יעקב יוסף קריאף | was: ben/bas []
+Yaffa Muller | יפה מילר | was: ben/bas ['Dov Eliezer Havlin', 'Elka Havlin']
+Yechezkel Markovitch | יחזקאל מרקוביץ׳ | was: ben/bas ['Yonatan Benyamin Markovitch', 'Elka Markovitch']
+Yehudis Mochkin | יהודית מוצקין | was: ben/bas ['Mendy Kaplan', 'Channa Kaplan']
+Yisroel Silberstein | ישראל סילברשטיין | was: ben/bas []
+Yisrolik Mochkin | ישרוליק מוצקין | was: ben/bas []
+Yonason Johnson | יהונתן ג'ונסון | was: ben/bas []
+Yosef Yitzchok Muller | יוסף יצחק מילר | was: ben/bas ['Moshe Muller', 'Leah Sarah Muller']
+Yossi Okunov | יוסי אוקונוב | was: ben/bas []
+Yossi Witkes | יוסי וויטקס | was: ben/bas []
+Zushe Greisman | זושא גרייזמן | was: ben/bas ['Shmuel Greisman', 'Nechama Greisman']
+
+== 88964ab9 -> now: listings lost parents 19 | fell out of main family 15 | gained parents 44 | joined main 25 | in old not now 0
+   P ('445198', 'Menahem Mendel Cohen') (['Asher Lemel Cohen', 'Chaya Yenta Cohen'], ['Nehama Dina Cohen']) -> ([], [])
+   P ('118257', 'Shlomo Segal') (['Moshe Shmuel Shmelke Segal', 'Chaya Segal'], ['Miryam Segal']) -> ([], ['Miryam Segal'])
+   P ('3588518', 'Shmuel Perlstein') (['Menachem Perlstein', 'Sarah Perlstein'], ['', 'Golda Perlstein']) -> ([], ['Golda Perlstein'])
+   P ('5837382', 'Chaya Naparstek') (['Mendel Raskin', 'Sarah Raskin'], ['Levi Naparstek']) -> ([], ['Levi Naparstek'])
+   P ('5271713', 'Rachel Ashkenazi') (['Tzvi Rosenfeld'], ['Menachem Mendel Ashkenazi']) -> ([], [])
+   P ('445198', 'Nehama Dina Cohen') (['Yehoshua Shlomo Zirkind', ''], ['Menahem Mendel Cohen']) -> ([], [])
+   P ('118158', 'Menachem Mendel Gabay') (['Sasson Aviv Gabay'], ['Batel Pnina Gabay']) -> ([], ['Batel Pnina Gabay'])
+   P ('118912', 'Sarah Herson') (['Avrohom Osdoba', 'Bluma Osdoba'], ['Asher Herson']) -> ([], ['Asher Herson'])
+   P ('120058', 'Sarah Herson') (['Avrohom Osdoba', 'Bluma Osdoba'], ['Asher Herson']) -> ([], ['Asher Herson'])
+   P ('405402', 'Sarah Herson') (['Avrohom Osdoba', 'Bluma Osdoba'], ['Asher Herson']) -> ([], ['Asher Herson'])
+   P ('828109', 'Sarah Herson') (['Avrohom Osdoba', 'Bluma Osdoba'], ['Asher Herson']) -> ([], ['Asher Herson'])
+   P ('117659', 'Sarah Herson') (['Avrohom Osdoba', 'Bluma Osdoba'], ['Asher Herson']) -> ([], ['Asher Herson'])
+   P ('5678758', 'Mushky Shmotkin') (['Meir Shimon Moscowitz', 'Miriam Moscowitz'], ['Mendel Shmotkin']) -> ([], ['Mendel Shmotkin'])
+   P ('308001', 'Rivka Cohen') (['Yaakov Shweka', ''], ['Mendel Cohen', 'Menachem Mendel Cohen', 'Mendi Cohen']) -> ([], ['Mendel Cohen'])
+   P ('760436', 'Rivka Cohen') (['Yaakov Shweka', ''], ['Mendel Cohen', 'Menachem Mendel Cohen', 'Mendi Cohen']) -> ([], ['Mendi Cohen'])
+   P ('222957', 'Mendel Goldman') (['Berl Goldman', 'Chanie Goldman'], ["Chaya'le Goldman"]) -> ([], ['Chayale Goldman'])
+   P ('2613667', 'Chaya Mushka Raskin') (['Yeshaya Zushe Wilhelm', 'Esther Wilhelm'], ['Yaakov Yosef Raskin', 'Yaakov Yosef Raskin']) -> ([], ['Yaakov Yosef Raskin'])
+   P ('1574082', 'Chaya Mushka Levitin') (['Pinchas Ezagui', 'Chani Ezagui'], ['Shneor Zalman Levitin']) -> ([], ['Shneor Zalman Levitin'])
+   P ('4060836', 'Menucha Blank') (['Yehuda Ferris', 'Miriam Chaya Ferris'], ['Menachem Blank']) -> ([], ['Menachem Blank'])
+   M ('445198', 'Menahem Mendel Cohen') (['Asher Lemel Cohen', 'Chaya Yenta Cohen'], ['Nehama Dina Cohen'])
+   M ('117543', 'Yehuda Ferris') ([], ['Miriam Chaya Ferris'])
+   M ('5837382', 'Chaya Naparstek') (['Mendel Raskin', 'Sarah Raskin'], ['Levi Naparstek'])
+   M ('5837382', 'Levi Naparstek') ([], ['Chaya Mushka Naparstek'])
+   M ('5271713', 'Rachel Ashkenazi') (['Tzvi Rosenfeld'], ['Menachem Mendel Ashkenazi'])
+   M ('445198', 'Nehama Dina Cohen') (['Yehoshua Shlomo Zirkind', ''], ['Menahem Mendel Cohen'])
+   M ('308001', 'Mendel Cohen') ([], ['Rivka Cohen'])
+   M ('421156', 'Mendel Cohen') ([], ['Rivka Cohen'])
+   M ('308001', 'Rivka Cohen') (['Yaakov Shweka', ''], ['Mendel Cohen', 'Menachem Mendel Cohen', 'Mendi Cohen'])
+   M ('117543', 'Miriam Chaya Ferris') ([], ['Yehuda Ferris'])
+   M ('2613667', 'Yaakov Yosef Raskin') ([], ['Chaya Mushka Raskin'])
+   M ('2613667', 'Chaya Mushka Raskin') (['Yeshaya Zushe Wilhelm', 'Esther Wilhelm'], ['Yaakov Yosef Raskin', 'Yaakov Yosef Raskin'])
+   M ('2407885', 'Berel Grunblatt') (['Tzvi Grunblatt', 'Shterna Grunblatt'], ['Esther Leah Grunblatt'])
+   M ('2407885', 'Esther Leah Grunblatt') ([], ['Berel Grunblatt'])
+   M ('3467276', 'Esther Leah Grunblatt') ([], ['Berel Grunblatt'])
+== 8a60643c -> now: listings lost parents 23 | fell out of main family 16 | gained parents 114 | joined main 135 | in old not now 0
+   P ('445198', 'Menahem Mendel Cohen') (['Asher Lemel Cohen', 'Chaya Yenta Cohen'], ['Nehama Dina Cohen']) -> ([], [])
+   P ('2613667', 'Yaakov Yosef Raskin') (['Mendel Raskin', 'Sarah Raskin'], ['Chaya Mushka Raskin']) -> ([], ['Chaya Mushka Raskin'])
+   P ('118257', 'Shlomo Segal') (['Moshe Shmuel Shmelke Segal', 'Chaya Segal'], ['Miryam Segal']) -> ([], ['Miryam Segal'])
+   P ('3588518', 'Shmuel Perlstein') (['Menachem Perlstein', 'Sarah Perlstein'], ['', 'Golda Perlstein']) -> ([], ['Golda Perlstein'])
+   P ('5837382', 'Chaya Naparstek') (['Mendel Raskin', 'Sarah Raskin'], ['Levi Naparstek']) -> ([], ['Levi Naparstek'])
+   P ('5271713', 'Rachel Ashkenazi') (['Tzvi Rosenfeld'], ['Menachem Mendel Ashkenazi']) -> ([], [])
+   P ('445198', 'Nehama Dina Cohen') (['Yehoshua Shlomo Zirkind', ''], ['Menahem Mendel Cohen']) -> ([], [])
+   P ('118158', 'Menachem Mendel Gabay') (['Sasson Aviv Gabay'], ['Batel Pnina Gabay']) -> ([], ['Batel Pnina Gabay'])
+   P ('308001', 'Mendel Cohen') (['Shmuel Yechezkel Cohen', 'Rivka Cohen'], ['Rivka Cohen']) -> ([], ['Rivka Cohen'])
+   P ('421156', 'Mendel Cohen') (['Shmuel Yechezkel Cohen', 'Rivka Cohen'], ['Rivka Cohen']) -> ([], ['Rivka Cohen'])
+   P ('118912', 'Sarah Herson') (['Avrohom Osdoba', 'Bluma Osdoba'], ['Asher Herson']) -> ([], ['Asher Herson'])
+   P ('120058', 'Sarah Herson') (['Avrohom Osdoba', 'Bluma Osdoba'], ['Asher Herson']) -> ([], ['Asher Herson'])
+   P ('405402', 'Sarah Herson') (['Avrohom Osdoba', 'Bluma Osdoba'], ['Asher Herson']) -> ([], ['Asher Herson'])
+   P ('828109', 'Sarah Herson') (['Avrohom Osdoba', 'Bluma Osdoba'], ['Asher Herson']) -> ([], ['Asher Herson'])
+   P ('117659', 'Sarah Herson') (['Avrohom Osdoba', 'Bluma Osdoba'], ['Asher Herson']) -> ([], ['Asher Herson'])
+   P ('308001', 'Rivka Cohen') (['Yaakov Shweka', ''], ['Menachem Mendel Cohen']) -> ([], ['Mendel Cohen'])
+   P ('760436', 'Rivka Cohen') (['Yaakov Shweka', ''], ['Menachem Mendel Cohen']) -> ([], ['Mendi Cohen'])
+   P ('117632', 'Chana Gurkow') (['Shlomo Shabtay'], ['Menachem Mendel Gurkow']) -> ([], ['Menachem Mendel Gurkow'])
+   P ('117671', 'Yosef Y. Okunov') (['Mayer Okunov', 'Rochel Okunov'], ['Chani Okunov']) -> ([], ['Chani Okunov'])
+   P ('222957', 'Mendel Goldman') (['Berl Goldman', 'Chanie Goldman'], ["Chaya'le Goldman"]) -> ([], ['Chayale Goldman'])
+   P ('2613667', 'Chaya Mushka Raskin') (['Yeshaya Zushe Wilhelm', 'Esther Wilhelm'], ['Yaakov Yosef Raskin']) -> ([], ['Yaakov Yosef Raskin'])
+   P ('1574082', 'Chaya Mushka Levitin') (['Pinchas Ezagui', 'Chani Ezagui'], ['Shneor Zalman Levitin']) -> ([], ['Shneor Zalman Levitin'])
+   P ('4060836', 'Menucha Blank') (['Yehuda Ferris', 'Miriam Chaya Ferris'], ['Menachem Blank']) -> ([], ['Menachem Blank'])
+   M ('445198', 'Menahem Mendel Cohen') (['Asher Lemel Cohen', 'Chaya Yenta Cohen'], ['Nehama Dina Cohen'])
+   M ('117543', 'Yehuda Ferris') ([], ['Miriam Chaya Ferris'])
+   M ('2613667', 'Yaakov Yosef Raskin') (['Mendel Raskin', 'Sarah Raskin'], ['Chaya Mushka Raskin'])
+   M ('5837382', 'Chaya Naparstek') (['Mendel Raskin', 'Sarah Raskin'], ['Levi Naparstek'])
+   M ('5837382', 'Levi Naparstek') ([], ['Chaya Mushka Naparstek'])
+   M ('5271713', 'Rachel Ashkenazi') (['Tzvi Rosenfeld'], ['Menachem Mendel Ashkenazi'])
+   M ('445198', 'Nehama Dina Cohen') (['Yehoshua Shlomo Zirkind', ''], ['Menahem Mendel Cohen'])
+   M ('308001', 'Mendel Cohen') (['Shmuel Yechezkel Cohen', 'Rivka Cohen'], ['Rivka Cohen'])
+   M ('421156', 'Mendel Cohen') (['Shmuel Yechezkel Cohen', 'Rivka Cohen'], ['Rivka Cohen'])
+   M ('308001', 'Rivka Cohen') (['Yaakov Shweka', ''], ['Menachem Mendel Cohen'])
+   M ('117543', 'Miriam Chaya Ferris') ([], ['Yehuda Ferris'])
+   M ('117671', 'Yosef Y. Okunov') (['Mayer Okunov', 'Rochel Okunov'], ['Chani Okunov'])
+   M ('117671', 'Chani Okunov') ([], ['Yosef Yitzchok Okunov'])
+   M ('222957', 'Mendel Goldman') (['Berl Goldman', 'Chanie Goldman'], ["Chaya'le Goldman"])
+   M ('222957', 'Chayale Goldman') ([], ['Mendel Goldman'])
+   M ('2613667', 'Chaya Mushka Raskin') (['Yeshaya Zushe Wilhelm', 'Esther Wilhelm'], ['Yaakov Yosef Raskin'])

@@ -1,5 +1,7 @@
 # Family tree: where the work stopped (Dec 31, 2026)
 
+**First: `BROKEN-DEC-31.md` (what the last pass broke).**
+
 Read this first, then the family section of `HANDOFF.md`. The work goes on: the owner wants everything here done, without holding back to save credits.
 
 ## Start here (stopped Dec 31, 17:40 UTC, to leave the owner a buffer of usage; everything done is pushed and live)

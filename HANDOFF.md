@@ -4,6 +4,9 @@ Read this first when picking the project up in a new Claude session or account. 
 what the owner wants, what exists, what's still open, and the mistakes to avoid.
 More detail is in `docs/PLAN.md`.
 
+**The family tree has mistakes from the last pass (Dec 31): start with `scripts/family/research/BROKEN-DEC-31.md`.** The owner
+wants the full extent found and fixed. Then go on with `scripts/family/research/WHERE-IT-STOPPED.md`.
+
 **Branches (read first).** The live site is served from `claude/bold-albattani-aqfnj9`. Always push there
 (a session on another account once pushed to `ccr-1f9385a8-jca1nj`; that's merged in and done). The owner switches
 between two Claude accounts when usage limits run out; whichever session picks this up, work from the newest branch.
