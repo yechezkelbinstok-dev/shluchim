@@ -109,6 +109,35 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 31: the families: web/family.html, a shluchim family tree (LIVE)
+
+- **What was asked.** Owner, Dec 30: "do you think what we have here is enough to make a separate ... shluchim family
+  tree? ... It would have to be done very properly", "you would basically have to do proper research, essentially ...
+  you have the whole Chabadpedia"; "It's fine that anyone can read the data"; on Geni, "start working on things even
+  without Geni" (no key was ever got; don't raise it unasked).
+- **The page.** web/family.html: a start page (the families with the most on shlichus; "How are two people related?")
+  and a page per person: both sides' parents, the couple, their children, brothers and sisters. English and Hebrew,
+  light and dark. `?p=<centerId|Name>` (a name as on the map), `~article title` or `#number`; `&to=` for how two are
+  related. Search takes nicknames (Avremel, Berel, Shimkeh: `CALLED` in the page). In the page list, before Politics.
+- **On the map.** A profile ends with "The whole family" (to the tree); `index.html?who=<centerId|Name>` opens a person's
+  house and profile (from the tree). data/family-map.json, loaded when the map is idle, gives each listing's person,
+  father and mother in the tree: brothers and sisters go by it whatever way the father's name is spelled, and a father who
+  is on the map himself is linked though the card only names him (231 people). A name changed in edit mode falls back to
+  the old way until the tree is made again.
+- **How it's made.** `scripts/family/run.sh` (30 s; needs /home/user/chabadpedia; "fast" skips reading it again; working
+  files in work/family, not committed). In order: parse (family facts from every article: infobox, family section, the
+  prose), graph, match (a listing to its article: name, wife, father, city), apply, tree (persons joined), fixtree (the
+  Rebbeim's family set by hand from their articles; doubles joined; sexes), keep2 (who belongs: the map's people, their
+  forefathers, and their brothers' and children's families), export, check. Never run tree without apply after match.
+  Spellings by hand in spell.py and names.py (SPELL: the map's לזרוף is Chabadpedia's לזרוב). `write.py --write` adds
+  the fathers and maiden names it finds to data/fathers.json, data/maiden-names.json and the map (then run it all again);
+  its BLOCK list holds the matches found wrong.
+- **State:** 11,095 people, 4,964 of the map's. Fathers now 3,341 people, maiden names 2,014. Everything from Chabadpedia
+  alone is LOW as everywhere. A person whose name Chabadpedia doesn't give is shown as "X's daughter". Born after 5765:
+  nobody. check.py: no loops, no marriages told one way, no child older than a parent.
+- **Two Nechama Dina Segals, not one:** Netanya's (118128) is née Fein (Chabadpedia, "יצחק צבי פיין"), Brunoy's (117831)
+  née Mondshine.
+
 ## ▶ Dec 29: fathers on the cards; "No shluchim"; Merkaz Dovrei Ivrit; Chani Hertzel (LIVE)
 
 - **Groner's politics off the map (kept in the data).** Owner, Dec 29: "Take off the groner politics thing on the

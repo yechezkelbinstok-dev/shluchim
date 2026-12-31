@@ -6,3 +6,6 @@ work/igros/byplace.json
 
 # Vercel builds the site into site/ (scripts/vercel-site.sh)
 site/
+
+# the family tree: working files (Chabadpedia facts), scripts/family/run.sh
+work/family/

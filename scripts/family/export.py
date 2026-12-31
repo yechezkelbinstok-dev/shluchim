@@ -1,0 +1,150 @@
+# the family file for the site: web/data/family.json, and web/data/family-map.json (for the map's profiles)
+from keep2 import *
+R='/home/user/shluchim/'
+G=json.load(open(R+'web/data/centers.geojson')); HE_=json.load(open(R+'web/data/he.json'))
+C={str(c['id']):c for f in G['features'] for c in f['properties'].get('centers') or []}
+PS={}
+for cid,c in C.items():
+    for q in c.get('personnel') or []: PS.setdefault((cid,f"{(q.get('firstName') or '').strip()} {(q.get('lastName') or '').strip()}"),q)
+def hw1(s,k):
+    s=s.strip()
+    if HE_[k].get(s): return HE_[k][s]
+    w=[HE_[k].get(z) or HE_['first' if k=='last' else 'last'].get(z) or '' for z in s.split()]
+    if not all(w): miss[s]+=1
+    return ' '.join(w) if all(w) else ''
+miss=collections.Counter()
+kname=lambda q:f"{(q.get('firstName') or '').strip()} {(q.get('lastName') or '').strip()}"
+BY=collections.defaultdict(dict)
+for (a,k),q in PS.items(): BY[a][re.sub(r'\s+',' ',k).strip()]=q
+def site(i):
+    out=[]
+    for x in X[i]['mp']:
+        m=MP[x]
+        for cid in m['ls']:
+            q=BY.get(cid,{}).get(re.sub(r'\s+',' ',m['k']).strip())
+            if q: out.append((cid,q))
+    return out
+order=sorted(K); N={i:n for n,i in enumerate(order)}
+par=lambda i,k:(tp(X[i][k]) if X[i][k] is not None and tp(X[i][k]) in N else None)
+sp=lambda i:[s for s in SP[i] if s in N]
+JOIN=re.compile(r'\s+')
+rec={}
+def first(i):
+    s=site(i)
+    if s:
+        q=s[0][1]; a=q.get('firstNameHe') or hw1(q['firstName'],'first')
+        # (a name the map has no Hebrew for: as his article has it)
+        if not a and X[i].get('he'): f,l=split(X[i]['he'],X[i]['f']); a=f
+        return q['firstName'].strip(),a
+    h=X[i].get('he') or ''
+    if not h: return '',''
+    f,l=split(h,X[i]['f']); w=f.split()
+    en=' '.join(z for z in (ename(x,X[i]['f'])[0] for x in w) if z)
+    # (the Hebrew as written, less the family name)
+    t=[x for x in re.sub(r'^(הרב|ר\'|רבי|הרבנית|מרת) ','',h).split() if cl(x) and cl(x) not in SKIP-{'הלוי','הכהן'}]
+    n=len(l.split()) if l else 0
+    return en,' '.join(t[:-n] if n else t)
+def last(i,seen=()):
+    # (his or her own family name: as written; or the father's)
+    if i in seen: return '',''
+    if i in SPEC: return {'The Alter Rebbe':('',''),'The Mitteler Rebbe':('Schneuri','שניאורי')}.get(SPEC[i][0],('Schneerson','שניאורסון')) if not X[i]['f'] else ('','')
+    s=site(i)
+    if s and not X[i]['f']: q=s[0][1]; return q['lastName'].strip(),hw1(q['lastName'],'last')
+    if s and X[i]['f']:
+        q=s[0][1]
+        if q.get('nee'): return q['nee'],q.get('neeHe') or hw1(q['nee'],'last')
+    p=par(i,'pf')
+    h=X[i].get('he') or ''; f,l=split(h,X[i]['f']) if h and not s else ('','')
+    if X[i]['f'] and p is not None: return last(p,seen+(i,))
+    if l: 
+        t=[x for x in h.split() if cl(x)]; return elname(l)[0],' '.join(t[-len(l.split()):])
+    if p is not None: return last(p,seen+(i,))
+    return '',''
+same=lambda a,b:bool(a[1] and b[1] and (cl(a[1])==cl(b[1]) or skel(cl(a[1]))&skel(cl(b[1]))) or a[0] and a[0]==b[0])
+for i in order:
+    x=X[i]; f=first(i); r={}
+    hus=[s for s in sp(i)] if x['f'] else []
+    s=site(i)
+    if i in SPEC: en,he=SPEC[i]
+    elif not (f[0] or f[1]):
+        p=par(i,'pf'); en=he=''
+    else:
+        if x['f']:
+            own=last(i); hl=('','')
+            if s: q=s[0][1]; hl=(q['lastName'].strip(),hw1(q['lastName'],'last'))
+            elif len(hus)>=1:
+                # (whose name she's under in her own article, or the last husband's)
+                ls=[last(h) for h in hus]; h=x.get('he') or ''; l=split(h,1)[1]
+                pick=next((z for z in ls if l and same(z,(elname(l)[0],l))),None); hl=pick or ls[-1]
+                if any(h in SPEC for h in hus): hl=('','')
+            l=hl if hl[0] else own
+            if own[0] and hl[0] and not same(own,hl): r['n']=own
+            elif own[0] and hl[0] and s and s[0][1].get('nee'): r['n']=own
+        else: l=last(i)
+        r['k']=[len(l[0].split()) if f[0] else 0,len(l[1].split()) if f[1] else 0]
+        en=' '.join(z for z in (f[0],l[0]) if z); he=' '.join(z for z in (f[1],l[1]) if z)
+    r['en'],r['he']=en,he
+    rec[i]=r
+out=[]; houses={}
+CI=HE_['cities']
+sib=collections.defaultdict(list)
+for i in order:
+    x=X[i]; r=rec[i]; s=site(i)
+    o={'n':[r['en'],r['he']]}
+    if x['f']: o['x']=1
+    if r.get('k') not in (None,[1,1]): o['k']=r['k']
+    if r.get('n'): o['m']=list(r['n'])
+    if x.get('b'): o['b']=x['b']
+    if x.get('d'): o['d']=x['d']
+    elif s and any(q.get('isDeceased') for _,q in s): o['d']=1
+    f,m=par(i,'pf'),par(i,'pm')
+    if f is not None or m is not None: o['p']=[N[f] if f is not None else -1,N[m] if m is not None else -1]
+    if x['f'] or True:
+        z=[N[y] for y in sp(i)]
+        if z: o['s']=z
+    if s:
+        o['c']=[[cid,kname(q)] for cid,q in s]
+        for cid,q in s:
+            c=C[cid]; city=c.get('city') or ''; houses[cid]=[city,CI.get(city,city)]
+    if x.get('art'): o['a']=x['art']
+    out.append(o)
+# ---- the families with the most on shlichus: a couple's children, grandchildren and great-grandchildren on the map
+ON={n for n,o in enumerate(out) if o.get('c') and not o.get('d')}
+KID=collections.defaultdict(list)
+for n,o in enumerate(out):
+    for q in set(o.get('p',[])):
+        if q>=0: KID[q].append(n)
+def down(n,g):
+    s=set(); lay=[n]
+    for _ in range(g):
+        lay=[k for z in lay for k in KID[z] if k not in s]; s|=set(lay)
+    return s
+top=[]; used=set()
+cand=sorted(((len(down(n,3)&ON),n) for n,o in enumerate(out) if not o.get('x') and o['n'][0]),reverse=True)
+for c,n in cand:
+    if c<8 or order[n] in SPEC: continue
+    d=down(n,3); 
+    # (one whose family is one son's: the son's)
+    if any(len(down(k,3)&ON)>=.8*c for k in KID[n]): continue
+    if len(d&ON&used)>=.5*c: continue
+    used|=d&ON; top.append([n,c])
+    if len(top)==60: break
+print('TOP',' ;; '.join(f"{out[n]['n'][0]} {c}" for n,c in top))
+print('no Hebrew for',miss.most_common(30))
+# ---- checks
+nam=lambda o:o['n'][0]
+print(len(out),'nameless',sum(1 for o in out if not o['n'][0]),'no English',sum(1 for o in out if o['n'][1] and not o['n'][0]),'no Hebrew',[o['n'][0] for o in out if o['n'][0] and not o['n'][1]][:20],sum(1 for o in out if o['n'][0] and not o['n'][1]))
+print('men without a family name',sum(1 for o in out if not o.get('x') and len(o['n'][1].split())<2))
+print('Latin in the Hebrew',[o['n'] for o in out if re.search('[A-Za-z]',o['n'][1])][:10],'Hebrew in the English',[o['n'] for o in out if re.search('[א-ת]',o['n'][0])][:10])
+print('city Hebrew missing',[k for k,v in houses.items() if v[0]==v[1]][:10],sum(1 for v in houses.values() if v[0]==v[1]))
+json.dump({'_about':'The families of the shluchim, from Chabadpedia (copy of 24 Dec 2026) and the map. p: each person: n name [English, Hebrew], x 1 a woman, k words in the family name [English, Hebrew] where not one, m maiden name, b and d Hebrew years of birth and passing (d 1: passed away, year not known), p [father, mother], s husband or wife, c [house on the map, name there], a the Chabadpedia article. h: the houses\' cities. t: the families with the most on shlichus [head, how many].','p':out,'h':houses,'t':top},open(R+'web/data/family.json','w'),ensure_ascii=False,separators=(',',':'))
+# the map's own: each listing [person, father, mother]
+fm={}
+for i in order:
+    s=site(i)
+    for cid,q in s:
+        f,m=par(i,'pf'),par(i,'pm'); fm[f"{cid}|{q['firstName']} {q['lastName']}".strip()]=[N[i],N[f] if f is not None else -1,N[m] if m is not None else -1]
+json.dump(fm,open(R+'web/data/family-map.json','w'),ensure_ascii=False,separators=(',',':'))
+import random
+r=random.Random(5)
+print(' ;; '.join(f"{o['n'][0]} / {o['n'][1]}"+(f" (née {o['m'][0]} / {o['m'][1]})" if o.get('m') else '') for o in r.sample(out,60)))
