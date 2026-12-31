@@ -21,8 +21,11 @@ for i,x in enumerate(p):
             if r==i: no('own forefather',nm(i)); q=[]; break
             if r>=0 and r not in s: s.add(r); q.append(r)
     if (x.get('b') or 0)>5768: no('a child',nm(i),x['b'])
+    if 'p' in x and min(x['p'])>=0 and x['p'][1] not in p[x['p'][0]].get('s',[]): no('parents not a couple',nm(i),nm(x['p'][0]),nm(x['p'][1]))
 print(len(p),dict(bad)); [print(k,v[:9]) for k,v in ex.items()]
 M.pop('_f',None)
-for k,(me,f,m,*_) in M.items():
+for k,v in M.items():
+    if len(v)<3: continue   # (a former head: his number alone)
+    me,f,m=v[:3]
     if [f,m]!=(p[me].get('p') or [-1,-1]): print('map file differs',k); break
 rb=next(x for x in p if x['n'][0]=='The Rebbe'); print([p[q]['n'][0] for q in rb['p']],[[p[s]['n'][0] for s in p[q]['s']] for q in rb['p']])

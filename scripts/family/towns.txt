@@ -1,5 +1,5 @@
 # Towns the tree tells of that aren't on the map: how it's said, =other spellings met in the sources | the Hebrew. (say.py)
-Rudnya=Rodnya|רודניא=רודניה
+Rudnya=Rodnya=Rudnia|רודניא=רודניה
 Pleshtchenitz=Pleshnitz=Pleshchenitz=Plescenitz=Pleshchenitsy=Pleshtchenitz=Pleshchenitz|פלשצ׳ניץ
 Pozna=Poznań=Poznan=Pozna (Poznań)|פוזנא
 Niezhin=Nizhyn=Nezhin=Nizhin|נייז׳ין=ניעזין=ניעז׳ין=נעזין
@@ -721,7 +721,7 @@ Neve Dekalim|נווה דקלים
 Sdot Dan|שדות דן
 Emek Lod|עמק לוד
 Tarnopol|טרנופול
-Kovno=Kaunas|קובנה
+Kovno=Kaunas=Kovna|קובנה
 Slonim|סלונים
 Baranovitch=Baranovichi|ברנוביץ׳
 Grodno|גרודנא
@@ -901,3 +901,7 @@ Roosevelt Island|רוזוולט איילנד
 Rockland|רוקלנד
 the Hamptons|המפטונס
 Hilton Head|הילטון הד
+Zolotonosha|זולוטונושא
+Shcherbina|שצ׳רבינה
+Bathurst|באת׳רסט
+Radautz=Radauti=Rădăuți|ראדאוץ

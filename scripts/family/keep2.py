@@ -57,6 +57,15 @@ if os.path.exists(LCH) and not os.environ.get('NOSAME') and not os.environ.get('
         for z in(a,b): X[z]['wed']=[o['d'],o['w'],o['u']]
     for i in range(len(X)):
         if up[i]==i: X[i]['sp']={tp(y) for y in X[i]['sp']}-{i}
+# (what the teshuros tell: teshuros.txt, read by hand)
+import teshuros as TS_
+if not os.environ.get('NOSAME') and not os.environ.get('NOLCH'):
+    pickle.dump((X,up,MP),open(S+'tsh.pkl','wb'))
+    if not os.environ.get('NOTSH'):
+        T_=TS_.apply(X,up,MP); json.dump({str(tp(i)):v for i,v in T_.facts.items() if v},open(S+'tsh.json','w'),ensure_ascii=False); NEWL+=[i for i in T_.new if tp(i)==i]
+        if __name__=='__main__':
+            print('teshuros',dict(T_.c))
+            for b_ in T_.bad: print('   !!',*b_,sep=' | ')
 # (a man with one wife: she's the mother of his children, a woman's one husband the father; not where a second marriage is told of, or the years don't fit)
 if 1:
     TWO_=re.compile('בזיווג|מזיוו|בזו"ר|בזו"ש|מזו"ר|מזו"ש|בזוו|מזוו|נישואיו השני|נישואיה השני|נישא בשנית|התחתן בשנית|נישאה בשנית|אשתו השני|אשתו הראשונ|אשתו השלישית|אם חורגת|אמו החורגת|גרוש')
@@ -74,7 +83,7 @@ if 1:
         return _t[a]
     nm_=0
     for i in range(len(X)):
-        if up[i]!=i or i in SPEC and X[i]['pf'] is None or X[i].get('line') or X[i].get('gone'): continue
+        if up[i]!=i or i in SPEC and X[i]['pf'] is None or X[i].get('line') or X[i].get('gone') or X[i].get('nofill'): continue
         x=X[i]; f=tp(x['pf']) if x['pf'] is not None else None; m=tp(x['pm']) if x['pm'] is not None else None
         if (f is None)==(m is None): continue
         a=f if f is not None else m; s=[y for y in {tp(y) for y in X[a]['sp']} if not X[y].get('gone')]

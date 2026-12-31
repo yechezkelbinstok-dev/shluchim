@@ -347,6 +347,33 @@ for z in _l:
     if z[3] is not None: HEADNAME[z[3]].append(z[2])
 DISP={s['id'] for s in json.load(open(R+'web/data/shetachim.json'))['shetachim'] if re.match('Disputed',s.get('headShliach') or '')}
 st=collections.Counter()
+# (what the teshuros tell of him, teshuros.txt: only where nothing's told yet)
+TSH={}; _n={i:n for n,i in enumerate(IDS)}; TBAD=collections.Counter()
+if os.path.exists(S+'tsh.json'):
+    for i,v in json.load(open(S+'tsh.json')).items():
+        if int(i) in _n: TSH[_n[int(i)]]=v
+def tplace(v):
+    w=SY.places(v,1)
+    if not w: TBAD[v]+=1
+    return w[0] if w else None
+def teshura(o,v,p):
+    for q in('b','d'):
+        z=dict(o.get(q) or {}); w=v.get(q) or {}
+        if w.get('d') and not z.get('d'):
+            t=date(re.sub('Shushan Purim','15 Adar',re.sub(r'\bPurim','14 Adar',w['d'])))
+            if t and (not t[2] or t[2]==p.get(q) or p.get(q) in(None,1)): z['d'],z['g']=t[0],t[1]
+        if w.get('p') and not z.get('p'):
+            t=tplace(w['p'])
+            if t: z['p']=t
+        z={k:x for k,x in z.items() if x and x[0]}
+        if z: o[q]=z
+    if v.get('u') and 'u' not in o:
+        t=SY.buried(v['u'])
+        if t: o['u']=t
+        else: TBAD['u '+v['u']]+=1
+    if v.get('l') and 'l' not in o and 'w' not in o:
+        l=[t for t in (tplace(z.strip()) for z in v['l'].split('/')) if t]
+        if l: o['l']=l
 for n,p in enumerate(P):
     o={}; a=p.get('a'); nm=p['n'][0]; reb=nm=='The Rebbe'; w_=p.get('x')==1; tanach=(p.get('b') or p.get('d') or 9999)<4000
     card=None; en=[]; he=[]
@@ -414,6 +441,10 @@ for n,p in enumerate(P):
         if t and not card:
             card=list(t)
             if 'l' not in o and 'w' not in o and not any(t[0] in e for e,_ in v): o['l']=[card]
+    if n in TSH and not reb:
+        teshura(o,TSH[n],p); st['teshuros']+=1
+        if TSH[n].get('s') and not v: v=[TSH[n]['s'].split('/')]
+        if not card and o.get('l'): card=o['l'][-1]
     hd=headline([z for z in HEADS.get(n,[]) if z[1] not in DISP],p.get('d'))
     if hd: v=[hd]+[z for z in v if not re.match(r"(?:Formerly )?(?:[Hh]ead |[Cc]hief )?[Ss]hliach(?: (?:in|of|to) .*)?$",z[0]) and z[0]]; st['heads']+=1; v=v[:1]+[[(lambda y:y[:1].upper()+y[1:])(re.sub(r'^[Hh]ead shliach (?:and|,) ?','',e)),re.sub(r'^(?:השליח הראשי|שליח ראשי) ו','',h)] for e,h in v[1:]]; v=[z for i,z in enumerate(v) if z not in v[:i]]
     else: v=[z for z in ([re.sub(r'^((?:Chief rabbi|Rav) and )?[Hh]ead shliach (?:of|in) (?!the .* kehillah)|^Head shliach$',lambda m:'Shliach' if m[0]=='Head shliach' else (m[1] or '')+('shliach in ' if m[1] else 'Shliach in '),e),h.replace('השליח הראשי','שליח')] for e,h in v) if z[0] or z[1]]
@@ -453,6 +484,7 @@ for cid,v in D['h'].items():
 for p in P: p['n'][1]=re.sub(r'(?<=[א-ת])"(?=[א-ת])','״',p['n'][1])
 json.dump(D,open(R+'web/data/family.json','w'),ensure_ascii=False,separators=(',',':'))
 json.dump({str(k):v for k,v in info.items()},open(S+'info.json','w'),ensure_ascii=False)
+if TBAD: print('TESHUROS, NO SUCH TOWN',dict(TBAD))
 F_=lambda k:sum(1 for o in info.values() if k in o)
 print('profiles',len(info),dict(st),{k:F_(k) for k in ['s','b','d','u','l','w','r','k','t','o','h','e','y','i','m','j','v','g','f','pr','su','td']},'a place on the card',len(short),'places',len(pl))
 print('not in called.txt:',dict(NOTC)); print('one line: both',sum(1 for o in info.values() if o.get('s') and all(o['s'])),'English only',sum(1 for o in info.values() if o.get('s') and o['s'][0] and not o['s'][1]),'Hebrew only',sum(1 for o in info.values() if o.get('s') and o['s'][1] and not o['s'][0]))
