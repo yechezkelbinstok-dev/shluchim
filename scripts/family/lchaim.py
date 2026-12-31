@@ -2,25 +2,39 @@
 # data/lchaims.json: 3,822 couples, COLlive and Anash.org, 2008 till now: [his names, family name, "of" where], hers, the day, the link.
 # Reads the exported tree (after the doubles are joined), writes lch.json, which keep2.py puts in:
 #   name: a nameless wife or daughter gets her name; marry: two who are both on the tree; add: a wife, a husband or a child who isn't.
+# data/mazal.json: the mazal tov lists of the two sites (mazal.py): engagements with the fathers' names ("ben R' Shuey", "bas R' Avreml"),
+#   put to the same couple's l'chaim or in their own right, and births, with the mother's family name. A father named settles whose child it is.
 # Who's who: the family name, the given names (Mushky is Chaya Mushka), the year, and either both families, or the town, or a name nobody else has.
 import sys,re,json,pickle,collections,math
 sys.argv=['x']
 from twice import P,H,IDS,X,G,PL,KID,SZ,age,nm,R,S,HE,q_,ONE,TOT
 E=json.load(open(R+'data/lchaims.json'))
+try: MZ=json.load(open(R+'data/mazal.json'))
+except FileNotFoundError: MZ={'e':[],'b':[]}
 HJ=json.load(open(R+'web/data/he.json'))
 # ---- names
-from told import nick as k1
-DROP={'halevi','hacohen','hakohen',''}
-def gk(s): return frozenset(z for z in(k1(w) for w in re.split(r'[\s\-]+',s) if w.lower() not in DROP and len(re.sub('[^A-Za-z]','',w))>1) if z)
-vow=lambda w:re.sub(r'(.)\1+',r'\1',re.sub(r"[^a-z]",'',w.lower()))
-def sk(w):
-    w=re.sub(r"[^a-z]",'',w.lower()); w=re.sub('sch|sh|sz|cz','s',w.replace('tch','c').replace('tsch','c')); w=re.sub('tz|ts|z','z',w).replace('ch','h').replace('kh','h').replace('ph','f').replace('ck','k').replace('w','v').replace('c','k').replace('dt','t').replace('q','k')
-    return re.sub(r'(.)\1+',r'\1',re.sub('(?!^)[aeiouyh]','',re.sub('^[aeiouy]+','a',w)))
 import difflib
-def sur(a,b):
-    a,b=a.split('-')[-1].strip(),b.split('-')[-1].strip()
-    return bool(a and b) and (vow(a)==vow(b) or sk(a)==sk(b) and difflib.SequenceMatcher(None,vow(a),vow(b)).ratio()>=.6)
-ok=lambda a,b:bool(a) and bool(b) and (a<=b or b<=a)
+from same import *
+# ---- the mazal tov lists put with the l'chaims: the fathers' names to the couple already there, the other couples after them, the births last
+def same_(a,b,m=14): return (m is None or abs(int(a['d'][:4])*12+int(a['d'][5:7])-int(b['d'][:4])*12-int(b['d'][5:7]))<=m) and all(ok(gk(a[z][0]),gk(b[z][0])) and sur(a[z][1],b[z][1]) for z in 'gk')
+def key2(e): return sk(e['g'][1].split('-')[-1]),sk(e['k'][1].split('-')[-1])
+BK_=collections.defaultdict(list)
+for e in E: BK_[key2(e)].append(e)
+for x in MZ['e']:
+    h=[e for e in BK_[key2(x)] if same_(e,x)]
+    for e in h:
+        for z in('gf','kf'):
+            if x.get(z) and len(x[z])>len(e.get(z,'')): e[z]=x[z]
+        for z in 'gk':
+            if not e[z][2]: e[z][2]=x[z][2]
+    if not h: x={'w':0,**x}; E.append(x); BK_[key2(x)].append(x)
+for x in sorted(MZ['b'],key=lambda x:x['d']):
+    h=[e for e in BK_[key2(x)] if same_(e,x,None) and e['d']<=x['d']]
+    if h:
+        if x.get('at') and 'b' in h[0]: h[0]['at']+=' / '+x['at']
+        elif x.get('at'): h[0]['at']=x['at']
+        continue
+    x={'w':0,'b':1,**x}; E.append(x); BK_[key2(x)].append(x)
 # ---- each person: given names (all the ways), family names, towns
 def fam(i):
     x=P[i]; k=x.get('k',[1,1])[0]; w=x['n'][0].split(); o=[]
@@ -33,7 +47,7 @@ def giv(i):
     return [z for z in r if z]
 GV=[giv(i) if P[i]['n'][0] else [] for i in range(len(P))]; FA=[fam(i) if P[i]['n'][0] else [] for i in range(len(P))]
 C2=collections.defaultdict(set)
-SYN={'jerusalem':'yerushalayim','jerusalem israel':'yerushalayim','brooklyn':'crown heights','new york':'crown heights','sao paulo':'s paulo','safed':'tzfas','tzfat':'tzfas','tsfas':'tzfas','migdal haemek':'migdal ha emek','kfar habad':'kfar chabad','vaughan':'toronto','thornhill':'toronto','bondi':'sydney','cote saint luc':'montreal','cote st luc':'montreal','manhattan':'new york city','leeds':'leeds','natzrat illit':'nof hagalil','north miami beach':'miami','miami beach':'miami','north miami':'miami','aventura':'miami','surfside':'miami','encino':'los angeles','tarzana':'los angeles','oak park':'detroit','west bloomfield':'detroit','southfield':'detroit','bal harbour':'miami','bal harbor':'miami','golders green':'london','hendon':'london','edgware':'london','stamford hill':'london','ilford':'london','caulfield':'melbourne','st kilda':'melbourne','squirrel hill':'pittsburgh','rogers park':'chicago','skokie':'chicago','north york':'toronto','nyc':'new york city','ch':'crown heights'}
+SYN={'jerusalem':'yerushalayim','jerusalem israel':'yerushalayim','brooklyn':'crown heights','new york':'crown heights','sao paulo':'s paulo','safed':'tzfas','tzfat':'tzfas','tsfas':'tzfas','migdal haemek':'migdal ha emek','kfar habad':'kfar chabad','vaughan':'toronto','thornhill':'toronto','bondi':'sydney','cote saint luc':'montreal','cote st luc':'montreal','manhattan':'new york city','leeds':'leeds','natzrat illit':'nof hagalil','north miami beach':'miami','miami beach':'miami','north miami':'miami','aventura':'miami','surfside':'miami','encino':'los angeles','tarzana':'los angeles','oak park':'detroit','west bloomfield':'detroit','southfield':'detroit','bal harbour':'miami','bal harbor':'miami','golders green':'london','hendon':'london','edgware':'london','stamford hill':'london','ilford':'london','caulfield':'melbourne','st kilda':'melbourne','squirrel hill':'pittsburgh','rogers park':'chicago','skokie':'chicago','north york':'toronto','nyc':'new york city','ch':'crown heights','upland':'rancho cucamonga','inland empire':'rancho cucamonga','claremont':'rancho cucamonga'}
 def twn(s):
     o=set()
     for z in re.split(r'/| and | & |;|\bformerly\b|\boriginally\b',s):
@@ -69,9 +83,16 @@ def pg(g,f):
     return _pg[g,f]
 gone=lambda i:bool(P[i].get('d')) 
 ypost=lambda e:int(e['d'][:4])+3760+(1 if e['d'][5:]>'09-15' else 0)
-def when(i,y):
-    """could he be marrying that year? (his own years, his children's, his parents')"""
+def when(i,y,born=0):
+    """could he be marrying that year? (his own years, his children's, his parents'); born: having a child then"""
     x=P[i]
+    if born:
+        if x.get('d'): return False
+        if x.get('b'): return 18<=y-x['b']<=(50 if x.get('x') else 62)
+        for k in(0,1):
+            q=par(i,k)
+            if q>=0 and P[q].get('b') and not 35<=y-P[q]['b']<=108: return False
+        a=age(i); return a is None or 14<=y-a<=62
     if x.get('d') and x['d']>1 and x['d']<y: return False
     if x.get('d')==1: return False
     if x.get('b'): return 17<=y-x['b']<=45
@@ -84,8 +105,19 @@ def when(i,y):
             r=par(q,z) if q>=0 else -1
             if r>=0 and P[r].get('b') and not 52<=y-P[r]['b']<=150: return False
     a=age(i); return a is None or 12<=y-a<=50
-def cand(g,s,f,y):
-    return sorted({i for i in BYS[f].get(sk(s.split('-')[-1]),[]) if any(sur(s,z) for z in (FA[i] if not f else ([P[i]['m'][0]] if P[i].get('m') else FA[i]))) and any(ok(g,t) for t in GV[i]) and when(i,y)})
+def cand(g,s,f,y,born=0):
+    return sorted({i for i in BYS[f].get(sk(s.split('-')[-1]),[]) if any(sur(s,z) for z in (FA[i] if not f else ([P[i]['m'][0]] if P[i].get('m') else FA[i]))) and any(ok(g,t) for t in GV[i]) and when(i,y,born)})
+MM_=gk('Menachem Mendel'); YL_=gk('Yehuda'),gk('Leib'),gk('Yehudah')
+def fg(e,z):
+    w=(e.get(z+'f') or '').split(' of ')[0].split()   # (without the family's name, where it's told again)
+    if len(w)>1 and sur(w[-1],e[z][1]): w=w[:-1]
+    return gk(' '.join(w))
+def okm(f,t): return ok(f,t) or len(f)==len(t)==1 and (f|t==MM_ or f==YL_[1] and t in YL_)   # (Yehudah L.)
+def fok(i,f):
+    """is he (she) that father's child? None: not known"""
+    q=par(i,0)
+    if not f or q<0 or not GV[q]: return None
+    return any(okm(f,t) for t in GV[q])
 def wifeok(i,g,s,f):
     """i's husband (wife) as the tree has: '' none, 'yes' the same, 'blank' the family fits a nameless one, 'no'"""
     r=''
@@ -109,7 +141,16 @@ def ev(i,e,z,f):
 # towns with many families by one name, not all of them on the tree
 MANY=set("crown heights,kfar chabad,yerushalayim,los angeles,montreal,melbourne,toronto,london,chicago,pittsburgh,miami,monsey,sydney,detroit,paris,new york city,johannesburg,buenos aires,s paulo,moscow,morristown,manchester,new haven,lod,bnei brak,tzfas,brunoy,boro park,flatbush,nachlat har chabad,migdal ha emek,philadelphia,buffalo,five towns,antwerp,beitar illit,elad,rechovot,ramat gan,natania,petach tikva,haifa,ashdod,tel aviv,kiryat malachi,beit shemesh,safed".split(','))
 GROOM=collections.defaultdict(list)
-for e in E: GROOM[sk(e['g'][1].split('-')[-1])].append((gk(e['g'][0]),ypost(e),e['g'][1]))
+for e in E:
+    if not e.get('b'): GROOM[sk(e['g'][1].split('-')[-1])].append((gk(e['g'][0]),ypost(e),e['g'][1],e))
+def groomed(i,s,y):
+    """himself a groom in the posts less than 19 years before? (not one with another father, or another wife, unless he's of the same town)"""
+    return any(any(ok(g,v) for v in GV[i]) and y-w<19 and sur(s,n) and fok(i,fg(e,'g')) is not False and (twn(e['g'][2])&T1[i]-MANY or not(any(GV[z] for z in P[i].get('s',[])) and wifeok(i,gk(e['k'][0]),e['k'][1],1)[0]=='no')) for g,w,n,e in GROOM[sk(s.split('-')[-1])])
+NAMED=collections.defaultdict(list)
+for e in E:
+    for z in 'gk':
+        if fg(e,z):
+            for q in twn(e[z][2])-MANY: NAMED[sk(e[z][1].split('-')[-1]),q].append((fg(e,z),e[z][1]))
 def fathers(e,z):
     """the one family of that name on the map in that town"""
     s=e[z][1]; t=twn(e[z][2]); y=ypost(e); o=[]
@@ -122,10 +163,27 @@ def fathers(e,z):
         a=age(i)
         if a and y-a<34: continue
         # (himself a groom in the posts less than 19 years before, or his parents too young)
-        if any(any(ok(g,v) for v in GV[i]) and y-w<19 and sur(s,n) for g,w,n in GROOM[sk(s.split('-')[-1])]): continue
+        if groomed(i,s,y): continue
         o.append(i)
-    # (father and son both there: the father, when the son's own year fits no wedding)
+    # (another father of that family there, by the lists: whose child it is isn't known)
+    if len(o)==1 and any(sur(s,n) and not any(okm(v,w) for w in GV[o[0]]) for q in t for v,n in NAMED[sk(s.split('-')[-1]),q]): return []
     return o
+def fathers2(e,z):
+    """the father the post names: a man by that name and family, of the right age, in that town, or a name nobody else would have"""
+    f=fg(e,z); s=e[z][1]; t=twn(e[z][2]); y=ypost(e); c=[]
+    for i in BYS[0].get(sk(s.split('-')[-1]),[]):
+        x=P[i]
+        if not any(sur(s,v) for v in FA[i][:1]) or not any(okm(f,v) for v in GV[i]): continue
+        if x.get('b') and not 38<=y-x['b']<=88 or (x.get('d') or 0)>1 and x['d']<y-25 or x.get('d')==1: continue
+        a=age(i)
+        if a and not 34<=y-a<=92 or not a and not T1[i] and not x.get('s'): continue
+        if groomed(i,s,y): continue
+        g=min(GV[i],key=len); h=T1[i]; m=t&h; l=2*max(1,SN[sk(s.split('-')[-1])])*pg(f if len(f)<=len(g) else g,0)
+        if m: l*=min(TC[v] for v in m)/TN
+        c.append((l*(1 if m or not(t and h) else 4),i,m))
+    c.sort()
+    if not c or c[0][0]>(.12 if c[0][2] else .04) or any(q[0]<=(max(.05,c[0][0]*8) if c[0][2]-MANY and not q[2] else max(.3,c[0][0]*4)) for q in c[1:]): return []   # (one in that town, the others not)
+    return [c[0][1]]
 def kid_of(p,g,f):
     return [k for k in KID[p] if bool(P[k].get('x'))==bool(f) and any(ok(g,v) for v in GV[k])]
 def already(p,e,z):
@@ -142,15 +200,20 @@ def already(p,e,z):
     return None
 def who(e,z,hide=None):
     """the tree's person for one side of the couple: (person, how) or (None, why not)"""
-    f=1 if z=='k' else 0; o='g' if f else 'k'; g=gk(e[z][0]); y=ypost(e); c=[]
-    for i in cand(g,e[z][1],f,y):
+    f=1 if z=='k' else 0; o='g' if f else 'k'; g=gk(e[z][0]); y=ypost(e); c=[]; fa=fg(e,z)
+    for i in cand(g,e[z][1],f,y,e.get('b')):
+        if fok(i,fa) is False: continue
+        if f and P[i].get('m') and FA[i] and not sur(FA[i][0],P[i]['m'][0]) and difflib.SequenceMatcher(None,vow(FA[i][0]),vow(e['g'][1])).ratio()<.6: continue   # (she has another husband's name)
         if wifeok(i,gk(e[o][0]),e[o][1],1-f)[0] not in('','open') and i!=hide: continue
-        l,m,bad=ev(i,e,z,f); c.append((l,i,m,bad))
+        l,m,bad=ev(i,e,z,f)
+        if fok(i,fa): l*=2*pg(fa,0); bad=False
+        c.append((l,i,m,bad))
     c.sort(); good=[q for q in c if q[2] and q[0]<=(.06 if f else .05) or not q[2] and not q[3] and q[0]<=.02]
     if good and not any(q[1]!=good[0][1] and not q[3] and q[0]<=max(.3,good[0][0]*4) for q in c): return good[0][1],'person'
     if good: return None,'two could be'
-    F=fathers(e,z); t=twn(e[z][2])
-    if len(F)==1 and not t&MANY:
+    if e.get('b'): return None,'no'
+    F=fathers2(e,z) if fa else fathers(e,z); t=twn(e[z][2])
+    if len(F)==1 and (fa or not t&MANY):
         k=kid_of(F[0],g,f)
         if not k: return F[0],'family'
         if len(k)==1 and k[0] in [q[1] for q in c]: return k[0],'person'
@@ -199,23 +262,24 @@ except FileNotFoundError: pass
 from twice import against
 if __name__=='__main__':
     st=collections.Counter(); OPS=[]; USED={}; LOG=[]; NEWK={}
-    show=lambda e:f"{e['d']} {e['g'][0]} {e['g'][1]} ({e['g'][2]}) + {e['k'][0]} {e['k'][1]} ({e['k'][2]})"
+    show=lambda e:f"{e['d']} {e['g'][0]} {e['g'][1]} ({e['g'][2]}){' ben '+e['gf'] if e.get('gf') else ''} + {e['k'][0]} {e['k'][1]} ({e['k'][2]}){' bas '+e['kf'] if e.get('kf') else ''}{' BIRTH '+e.get('at','') if e.get('b') else ''}"
     d=lambda i:f"{nm(i)}{' née '+P[i]['m'][0] if P[i].get('m') else ''} < {nm(par(i,0)) if par(i,0)>=0 else '.'}"
     blankw=lambda i:[w for w in P[i].get('s',[]) if not GV[w]]
     mom=lambda F:(P[F]['s'][0] if len(P[F].get('s',[]))==1 else -1)
     res=[]
     # (one couple's l'chaim and wedding both: the wedding)
-    def twice_(a,b): return abs(int(a['d'][:4])*12+int(a['d'][5:7])-int(b['d'][:4])*12-int(b['d'][5:7]))<=14 and all(ok(gk(a[z][0]),gk(b[z][0])) and sur(a[z][1],b[z][1]) for z in 'gk')
     BYK=collections.defaultdict(list)
-    for e in E: BYK[sk(e['g'][1].split('-')[-1]),sk(e['k'][1].split('-')[-1])].append(e)
-    SKIP_={id(min(a,b,key=lambda z:(bool(z['w']),len(twn(z['g'][2]))+len(twn(z['k'][2])),z['d']))) for v in BYK.values() for x,a in enumerate(v) for b in v[x+1:] if twice_(a,b)}
+    for e in E: BYK[key2(e)].append(e)
+    SKIP_={id(min(a,b,key=lambda z:(bool(z['w']),len(twn(z['g'][2]))+len(twn(z['k'][2])),z['d']))) for v in BYK.values() for x,a in enumerate(v) for b in v[x+1:] if same_(a,b)}
     for n,e in enumerate(E):
         if id(e) in SKIP_: st['the same couple posted twice']+=1; continue
         y=ypost(e); done=False
         # both on the tree as a couple already, or he (she) with a nameless one of that family
         for z,o,f in(('g','k',0),('k','g',1)):
-            for i in cand(gk(e[z][0]),e[z][1],f,y):
+            for i in cand(gk(e[z][0]),e[z][1],f,y,e.get('b')):
                 r,w=wifeok(i,gk(e[o][0]),e[o][1],1-f)
+                if r in('yes','blank') and (fok(i,fg(e,z)) is False or fok(w,fg(e,o)) is False):
+                    st['the couple, another father']+=1; LOG.append(('OTHER FATHER',show(e),d(i),'+',d(w))); continue
                 if r in('yes','blank'): res.append((r,n,z,i,w)); done=True; break
             if done: break
         if done: continue
@@ -228,28 +292,54 @@ if __name__=='__main__':
         res.append(('pair',n,(a,ha),(b,hb)))
     # (one man in two couples: not sure which)
     cnt=collections.Counter()
-    for r in res:
-        if r[0]=='pair': cnt.update(x for x,h in r[2:] if h=='person')
-        else: cnt.update(r[3:5])
+    for born in(0,1):   # (a birth gives way to an engagement)
+        c_=collections.Counter()
+        for r in res:
+            if bool(E[r[1]].get('b'))==bool(born): c_.update([x for x,h in r[2:] if h=='person'] if r[0]=='pair' else r[3:5])
+        if born:
+            res=[r for r in res if not E[r[1]].get('b') or not any(cnt[x]or c_[x]>1 for x in([x for x,h in r[2:] if h=='person'] if r[0]=='pair' else r[3:5]))]
+            c_=collections.Counter(x for r in res if E[r[1]].get('b') for x in([x for x,h in r[2:] if h=='person'] if r[0]=='pair' else r[3:5]))
+        cnt+=c_
     I=lambda i:IDS[i]
+    # a father the post names who isn't on the tree at all: put there by his name, one for all his children (the same family, name and town)
+    ND=[]
+    def nodad(e,z,x=None):
+        w=(e.get(z+'f') or '').split(' of ')[0].split(); fa=fg(e,z); fn=e[z][1]
+        if len(w)>1 and sur(w[-1],fn): w=w[:-1]
+        if e.get('b') or not fa or len(w)>3 or not all(re.fullmatch(r"[A-Z][a-z'’]+(?:-[A-Z]?[a-z]+)?",v) for v in w): return None
+        if x is not None and par(x,0)>=0: return None
+        if any(okm(fa,v) for i in BYS[0].get(sk(fn.split('-')[-1]),[]) if any(sur(fn,q) for q in FA[i][:1]) for v in GV[i]): return None
+        t=twn(e[z][2])-BIG; y=ypost(e)
+        for n,(f_,t_,y_,s_,_) in enumerate(ND):
+            if f_==fa and sur(fn,s_) and t&t_ and abs(y-y_)<=22: ND[n][1].update(t); return n
+        g=hgiv(' '.join(w),0)
+        ND.append([fa,set(t),y,fn,dict(f=0,g=[' '.join(w),g],s=[fn,hsur(fn)])]); return len(ND)-1
     def new(e,z,**k):
         g=re.sub(r'\s+',' ',e[z][0]); return dict(f=1 if z=='k' else 0,g=[g,hgiv(g,1 if z=='k' else 0)],s=[e[z][1],hsur(e[z][1])],**k)
     for r in res:
-        n=r[1]; e=E[n]; w8={'d':e['d'],'w':1 if e['w'] else 0,'u':e['u']}
+        n=r[1]; e=E[n]; w8={'born':1} if e.get('b') else {'d':e['d'],'w':1 if e['w'] else 0,'u':e['u']}
         if r[0]!='pair':
             _,_,z,i,w=r; o='k' if z=='g' else 'g'
             if cnt[i]>1 or cnt[w]>1: st['twice in the posts']+=1; LOG.append(('TWICE',show(e),d(i))); continue
             op=dict(k='couple',a=I(i),b=I(w),**w8)
             if r[0]=='blank': op['name']=[e[o][0],hgiv(e[o][0],1 if o=='k' else 0)]; st['named']+=1; LOG.append(('NAME',show(e),d(i),'=',d(w)))
             else: st['there already']+=1
+            # (her family's name, where the tree has none: a couple no other is likely to be, or the same town)
+            h_,w_=(i,w) if z=='g' else (w,i)
+            if not P[w_].get('m') and par(w_,0)<0 and GV[h_]:
+                t_=twn(e.get('at','')+' / '+e['g'][2]); m_=t_&towns(h_); l_=2*max(1,SN[sk(e['g'][1].split('-')[-1])])*pg(gk(e['g'][0]),0)*(pg(gk(e['k'][0]),1) if r[0]=='yes' else 1)*(min(TC[v] for v in m_)/TN if m_ else 1)
+                if l_<=.05: op['née']=[e['k'][1],hsur(e['k'][1])]; st['née']+=1; LOG.append(('NÉE',show(e),e.get('at',''),d(h_),'+',d(w_)))
+                else: LOG.append(('NÉE?',show(e),e.get('at',''),d(h_),'+',d(w_)))
             for x,q in((i,z),(w,o)):
+                nd=nodad(e,q,x) if GV[x] or r[0]=='blank' else None
+                if nd is not None: OPS.append(dict(k='nd',a=I(x),nd=nd)); st['father put']+=1; LOG.append(('FATHER PUT',show(e),d(x),'<',ND[nd][4]['g'][0]))
                 # (and he, or she, again by the parents: one person)
                 j,h=who(e,q,x)
                 if h=='person' and j!=x and j not in(i,w) and cnt[j]==0:
                     ag=against(x,j)
                     if ag or [v for v in P[j].get('s',[]) if GV[v]]: LOG.append(('DOUBLE, LEFT',show(e),d(x),'|',d(j),ag)); st['double, left']+=1
                     else: OPS.append(dict(k='join',a=I(x),b=I(j))); st['double joined']+=1; LOG.append(('DOUBLE',show(e),d(x),'|',d(j)))
-                elif h=='family' and par(x,0)<0 and j!=x and not (P[x].get('b') and P[j].get('b') and P[x]['b']-P[j]['b']<16): OPS.append(dict(k='dad',a=I(x),pf=I(j),pm=I(mom(j)) if mom(j)>=0 else None)); st['father found']+=1; LOG.append(('FATHER',show(e),d(x),'<',d(j)))
+                elif h=='family' and not e.get('b') and par(x,0)<0 and j!=x and not (P[x].get('b') and P[j].get('b') and P[x]['b']-P[j]['b']<16): OPS.append(dict(k='dad',a=I(x),pf=I(j),pm=I(mom(j)) if mom(j)>=0 else None)); st['father found']+=1; LOG.append(('FATHER',show(e),d(x),'<',d(j)))
             OPS.append(op); continue
         (a,ha),(b,hb)=r[2:]
         if ha=='person' and cnt[a]>1 or hb=='person' and cnt[b]>1: st['twice in the posts']+=1; LOG.append(('TWICE',show(e),a and d(a),b and d(b))); continue
@@ -257,6 +347,8 @@ if __name__=='__main__':
         for side,z,x,h in(('a','g',a,ha),('b','k',b,hb)):
             if h=='person':
                 op[side]=I(x); bl=blankw(x)
+                nd=nodad(e,z,x)
+                if nd is not None: OPS.append(dict(k='nd',a=I(x),nd=nd)); st['father put']+=1; LOG.append(('FATHER PUT',show(e),d(x),'<',ND[nd][4]['g'][0]))
                 if bl: op['bl_'+side]=I(bl[0])
             else:
                 q=new(e,z)
@@ -264,10 +356,14 @@ if __name__=='__main__':
                     key_=(x,z,tuple(sorted(gk(e[z][0]))))
                     if any(k[0]==x and k[1]==z and ok(frozenset(k[2]),gk(e[z][0])) for k in NEWK): op=None; st['the same child twice']+=1; LOG.append(('CHILD TWICE',show(e))); break
                     NEWK[key_]=n; q['pf']=I(x); q['pm']=I(mom(x)) if mom(x)>=0 else None
+                else:
+                    nd=nodad(e,z)
+                    if nd is not None: q['nd']=nd; st['father put, with the child']+=1; LOG.append(('FATHER PUT, NEW',show(e),e[z][0],'<',ND[nd][4]['g'][0]))
                 op[side]=q
         if not op: continue
         hs=tuple('person' if h=='person' else 'family' if h=='family' else '-' for h in(ha,hb)); st[f'{hs[0]} + {hs[1]}']+=1
         LOG.append((f'{hs[0].upper()} + {hs[1].upper()}',show(e),d(a) if a is not None else '','=',d(b) if b is not None else '')); OPS.append(op)
+    OPS.insert(0,dict(k='fathers',l=[q[4] for q in ND])); st['fathers new']=len(ND)
     json.dump(OPS,open(S+'lch.json','w'),ensure_ascii=False)
     print('OPS',len(OPS),dict(st)); print('NO HEBREW',len(miss),' '.join(f'{k}:{v}' for k,v in miss.most_common(900)))
     for l in LOG: print(*l,sep=' | ')

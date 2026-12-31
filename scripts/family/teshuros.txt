@@ -524,7 +524,6 @@ fp_zech dad Yechiel|Zecharyahu/יחיאל|זכריהו
 [a:משה דובער ריבקין>w:נעכא פייגל ריבקין] dad Yaakov Tuvia|Heber/יעקב טוביה|הבר ; d 19 Menachem Av 5701 ; l Warsaw
 [a:ניסן גורדון>w:שרה רייזל גורדון] dad Aharon|Berger/אהרון|ברגר
 [a:ניסן גורדון>w:שרה רייזל גורדון] mom Chaya Malka|Berger/חיה מלכה|ברגר
-[a:נפתלי הורנשטיין>w:מרים שפרה הורנשטיין] dad Yisroel|Landa/ישראל|לנדא ; l Baku
 [a:נתן קוק>w:רבקה רחל קוק] dad Meir Eliezer|Israelsky/מאיר אליעזר|ישראלסקי
 [a:נתן קוק>w:רבקה רחל קוק] mom Sarah|Israelsky/שרה|ישראלסקי ; née Schwartzberg/שוורצברג
 [a:עמרם בלוי>w:יהודית בלוי] dad Moshe Aharon|Bornstein/משה אהרן|בורנשטיין
@@ -1417,9 +1416,6 @@ lp_m isx [a:שמעון יהודה פיזם>k:חנה>w:מנחם מענדל ליפ
 [a:משה הורנשטיין>k:יקותיאל יעקב יוסף הורנשטיין] name Yekusiel Yaakov Yosef|Lis/יקותיאל יעקב יוסף|ליס
 [a:משה הורנשטיין>w:שיינא] drop 
 [a:משה הורנשטיין>k:שמואל הורנשטיין>k:מרים] : ; d 5786
-== mist-1 | COLlive, 7 February 2016: Yossi Rosenblum, ben R' Shuey, to Devorah Leah Mayzlesh, bas R' Yosef Yitzchak | https://collive.com/lchaim-rosenblum-mayzlesh
-[m:6260059|Mendel Mayzlesh>k:דבורה לאה] of [a:יוסף יצחק מייזליש] [m:6342563|Tova Mayzlesh]
-[m:6260059|Mendel Mayzlesh>k:מינטשא] of [a:יוסף יצחק מייזליש] [m:6342563|Tova Mayzlesh]
 == mist-2 | Chabadpedia articles of the father or the husband, read again |
 [a:מאיר צבי גרוזמן>k:חיה צביה] drop 
 [a:שמואל צבי הירש ליסון>k:יעקב געציל] name Yaakov Getzel|Lison/יעקב געציל|ליסון
@@ -1444,3 +1440,155 @@ lp_m isx [a:שמעון יהודה פיזם>k:חנה>w:מנחם מענדל ליפ
 == mist-3 | COLlive, September 2016: Gavi Schwei, ben R' Yossi, of Luton, to Mushky Gurary, bas R' Avreml, of Buffalo | https://collive.com/mazel-tov/page/395/
 [m:5585894|Mushky Schwei] of [m:117976|Avremel Gurary] [m:117976|Chani Gurary]
 [m:6342563|Rivkah Mayzlesh] alone 
+== cohen-1 | Anash.org, chabad.org and COLlive, January 2021, on the passing of R' Eliyahu Cohen of Montreal: his wife, children, parents and brothers; COLlive, May 2011: R' Mendy Cohen of Sacramento, his parents and his grandfather | https://anash.org/rabbi-eliyahu-cohen-ah/
+[a:דוד הכהן כהן>m] name Chava Rochel|Cohen/חוה רחל|כהן
+zc_e is [a:דוד הכהן כהן>f]
+zc_d isx [a:דוד הכהן כהן]
+zc_m is [a:דוד הכהן כהן>k:?יואל זכריה]
+zc_f is [a:דוד הכהן כהן>k:?יואל זכריה>w:יואל זכריה]
+[a:צמח גורביץ'>k:רחל כהן>w:אליהו כהן] : ; b 5701, Tunis ; d 5 Shevat 5781, Montreal ; l Montreal ; s Professor of mathematics and maggid shiur in Montreal/פרופסור למתמטיקה ומגיד שיעור במונטריאול =co_el
+co_el dad Moshe|Cohen/משה|כהן =co_mo
+co_el mom Leila|Cohen/לילה|כהן =co_le
+[m:117982|Mendy Cohen] of co_el [a:צמח גורביץ'>k:רחל כהן]
+[m:118580|Nechamie Brod] of co_el [a:צמח גורביץ'>k:רחל כהן]
+[m:118580|Nechamie Brod] nee Cohen/כהן
+[m:211894|Esther Tiechtel] of co_el [a:צמח גורביץ'>k:רחל כהן]
+[m:211894|Esther Tiechtel] nee Cohen/כהן
+co_el son Yosef Yitzchok|Cohen/יוסף יצחק|כהן ; l Chicago
+co_el son Sholom Ber|Cohen/שלום בער|כהן ; l Montreal =co_sb
+co_el son Shmuel|Cohen/שמואל|כהן ; l Montreal
+co_mo son Chai|Cohen/חי|כהן ; l Toronto ; s Shliach in Toronto/שליח בטורונטו =co_ch
+co_mo son Yaakov|Cohen/יעקב|כהן ; l San Diego
+co_ch son Yirmi|Cohen/ירמי|כהן ; l Toronto =co_yi
+co_sb dau Chaya Mushka|Cohen/חיה מושקא|כהן + Daniel Eliyahu|Namdar/דניאל אליהו|נמדר =co_cm,co_dn
+co_dn dad Menachem Mendel|Namdar/מנחם מענדל|נמדר ; l Crown Heights
+== zhurba | The owner, December 31: Mendel Zhurba, born 2006, his mother a daughter of R' Chai Cohen, the brother of R' Mendy Cohen of Sacramento's father, his father in Montreal; Chana Zhurba of Montreal under her brother Yirmi Cohen's posts (CrownHeights.info, January 2019; COLlive, April 2019); Avraham Zhurba of Montreal, the one Zhurba told of in the community there | https://crownheights.info/picture-of-the-day/629575/picture-of-the-day-43/
+co_ch dau Chana|Zhurba/חנה|ז'ורבה + Avraham|Zhurba/אברהם|ז'ורבה ; l Montreal =co_zw,co_zh
+co_zh : ; l Montreal
+co_zw son Mendel|Zhurba/מענדל|ז'ורבה ; b 5766
+== cohen-2 | FrumToronto, June 2010: a girl to Yirmi and Sara Cohen of Thornhill, grandparents Chai and Mitzi Cohen of Toronto and Dadon of Eretz Yisroel; COLlive, January 2016, Yirmi Cohen on the engagement of his niece Chaya Broner of S. Paulo, granddaughter of Chai Cohen | https://www.frumtoronto.com/simchas/484
+co_ch wife Mitzi|Cohen/מיצי|כהן
+co_yi wife Sara|Cohen/שרה|כהן née Dadon/דדון
+[m:225816|Dvora Broner] of co_ch -
+[m:225816|Dvora Broner] nee Cohen/כהן
+== fogelman | Chabadpedia: Yosef Chaim Rosenfeld's daughter Shterna Sarah is the wife of Shmuel Binyomin Fogelman; COLlive, September 2017: Shmulik Fogelman of Worcester's wife is Sarah Cohen of Toronto |
+[m:3794545|Sarah Fogelman] alone 
+[a:יוסף חיים רוזנפלד] dau Shterna Sarah|Fogelman/שטערנא שרה|פוגלמן + Shmuel Binyomin|Fogelman/שמואל בנימין|פוגלמן
+== mayz | Anash.org's and COLlive's l'chaim lists: the Mayzlesh family of Mexico City | https://collive.com/lchaim-rosenblum-mayzlesh/
+[a:יוסף יצחק מייזליש] name Yosef Yitzchak|Mayzlesh/יוסף יצחק|מייזליש
+[m:117680|Jana Winner] name Chana|Winner/חנה|ווינר
+== yiz-5780 | COLlive, Yizkor: the souls we lost in 5780 | https://collive.com/yizkor-the-souls-we-lost-in-5780
+[a:יעקב יהודה מאייעסקי>k:אפרים דובער מאיעסקי] : ; d 26 Nissan 5780
+[a:מרדכי דוב אלטיין>w:רחל דוואשא] : ; d 19 Nissan 5780
+[a:גדליה קארף>k:יעקב אהרון קארף] : ; d 19 Nissan 5780
+[a:מנחם מענדל ברוק>k:אברהם אהרן ברוק] : ; d 14 Nissan 5780
+[a:לוי יצחק שפירא>w:גוטע] : ; d 2 Nissan 5780
+== yiz-5781 | COLlive, Yizkor: the souls we lost in 5781 | https://collive.com/yizkor-the-souls-we-lost-in-5781
+[a:יהורם אולמן>f] : ; d 3 Tammuz 5781
+[a:משה פלדמן>w:מרים פלדמן] : ; d 22 Teves 5781
+[a:מנחם מענדל לבקובסקי>w:מרים לבקובסקי] : ; d 29 Kislev 5781
+[a:משה פלדמן>k:יצחק גדליה] : ; d 24 Kislev 5781
+[a:אפרים רוזנבלום>w:מרים] : ; d 23 Kislev 5781
+[a:אריה לייב אברהם יעקב שיינר>w:לאה יהודית שיינר] : ; d 29 Cheshvan 5781
+[a:ראובן סירוטה>w:אסתר רחל סירוטה] : ; d 28 Cheshvan 5781
+[a:משה זקליקובסקי>k:דוד העניך זקליקובסקי] : ; d 13 Cheshvan 5781
+[a:שלמה זלמן העכט>k:צבי אלימלך העכט] : ; d 15 Tishrei 5781
+== yiz-5782 | COLlive, Yizkor: the souls we lost in 5782 | https://collive.com/yizkor-the-souls-we-lost-in-5782
+[a:יצחק ארנולד] : ; d 10 Menachem Av 5782
+[a:יהודה לייב וולוביק>w:שרה רייזל וולוביק] : ; d 11 Iyar 5782
+[a:בנימין אליהו גורודצקי>f] : ; d 30 Nissan 5782
+[a:ישראל נח וואגל>w:שטערנא שרה] : ; d 21 Nissan 5782
+[a:מרדכי דוד בוימלגרין>w:חנה בוימלגרין] : ; d 3 Nissan 5782
+[a:יוסף הכט>k:אברהם יהושע הכט] : ; d 28 Shevat 5782
+[a:יעקב נח שטרסברג>w:שולמית] : ; d 3 Shevat 5782
+[a:מנחם זאב גרינגלס>k:יוסף גרינגלאס] : ; d 28 Teves 5782
+[m:117822|Rochel Bernstein] : ; d 24 Teves 5782
+[a:אפרים לרר>w:חיה דישא] : ; d 6 Teves 5782
+[a:משה בוגומילסקי>k:מרים בלומה] : ; d 8 Kislev 5782
+[a:יהודה וועג>f] : ; d 22 Tishrei 5782
+[a:יוסף חיים סלאווין>w:פעסיא פלה סלאווין] : ; d 17 Tishrei 5782
+== yiz-5783 | COLlive, Yizkor: the souls we lost in 5783 | https://collive.com/yizkor-the-souls-we-lost-in-5783
+[a:פנחס אהרן ווברמן>k:אלי ווברמן] : ; d 25 Elul 5783
+[a:אהרן סרברנסקי>w:זלטה סרברנסקי] : ; d 17 Elul 5783
+[a:יהושע פינסון>w:ליבא] : ; d 17 Elul 5783
+[a:יצחק מרקוביץ>w:זהבה גולדה] : ; d 8 Elul 5783
+[a:עזריאל שאנוביץ>w:שפרה שאנוביץ] : ; d 19 Menachem Av 5783
+[a:בנימין אלטהויז (מלבורן)>w:מרים] : ; d 11 Menachem Av 5783
+[a:צבי לייב לוין>k:איידלא בלום] : ; d 2 Menachem Av 5783
+[a:יהונתן בורגן>w:חיה גיטל] : ; d 14 Tammuz 5783
+[a:ירחמיאל סטילמן>w:רחל] : ; d 29 Iyar 5783
+[a:דניאל יצחק מוסקוביץ>f] : ; d 6 Adar 5783
+[a:יהודה קלר>k:לוי קעלער] : ; d 6 Shevat 5783
+[a:מנחם מענדל ניו>w:אסיה] : ; d 25 Teves 5783
+[a:ישראל דוכמן>w:רחל] : ; d 1 Kislev 5783
+[a:משה יצחק קוניקוב>w:פייגא גיטל קוניקוב] : ; d 5 Cheshvan 5783
+[a:משה הערסאן>f>k:יצחק יהושע הרסון] : ; d 16 Tishrei 5783
+[a:יצחק ידגר>w:שמחה ידגר] : ; d 21 Tishrei 5783
+[a:ישראל חיים לזר>w:נחמה] : ; d 15 Tishrei 5783
+[a:נחמיה ווגל>w:משא וואגעל] : ; d 10 Tishrei 5783
+== yiz-5784 | COLlive, Yizkor: the souls we lost in 5784 | https://collive.com/yizkor-the-souls-we-lost-in-5784
+[a:יצחק פרץ ליפשיץ>k:שלמה זלמן ליפשיץ>k:יוסף יחיאל ליפשיץ] : ; d 16 Elul 5784
+[a:אהרן פופאק>w:חנה] : ; d 11 Elul 5784
+[m:6518301|Miriam Mintz] : ; d 4 Menachem Av 5784
+[a:בן ציון ריידר>w:הינדה ריידר] : ; d 5 Iyar 5784
+[m:118133|Ilana Oirechman] : ; d 25 Nissan 5784
+[a:דובער יוניק>w:פרומא] : ; d 2 Nissan 5784
+[a:עובדיה שטראקס>w:מוסיא] : ; d 25 Adar I 5784
+[a:יצחק ברבר>w:רבקה מאטיל] : ; d 20 Teves 5784
+[a:משה סירוטה>w:אלקה סירוטה] : ; d 1 Kislev 5784
+[a:יעקב ישראל רייך>k:שמואל רייך] : ; d 26 Cheshvan 5784
+[a:חיים דוד נטע וויכנין>w:מאלע] : ; d 17 Cheshvan 5784
+[a:חיים הורביץ (טשקנטר)>k:לובה בודנוב] : ; d 13 Cheshvan 5784
+== yiz-5785 | COLlive, Yizkor: the souls we lost in 5785 | https://collive.com/yizkor-the-souls-we-lost-in-5785
+[a:משה לברטוב>w:ברכה לברטוב] : ; d 25 Tishrei 5785
+[a:נחום יוסף בנימינסון>k:מרדכי שאול בנימינסון] : ; d 25 Cheshvan 5785
+[a:שת טאוב>f] : ; d 16 Kislev 5785
+[a:משה הערסאן>w:פרל הערסאן] : ; d 25 Kislev 5785
+[a:בן ציון ליפסקר>w:שרה ליפסקר] : ; d 24 Teves 5785
+[a:חיים יוסף גולדברג>w:חוה לאה] : ; d 10 Shevat 5785
+[m:117831|Sterna Kalmenson] : ; d 17 Shevat 5785
+[a:רפאל וילשאנסקי>w:חווה ווילשאנסקי] : ; d 29 Adar 5785
+[a:יחזקאל ברוד>w:טייבל] : ; d 22 Nissan 5785
+[a:שלום דובער ליברוב>w:דבורה] : ; d 6 Iyar 5785
+[a:יצחק חזן>k:אלקנה פנחס חזן] : ; d 9 Iyar 5785
+[a:אברהם שלמה שארף>w:חנה] : ; d 9 Sivan 5785
+[a:חיים סרברנסקי>w:אסתר סרברנסקי] : ; d 14 Tammuz 5785
+[m:5702437|Sholom Ber Stock] : ; d 20 Tammuz 5785
+[a:משה סירוטה>k:פרץ סירוטה] : ; d 1 Menachem Av 5785
+[a:שמואל אלעזר שאולזון>w:רחל] : ; d 19 Elul 5785
+== yiz-5786 | COLlive, Yizkor: the souls we lost in 5786 | https://collive.com/yizkor-the-souls-we-lost-in-5786
+[a:אליעזר ליין>w:חיה דבורה לאה] : ; d 27 Elul 5786
+[a:אליהו חיים קרליבך>w:הדסה קרליבך] : ; d 24 Elul 5786
+[a:מנחם נחום שטרנברג>f>k:אסתר פודרבינק] : ; d 3 Elul 5786
+[a:חיים נחום יונתן לוריא>m] : ; d 6 Menachem Av 5786
+[m:117789|Shmuel Altein] : ; d 3 Tammuz 5786
+[a:חיים ברוך הלברשטם>w:מינדי] : ; d 5 Sivan 5786
+[a:רפאל לפידות>w:חיה לאה לפידות] : ; d 28 Iyar 5786
+[a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] : ; d 24 Iyar 5786
+[a:דוד אליהו משה יוניק>w:רבקה] : ; d 19 Shevat 5786
+[a:ניסן פינסון>w:רחל פינסון] : ; d 17 Shevat 5786
+[a:יצחק שפרינגר>w:איידל] : ; d 20 Teves 5786
+[a:חיים אשר כהנוב>w:שרה מרים] : ; d 29 Kislev 5786
+[a:ברוך גופין>k:מנחם מענדל גופין] : ; d 25 Kislev 5786
+[a:אפרים נחום קמינקר>w:פייגא] : ; d 17 Kislev 5786
+[a:ברוך צבי רייניץ>w:רחל רייניץ] : ; d 13 Kislev 5786
+[a:מאיר ראבקין>w:שושנה] : ; d 8 Kislev 5786
+[a:חיים זושא וילימובסקי>k:יעקב וילימובסקי] : ; d 15 Cheshvan 5786
+[a:משה יצחק העכט>k:רחל מטלס] : ; d 23 Tishrei 5786
+[a:מנחם נחום פרגר>w:טובה פרגר] : ; d 11 Tishrei 5786
+== harlig | Anash.org, August 2023, "Harlig Family Day": five of Shea and Dina Harlig's children on shlichus in Las Vegas; COLlive's l'chaims | https://anash.org/las-vegas-honors-shluchim-with-harlig-family-day
+[m:117662|Levi Wilhelm] wife Chayala|Wilhelm/חיה'לה|ווילהלם =hl_c
+hl_c of [m:117662|Shea Harlig] [m:117662|Dina Harlig]
+[m:2900911|Bina Rivkin] of [m:117662|Shea Harlig] [m:117662|Dina Harlig]
+[m:2900911|Bina Rivkin] nee Harlig/הרליג
+[m:3758005|Motti Harlig] of [m:117662|Shea Harlig] [m:117662|Dina Harlig]
+[m:3758005|Mushkie Harlig] nee Rosenblum/רוזנבלום
+[m:5000322|Levi Harlig] of [m:117662|Shea Harlig] [m:117662|Dina Harlig]
+[m:5000322|Nechama Harlig] nee Deren/דערען
+[m:117662|Shea Harlig] son Mendy|Harlig/מענדי|הרליג + Gitty|Harlig/גיטי|הרליג née Wilhelm/ווילהלם
+== sudak | Anash.org, September 2020: Mendel Sudak ben Sholom Ber of London and Miri Presman bas Nochum of Potsdam; chabad.org, June 2014: Nachman Sudak's own son Mendy, of London, is another | https://anash.org/simchas/
+[m:634165|Sholem Ber Sudak>k:מענדל סודק] isx [m:634165|Mendel Sudak]
+[m:634165|Mendel Sudak] of [m:634165|Sholem Ber Sudak] [m:634165|Devorah Leah Sudak]
+[m:117824|Nachman Sudak] son Mendel|Sudak/מענדל|סודק ; l London
+== broner-1 | COLlive, January 2016: the engagement of Nissy Deitsch ben R' Avrohom Moshe and Chaya Broner of S. Paulo, her uncle Yirmi Cohen writing | https://collive.com/mazel-tov/new-engagement-12-1-1/
+[a:יצחק ברונר>k:חיה>w:ניסן דייטש] of [a:שלום ישעיה דייטש>k:אברהם משה דייטש] [a:ישראל גורדון>k:רישא]

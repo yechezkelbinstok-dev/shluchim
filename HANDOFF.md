@@ -135,7 +135,8 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - **What was asked.** Owner, Dec 30: "do you think what we have here is enough to make a separate ... shluchim family
   tree? ... It would have to be done very properly", "you would basically have to do proper research, essentially ...
   you have the whole Chabadpedia"; "It's fine that anyone can read the data"; on Geni, "start working on things even
-  without Geni" (no key was ever got; don't raise it unasked).
+  without Geni"; then (Dec 31, later): "I still want to have Geni connected" (no key yet: the app form's Submit did nothing
+  on his phone, so it waits for a computer; its terms bar bulk use, so it's for checking and filling by hand).
 - **The page (rebuilt Dec 31, the third design).** The first (a page of cards) and the second (one box per couple, the
   children hung in columns) were both rejected: "this looks nothing like a proper family tree. It should be like ... you
   have the two of them next to each other with a line showing they're married, and then you could theoretically see each of
@@ -192,6 +193,13 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - **Chabadpedia's own family charts** (charts.py, after wives.py): 36 families drawn there with characters in a grid, read
   as parents, children and couples. They add whoever and whatever link the tree lacks, join a man who was in twice, and put
   back a generation the tree had skipped. Where an article says otherwise, the article stays (listed in work/family/c.log).
+- **The mazal tov lists** (mazal.py → data/mazal.json; COLlive's list pages and Anash's simchas): engagements with "ben R'" and
+  "bas R'", births with née. lchaim.py puts them with the l'chaims: a father named settles whose child it is; with none named, a
+  family is only guessed when it's the one of that name in that town. keep2.py joins a couple that teshuros.txt/fixes.txt and a
+  l'chaim both put there. same.py: how names are compared.
+- **Yizkor** (COLlive's yearly lists, 5779–5786, each person's notice): dates of passing, spouses, children, by hand in teshuros.txt
+  (keys yiz-…). **Years on the cards**: years or nothing, never "obm" (owner, Dec 31: "Why some random just obms rather than just
+  years like everybody else"); a birth year with no year of passing is "5523–?".
 - **Whether others have done this** (Dec 31; owner: "there's no way other people didn't do this"): yes, on Geni: the projects
   "Major Chabad Families" (geni.com/projects/Major-Chabad-Families/14202, tagged Gezhe, by the families' progenitors),
   "Chabad Worldwide" (/760) and "CHABAD ADMORS" (/32). A Geni download covers only the people one added oneself, and its pages

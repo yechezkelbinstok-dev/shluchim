@@ -216,7 +216,6 @@ bx580w dad Tzvi Meir|Panet/צבי מאיר|פאנעט ; s Rebbe of Dej/האדמ�
 [a:חנוך מידובניק] wife Einat|Miodownik/עינת|מידובניק =bx4587w
 [a:טובי והבה] wife Tzipora|Vehava/ציפורה|והבה =bx2084w
 [a:יהודה בוטרשווילי] wife Bas Sheva|Botrashvili/בת שבע|בוטרשווילי née Chein/חן =bx2646w
-bx2646w of [a:מאיר שמחה חן] [a:מאיר שמחה חן>w:רבקה דינה]
 [a:יהודה רובין] wife Arlene|Rubin/ארלין|רובין =bx3113w
 [a:יהושע אלישביץ] wife Bat Chen|Elishevitz/בת חן|אלישביץ née Naziri/נזירי =bx3187w
 [a:יהושע אריה דאשיף] wife Ariela|Dashif/אריאלה|דאשיף =bx2420w
@@ -790,7 +789,6 @@ bo2947m dad Levi Yitzchok|of Berditchev/לוי יצחק|מברדיטשוב ; b 5
 [a:משה רובין>k:רחל דבורה>w:צבי הירש זאב זקלאס] isx [a:חיים יהושע זקלס (קליפורניה)>f]
 [a:שלום לישנר>k:חנה שטרסברג>w:פנחס הלוי הורביץ] isx [a:זושא הורביץ>f]
 [a:זוסיא פרידמן>k:גיטל>w:מרדכי שטרנברג] isx [a:מנחם נחום שטרנברג>f]
-[a:דוד הכהן כהן>f] isx [a:צמח גורביץ'>k:רחל כהן>w:אליהו כהן]
 [a:אברהם ביחובסקי>f] isx [a:יעקב (חותן אדמו"ר האמצעי)>k:רומא>w:אביגדור הכהן ביחובסקי]
 [a:אליהו ליפש>f] isx [a:יהושע ליפש (כפר חב"ד)>k:אברהם שמואל בנימין ליפש]
 [a:ניסן דוד דובוב (לונדון)>f] isx [a:יצחק דובוב>k:אברהם דובער דובוב]
@@ -1260,7 +1258,6 @@ el_pinsker couple [a:יהודה לייב פינסקער>m]
 [a:יוסף לושאק>k:יוכי>w:לוי ליפינסקי] isx [m:6166219|Levi Lipinski]
 [m:117605|Yossie Dubrowski>k:סימה>w:חיים ליפשיץ] isx [m:117605|Chaim Lipszyc]
 [a:דוד מסינטר] isx [m:118240|Dovid Masinter]
-[m:117899|Sholom Rosenfeld>k:דבורה לאה>w:שמולי מיכאן] isx [m:5973774|Shmuli Michaan]
 [a:אהרן שפירא>k:?ברוך פריזנט>w:ברוך פריזנט] isx [m:118042|Burech Prizant]
 [a:ירחמיאל טיליס] isx [m:117931|Yerachmiel Tilles]
 [a:יוסף יצחק ווארוביטש] isx [m:7045323|Yossi Vorovitch]
@@ -1289,7 +1286,6 @@ el_pinsker couple [a:יהודה לייב פינסקער>m]
 [a:שלום בער כהן>k:משה דוד כהן] isx [m:118766|Moshe David Cohen]
 [a:חיים יצחק כהן>k:דודי כהן] isx [m:118956|Dudi Cohen]
 [a:נועם דקל>k:מנחם מענדל דקל] isx [m:6668437|Menachem Mendel Dekel]
-[m:117899|Sholom Rosenfeld>k:בלומי>w:דוד דובוב] isx [m:117597|Dovid Dubov]
 [m:117582|Yisroel Engel>k:ירוחם אנגל] isx [m:117582|Yeruchem Engel]
 [m:117582|Yisroel Engel>k:שמולי אנגל] isx [m:extra-us-denver-cherry-creek|Shmuly Engel]
 [a:שניאור זלמן פרקש>k:יוסף יצחק פרקש] isx [m:7029719|Yosef Farkash]
@@ -1316,8 +1312,6 @@ el_pinsker couple [a:יהודה לייב פינסקער>m]
 [m:325854|Mordechai Andrusier>k:שיינא>w:דוד גוטניק] isx [m:741144|Dovid Gutnick]
 [a:דוד שמעון חדד>k:יצחק חדד] isx [m:2430402|Yitzchak Hadad]
 [a:שי הרמתי>f>k:אמציה הרמתי] isx [m:118323|Amztiya Haramati]
-[m:117662|Shea Harlig>k:מוטי הרליג] isx [m:3758005|Motti Harlig]
-[m:117662|Shea Harlig>k:לוי הרליג] isx [m:5000322|Levi Harlig]
 [a:בונים פייוויש ויינבאום>k:מושקא>w:שניאור העכט] isx [m:3424139|Shneur Hecht]
 [a:אליהו (אלי) העכט>k:ברוך העכט] isx [m:6522358|Baruch Hecht]
 [a:ברוך הרץ>k:חנן הרץ] isx [m:6284937|Choni Hertz]
@@ -1342,7 +1336,6 @@ el_pinsker couple [a:יהודה לייב פינסקער>m]
 [a:אלימלך יוסף סילברברג>k:מרים>w:דוד לבקובסקי] isx [m:118575|Dovid Labkowski]
 [a:אליעזר ליין>k:מענדל ליין] isx [m:118192|Mendel Laine]
 [a:יהושע חנא לאופר>k:בערל לאופר] isx [m:117723|Berel Laufer]
-[a:יהושע חנא לאופר>k:שמולי לאופר] isx [m:6368968|Shmuli Laufer]
 [a:יעקב לויוב>k:חנניה לויוב] isx [m:118170|Chananya Lavayov]
 [a:שניאור זלמן לברטוב>k:שלמה לברטוב] isx [m:2364351|Shlomo Levertov]
 [a:שלום דובער לויטין>k:יונה לויטין] isx [m:3026673|Yoni Levitin]
@@ -1379,8 +1372,6 @@ el_pinsker couple [a:יהודה לייב פינסקער>m]
 [a:משה רפפורט>f] isx [m:213095|Dovid Rapoport]
 [m:118189|Chaim Hanoka>k:גיטי>w:זושי ריבקין] isx [m:118189|Zushi Rivkin]
 [a:יוסף רוזנפלד (צפת)>k:חנוך רוזנפלד] isx [m:118275|Chanoch Rosenfeld]
-[m:117899|Sholom Rosenfeld>k:מענדל רוזנפלד] isx [m:246082|Mendel Rosenfeld]
-[m:117899|Sholom Rosenfeld>k:אסתר>w:געצל רובשקין] isx [m:117899|Getzy Rubashkin]
 [a:שלום אהרן בלאנק>k:שטערנא>w:ישראל שאנוויטש] isx [m:117662|Yisroel Schanowitz]
 [a:שמואל קסלמן>k:חני>w:מנחם מענדל שפירא] isx [m:117751|Mendy Schapiro]
 [m:118270|Yerachmiel Zalmanov>k:רחל>w:לוי שטראקס] isx [m:118270|Levi Schtroks]
@@ -1584,3 +1575,5 @@ ark_ak dad Eliyahu|Yankelevsky/אליהו|ינקלבסקי =ark_el
 [a:עקיבא קורניצר>w:?עקיבא קורניצר#0>f] drop 
 [a:עקיבא קורניצר>w:?עקיבא קורניצר#0] drop 
 [a:יקותיאל דובער קלמנסון] : ; d! 13 Nissan 5748
+== yiz-5785 | COLlive, Yizkor: the souls we lost in 5785 | https://collive.com/yizkor-the-souls-we-lost-in-5785
+bo384m : ; d 27 Tishrei 5785

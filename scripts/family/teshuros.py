@@ -40,6 +40,7 @@ class Tree:
         k,n=t.split(':',1); num=None; m=re.search(r'#(\d+)$',n)
         if m: num=int(m[1]); n=n[:m.start()]
         c=[y for y in (s.kids(i) if k=='k' else s.sps(i)) if s.tag(y)==n]
+        if not c and k=='k' and n[:1]=='?' and len(n)>1: c=[y for y in s.kids(i) if any(s.he(w)==n[1:] for w in s.sps(y))]   # (a nameless child who has a name since)
         return c if num is None else c[num:num+1]
     def res(s,r):
         """[a:...>k:...] -> his number, or None"""

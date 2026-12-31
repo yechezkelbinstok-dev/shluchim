@@ -36,8 +36,16 @@ if os.path.exists(LCH) and not os.environ.get('NOSAME') and not os.environ.get('
         elif not(x['pf'] is not None and q.get('pf') is None): x['sur']=q['s']; x['he']+=' '+(q['s'][1] or q['s'][0])
         for z in('pf','pm'):
             if q.get(z) is not None and x[z] is None: x[z]=tp(q[z])
+        if q.get('nd') is not None: dad_(q['nd'],i)
         return i
+    ND_=[]; NDI={}
+    def dad_(n,i):
+        if X[i]['pf'] is not None: return
+        if n not in NDI: NDI[n]=man_(ND_[n])
+        X[i]['pf']=NDI[n]
     for o in json.load(open(LCH)):
+        if o['k']=='fathers': ND_=o['l']; continue
+        if o['k']=='nd': dad_(o['nd'],tp(o['a'])); continue
         if o['k']=='join': one_(o['a'],o['b']); continue
         if o['k']=='dad':
             a=tp(o['a'])
@@ -46,6 +54,9 @@ if os.path.exists(LCH) and not os.environ.get('NOSAME') and not os.environ.get('
         if o['k']=='couple':
             a,b=tp(o['a']),tp(o['b'])
             if o.get('name') and not X[b].get('he') and not X[b]['mp']: x=X[b]; x['gl']=o['name']; x['first']=x['he']=o['name'][1] or o['name'][0]; NEWL.append(b)
+            if o.get('née'):
+                x=X[b] if X[b]['f'] else X[a]
+                if x['pf'] is None and not x.get('née'): x['née']=o['née'][1] or o['née'][0]; x['née2']=o['née']
         else:
             a,b=o['a'],o['b']; ia=tp(a) if isinstance(a,int) else None; ib=tp(b) if isinstance(b,int) else None
             la=tp(o['bl_a']) if 'bl_a' in o else None; lb=tp(o['bl_b']) if 'bl_b' in o else None   # (his nameless wife, her nameless husband)
@@ -54,7 +65,8 @@ if os.path.exists(LCH) and not os.environ.get('NOSAME') and not os.environ.get('
             if ib is None: ib=man_(b,la)
             elif la is not None: ib=one_(ib,la)
             a,b=ia,ib; X[a]['sp']=set(X[a]['sp'])|{b}; X[b]['sp']=set(X[b]['sp'])|{a}
-        for z in(a,b): X[z]['wed']=[o['d'],o['w'],o['u']]
+        if not o.get('born'):
+            for z in(a,b): X[z]['wed']=[o['d'],o['w'],o['u']]
     for i in range(len(X)):
         if up[i]==i: X[i]['sp']={tp(y) for y in X[i]['sp']}-{i}
 # (what the teshuros tell: teshuros.txt, read by hand)
@@ -66,6 +78,46 @@ if not os.environ.get('NOSAME') and not os.environ.get('NOLCH'):
         if __name__=='__main__':
             print('teshuros',dict(T_.c))
             for b_ in T_.bad: print('   !!',*b_,sep=' | ')
+# (a couple the l'chaims put there and a teshura or a notice tells of too: they stood twice)
+if not os.environ.get('NOSAME') and not os.environ.get('NOLCH') and not os.environ.get('NOTSH'):
+    import same as Z_
+    def eg_(i):
+        """[given, family, her own family's], English; or None"""
+        x=X[i]; n=(x.get('née2') or [''])[0]
+        if x.get('gl'): return [x['gl'][0],(x.get('sur') or [''])[0],n]
+        w=(x['own'][0] if x.get('own') else MP[x['mp'][0]]['k'] if x['mp'] else '').split()
+        if not w: return None
+        s=(x.get('sur') or [''])[0] or ('' if x.get('whole') and x.get('own') else w[-1]); g=' '.join(w)
+        return [g[:-len(s)].strip() if s and g.endswith(s) else g,s,n]
+    def hg_(i): return [TS_.n_(w) for w in (X[i].get('he') or '').split()]
+    def gv_(i,j):
+        a,b=eg_(i),eg_(j)
+        if a and b: return Z_.ok(Z_.gk(a[0]),Z_.gk(b[0]))
+        a,b=hg_(i),hg_(j); return bool(a and b) and a[0]==b[0]
+    def fm_(i,j,k=1):
+        """one family name? None: one of them isn't told"""
+        a,b=eg_(i),eg_(j)
+        if a and b and a[k] and b[k]: return Z_.sur(a[k],b[k])
+        a,b=hg_(i),hg_(j); return a[-1]==b[-1] if k==1 and len(a)>1 and len(b)>1 else None
+    def pr_(i,j):
+        for q in('pf','pm'):
+            a,b=X[i][q],X[j][q]
+            if a is None or b is None: continue
+            a,b=tp(a),tp(b)
+            if a!=b and X[a].get('he') and X[b].get('he') and not gv_(a,b): return False
+        a,b=X[i].get('b'),X[j].get('b'); return not(a and b and a!=b)
+    new_={tp(i) for i in T_.new}; cs_=[(i,j) for i in range(len(X)) if up[i]==i and not X[i].get('gone') and not X[i]['f'] for j in {tp(y) for y in X[i]['sp']} if X[j]['f'] and not X[j].get('gone')]
+    W_=[(i,j) for i,j in cs_ if X[i].get('gl') or X[j].get('gl') or X[i].get('wed')]
+    for h,w in [c for c in cs_ if c[0] in new_ or c[1] in new_]:
+        for i,j in W_:
+            h,w,i,j=tp(h),tp(w),tp(i),tp(j)
+            if (h,w)==(i,j) or not(h==i or gv_(h,i) and fm_(h,i)) or not(w==j or gv_(w,j)) or not pr_(h,i) or not pr_(w,j): continue
+            if w!=j:
+                a,b=[(eg_(z) or ['','',''])[2] or (eg_(tp(X[z]['pf'])) or ['',''])[1] if X[z]['pf'] is not None else (eg_(z) or ['','',''])[2] for z in(w,j)]
+                if a and b and not Z_.sur(a,b): continue
+            print('   twice, by hand and by a l\'chaim',X[h].get('he'),'+',X[w].get('he'),'|',X[i].get('he'),'+',X[j].get('he'))
+            if w!=j: T_.one(w,j)
+            if h!=i: T_.both(h,i)
 # (a man with one wife: she's the mother of his children, a woman's one husband the father; not where a second marriage is told of, or the years don't fit)
 if 1:
     TWO_=re.compile('בזיווג|מזיוו|בזו"ר|בזו"ש|מזו"ר|מזו"ש|בזוו|מזוו|נישואיו השני|נישואיה השני|נישא בשנית|התחתן בשנית|נישאה בשנית|אשתו השני|אשתו הראשונ|אשתו השלישית|אם חורגת|אמו החורגת|גרוש')
