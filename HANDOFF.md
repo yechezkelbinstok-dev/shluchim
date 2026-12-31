@@ -161,6 +161,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   (web/data/articles, 128 files; run it after the tree), check.py looks for leftover code. Pictures come from Chabadpedia's
   own address. Links to people on the tree open here, others there; words linked from everywhere are plain words. The Rebbe's
   own article isn't put here (its opening has him living), and "אדמו\"ר שליט\"א" outside of quotations is shown with זי״ע.
+- **Photos of people who aren't heads** (Dec 31; owner: "if there's very clear, obvious photos of them on Chabadpedia ... crop it
+  to their face"): 1,709, in web/img/people (200 px), listed in data/family-photos.json {article title: [file, the picture's
+  name on Chabadpedia]}. Only a picture on his own article, named for him, with one clear grown man's face in it; each was
+  looked at. No women, boys, drawings or blurred ones. export.py puts them on the tree (f) and in family-map.json (fifth in
+  each listing, and _f for fathers who aren't on the map), which the map's profiles use.
 - **Chabadpedia's own family charts** (charts.py, after wives.py): 36 families drawn there with characters in a grid, read
   as parents, children and couples. They add whoever and whatever link the tree lacks, join a man who was in twice, and put
   back a generation the tree had skipped. Where an article says otherwise, the article stays (listed in work/family/c.log).

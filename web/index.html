@@ -594,6 +594,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #profile .pf-head h2 { margin: 0; color: var(--ink); font: 650 20px/1.2 var(--font-ui); letter-spacing: -.01em; text-wrap: balance; }
 #profile .pf-ph { flex: none; width: 62px; height: 62px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--panel); }
 #profile .pf-av { --t: var(--tile); flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--t) 50%, var(--panel)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 70%, var(--panel-line)); color: color-mix(in srgb, var(--ink) 85%, var(--t)); font: 650 12px/1 var(--font-ui); letter-spacing: .03em; }
+#profile img.pf-av { object-fit: cover; background: none; }
 #profile .pf-av.big { width: 56px; height: 56px; font-size: 18px; background: color-mix(in srgb, var(--t) 70%, var(--panel)); box-shadow: 0 0 0 2px var(--panel); }
 #profile .pf-go { display: inline-flex; align-items: flex-start; gap: 5px; max-width: 100%; margin: 0; padding: 0; border: 0; background: none; color: var(--muted); font: 12.5px/1.35 var(--font-ui); text-align: start; cursor: pointer; }
 #profile .pf-go:hover { color: var(--accent); }
@@ -4556,7 +4557,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     } else if (parentsLink(p)) bits.push(parentsLink(p).trim());
     if (!bits.length) return null;
     const label = HE ? 'מוצא ומשפחה' : 'Where from, and family';
-    return { btn: `<button type="button" class="cc-fam" aria-expanded="false" aria-label="${label}"></button>`, box: `<span class="cc-father" hidden>${bits.join(' · ')}</span>` };
+    return { btn: `<button type="button" class="cc-fam" aria-expanded="false" aria-label="${label}"></button>`, box: `<span class="cc-father" hidden>${bits.join(', ')}</span>` };
   };
   const personLine = (p) => withFather(p, personName(p), positionOf(p));
   // A wife whose husband is known (the build's `husband`, his name as listed there: data/marriages.json, maiden-names,
@@ -4779,17 +4780,18 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const TREE_SVG = '<svg class="pf-tr" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3.2" r="1.9"/><circle cx="3.2" cy="12.6" r="1.9"/><circle cx="12.8" cy="12.6" r="1.9"/><path d="M8 5.1v3M3.2 10.7V9.6A1.5 1.5 0 0 1 4.7 8.1h6.6a1.5 1.5 0 0 1 1.5 1.5v1.1"/></svg>';
   const houseKind = (c) => (c.formerly ? ' former' : c.mushroom ? ' mush' : '');
   const houseBtn = (L, pos = '') => `<button type="button" class="pf-go${houseKind(L.c)}" data-center="${esc(L.id)}">${PIN_SVG}<span>${nameCity(L.c.name, L.c.city)}${pos ? `<span class="pf-pos"> · ${esc(pos)}</span>` : ''}</span></button>`;
-  const avHTML = (p, t, big = false) => `<span class="pf-av${big ? ' big' : ''}" style="--t:${t}">${esc(initials(firstOf(p), lastOf(p)))}</span>`;
+  const faceOf = (pid) => FAM && FAM[pid] && FAM[pid][4]; // his photo, under web/img
+  const avHTML = (p, t, big = false, pid = '') => faceOf(pid) ? `<img class="pf-av${big ? ' big' : ''}" src="img/${faceOf(pid)}.jpg" alt="" loading="lazy">` : `<span class="pf-av${big ? ' big' : ''}" style="--t:${t}">${esc(initials(firstOf(p), lastOf(p)))}</span>`;
   // a row: a person on the map (pressed, their profile), the line under the name, their house (pressed, the map there)
   const pfRow = (P, sub = '', house = true) => {
     const L = mainL(P);
-    return `<div class="pf-row" role="button" tabindex="0" data-pid="${esc(L.pid)}">${avHTML(L.p, tintOfL(L))}<span class="pf-txt"><b>${esc(personName(L.p))}</b>${sub ? `<span class="pf-s">${sub}</span>` : ''}${house ? houseBtn(L) : ''}</span>${CHEV_SVG}</div>`;
+    return `<div class="pf-row" role="button" tabindex="0" data-pid="${esc(L.pid)}">${avHTML(L.p, tintOfL(L), false, L.pid)}<span class="pf-txt"><b>${esc(personName(L.p))}</b>${sub ? `<span class="pf-s">${sub}</span>` : ''}${house ? houseBtn(L) : ''}</span>${CHEV_SVG}</div>`;
   };
   // (one not on the map: the name as given, and the house given as the parents', where there is one)
-  const pfTextRow = (name, sub = '', houseId = '') => {
+  const pfTextRow = (name, sub = '', houseId = '', face = '') => {
     const c = houseId && centerAnywhere(houseId);
     const w = heBare(bareName(name)).split(/\s+/);
-    return `<div class="pf-row off"><span class="pf-av" style="--t:var(--tile)">${esc(initials(w[0], w.length > 1 ? w[w.length - 1] : ''))}</span><span class="pf-txt"><b>${esc(name)}</b>${sub ? `<span class="pf-s">${sub}</span>` : ''}${c ? houseBtn({ c, id: String(c.id) }) : ''}</span></div>`;
+    return `<div class="pf-row off">${face ? `<img class="pf-av" src="img/${face}.jpg" alt="" loading="lazy">` : `<span class="pf-av" style="--t:var(--tile)">${esc(initials(w[0], w.length > 1 ? w[w.length - 1] : ''))}</span>`}<span class="pf-txt"><b>${esc(name)}</b>${sub ? `<span class="pf-s">${sub}</span>` : ''}${c ? houseBtn({ c, id: String(c.id) }) : ''}</span></div>`;
   };
   const spouseLine = (P) => {
     const S = P.spouse;
@@ -4808,7 +4810,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const parentsHTML = (P) => {
     if (P.father) return P.father.male ? coupleRow(P.father) : pfRow(P.father);
     const f = fatherTextOf(P);
-    return f ? pfTextRow(f.name, esc(f.place), f.at) : '';
+    return f ? pfTextRow(f.name, esc(f.place), f.at, famOf(P) ? (FAM._f || {})[famOf(P)[1]] : '') : '';
   };
   // (whom that section shows: both of them, or the father or the mother only)
   const parentsShown = (P) => { const F = P.father; return F ? (F.spouse ? 'both' : F.male ? 'father' : 'mother') : fatherTextOf(P) ? 'father' : ''; };
@@ -4829,7 +4831,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     if (age) facts.push(age);
     const headFacts = heads.map((h) => `<span class="pf-fact head">${icon('star')}${esc(h.title)}: ${esc(h.name)}</span>`).join('');
     const pos = positionOf(p);
-    const head = `<header class="pf-head" style="--t:${tintOfL(L0)}">${photo ? `<img class="pf-ph" src="img/heads/${photo}.jpg" alt="">` : avHTML(p, tintOfL(L0), true)}
+    const head = `<header class="pf-head" style="--t:${tintOfL(L0)}">${photo ? `<img class="pf-ph" src="img/heads/${photo}.jpg" alt="">` : famOf(P) && famOf(P)[4] ? `<img class="pf-ph" src="img/${famOf(P)[4]}.jpg" alt="">` : avHTML(p, tintOfL(L0), true)}
       <div class="pf-id"><h2 id="pf-title">${esc(personName(p))}</h2>${pos ? `<p class="pf-role">${esc(pos)}</p>` : ''}${houseBtn(L0)}</div></header>
       ${facts.length || headFacts ? `<div class="pf-facts">${headFacts}${facts.map((x) => `<span class="pf-fact">${esc(x)}</span>`).join('')}</div>` : ''}`;
     const also = P.ls.filter((L) => L !== L0).map((L) => `<div class="pf-row house">${houseBtn(L, positionOf(L.p))}</div>`).join('');
@@ -4837,7 +4839,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const spouse = S ? pfRow(S, (() => { const f = fatherTextOf(S), x = S.ls.find((l) => l.p.from); const bits = [];
       if (x) bits.push(esc(HE ? heFrom(x.p.fromHe || x.p.from) : `from ${x.p.from}`));
       if (f) bits.push(esc(`${S.male ? (HE ? 'בן' : 'ben') : HE ? 'בת' : 'bas'} ${f.name}`));
-      return bits.join(' · '); })(), !S.ls.some((l) => l.id === L0.id)) : '';
+      return bits.join(', '); })(), !S.ls.some((l) => l.id === L0.id)) : '';
     const kids = sortKids(kidsOf(P));
     const kidRows = kids.map((k) => pfRow(k, spouseLine(k))).join('');
     const grand = kids.map((k) => ({ k, g: sortKids(kidsOf(k)) })).filter((x) => x.g.length);

@@ -45,6 +45,9 @@ def first(i):
     t=[x for x in re.sub(r'^(הרב|ר\'|רבי|הרבנית|מרת) ','',h).split() if cl(x) and cl(x) not in SKIP-{'הלוי','הכהן'}]
     n=len(l.split()) if l else 0
     return en,' '.join(t[:-n] if n else t)
+# (surnames the machine spelled wrongly, for those not on the map: as the families write them there)
+WORD={'אזדבא':'Osdoba','פריז':'Paris','הומינר':'Uminer','טייכטל':'Teichtal','ערנטרוי':'Ehrentreu','ארנטרוי':'Ehrentreu','זילברשטרום':'Zilberstrom','לבנהרץ':'Levenharts',
+ 'טברדוביץ':'Tvardovitz','גלויברמן':'Glauberman','גבירץ':'Gvirtz','ציפל':'Zippel'}
 def last(i,seen=()):
     # (his or her own family name: as written; or the father's)
     if i in seen: return '',''
@@ -59,7 +62,7 @@ def last(i,seen=()):
     h=X[i].get('he') or ''; f,l=split(h,X[i]['f']) if h and not s else ('','')
     if X[i]['f'] and p is not None: return last(p,seen+(i,))
     if l: 
-        t=[x for x in h.split() if cl(x)]; return elname(l)[0],' '.join(t[-len(l.split()):])
+        t=[x for x in h.split() if cl(x)]; return ('Schapiro' if X[i].get('art')=='ירחמיאל גדליה שפר' else WORD.get(cl(l))) or elname(l)[0],' '.join(t[-len(l.split()):])
     if p is not None: return last(p,seen+(i,))
     return '',''
 same=lambda a,b:bool(a[1] and b[1] and (cl(a[1])==cl(b[1]) or skel(cl(a[1]))&skel(cl(b[1]))) or a[0] and a[0]==b[0])
@@ -95,6 +98,7 @@ out=[]; houses={}
 for i in order:
     if (X[i].get('b') or 9999)<5787-115 and not X[i].get('d'): X[i]['d']=1
 # (photos: a head shliach's own, as the map matches them, photos.json; the Rebbeim's)
+FACES=json.load(open(R+'data/family-photos.json'))
 PHOTO=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'photos.json')))
 FACE={'The Alter Rebbe':'alter-rebbe','The Mitteler Rebbe':'mitteler-rebbe','The Tzemach Tzedek':'tzemach-tzedek','The Rebbe Maharash':'rebbe-maharash','The Rebbe Rashab':'rebbe-rashab','The Frierdiker Rebbe':'frierdiker-rebbe','The Rebbe':'the-rebbe'}
 CI=HE_['cities']
@@ -121,6 +125,7 @@ for i in order:
     f=next((PHOTO[k] for k in (f'{cid}|{kname(q)}' for cid,q in s or []) if k in PHOTO),None)
     if f: o['f']=f'heads/{f}'
     elif i in SPEC and SPEC[i][0] in FACE: o['f']=f'rebbeim/{FACE[SPEC[i][0]]}'
+    elif x.get('art') in FACES: o['f']=f"people/{FACES[x['art']][0]}"   # his own picture on Chabadpedia, cropped to the face
     out.append(o)
 # ---- the families with the most on shlichus: a couple's children, grandchildren and great-grandchildren on the map
 ON={n for n,o in enumerate(out) if o.get('c') and not o.get('d')}
@@ -159,9 +164,12 @@ for i in order:
     s=site(i)
     for cid,q in s:
         f,m=par(i,'pf'),par(i,'pm'); fm[f"{cid}|{q['firstName']} {q['lastName']}".strip()]=[N[i],N[f] if f is not None else -1,N[m] if m is not None else -1]
-# (the fourth: his article on Chabadpedia, read on web/article.html; not the Rebbe's)
+# (the fourth: his article on Chabadpedia, read on web/article.html, not the Rebbe's; the fifth: his photo)
 for k,v in fm.items():
-    if out[v[0]].get('a') and out[v[0]]['n'][0]!='The Rebbe': fm[k]=[*v,out[v[0]]['a']]
+    o=out[v[0]]; t=o.get('a') if o['n'][0]!='The Rebbe' else None
+    if t or o.get('f'): fm[k]=[*v,t or 0,*([o['f']] if o.get('f') else [])]
+# (and photos of the fathers who aren't on the map themselves)
+fm['_f']={str(v[1]):out[v[1]]['f'] for v in fm.values() if v[1]>=0 and out[v[1]].get('f') and not out[v[1]].get('c')}
 json.dump(fm,open(R+'web/data/family-map.json','w'),ensure_ascii=False,separators=(',',':'))
 import random
 r=random.Random(5)
