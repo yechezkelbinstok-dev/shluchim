@@ -106,9 +106,8 @@ button { background: none; border: 0; cursor: pointer; touch-action: manipulatio
 <div id="keys"><button id="back">Back</button><button id="go"></button><button id="skip">Next</button></div>
 <ol id="list" lang="he" dir="rtl"></ol>
 <div id="edit" hidden>
-  <p>Set the <b>Total</b> and it is split between the parts by how long each one takes. You can still change any part. <span class="stop">Tick <b>Stop after</b> and the clock waits there until you tap.</span> Type 230 for 2:30. A part set to 0:00 is skipped.</p>
   <label class="day"><input type="checkbox" id="notach">No Tachanun today</label>
-  <label class="day"><input type="checkbox" id="auto">Move on by itself when the time of a part is up</label>
+  <label class="day"><input type="checkbox" id="auto">Move on by itself</label>
   <table><thead><tr id="sum"><th>Stop after</th><th><span class="time"><button data-by="-60" aria-label="1 minute less">−</button><input inputmode="numeric" autocomplete="off" aria-label="Total time"><button data-by="60" aria-label="1 minute more">+</button></span></th><th>Total</th></tr></thead><tbody></tbody></table>
 </div>
 <div id="board" hidden>
@@ -251,7 +250,7 @@ function drawList() {
   shown = null;
   const choose = !!finishedParts();
   $('#list').classList.toggle('names', choose);
-  if (choose) { $('#list').scrollTop = 0; $('#list').innerHTML = '<li>Tap a name to put this on the leaderboard</li>' + [...NAMES].sort(lastFirst).map(n => `<li><button class="part" data-name="${n}" aria-pressed="${n === now.saved?.name}">${n}</button></li>`).join(''); return; }
+  if (choose) { $('#list').scrollTop = 0; $('#list').innerHTML = '<li>Your name</li>' + [...NAMES].sort(lastFirst).map(n => `<li><button class="part" data-name="${n}" aria-pressed="${n === now.saved?.name}">${n}</button></li>`).join(''); return; }
   $('#list').innerHTML = parts.map((p, i) => `<li ${gone(p) ? 'hidden' : ''}><button class="part ${why(p) ? 'skip' : ''}" data-i="${i}" ${p.seconds ? '' : 'disabled'}><span>${p.name}</span><span>${why(p) || clock(p.seconds) + (p.stop ? ', then stop' : '')}</span></button></li>`).join('');
 }
 
@@ -413,10 +412,9 @@ function drawBoard() {
   const one = shownParts.find(p => p.id === onePart);
   for (const b of $('#since').children) b.setAttribute('aria-pressed', b.dataset.since === since);
   $('#boards').innerHTML = one ? `<button class="back">All parts</button><h2 lang="he">${one.name}</h2>${people(one.list, about)}`
-    : `${davenings().length ? '' : '<p class="hint">Press Next on the clock each time you finish a part. At the end, tap your name.</p>'}
-      <h2>Whole davening</h2><p>הודו to עלינו, without Tachanun and leining, so that every day is equal.</p>
+    : `<h2>Whole davening</h2><p>הודו to עלינו, without Tachanun and leining</p>
       ${people(rank(whole), x => [about(x), firsts(x.name) && `first in ${firsts(x.name)} part${firsts(x.name) > 1 ? 's' : ''}`].filter(Boolean).join(', '))}
-      <h2>Each part</h2><p>The fastest. Press a part to see everybody.</p>
+      <h2>Each part</h2>
       <ol>${shownParts.map(p => { const top = p.list.filter(x => x.place === 1); return `<li><button class="each" data-part="${p.id}" ${top.length ? '' : 'disabled'}><span>${top.length ? `<b>${clock(top[0].best)}</b> ${top.map(x => plain(x.name)).join(', ')}` : '–'}</span><span lang="he" dir="rtl">${p.name}</span></button></li>`; }).join('')}</ol>`;
 }
 let boardAt = 0;

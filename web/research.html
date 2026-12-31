@@ -206,7 +206,7 @@ function render() {
   renderCrumbs(F);
   const n = P.length, cnt = countBy(P, (r) => r.status), dated = (cnt.get('high') || 0) + (cnt.get('medium') || 0) + (cnt.get('low') || 0);
   const head = st.sh ? `<button class="up" data-go='{"sh":"","stt":"","src":"","q":"","open":""}'>← All shetachim</button><h2>${esc(shName(st.sh))}</h2><div class="sub">${esc(D.shetachim[st.sh]?.head || '')}${D.shetachim[st.sh]?.head ? ', ' : ''}${n} listings</div>`
-    : `<h2>All shetachim</h2><div class="sub">${n.toLocaleString()} listings, data of ${esc(D.generated)}, tap a shetach on the map or in the list</div>`;
+    : `<h2>All shetachim</h2><div class="sub">${n.toLocaleString()} listings, data of ${esc(D.generated)}</div>`;
   const nums = `<div class="nums"><div><b>${pc(dated, n)}%</b><span>with a year (${dated.toLocaleString()})</span></div><div><b>${pc(cnt.get('high') || 0, n)}%</b><span>high (${(cnt.get('high') || 0).toLocaleString()})</span></div><div><b>${(n - dated).toLocaleString()}</b><span>still without a year</span></div></div>`;
   // the two breakdowns: each counts the place's listings passing the other's pick, so picking one shows the other's mix
   const sP = P.filter((r) => passes(r, 'stt')), fP = P.filter((r) => passes(r, 'src'));
@@ -217,8 +217,7 @@ function render() {
   const clear = (k) => (st[k] ? `<button class="clear" data-go='${JSON.stringify({ [k]: '' })}'>Show all ×</button>` : '');
   let html = head + nums
     + `<h3>Status ${clear('stt')}</h3><div class="brk">${status.join('')}</div>`
-    + `<h3>Where the years come from ${clear('src')}</h3><div class="brk">${fams.join('')}</div>`
-    + `<p class="hint">Tap a row to show only those listings${st.sh ? ' below and on the map' : ''}.</p>`;
+    + `<h3>Where the years come from ${clear('src')}</h3><div class="brk">${fams.join('')}</div>`;
   html += `<h3>${st.sh || st.q ? `Listings <span>${F.length.toLocaleString()}${F.length !== n ? ` of ${n.toLocaleString()}` : ''}</span>` : 'Shetachim'}</h3>
     <input class="search" id="q" type="search" placeholder="${st.sh ? 'Search its listings…' : 'Search a center, city or rabbi…'}" value="${esc(st.q)}" autocomplete="off">`;
   html += st.sh || st.q ? listingsHtml(F) : shetachimHtml(F);

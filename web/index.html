@@ -6345,18 +6345,18 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
   // dots, the number of dots ... it will open up a directory of everything on the website. Like the video page and, you
   // know, the Chazan clock page, just everything"). Nothing shows it's there.
   { const PAGES = [
-      ['The map', 'המפה', './', 'Every shetach, head shliach and Chabad house', 'כל השטחים, השלוחים הראשיים ובתי חב״ד'],
-      ["Chabad's growth: the US", 'הצמיחה של חב״ד: ארה״ב', 'growth.html?scope=us', 'Each state from its first shliach, year by year', 'כל מדינה מהשליח הראשון שלה, שנה אחרי שנה'],
-      ["Chabad's growth: the world", 'הצמיחה של חב״ד: העולם', 'growth.html?scope=world', 'Each country from its first shliach, year by year', 'כל ארץ מהשליח הראשון שלה, שנה אחרי שנה'],
-      ['Shetachim by year', 'השטחים לפי שנים', 'history.html', 'Who was head shliach where, and when', 'מי היה שליח ראשי איפה, ומתי'],
-      ['The families', 'המשפחות', 'family.html', 'Who is whose son, brother and son-in-law', 'מי בנו, אחיו וחתנו של מי'],
-      ['Politics', 'פוליטיקה', 'politics.html', 'The fights, one by one', 'המריבות, אחת אחת'],
-      ["The Tanya's printings", 'הדפסות התניא', 'tanya.html', 'Everywhere the Tanya was printed', 'כל המקומות שהודפס בהם התניא'],
-      ['Videos', 'סרטונים', '../video/', '', ''],
-      ['Davening clock', 'שעון התפילה', '../davening/', 'Timers for weekday Shacharis, and the leaderboard', 'זמנים לכל חלק בשחרית של חול, וטבלת המובילים'],
-      ['Founding years', 'שנות היסוד', 'research.html', 'How each house’s year was found', 'איך נמצאה השנה של כל בית'],
-      ['Downloads', 'הורדות', 'download.html', 'The maps as SVG and PNG', 'המפות כ־SVG ו־PNG'],
-      ['The old map', 'המפה הישנה', 'old.html', 'The first map of the shetachim', 'המפה הראשונה של השטחים'],
+      ['The map', 'המפה', './'],
+      ["Chabad's growth: the US", 'הצמיחה של חב״ד: ארה״ב', 'growth.html?scope=us'],
+      ["Chabad's growth: the world", 'הצמיחה של חב״ד: העולם', 'growth.html?scope=world'],
+      ['Shetachim by year', 'השטחים לפי שנים', 'history.html'],
+      ['The families', 'המשפחות', 'family.html'],
+      ['Politics', 'פוליטיקה', 'politics.html'],
+      ["The Tanya's printings", 'הדפסות התניא', 'tanya.html'],
+      ['Videos', 'סרטונים', '../video/'],
+      ['Davening clock', 'שעון התפילה', '../davening/'],
+      ['Founding years', 'שנות היסוד', 'research.html'],
+      ['Downloads', 'הורדות', 'download.html'],
+      ['The old map', 'המפה הישנה', 'old.html'],
     ];
     const DRAFTS = [
       ['Card previews', 'טיוטות הכרטיסים', [['1', '../work/card-preview/proto/'], ['2', '../work/card-preview/proto2/'], ['3', '../work/card-preview/proto3/'], ['5', '../work/card-preview/proto5/'], ['6', '../work/card-preview/proto6/'], ['7', '../work/card-preview/proto7/']]],
@@ -6390,7 +6390,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
       d.id = 'site-dir'; d.dir = he ? 'rtl' : 'ltr';
       d.innerHTML = `<div class="box" tabindex="-1" role="dialog" aria-modal="true" aria-label="${he ? 'כל מה שיש באתר' : 'Everything on the site'}">
         <div class="top"><h2>${he ? 'כל מה שיש באתר' : 'Everything on the site'}</h2><button class="x" type="button" aria-label="${he ? 'סגירה' : 'Close'}">×</button></div>
-        ${PAGES.map(([en, h, u, de, dh]) => `<a class="pg" href="${esc(href(u))}"><b>${esc(he ? h : en)}</b>${(he ? dh : de) ? `<span>${esc(he ? dh : de)}</span>` : ''}</a>`).join('')}
+        ${PAGES.map(([en, h, u]) => `<a class="pg" href="${esc(href(u))}"><b>${esc(he ? h : en)}</b></a>`).join('')}
         <h3>${he ? 'טיוטות' : 'Drafts'}</h3><div class="drafts">${DRAFTS.map(([en, h, ls]) => `<p><b>${esc(he ? h : en)}</b>${ls.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join(' ')}</p>`).join('')}</div>
       </div>`;
       d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('.x')) close(); });

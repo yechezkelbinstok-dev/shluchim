@@ -576,13 +576,13 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     const n = split(top), t = n && n[1] ? n[1] : '', on = descOnMap(top), c = count(top);
     $('#fam b span').textContent = t ? L(`${t} family`, `משפחת ${t}`) : L(`${mid(nm(top)).replace(/^the /, 'The ')}’s family`, `משפחת ${nm(top)}`);
     $('#fam > span').textContent = on ? L(`${on} on shlichus`, `${on} בשליחות`) : c ? L(`${c} descendants`, `${c} צאצאים`) : '';
-    document.title = `${$('#fam b span').textContent} · ${L('Family tree', 'אילן יוחסין')}`;
+    document.title = `${$('#fam b span').textContent}`;
   }
   const IC = { pin: '<path d="M10 17.500s5.5-4.9 5.5-9.300a5.5 5.5 0 0 0-11 0c0 4.4 5.5 9.3 5.5 9.300z"/><circle cx="10" cy="8.2" r="1.9"/>', tree: '<path d="M10 7v3.500M4.5 13v-2.500h11V13"/><rect x="7.5" y="2.5" width="5" height="4.5" rx="1.2"/><rect x="2" y="13" width="5" height="4.5" rx="1.2"/><rect x="13" y="13" width="5" height="4.5" rx="1.2"/>', rel: '<circle cx="5" cy="10" r="2.8"/><circle cx="15" cy="10" r="2.8"/><path d="M7.8 10h4.4"/>', book: '<path d="M10 5.500C8.5 4.3 6.3 3.8 3 3.800v11.400c3.3 0 5.5.5 7 1.7 1.5-1.2 3.7-1.7 7-1.700V3.800c-3.3 0-5.5.5-7 1.700zM10 5.500v11.4"/>', x: '<path d="M5 5l10 10M15 5 5 15"/>' };
   const ic = (k) => `<svg class="i" viewBox="0 0 20 20">${IC[k]}</svg>`;
   function bar() {
     const i = focus, c0 = P[i].c && P[i].c[0], at = [...new Set(cities(i).map((x) => x[0]))], n = count(i);
-    $('#who').innerHTML = `${face(i)}<div class="tx"><h1>${esc(nm(i))}</h1><div class="sub">${[esc(nee(i)), at.length ? esc(at.join(', ')) : '', life(i)].filter(Boolean).join(' · ')}</div></div>
+    $('#who').innerHTML = `${face(i)}<div class="tx"><h1>${esc(nm(i))}</h1><div class="sub">${[esc(nee(i)), at.length ? esc(at.join(', ')) : '', life(i)].filter(Boolean).join(', ')}</div></div>
       <div class="acts">${c0 ? `<a href="./?who=${encodeURIComponent(c0.join('|'))}">${ic('pin')}<span>${L('On the map', 'במפה')}</span></a>` : ''}${n > KIDS[i].length || all ? `<button type="button" data-all class="${all ? 'on' : ''}" aria-pressed="${all}">${ic('tree')}<span>${L('Descendants', 'צאצאים')}</span></button>` : ''}<button type="button" data-rel>${ic('rel')}<span>${L('Related to', 'הקשר אל')}</span></button>${P[i].a ? `<a href="https://chabadpedia.co.il/index.php/${encodeURIComponent(P[i].a.replace(/ /g, '_'))}" target="_blank" rel="noopener">${ic('book')}<span>${L('Chabadpedia', 'חב״דפדיה')}</span></a>` : ''}</div>`;
   }
   const go = (i, a) => { history.pushState(null, '', `?p=${encodeURIComponent(keyOf(i))}${a ? '&all=1' : ''}`); openAt(i, { all: a, ms: 450 }); };
@@ -595,7 +595,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   veil.addEventListener('click', (e) => { if (e.target === veil || e.target.closest('.x')) shut(); const f = e.target.closest('[data-fam]'); if (f) { shut(); go(+f.dataset.fam); } });
   $('#fam').onclick = () => {
     const t = L('Families', 'משפחות');
-    sheet(`<h2>${t}</h2><p class="sub">${L('The ones with the most on shlichus', 'הגדולות במספר השלוחים')}</p>${D.t.map(([i, n]) => { const j = matesOf(i)[0], s = split(i); return `<button type="button" class="row" data-fam="${i}">${face(i)}<span><b>${esc(s[1] || s[0])}</b><span class="sub">${esc(s[1] ? s[0] : '')}${j != null && P[j].n[0] ? L(` and ${esc(first(j))}`, ` ו${esc(first(j))}`) : ''}</span></span><span class="n">${n}</span></button>`; }).join('')}`, t);
+    sheet(`<h2>${t}</h2>${D.t.map(([i, n]) => { const j = matesOf(i)[0], s = split(i); return `<button type="button" class="row" data-fam="${i}">${face(i)}<span><b>${esc(s[1] || s[0])}</b><span class="sub">${esc(s[1] ? s[0] : '')}${j != null && P[j].n[0] ? L(` and ${esc(first(j))}`, ` ו${esc(first(j))}`) : ''}</span></span><span class="n">${n}</span></button>`; }).join('')}`, t);
     $('.sheet button.row', veil).focus({ preventScroll: true });
   };
   function ask(a, b) {

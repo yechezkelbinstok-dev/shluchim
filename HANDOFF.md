@@ -87,6 +87,13 @@ veyadata.org" at the bottom; it is gone. This replaces the earlier "credit veyad
 **No source on any card, the Kinus roll call included (owner, Dec 23: "Why the hell did you mention the Kinus roll call
 ... on a card?").** The country card's "By the roll call at the Kinus HaShluchim" line is gone; "Shluchim since:" stays.
 
+**No explanatory lines, anywhere (owner, Dec 30, over "The ones with the most on shlichus" under the title "Families":
+"this line is what I like to call explanatory AI slop ... It's something you love to do, and it should be rid anywhere it
+exists. I hate it").** A line under a title that says what the list below is, a hint on what to press, a sentence on how a
+number was counted: don't write them. A title, the names, the controls, the facts. Taken off on Dec 31: the families list,
+the page list's second lines, the founding years page's two hints, the davening clock's four. The politics page's notes on
+what wasn't found are facts, and stayed.
+
 **No AI slop (owner, Dec 23: "But it's also AI slop. What's the difference? And also the whole way you do the multiple
 stuff with the dot in the middle. That's so much slop ... stop using AI slop").** On anything the site shows:
 no middle dots (·) stringing facts together: write them as words ("Chabad in 4 countries, with 4 centers", "Chabad House
