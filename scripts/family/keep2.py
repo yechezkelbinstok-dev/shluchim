@@ -6,6 +6,17 @@ X,up,fam,mi,SPEC=pickle.load(open(S+'tree2.pkl','rb')); MP=json.load(open(S+'mat
 def tp(i):
     while up[i]!=i: i=up[i]
     return i
+# (one person who stood twice: twice.py's pairs, found on a first pass of the tree)
+SAME=S+'same.json'; import os
+if os.path.exists(SAME) and not os.environ.get('NOSAME'):
+    for i,j in json.load(open(SAME)):
+        i,j=tp(i),tp(j)
+        if i==j: continue
+        a,b=X[i],X[j]; up[j]=i; a['mp']=a['mp']+[z for z in b['mp'] if z not in a['mp']]; a['sp']=a['sp']|b['sp']
+        for q in set(b)-{'mp','sp','gx','gone'}:
+            if a.get(q) in(None,'',[]) or q in('b','d') and a.get(q)==1 and b.get(q): a[q]=b[q] if b.get(q) is not None else a.get(q)
+    for i in range(len(X)):
+        if up[i]==i: X[i]['sp']={tp(y) for y in X[i]['sp']}-{i}
 FST={cl(h) for h in HF.values()}|{cl(w) for w in FIX}
 ONES=[a for a,b in json.load(open(S+'ones.json'))]
 FEMX=(set(ONES)-{w for w in ONES if w in xL})|set(FIRSTX)
@@ -30,6 +41,7 @@ def ename(w,f=None):
     return e
 def elname(l):
     if not l: return '',True
+    if l in AS_WRITTEN: return AS_WRITTEN[l],True
     if l.startswith('הר '): return 'Har '+elast(l[3:])[0],True
     if l in LASTX: return LASTX[l],True
     if l in TOWN: return 'of '+TOWN[l],True
@@ -45,7 +57,7 @@ for i,x in enumerate(X):
 TITL=set("התמים הנערה הגברת החזן השליחה השליח הגב גב השופט פרופ הצלם הגאון החייל המוהל הצייר החסידי הדיין השמש השגריר דר הפרופסור פרופסור הצדקנית מרת המשגיח הרב ר רבי שוב הת הבכורה הבכור החסיד המשפיע הצדיק הנסתר הרבנית מר יבלחטא יבלחט הסופר המחנך המחנכת העסקן התאום השחקן העיתונאי עיתונאי הקרדיולוג המשבק ומחנך האדמור למחצה הכתב".split())
 HEAD=re.compile(r'^(?:עורך הדין|חוקר התלמוד|איש התקשורת|לוחם האצ"ל|המרא דאתרא|הדיין|החייל בצבאות ה\'|בתו|בנו|בכורו|בכורתו|וכלתו|וחתנו|בעל המנגן|משורר הרוסי|בזוו"ש|מזוו"ש)\s+')
 CUT=re.compile(r'\s+(?:(?:נהרג|נישא|גביר|הרב|משפחת|חורגו|נשא|נרצח|נפטר|התחתנ|ילידת?|זכתה|זכה|מחסידות|מחברי|שליח|שליחים|שלוח|בזיוו?ג|מזיוו?ג|בזוו|בזוו"ר|בתומכי|המכהנ?|המשמש|שנולדה?|שהספיקה|שנשאה?|שנשוי|בתאונת|בשואה|בצבאות|להתחתן|יקום|שיחי|מבוגרי|סבו|לומד|רעיית?|רעייתו|אשת|אשתו|בעלה|וחתנו|ובעלה|ומחנך|ומרצה|ר"מ|י"ג|ע"י|ע"ה|ז"ל|ה\'|הי"ד|מהעיר|אחות|אביו של|בת הרב|בן הרב|ב"ר|בי\'|בה\')[א-ת"\']*(?=\s|$).*|[-–].*)$|[(,/].*$|-(?:שליח|לוד|מיאמי|ירושלים).*$')
-BAD=re.compile(r'^(?:\?|יחידו|התינוקת?|נוסף|נוספת|אחת|אחד|שלא|ממלא|חינוך|בית|שמו|תינוקת?|ואחיותיו|בנותיו|בנות|בנים|בניו|ילד|ילדה|ילדים|בן|בת|מאביו|מאמו|מזיווג|מזווג|ליפט|חסיד|לא|עוד|כל|המשגיח|רבי|מ|ראשון|שני|הוא|היא|צעירה?|סבו|חמיו|התחתנ[הו]|נישא[הו]?|נשאה?|תכננה|לפי|בעל|ומחנך|יקום|חורגו|משפחת)(?:\s|$)')
+BAD=re.compile(r'^(?:\?|יחידו|התינוקת?|נוסף|נוספת|אחת|אחד|שלא|ממלא|חינוך|בית|שמו|תינוקת?|ואחיותיו|בנותיו|בנות|בנים|בניו|ילד|ילדה|ילדים|בן|בת(?! שבע| ציון| חן| אל)|מאביו|מאמו|מזיווג|מזווג|חסיד|לא|עוד|כל|המשגיח|רבי|מ|ראשון|שני|הוא|היא|צעירה?|סבו|חמיו|התחתנ[הו]|נישא[הו]?|נשאה?|תכננה|לפי|בעל|ומחנך|יקום|חורגו|משפחת)(?:\s|$)')
 ENDW=set("השנייה השני שני שלישי ראשון זל עה סידני ברזיל מיאמי מונסי קליפורניה מלבורן טורונטו מונטריאול פלורידה בפלורידה ברוסטוב בשואה במדיסון פוסטוויל לונדון ירושלים בעלה עוד תוך המשמש ומחנך ומרצה רוחני עולם".split())
 def tidy(h):
     h=re.sub(r"'''|[<>?]",' ',h).replace('׳',"'").replace('״','"'); h=re.sub(r'^מ"מ(?=\s)','מנחם מענדל',h); h=re.sub(r'\s+ב"ר\s+\S+(?=\s+\S)','',h)
@@ -120,6 +132,7 @@ for rnd in range(6):   # (his children, theirs, and on)
         if i in K or not child(i): continue
         if not X[i]['mp'] and not X[i].get('art') and X[i].get('he'): X[i]['he']=tidy(X[i]['he'])
         ds=X[i].get('desc') or ''; ds=' '.join(ds) if isinstance(ds,list) else ds
+        ds=re.split(r'(?:ילדי(?:ו|ה|הם)|בני(?:ו|ה|הם)|בנותי(?:ו|ה|הם)|להם בנים|לו ילדים)\s*[:,]',ds)[0]   # (not his children's years)
         if not X[i].get('b') and not X[i].get('art') and not X[i]['mp']:
             X[i]['b']=YB(ds,'(?:נולדה?|יליד[הת]?)')
             if not X[i].get('d'): X[i]['d']=YB(ds,'(?:נפטרה?|נהרגה?|נרצחה?)')

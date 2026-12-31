@@ -20,7 +20,7 @@ FEMN=P('אסייא=Asya|גוטא=Guta|זיסלה=Zisla|טייבע=Taiba|סימה
 MALN=P('מיכל=Michel|רון=Ron|מן=Man|עדין=Adin|הוד=Hod|סימון=Simon|ברכיה=Berachya|אוריה=Uriah|חנא=Chono|בס=Bas|יפה=Yaffa|חנן=Chanan|נטע=Notte|מאטלע=Motl|שם=Shem|חנינא=Chanina')
 SKIP=set('ר הרב הרבנית מרת עם דודה הראשי דער הלוי הכהן המקובל'.split())
 LASTX.update(P('זמיר=Zamir|מרחבי=Merchavi|בראווער=Brauer'))
-FIRSTX.update(P('מחפוד=Machfud'))
+FIRSTX.update(P('מחפוד=Machfud|פייוול=Feivel|פייוויל=Feivel|פייבל=Feivel|פייבוש=Feivish|פייביש=Feivish|פיביש=Feivish|גישה=Gisha'))
 OFF|={'שמח'}
 LASTX.update(P('שניאורי=Schneuri'))
 # the Chassidim whom nothing joins to the map (Dec 31)
@@ -45,3 +45,25 @@ OFF|={'בוורשה','תרפח','תשטו'}
 NAMEFIX.update({'זלמן מעלער התגורר בליבוי תרפ"ח-תשט"ו':'זלמן מעלער','איסר טריימן בוורשה':'איסר טריימן','בוינה את איידל דובין':'איידל דובין','בוינה את איידל':'איידל'})
 # as he's known
 KNOWN={'המגיד ממזריטש':'The Maggid of Mezritch','שניאור זלמן רובאשוב (שז"ר)':'Zalman Shazar','יקותיאל יהודה רוהר':'George Rohr','שמואל רוהר':'Sami Rohr','זלמן יפה':'Zalman Jaffe','מענדי פלין':'Mendy Pellin','משה צבי נריה':'Moshe Tzvi Neriah'}
+# ---- read against the English Chabadpedia (Dec 31): surnames the map doesn't have, as it spells them
+AS_WRITTEN=P('''הורנשטיין=Horenstein|צייטלין=Tzeitlin|מאראזאוו=Morosov|מרוזוב=Morosov|ראזומנע=Razumne|לדיוב=Ladyov|רובינסון=Rubinson|קובלנוב=Kovalenov|הלמן=Helman|קצנלבויגן=Katzenellenbogen|ליס=Lis|אלפנביין=Elfenbein|גרייזמן=Greisman|מאייעסקי=Majeski|זיגלבוים=Ziegelbaum|שפערלין=Sperlin|מנקין=Menkin|צדקה=Tzedakah|נימני=Nemani|דבורצן=Dworcan|בוימלגרין=Boymelgreen|אלטשולר=Altshuler|פרגר=Preger|מונסזון=Monesson|טריינין=Trainin|דיל=Dil|ברזין=Barzin|קובלסקי=Kowalsky|סייבול=Sabol|זיבוב=Zibov|ראנס=Ronnes|קרץ=Kertz|מיודובניק=Miodownik|מידובניק=Miodownik|דמיכובסקי=Demichovsky|דמיחובסקי=Demichovsky|בוגרד=Bogard|שומיאצקי=Shumiatsky|קוראטין=Kuratin|וילימובסקי=Wilmowsky|גולומבוביץ=Golombovitch|מדייבסקי=Medaievsky|הופשטיין=Hofstein|קיזנר=Kizhner|פפר=Pfeffer|סילברברג=Silberberg|לנדרס=Landers|והבה=Vehava|עטין=Etin|ליברזון=Liberzon|הר צבי=Har Tzvi|בולטון=Bolton|מוזגורשוילי=Muzgurshvili|ישראליוויטש=Israelowitz|רפאלס=Rafaels|קישעס=Kishes|בוקצין=Bukatzin|רוכברגר=Rochwerger|רוכוורגר=Rochwerger|אברביה=Avraviya|פלין=Pellin|ווישנפסקי=Wisnefsky|ווידרביץ=Widerevitz|ווידרעוויץ=Widerevitz|בראוור=Brawer|סטאון=Stone|סווילובסקי=Sawilowsky|פורטוביץ=Portowicz|וולפוביץ=Wolfowitz|שימחוביץ=Simchovitz|רומאני=Roumani|ריינהרץ=Reinharz|טבצניק=Tabachnik|מלכובסקי=Malkovsky|זאיאנץ=Zajac|זאיינץ=Zajac|אבוחצירא=Abuhatzeira|נתנאלוב=Nataniloff|אלחרר=Elharar|פטרבורסקי=Petersbursky|פטרבורגסקי=Petersbursky|ארלוזורוב=Arlosoroff|ארלוזורב=Arlosoroff|לפקיבקר=Lebkivker|לבקיבקר=Lebkivker|וורסט=Forst|וקסלשטיין=Wexelstein|דרבדמיקר=Derbaremdiker''')
+# (letters without their vowels, and the like, put right by hand)
+FIRSTX.update(P('''שמואלי=Shmuli|אוהב=Ohev|ויטלי=Vitaly|טשערע=Tchere|האדל=Hodel|קאפל=Kappel|צביק=Tzvika|דיבי=Debbie|אוולין=Evelyn|חסייה=Chasya|לאנא=Lana|אסף=Asaf|לוסי=Lucy|דבוסיא=Dvosia|דבורקא=Dvorka|מינטשא=Mintcha|צופית=Tzofis|בעבשי=Babshi|שמקה=Shimka|צרויה=Tzeruya|פמלה=Pamela|עמליה=Amalia|מריון=Marion|מילה=Mila|נטליה=Natalia|גילת=Gilas|קייט=Kate|חסיבה=Chasiva|לריסה=Larisa|עירית=Iris|זלפה=Zilpa|נעילה=Neila|נעטל=Nettel|סעסעיא=Sasya|דניס=Dennis|איידיל=Eidel|באבע=Baba|אירינה=Irina|ציפרה=Tzipora|סאסע=Sasa|טשונא=Tchuna|צפירה=Tzfira|ייטל=Yettel|מרסיל=Marcel|אלרט=Alert|ניסל=Nissel|נדיר=Nadir|עזה=Aza|יוהנה=Yohana|פייגול=Feigel|מקסימיליאן=Maximilian|אנטולי=Anatoly|קורט=Kurt|ימנה=Yamna|אלפרידה=Alfreda|קרוסע=Kruse|אירנה=Irena|יקירה=Yakira|ארקדי=Arkady|אלברטו=Alberto|ויקה=Vika|חנטשא=Chantcha|דולי=Dolly|ראכל=Rochel|גמילה=Jamila|תאובה=Taube|קדיה=Kadia|כדיה=Kadia|תלמה=Talma|ראטה=Rata|געניה=Genia|סילקא=Silka|שלוה=Shalva|שרינה=Sharina|אולה=Ola|יילקה=Yilka|גקלין=Jacqueline|פאיא=Paya|פאיה=Paya|מכלא=Michla|שרהזון=Sarahson|מראשא=Merasha|טעשסנא=Teshna|קאדיע=Kadia|גקי=Jackie|גורג=George|מיכלא=Michla|סימקה=Simka|נשי=Nechie|טעכא=Techa|דייאנה=Diana|דיאנה=Diana|מרטה=Marta|אברעשה=Avreshe|ויטיא=Vitya|פאיע=Paya'''))
+FEMN.update(P('סלם=Salem|אוולין=Evelyn|יהודה=Yehuda|שלי=Shelly'))
+AS_WRITTEN.update(P('''צרנובלר=Tchernobler|איפרגון=Ifergan|שטיינזלץ=Steinsaltz|פופר=Popper|פרוביין=Provine|אנגלסברג=Englesberg|גוטפריינד=Gutfreund|טענענוורצל=Tenenwurzel|צוועבנער=Zwebner|נחוביץ=Nachowitz|טורבוביץ=Turbowitz|וינארוב=Vinarov|וודנפרוינד=Wodenfreund|רייזמן=Reizman|שולמאן=Shulman|שמאלהאוזן=Schmalhausen|קטלן=Kotlan|כרמלית=Karmelis|בלעפיל=Blefil|ישראלית=Yisraelis|זלטופובסקי=Zlatopovsky|בבצאק=Babchak|דבורצקי=Dvoretzky|צרציקובוי=Tcherchikovoi|ויס=Weiss|גשייד=Gescheid|משראקי=Mashraki|מושיוף=Moshiyov|טבע בנהר=Banhar|בן פורת=Ben Poras|ממו=Mamo|הרוסי=Harusi|מסלו=Maslo|דה=De|כלב=Kalev|דלווין=Dalvin|אייזן=Eisen|קאמן=Kamman|וישנייה=Vishnia|קוץ=Kotz|שמו=Shemo|בן עגו=Ben Ago'''))
+LASTX.update({k:v for k,v in AS_WRITTEN.items() if ' ' not in k})
+for k in AS_WRITTEN: TOWN.pop(k,None)
+NAMEFIX.update({'חתן':'','ששרד קוק':'צבי קוק','חתן הורביץ':'',"יצחק 'השחור":'יצחק','ששרד':'צבי','שטענרא ברנסדורפר':'שטערנא ברנסדורפר','נחמת יפה':'נחמה יפה',"יוסף יהודה פונדמינסקי 'האילם":'יוסף יהודה פונדמינסקי',
+ 'הציירת רחל קיציס':'רחל קיציס','הצליחך קריספין':'קריספין','מרדכי שלום יוסף המכונה':'מרדכי שלום יוסף פרידמן',"בנימין ומ' קליין":'בנימין קליין','זאב פיין אוסטרליה':'זאב פיין','מענדל תאילנד':'מענדל',
+ 'יחידו גרשון יהודה לייב קוגל':'גרשון יהודה לייב קוגל','יחידו גרשון יהודה לייב':'גרשון יהודה לייב','דוד העין מדר':'דוד מדר','יחיא בראש העין גובאני':'יחיא גובאני','דודי ניימרק בית דגן':'דודי ניימרק','ללביילא חמובנה רובשקין':'ביילא חמובנה רובשקין',
+ 'ללביילא חמובנה':'ביילא חמובנה','משעדליץ רבי יהושע אשר רויטבלט':'יהושע אשר רויטבלט','שמעון ומיכל כהן':'שמעון כהן','שלמה לאדיער אשר':'שלמה אשר','חיים לאדיער':'חיים','יצחק לאדיער':'יצחק','מזוו"ר':'','גולדשמיד גולדשמיד':'דב אליעזר גולדשמיד','הגברת וולוסוב':'','וולוסוב':'',
+ 'דוד שני של':'דוד','מזידיטשוב רבי':'','שמעון ומיכל':'שמעון','יעקב מרדכי טווער':'יעקב מרדכי'})
+
+TOWN['מצשניק']='Chashnik'; LASTX.pop('מצשניק',None); FIRSTX['דעאל']='Deuel'; FIRSTX['יואח']='Yoach'; FIRSTX['דוידי']='Duvi'
+AS_WRITTEN['מוקוטובסקי']=LASTX['מוקוטובסקי']='Mokotovsky'
+NAMEFIX.update({'מנחם מן בתרמ"ט':'מנחם מן דובקין','מנחם מן':'מנחם מן דובקין'})
+
+TOWN.update(P("מקרלין=Karlin|מסטולין=Stolin|מדזיקוב=Dzikov")); [LASTX.pop(w,None) for w in('מקרלין','מסטולין')]
+LASTX.update(P("דיקשטיין=Dickstein|אלדשטיין=Aldstein|בורנשטין=Bornstein|דינרשטיין=Dinerstein|בורשטין=Burstein|פליקשטיין=Flikstein|מלכוויץ=Malchovitz|קורצטג=Kurztag|פרלקוורט=Perlkvart|לנכנר=Lanchner|גולדשטיין=Goldstein"))
+FIRSTX.update(P("צרנה=Tcherna|גמר=Gemar"))
+NAMEFIX.update({'ללביילא חמובנה רובשקין':'ביילא רובשקין','אברהם טבע בנהר':'אברהם','מרדכי מזלובין':"מרדכי מז'לובין"})

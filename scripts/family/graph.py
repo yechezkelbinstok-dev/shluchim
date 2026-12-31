@@ -195,6 +195,7 @@ for r in roots:
     o['sp']=sorted({rid[top(x)] for x in sp.get(r,())})
     out.append(o)
 json.dump(out,open(__import__('os').environ.get('FAM','/home/user/shluchim/work/family')+'/graph.json','w'),ensure_ascii=False)
+json.dump({ix:rid[top(c)] for ix,c in FN.items()},open(__import__('os').environ.get('FAM','/home/user/shluchim/work/family')+'/fn.json','w'))   # (who each line is, for cross.py)
 # families, by blood and by marriage
 def comps(marr):
     p=list(range(len(out)))

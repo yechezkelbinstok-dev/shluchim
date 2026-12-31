@@ -110,8 +110,13 @@ H='צבי הירש אוקינוב'
 bz=kid(H,'בן ציון'); X[bz]['own']=('Bentzion Okunov','בן ציון אוקינוב')
 nd=new('נחמה דינה אוקינוב',1,('Nechama Dina Okunov','נחמה דינה אוקינוב')); X[nd]['pf']=kid('אליעזר צבי זאב צירקינד','גרשון'); X[bz]['sp'].add(nd); X[nd]['sp'].add(bz)
 fr=new('הדבר הכי ישר מאז הלחם הפרוס',0,('The straightest thing since sliced bread','הדבר הכי ישר מאז הלחם הפרוס'),5766); X[fr].update(pf=bz,pm=nd,whole=1)
+# (Dec 31) Boruch Sholom Schwei, son of Aharon Yaakov: his wife
+bs=kid('אהרן יעקב שוויי','ברוך שלום'); if_=new('איטא פייגא שוויי',1,('Ita Feiga Schwei','איטא פייגא שוויי')); X[if_]['née']='רויטבלט'; X[bs]['sp'].add(if_); X[if_]['sp'].add(bs)
+# (Dec 31) Binyomin Levin's daughter, Shlomo Lifshitz's wife
+for i,x in enumerate(X):
+    if up[i]==i and x['f'] and not x.get('he') and any((X[tp(y)].get('he') or '')=='שלמה ליפשיץ' for y in x['sp']) and x['pf'] is not None and (X[tp(x['pf'])].get('he') or '').startswith('בנימין לוין'): x['own']=('Chaya Leah Lifshitz','חיה לאה ליפשיץ'); x['he']='חיה לאה ליפשיץ'; print('Chaya Leah Lifshitz')
 # (his brothers and brother-in-law as his article names them are those of F.R.E.E. of Brighton Beach on the map)
 w=lambda k,l:next(i for m,i in W.items() if MP[m]['k']==k and l in MP[m]['ls'])
 join(kid(H,'אברהם'),w('Avremel Okonov','609491')); join(kid(H,'דוד'),w('Dovid Okonov','273334'))
-g=next(s for k in KID[tp(A[H])] for s in X[k]['sp'] if (X[s].get('he') or '')=='אלחנן'); join(g,w('Choni Goldman','273334'))
+g=next(s for k in KID[tp(A[H])] for s in X[k]['sp'] if (X[s].get('he') or '').startswith('אלחנן')); join(g,w('Choni Goldman','273334'))
 pickle.dump((X,up,fam,mi,SPEC),open(S+'tree2.pkl','wb'))

@@ -47,7 +47,7 @@ def merge(i,j,why=''):
 gi={}
 for i,o in enumerate(O):
     if 'to' in o: continue
-    gi[i]=new(he=o.get('he',''),art=o.get('art'),f=1 if o.get('f') else 0,b=o.get('b'),d=o.get('d'),desc=(o.get('desc') or [''])[0][:200])
+    gi[i]=new(gx=i,he=o.get('he',''),art=o.get('art'),f=1 if o.get('f') else 0,b=o.get('b'),d=o.get('d'),desc=(o.get('desc') or [''])[0][:200])
 def G_(i):
     while 'to' in O[i]: i=O[i]['to']
     return gi[i]

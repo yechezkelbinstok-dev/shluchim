@@ -29,6 +29,24 @@ par=lambda i,k:(tp(X[i][k]) if X[i][k] is not None and tp(X[i][k]) in N else Non
 sp=lambda i:sorted((s for s in SP[i] if s in N),key=(X[i].get('order') or []).index) if X[i].get('line') and X[i].get('order') else [s for s in SP[i] if s in N]
 JOIN=re.compile(r'\s+')
 rec={}
+# ---- a married daughter whose husband isn't told of, by her own married name ("בתו, חנה זלדה מינקוביץ"): her father's is her maiden name.
+# (GIV2: a second given name after all, read by hand; SUR2: a man's given name that's her family name)
+GIV2=set('טשרנא סלאוע איטקע סויבל רייזע מעניא יטי באדאנא ריזה פריידה סולה פייגה דאבע אסיא מיכלה שינדל ראשל צילקא מרה ציבעל פרכה נוניה ריבא גליקל שולא לביאה טשיפא וויטא מכלא רייזיל יענטע ויכנה הנקא דובע עזיזא לאנא מאשע פרומט עטקה פראדאל רימא נינא סאסיע אידלא יענטע יוטע רילע רישקא ראסי קאווקה קרנדל שלום שצערא לינשה הלן'.split())
+SUR2=set('שמואלי וולף אביעד וינברג שניאור קרביץ יקיר עמרם ליס דוד שיף מאיר יהודה בנימין ארון רחמים וואלף קאפל דרור ארנולד הרץ זוהר לב אסף אלישיב דיאמנט רם לוי אמיתי חן יפה'.split())
+def wed_(i):
+    if i in WED: return WED[i]
+    WED[i]=''; x=X[i]
+    if not x['f'] or x['mp'] or x.get('art') or i in SPEC or x.get('own') or x.get('first') or x.get('née'): return ''
+    p=par(i,'pf'); h=re.sub(r'\s+(?:פאולו|פילדלפיה|מפומונה)$','',x.get('he') or '')
+    if p is None or len(cl(h).split())<2: return ''
+    if any(last(q)[0] for q in sp(i)): return ''
+    o=last(p)[1]; f,l=split(h,1); w=cl(h).split()
+    if not o or skel(w[-1])&skel(cl(o).split()[-1] if cl(o) else ''): return ''
+    if h.endswith('מור יוסף'): l='מור יוסף'
+    if not l and w[-1] in SUR2: l=w[-1]
+    if not l or w[-1] in GIV2: return ''
+    x['he']=h; t=[z for z in h.split() if cl(z)]; WED[i]=' '.join(t[-len(l.split()):]); return WED[i]
+WED={}
 def first(i):
     s=site(i)
     if s:
@@ -39,7 +57,10 @@ def first(i):
     if X[i].get('first') and i not in SPEC: h=X[i]['first']; return ' '.join(ename(cl(w),1)[0] for w in h.split()),h
     h=X[i].get('he') or ''
     if not h: return '',''
-    f,l=split(h,X[i]['f']); w=f.split()
+    f,l=split(h,X[i]['f']); q=wed_(i)
+    if X[i]['f'] and l and cl(l) in GIV2 and not q: f=' '.join([z for z in cl(h).split()]); l=''
+    if q: h=X[i]['he']; l=q; f=' '.join(cl(h).split()[:-len(cl(q).split())])
+    w=f.split()
     en=' '.join(z for z in (ename(x,X[i]['f'])[0] for x in w) if z)
     # (the Hebrew as written, less the family name)
     t=[x for x in re.sub(r'^(הרב|ר\'|רבי|הרבנית|מרת) ','',h).split() if cl(x) and cl(x) not in SKIP-{'הלוי','הכהן'}]
@@ -51,6 +72,7 @@ WORD={'אזדבא':'Osdoba','פריז':'Paris','הומינר':'Uminer','טייכ
 def last(i,seen=()):
     # (his or her own family name: as written; or the father's)
     if i in seen: return '',''
+    if X[i].get('sur'): return X[i]['sur']
     if X[i].get('line'): return '',''
     if i in SPEC: return {'The Alter Rebbe':('',''),'The Mitteler Rebbe':('Schneuri','שניאורי')}.get(SPEC[i][0],('Schneerson','שניאורסון')) if not X[i]['f'] else ('','')
     s=site(i)
@@ -62,9 +84,26 @@ def last(i,seen=()):
     h=X[i].get('he') or ''; f,l=split(h,X[i]['f']) if h and not s else ('','')
     if X[i]['f'] and p is not None: return last(p,seen+(i,))
     if l: 
-        t=[x for x in h.split() if cl(x)]; return ('Schapiro' if X[i].get('art')=='ירחמיאל גדליה שפר' else WORD.get(cl(l))) or elname(l)[0],' '.join(t[-len(l.split()):])
+        t=[x for x in h.split() if cl(x)]; return ('Schapiro' if X[i].get('art')=='ירחמיאל גדליה שפר' else AS_WRITTEN.get(cl(l)) or WORD.get(cl(l))) or elname(l)[0],' '.join(t[-len(l.split()):])
     if p is not None: return last(p,seen+(i,))
+    # (a man told of by his given name alone: his sons' family name, or the maiden name his daughter is told by, or his wife's, if they agree)
+    if not X[i]['f'] and h and len(cl(h).split())<=3 and not X[i].get('art') and not X[i].get('own'):
+        c=[]
+        for k in kids[i]:
+            if k not in N or k in seen or X[k].get('own') or k in SPEC: continue
+            if X[k]['f']: c+=[(elname(cl(X[k]['née']))[0],X[k]['née'])] if X[k].get('née') else []
+            elif site(k): z=site(k)[0][1]; c.append((z['lastName'].strip(),hw1(z['lastName'],'last')))
+            elif X[k].get('he'):
+                z=split(X[k]['he'])[1]
+                if z and z not in TOWN and z[0]!='מ' and z not in ('השוחט','הרב','כהן','לוי'): t=[y for y in X[k]['he'].split() if cl(y)]; c.append((WORD.get(cl(z)) or elname(z)[0],' '.join(t[-len(z.split()):])))
+        for w in SP[i]:
+            if w in N and X[w].get('he') and not X[w].get('art') and not X[w]['mp'] and not X[w].get('first'):
+                l1=split(X[w]['he'],1)[1]; pw=par(w,'pf'); lp=split(X[pw]['he'])[1] if pw is not None and X[pw].get('he') else ''
+                if l1 and cl(l1) not in GIV2 and l1 in xL and not(lp and skel(lp)&skel(l1)) and pw is not None and lp: c.append((WORD.get(cl(l1)) or elname(l1)[0],l1))
+        if c and skel(cl(h).split()[-1])&skel(cl(c[0][1]).split()[-1] if cl(c[0][1]) else ''): return '',''
+        if c and all(same(c[0],z) for z in c[1:]): FROM[i]=c[0]; return c[0]
     return '',''
+FROM={}
 same=lambda a,b:bool(a[1] and b[1] and (cl(a[1])==cl(b[1]) or skel(cl(a[1]))&skel(cl(b[1]))) or a[0] and a[0]==b[0])
 for i in order:
     x=X[i]; f=first(i); r={}
@@ -85,13 +124,19 @@ for i in order:
                 ls=[last(h) for h in hus]; h=x.get('he') or ''; l=split(h,1)[1]
                 pick=next((z for z in ls if l and same(z,(elname(l)[0],l))),None); hl=pick or ls[-1]
                 if any(h in SPEC for h in hus): hl=('','')
+            if not hl[0] and wed_(i): q=wed_(i); hl=(WORD.get(cl(q)) or elname(cl(q))[0],q)
             l=hl if hl[0] else own
             if own[0] and hl[0] and not same(own,hl): r['n']=own
             elif own[0] and hl[0] and s and s[0][1].get('nee'): r['n']=own
         else: l=last(i)
         r['k']=[len(l[0].split()) if f[0] else 0,len(l[1].split()) if f[1] else 0]
+        # (the family name already stood at the end of the given ones)
+        g=f[1].split() if f[1] else []; e_=f[0].split() if f[0] else []
+        if len(g)>1 and l[1] and skel(cl(g[-1])) & skel(cl(l[1]).split()[-1]) and cl(g[-1]) not in GIV2: f=(' '.join(e_[:-1]) if len(e_)>1 else f[0],' '.join(g[:-1])); r['k']=[len(l[0].split()) if f[0] else 0,len(l[1].split()) if f[1] else 0]
+        elif len(e_)>1 and e_[-1]==l[0]: f=(' '.join(e_[:-1]),f[1])
         en=' '.join(z for z in (f[0],l[0]) if z); he=' '.join(z for z in (f[1],l[1]) if z)
     if x.get('own'): en,he=x['own']; r['k']=[0,0] if x.get('whole') else r.get('k')
+    if x['f'] and x.get('own') and x.get('née') and not r.get('n') and en: r['n']=(elname(cl(x['née']))[0],x['née'])
     r['en'],r['he']=en,he
     rec[i]=r
 out=[]; houses={}
@@ -134,6 +179,7 @@ for i in order:
         o['r']=list(NESIUS[o['n'][0]])
         if not o.get('d'): o['d']=NESIUS[o['n'][0]][1]
     out.append(o)
+json.dump(order,open(S+'ids.json','w'))   # (for twice.py)
 # ---- the families with the most on shlichus: a couple's children, grandchildren and great-grandchildren on the map
 ON={n for n,o in enumerate(out) if o.get('c') and not o.get('d')}
 KID=collections.defaultdict(list)

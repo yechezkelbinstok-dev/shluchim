@@ -129,6 +129,7 @@ for i in live:
         if y is None: X.append({'pf':pf,'pm':None,'sp':set(),'f':1,'mp':[],'he':'','art':None,'b':None,'d':None,'desc':''}); up.append(len(up)); y=len(up)-1; c['new']+=1; c['with a father']+=pf is not None
         X[y]['sp'].add(i); x['sp'].add(y)
     if not X[y].get('he') or y in blank or len(X[y]['he'].split())<2: X[y]['he']=f"{nm} {hs[0]}".strip(); X[y]['first']=nm
+    X[y]['w']=1   # (out of the running text: the English box outranks it, both.py)
     # (not a place, "of Posen", nor a word that isn't a name)
     if dad and dad[0].endswith('האמצעי'): pf=X[y]['pf']=next(k for k,v in SPEC.items() if v[0]=='The Mitteler Rebbe'); nee=''
     if nee and (nee in('לבית','מאניא','מיכלא','זיסל') or nee[0]=='מ' and nee not in LASTX and cl(nee) in TOWN or nee=='משיטיווע'): nee=''

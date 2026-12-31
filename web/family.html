@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <script src="lock.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Family tree</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -52,7 +52,7 @@ html[dir="rtl"] .bt .i { transform: scaleX(-1); }
 .find input { width: 100%; height: 40px; border: 0; border-radius: 10px; background: var(--field); color: var(--ink); font: inherit; font-size: 16px; padding: 0 12px; padding-inline-start: 40px; }
 input::placeholder { color: var(--muted); opacity: 1; }
 input[type="search"]::-webkit-search-cancel-button { display: none; }
-.hits { position: absolute; inset-inline: 0; top: calc(100% + 6px); background: var(--bar); border-radius: 14px; box-shadow: 0 0 0 1px var(--hair), 0 16px 40px rgb(10 20 30 / .22); max-height: min(60vh, 440px); overflow: auto; z-index: 30; padding: 6px; }
+.hits { position: absolute; inset-inline: 0; top: calc(100% + 6px); background: var(--bar); border-radius: 14px; box-shadow: 0 0 0 1px var(--hair), 0 16px 40px rgb(10 20 30 / .22); max-height: min(60vh, 440px); overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; z-index: 30; padding: 6px; }
 .hits .none { padding: 12px; color: var(--muted); }
 .row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border-radius: 10px; }
 .row.on, .row:hover { background: var(--field); }
@@ -142,7 +142,9 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
 .sheet .x { position: absolute; inset-inline-end: 8px; top: 9px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
 .ask { display: grid; gap: 10px; margin: 14px 10px 6px; }
 .ask .find { width: 100%; }
-.sheet:has(.ask) { overflow: visible; }
+.sheet:has(.ask) { display: flex; flex-direction: column; overflow: hidden; }
+.sheet:has(.ask) > * { flex: none; }
+.ask + .hits { position: static; flex: 1 1 auto; min-height: 0; max-height: none; box-shadow: none; border-radius: 0; padding: 0 0 6px; }
 .fail { padding: 24px; }
 @media (max-width: 760px) {
   header { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); height: 56px; padding: 0 6px; position: relative; }
@@ -156,7 +158,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   .seek header > * { visibility: hidden; }
   .seek .tail .find { display: block; visibility: visible; position: absolute; inset-inline: 10px 54px; top: 8px; width: auto; }
   .seek #sx { display: grid; visibility: visible; position: absolute; inset-inline-end: 6px; top: 6px; }
-  .seek .hits { inset-inline-end: -44px; }
+  .seek .hits { inset-inline-end: -44px; max-height: calc(var(--vv, 100dvh) - 66px); }
   #who { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
   #who .ph { width: 44px; height: 44px; }
   #who h1 { font-size: 17px; }
@@ -166,7 +168,9 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   .zoom button + button { border: 0; }
   #veil { align-items: end; padding: 0; }
   .sheet { max-height: 82dvh; border-radius: 20px 20px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); animation: sheet .28s cubic-bezier(.2, .8, .2, 1); }
-  .sheet:has(.ask) { min-height: 70dvh; }
+  /* (two people to find: the whole screen, down to the keyboard) */
+  #veil:has(.ask) { align-items: start; }
+  .sheet:has(.ask) { width: 100%; max-height: none; height: var(--vv, 100dvh); border-radius: 0; animation: none; padding-bottom: 0; }
   @keyframes sheet { from { transform: translateY(60%); } }
 }
 @media (prefers-reduced-motion: reduce) { .move .p, .move .kids { transition: none; } .move #lines, .p.new > .in, .sheet, #veil { animation: none; } }
@@ -289,9 +293,10 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   const place = (i, n = 2) => { const c = cities(i).map((x) => x[0]); return c.length ? esc(c.slice(0, n).join(', ')) + (c.length > n ? ` +${c.length - n}` : '') : ''; };
   const tell = (i) => { const f = (P[i].p || [-1])[0], s = mate(i), bits = [place(i)]; if (f >= 0 && P[f].n[0]) bits.push(esc(L(`${P[i].x ? 'daughter' : 'son'} of ${mid(nm(f))}`, `${P[i].x ? 'בת' : 'בן'} ${nm(f)}`))); else if (s != null) bits.push(esc(L(`married to ${mid(nm(s))}`, `${P[i].x ? 'נשואה' : 'נשוי'} ${le(nm(s))}`))); const y = life(i); if (y && !P[i].c) bits.push(y); return bits.filter(Boolean).join(', '); };
   const face = (i) => `<span class="ph${P[i].x ? ' w' : ''}">${P[i].f ? `<img src="img/${P[i].f}.jpg" alt="" draggable="false">` : `<svg><use href="#${P[i].x ? 'woman' : 'man'}"/></svg>`}</span>`;
-  function searchBox(box, pick) {
-    const inp = $('input', box), list = $('.hits', box); let hits = [], on = -1;
+  function searchBox(box, pick, list = $('.hits', box)) {
+    const inp = $('input', box); let hits = [], on = -1;
     const draw = () => {
+      list.owner = box;
       if (!inp.value.trim()) { list.hidden = true; return; }
       hits = search(inp.value); on = -1; list.hidden = false;
       list.innerHTML = hits.length ? hits.map((i, k) => `<button type="button" class="row" data-k="${k}">${face(i)}<span><b>${esc(nm(i))}</b><span class="sub">${[P[i].m ? esc(nee(i)) : '', tell(i)].filter(Boolean).join(', ')}</span></span></button>`).join('') : `<div class="none">${L('Nobody by that name', 'אין מי ששמו כך')}</div>`;
@@ -308,8 +313,8 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
       list.querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === on); if (k === on) b.scrollIntoView({ block: 'nearest' }); });
     });
     list.addEventListener('mousedown', (e) => e.preventDefault());
-    list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) take(+b.dataset.k); });
-    document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) list.hidden = true; });
+    list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && list.owner === box) take(+b.dataset.k); });
+    document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target) && !list.contains(e.target) && !box.closest('.ask')) list.hidden = true; });
   }
 
   // ---------- how two are related: the shortest way through parents, children, brothers and sisters, and marriages
@@ -344,8 +349,19 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     pb: ['uncle', 'aunt', 'דודו', 'דודתו', 'דודה', 'דודתה'], bc: ['nephew', 'niece', 'אחיינו', 'אחייניתו', 'אחיינה', 'אחייניתה'], ppb: ['great-uncle', 'great-aunt', 'דודו הגדול', 'דודתו הגדולה', 'דודה הגדול', 'דודתה הגדולה'],
     pbc: ['first cousin', 'first cousin', 'בן דודו', 'בת דודו', 'בן דודה', 'בת דודה'], ppbcc: ['second cousin', 'second cousin', 'בן דודו השני', 'בת דודו השנייה', 'בן דודה השני', 'בת דודה השנייה'],
     sp: ['father-in-law', 'mother-in-law', 'חותנו', 'חותנתו', 'חמיה', 'חמותה'], cs: ['son-in-law', 'daughter-in-law', 'חתנו', 'כלתו', 'חתנה', 'כלתה'], sb: ['brother-in-law', 'sister-in-law', 'גיסו', 'גיסתו', 'גיסה', 'גיסתה'], bs: ['brother-in-law', 'sister-in-law', 'גיסו', 'גיסתו', 'גיסה', 'גיסתה'], sbs: ['brother-in-law', 'sister-in-law', 'גיסו', 'גיסתו', 'גיסה', 'גיסתה'],
-    csp: ['mechutan', 'mechuteneste', 'מחותנו', 'מחותנתו', 'מחותנה', 'מחותנתה'], pbs: ['uncle', 'aunt', 'דודו', 'דודתו', 'דודה', 'דודתה'],
+    sbc: ['nephew', 'niece', 'אחיינו', 'אחייניתו', 'אחיינה', 'אחייניתה'], csp: ['mechutan', 'mechuteneste', 'מחותנו', 'מחותנתו', 'מחותנה', 'מחותנתה'], pbs: ['uncle', 'aunt', 'דודו', 'דודתו', 'דודה', 'דודתה'],
   };
+  // (a longer way, in as few words as say it: "niece's husband's brother-in-law")
+  const LAW = /^(sp|cs|sb|bs|sbs|ppb)$/;
+  function brief(a, w) {
+    const best = [[0, null]];
+    for (let n = 1; n <= w.length; n++) for (let m = Math.max(0, n - 5); m < n; m++) {
+      const k = w.slice(m, n).map((x) => x.k).join(''); if (!KIN[k]) continue;
+      const c = best[m][0] + 10 + (LAW.test(k) ? 1 : 0); if (!best[n] || c < best[n][0]) best[n] = [c, m, k];
+    }
+    const out = []; for (let n = w.length; n > 0; n = best[n][1]) { const m = best[n][1], pv = m ? w[m - 1].i : a, g = P[w[n - 1].i].x ? 1 : 0, k = KIN[best[n][2]]; out.unshift(HE ? k[2 + (P[pv].x ? 2 : 0) + g] : k[g]); }
+    return out;
+  }
 
   // ---------- the tree. Everything is worked out left to right; a Hebrew page is its mirror image
   const CW = 122, G = 34, FG = 38, GY = 96, PILL = 22, BAR = 46; // a card's width; between husband and wife; between families; between generations
@@ -623,25 +639,28 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   };
   function ask(a, b) {
     const t = L('How are they related?', 'מה הקשר ביניהם?'), got = [a, b], ph = [L('One person', 'אדם אחד'), L('And another', 'ואדם שני')];
-    sheet(`<h2>${t}</h2><div class="ask">${ph.map((x) => `<div class="find"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><input type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${x}" aria-label="${x}"><div class="hits" hidden></div></div>`).join('')}</div>`, t);
-    const bs = [...veil.querySelectorAll('.find')];
-    bs.forEach((box, n) => { const inp = $('input', box); if (got[n] != null) inp.value = nm(got[n]); searchBox(box, (i, f) => { got[n] = i; f.value = nm(i); if (got[0] != null && got[1] != null) { shut(); history.pushState(null, '', `?p=${encodeURIComponent(keyOf(got[0]))}&to=${encodeURIComponent(keyOf(got[1]))}`); relate(got[0], got[1]); } else $('input', bs[1 - n]).focus(); }); });
+    sheet(`<h2>${t}</h2><div class="ask">${ph.map((x) => `<div class="find"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><input type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${x}" aria-label="${x}"></div>`).join('')}</div><div class="hits" hidden></div>`, t);
+    const bs = [...veil.querySelectorAll('.find')], list = $('.hits', veil);
+    bs.forEach((box, n) => { const inp = $('input', box); if (got[n] != null) inp.value = nm(got[n]); searchBox(box, (i, f) => { got[n] = i; f.value = nm(i); if (got[0] != null && got[1] != null) { shut(); history.pushState(null, '', `?p=${encodeURIComponent(keyOf(got[0]))}&to=${encodeURIComponent(keyOf(got[1]))}`); relate(got[0], got[1]); } else $('input', bs[1 - n]).focus(); }, list); });
     $('input', bs[a == null ? 0 : 1]).focus({ preventScroll: true });
   }
 
   // ---------- how two are related: the way from one to the other drawn as a tree, generation under generation
   function relate(a, b) {
     focus = null;
-    const w = path(a, b); let say;
+    const w = path(a, b); let say, more = '';
     if (!w) say = L('No link between them is known here.', 'לא ידוע כאן קשר ביניהם.'); else if (!w.length) say = L('That’s one person.', 'זה אותו אדם.');
     else {
       const k = KIN[w.map((x) => x.k).join('')], g = P[b].x ? 1 : 0, one = k && (HE ? k[2 + (P[a].x ? 2 : 0) + g] : k[g]);
       if (!one && w.length > 3 && w.every((x) => x.k === w[0].k) && /[pc]/.test(w[0].k)) { const [o, y] = w[0].k === 'c' ? [a, b] : [b, a]; say = L(`${nm(o)} to ${mid(nm(y))}, ${w.length + 1} generations`, `מ${nm(o)} עד ${nm(y)}, ${w.length + 1} דורות`); }
       else if (one) say = L(`${nm(b)} is ${first(a)}’s ${one}`, `${nm(b)}: ${one} של ${first(a)}`);
-      else { let pv = a; const s = w.map((x) => { const t = STEP[x.k], f = P[x.i].x ? 1 : 0, r = HE ? t[1][P[pv].x ? 2 + f : f] : t[0][f]; pv = x.i; return r; }); say = HE ? `${nm(b)}: ${s.reverse().map((t, n) => (n < s.length - 1 ? t : `${t} של ${first(a)}`)).join(' של ')}` : `${nm(b)} is ${first(a)}’s ${s.join('’s ')}`; }
+      else {
+        let pv = a; const all = w.map((x) => { const t = STEP[x.k], f = P[x.i].x ? 1 : 0, r = HE ? t[1][P[pv].x ? 2 + f : f] : t[0][f]; pv = x.i; return r; }), s = brief(a, w), put = (s) => (HE ? `${[...s].reverse().join(' של ')} של ${first(a)}` : `${first(a)}’s ${s.join('’s ')}`);
+        say = HE ? `${nm(b)}: ${put(s)}` : `${nm(b)} is ${put(s)}`; if (s.length < all.length) more = put(all);
+      }
       chain(a, b, w);
     }
-    $('#who').innerHTML = `<div class="tx"><h1>${esc(say)}</h1></div><div class="acts"><button type="button" data-rel>${ic('rel')}${L('Two others', 'שניים אחרים')}</button><button type="button" data-close>${ic('x')}${L('Close', 'סגירה')}</button></div>`;
+    $('#who').innerHTML = `<div class="tx"><h1>${esc(say)}</h1>${more ? `<div class="sub">${esc(more)}</div>` : ''}</div><div class="acts"><button type="button" data-rel>${ic('rel')}${L('Two others', 'שניים אחרים')}</button><button type="button" data-close>${ic('x')}${L('Close', 'סגירה')}</button></div>`;
     said = $('#who').innerHTML;
     // (a long way: from its top, at a size that reads)
     if (w && w.length) { if (fitK() < .4) { const k = stage.clientWidth < 700 ? .9 : 1; fly({ k, x: stage.clientWidth / 2 - (CH.x0 + CH.x1) / 2 * k, y: 20 - (CH.y0 + 24) * k }, 0); } else whole(0); }
@@ -666,6 +685,9 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     const rings = at.filter((c) => c.k === 's').map((c) => ({ x: c.x - G / 2, y: c.y + h / 2 }));
     settle(at, rings, [], links, null, null, null); world.classList.remove('move');
   }
+
+  // ---------- the height left above a phone's keyboard
+  if (window.visualViewport) { const vv = window.visualViewport, fit = () => document.documentElement.style.setProperty('--vv', `${Math.round(vv.height)}px`); vv.addEventListener('resize', fit); fit(); }
 
   // ---------- the way between pages, and what's pressed
   $('#fam b span').textContent = document.title = L('Family tree', 'עץ משפחה');
