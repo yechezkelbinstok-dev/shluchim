@@ -368,8 +368,8 @@ df_cho of [m:118383|Nechemia Deitsch] [m:118383|Devorah Deitsch]
 == own | the owner's additions, Dec 31 (Hershy and Chanie, née Levin, of Postville: collive.com/?s=hershy+hertzel) |
 [a:משה חיים לוין>k:חנה ראדא>w:צבי הירש הרצל פוסטוויל] son Yehuda Ephraim|Hertzel/יהודה אפרים|הרצל =ow_ye
 [a:משה חיים לוין>k:חנה ראדא>w:צבי הירש הרצל פוסטוויל] : ; l Postville, Iowa
-[a:חיים צבי גרונר] son Mordechai|Groner/מרדכי|גרונר =ow_mg
-[a:חיים צבי גרונר] son Yochanan|Groner/יוחנן|גרונר =ow_yg
+[a:חיים צבי גרונר] son Mordechai Avrohom Yeshaya|Groner/מרדכי אברהם ישעיה|גרונר =ow_mg
+[a:חיים צבי גרונר] son Yochonon|Groner/יוחנן|גרונר =ow_yg
 [m:347029|Avrohom Brashevitzky] couple [m:347029|Zelda Brashevitzky]
 [m:347029|Avrohom Brashevitzky] son Zalman|Brashevitzky/זלמן|ברשביצקי =ow_zb
 == 5d443cd137 | Beuthner–Baumgarten | https://media.col.org.il/files/uploads/original/2023/12/657c27dc38af4_1702635484.pdf
