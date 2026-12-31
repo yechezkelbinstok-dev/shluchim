@@ -101,7 +101,7 @@ if __import__('os').path.exists(EN) and not __import__('os').environ.get('NOEN')
 def split(n,f=0):
     w=cl(n).split()
     if len(w)<2: return cl(n),''
-    if len(w)>=3 and w[-2] in('שם','הר','בן','אבו','בר','די','דה','משי','הלוי','הכהן'): return ' '.join(w[:-2]),' '.join(w[-2:]).replace('הלוי ','').replace('הכהן ','')
+    if len(w)>=3 and w[-2] in('שם','הר','בן','אבו','בר','די','דה','משי','דון','מור','הלוי','הכהן') or ' '.join(w[-2:])=='אבן ישראל': return ' '.join(w[:-2]),' '.join(w[-2:]).replace('הלוי ','').replace('הכהן ','')
     # (a second given name isn't a last name: Chaya Mushka, Yosef Yitzchok)
     if w[-1] in FST and w[-1] not in xL or f and w[-1] in FST|FEMX or w[-1] in FST and len(w)==2 and not cL.get(next(iter(xL.get(w[-1],{'':0})),''),0)>2: return ' '.join(w),''
     return ' '.join(w[:-1]),w[-1]

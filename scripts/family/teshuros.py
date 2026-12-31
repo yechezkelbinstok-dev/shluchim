@@ -5,6 +5,7 @@
 #   son, dau, bro, sis: the given name alone, the family name is the father's unless told ("Baruch Yaakov|Rizberg/ברוך יעקב|ריזברג");
 #     "+ NAME" his wife or her husband;  "née X/י";  wife, husb, dad, mom;  ":" facts of one who's here;  name;  is (one person, stood twice);
 #   isx (the same, with husband or wife and the children of one name);  couple;  of FATHER MOTHER;  unwed;  nee;  drop;
+#   less a|b|d|m|f (his article, year, mother or father is another's);  man, woman (taken for the other);
 #   part CID,CID (two of one name whom the map's match took for one: his listings at these houses are another's)
 # "== KEY | what | link": where the lines under it are from.
 # python3 -s teshuros.py add FILE: a file with the tree's numbers (#3648) in place of the ways, turned into ways and put at the end of teshuros.txt.
@@ -243,6 +244,16 @@ def apply(X,up,MP,text=None,quiet=0):
             c['parted']+=1
             if labs: L[labs[0]]=j; labs=labs[1:]
         elif v=='drop': X[i]['gone']=1; c['dropped']+=1
+        elif v=='less':   # (what he has isn't his: "less a": the article; b, d; m, f: the mother, the father)
+            for q in nm.split():
+                if q in 'mf': o=T.par(i,'p'+q); X[i]['p'+q]=None; X[i]['nofill']=1; T.kd[o].discard(i) if o is not None and i in T.kd[o] else None
+                elif q=='a': X[i].update(art=None,desc='')
+                elif q in 'bd': X[i][q]=None
+                else: bad.append(('less?',T.src,ln))
+        elif v in('man','woman'):   # (taken for the other: his children's mother -> their father)
+            X[i]['f']=f=int(v=='woman'); a,b=('pf','pm') if f else ('pm','pf')
+            for k in T.kids(i):
+                if T.par(k,a)==i and T.par(k,b) is None: X[k][a]=None; X[k][b]=i
         else: bad.append(('verb?',T.src,ln))
         for z in labs: L.setdefault(z,i)
     for i in range(len(X)):
@@ -252,7 +263,8 @@ def apply(X,up,MP,text=None,quiet=0):
                 if X[i][q] is not None and X[T.tp(X[i][q])].get('gone'): X[i][q]=None
     T.bad=bad; T.c=c; T.L=L; T.PRE=PRE; return T
 def nam(X,i,N,ne):
-    eg,es,hg,hs=N; x=X[i]; x['he']=' '.join(z for z in(hg,hs) if z); x['own']=(' '.join(z for z in(eg,es) if z),x['he']); x['keep']=1
+    eg,es,hg,hs=N if N[0]!='?' else ('','','',''); x=X[i]; x['he']=' '.join(z for z in(hg,hs) if z); x['own']=(' '.join(z for z in(eg,es) if z),x['he']); x['keep']=1
+    if not x['he']: x.pop('own')
     if es and not x['f']: x['sur']=(es,hs)
     if not es: x['whole']=1
     else: x.pop('whole',None)
@@ -314,6 +326,7 @@ def add(path,out=FILE,write=1,LS=None):
                     B,bn=names(b)
                     if B[0]!='?' and (not re.search('[א-ת]',B[2]+B[3]) or bool(B[1])!=bool(B[3])): er.append(('his, or hers?',ln))
                     if not B[1] and v in('son','bro'): B[1],B[3]=(N[1],N[3]) if N[1] else s0   # (his wife: his name)
+                    if B[1]=='-': B[1]=B[3]=''
                     bs=(B[1],B[3]); bt=J(B[:2],B[2:])+(f' née {bn[0]}/{bn[1]}' if bn and len(bn)>1 else ''); 
                     if bn and len(bn)<2: er.append(('née?',ln))
                 if v in('dau','sis') and not N[1]: N[1],N[3]=bs or ('','')

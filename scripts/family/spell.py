@@ -69,3 +69,12 @@ FIRSTX.update(P("צרנה=Tcherna|גמר=Gemar"))
 NAMEFIX.update({'ללביילא חמובנה רובשקין':'ביילא רובשקין','אברהם טבע בנהר':'אברהם','מרדכי מזלובין':"מרדכי מז'לובין"})
 
 FIRSTX.update(P('איריס=Iris|אידא=Ida|איידעלע=Eidele|יעטא=Yetta|אוריאלה=Uriela'))
+
+# (a listing's spelling isn't everybody's: "Super" is one family's on the map, the Chasam Sofer was no Super; read against the English Chabadpedia, all names)
+AS_WRITTEN.update(P("סופר=Sofer|יוסף=Yosef|מור יוסף=Mor Yosef|תגר=Touger|פולנר=Polner|שיימוס=Shaimes|קלובגנט=Kluvgant|קליובגאנט=Kluvgant|דון יחיא=Don Yechiya|זייציק=Zaitchik|פריז=Paris|אזדבא=Osdoba|אוסדובה=Osdoba|הומינר=Uminer|טייכטל=Teichtal|ערנטרוי=Ehrentreu|ארנטרוי=Ehrentreu|זילברשטרום=Zilberstrom|טברדוביץ=Tvardovitz|שטרסברג=Strasberg|זוננפלד=Sonnenfeld|גלוכובסקי=Gluckowsky"))
+AS_WRITTEN.update(P("זליגסון=Seligson|זעליגזאן=Seligson|זעליגסון=Seligson|ליכטשטיין=Lichtstein|ספיטצקי=Spitezki|דאגאוויץ=Dagowitz|שאנו=Shano|ליכטנשטיין=Lichtenstein|חאנאוויטש=Chanowitz|דעמבין=Dembin|אבן ישראל=Even-Israel|ישראל=Israel|ישראלי=Yisraeli"))
+TOWN.pop('דעמבין',None)
+for w in('מאולע','מהארקי'): LASTX.pop(w,None); FIRSTX.pop(w,None); AS_WRITTEN.pop(w,None)
+TOWN.update({'מאולע':'Ula','מהארקי':'Horki'})
+FIRSTX.update(P('ויטא=Vita|ויטה=Vita|מושא=Musha|ראיסה=Raisa|ריסע=Reisa|ריסא=Reisa|רייסע=Reisa|רייסא=Reisa|זולאי=Zulai|קאווקה=Kavka|צדיק=Tzadik|זיסקינד=Ziskind|קעסיל=Kesil'))
+LASTX.update({k:v for k,v in AS_WRITTEN.items() if ' ' not in k})

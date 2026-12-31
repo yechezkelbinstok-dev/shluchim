@@ -92,7 +92,7 @@ shevelev_b mom Henya|Shevelev/העניא|שוועלוב
 [a:פייטל לוין] son Avrohom Yaakov|Levin/אברהם יעקב|לוין ; d 5702
 [a:צבי לייב לוין>w:טייבל לוין] nee Karasik/קרסיק
 [a:פייטל לוין>k:דובער לוין] couple [a:יצחק אלחנן שגלוב>k:רחל לוין]
-== 859242d586 | A Chossid Without Fanfare: Shoel Moshe and Chaya Liba Klein (Gurary–Levin, 27 Adar) | https://files.anash.org/
+== 859242d586 | A Chossid Without Fanfare: Shoel Moshe and Chaya Liba Klein (Gurary–Levin, 27 Adar) | https://files.anash.org/uploads/2021/02/Chossid-Without-Fanfare-Online-Copy.pdf
 [a:שואל משה קליין] : ; b 5 Teves 5687, Poltava ; d 26 Tishrei 5754
 [a:שניאור זלמן חוסידוב] : ; d 4 Sivan 5682, Poltava
 [a:שניאור זלמן חוסידוב>k:שרה] : ; l Tashkent
@@ -111,11 +111,11 @@ shevelev_b mom Henya|Shevelev/העניא|שוועלוב
 [a:צבי אייזיק מאסין>w:ראדע] name Ruda|Massin/ראדע|מאסין née Shmulevitz/שמואלביץ
 [a:שואל משה קליין>w:חיה ליבא] : ; b 5686, Nevel
 [a:צבי אייזיק מאסין>k:דוד בער מאסין] : ; d 5702
-== 429b177b6d | Reb Yankel Lipskier | https://files.anash.org/
+== 429b177b6d | Reb Yankel Lipskier | https://files.anash.org/uploads/2021/04/Schmukler-BM-2-Iyar-5781-Yankel-Lipskier.pdf
 [a:יעקב ליפסקר] : ; b! 8 Shevat 5667, Poltava
-[a:חיים צבי ליפסקר (פולטובה)>w:בת שבע] bro Mendel|Mamyaffo/מענדל|ממיאפו ; l Mariupol
+[a:מנחם מענדל אברהם מ"מ יפה] : ; l Mariupol
 [a:חיים צבי ליפסקר (פולטובה)>f] dad Yaakov|Aronov/יעקב|אהרונוב
-== 4ef21d0375 | Denburg–Levy, 6 Adar II 5782: the Bronstein, Pewzner and Nemanow families | https://files.anash.org/
+== 4ef21d0375 | Denburg–Levy, 6 Adar II 5782: the Bronstein, Pewzner and Nemanow families | https://collive.com/wp-content/uploads/2022/03/Denburg-Levy-Memento.pdf
 [a:זאב וולף ברונשטיין (צ'רקאס)>f] name Nosson|Bronstein/נתן|ברונשטיין
 [a:זאב וולף ברונשטיין (צ'רקאס)>f] dad Zev Volf|Bronstein/זאב וולף|ברונשטיין
 [a:זאב וולף ברונשטיין (צ'רקאס)>m] name Pesya Bluma|Bronstein/פעסיא בלומא|ברונשטיין née Vinokur/וינוקור
@@ -194,18 +194,17 @@ eckhaus wife Beila|Eckhaus/ביילא|עקהויז =eckhaus_b
 [a:משה אליהו גרליצקי>w:חנה עטקא גרליצקי] dad Nota|Rosenblum/נטע|רוזנבלום ; l Montreal =rosenb_nota
 rosenb_nota wife Mindel|Rosenblum/מינדל|רוזנבלום née Shano/שאנא ; d 5686 =shano_mindel
 [a:משה אליהו גרליצקי>w:חנה עטקא גרליצקי] of rosenb_nota shano_mindel
-shano_mindel dad Yosef Levi|Shano/יוסף לוי|שאנא ; l Montreal
+shano_mindel of [a:יוסף לוי שאנו] -
 == b3577b6d78 | Gurkov–Gutnick, 26 Menachem Av 5779: the Gutnick, Braverman, Feiglin and Gurkov families | https://files.anash.org/uploads/2019/08/Master-GUTNIK-26-Av-5779-ENGLISH-2.pdf
 [a:מרדכי זאב גוטניק] : ; b 5657, Pereyaslav ; d 19 Kislev 5692, London ; l Tarashcha / Chevron / Tel Aviv / London
 [a:אברהם ברוומן] name Avrohom|Braverman/אברהם|ברוורמן ; l Zolotonosha / Yerushalayim
 [a:מרדכי זאב גוטניק>w:חיה בתיה] nee Braverman/ברוורמן
 [a:אברהם ברוומן] dau Mirel|Braverman/מירל|ברוורמן ; by [a:אברהם ברוומן>w:פייגא]
 [a:אברהם ברוומן] son Sholom|Braverman/שלום|ברוורמן ; by [a:אברהם ברוומן>w:פייגא]
-[a:אברהם ברוומן] dau Rochel|Grossman/רחל|גרוסמן ; by [a:אברהם ברוומן>w:פייגא]
-[a:אברהם ברוומן] dau Esther Golda|Gerson/אסתר גולדה|גרשון ; by [a:אברהם ברוומן>w:פייגא] =gerson_eg
-gerson_eg dau Chaya Sarah|Teleshevsky/חיה שרה|טלשבסקי née Gerson/גרשון
+[a:אברהם ברוומן>k:גולדה] name Esther Golda|Herzen/אסתר גולדה|הרזן =gerson_eg
+gerson_eg dau Chaya Sarah|Teleshevsky/חיה שרה|טלשבסקי née Herzen/הרזן ; by [a:אברהם ברוומן>k:גולדה>w:ישראל דב הרזן]
 [a:אשר אברמסון] : ; b 5670, Disna ; l London / Sydney
-[a:שלום דובער גוטניק] : ; b 5684, Tarashcha ; d 25 Iyar 5778, Melbourne
+[a:שלום דובער גוטניק] : ; b 5684, Tarashcha
 [a:שלום דובער גוטניק>w:דבורה גוטניק] nee Feiglin/פייגלין
 [a:משה זלמן פייגלין>k:אברהם גרוס] name Avrohom|Feiglin/אברהם|פייגלין ; b 5660, Tzfas ; d 16 Tishrei 5755 ; l Shepparton
 [a:משה זלמן פייגלין>k:אברהם גרוס] wife Zelda|Feiglin/זעלדא|פייגלין née Gross/גרוס ; b 5666, Teveria ; d 18 Nissan 5744 =gross_zelda
@@ -213,7 +212,7 @@ gerson_eg dau Chaya Sarah|Teleshevsky/חיה שרה|טלשבסקי née Gerson/�
 [a:שלום דובער גוטניק>w:דבורה גוטניק] : ; b 8 Cheshvan 5690, Shepparton
 gross_zelda dad Meir|Gross/מאיר|גרוס ; d 21 Sivan 5697, Teveria ; l Teveria
 gross_zelda mom Pesha|Gross/פעשא|גרוס ; d 7 Av 5708, Tzfas
-[a:משה זלמן פייגלין] : ; b 28 Kislev 5636, Horki ; d 3 Iyar 5717 ; l Metulah / Shepparton
+[a:משה זלמן פייגלין] : ; b! 28 Kislev 5636, Horki ; d 3 Iyar 5717 ; l Metulah / Shepparton
 [a:משה זלמן פייגלין] son Aharon|Feiglin/אהרן|פייגלין ; by [a:משה זלמן פייגלין>w:שפרינצא לאה]
 [a:מאיר גוטניק] dau Chaya Batya|Gurkov/חיה בתיה|גורקוב + Yaakov Yosef|Gurkov/יעקב יוסף|גורקוב ; by [a:מאיר גוטניק>w:שיינדל טעמא] =gut_cb,gurk_yy
 [m:117992|Michel Gurkov] :  =gurk_michel
@@ -228,7 +227,6 @@ gurk_yy of gurk_michel gurk_chani
 [a:דן יואל ליווי>k:מנחם ליווי] is levy_men
 [m:118208|Zalman Fischer>k:פעסי>w:דובי לוי] of levy_men bron_chani
 [m:118208|Zalman Fischer>k:פעסי>w:דובי לוי] name Dovie|Levy/שלום דובער|לוי
-[a:חיים עזרא ברונשטיין] : ; d 5702
 == jstandard-gurkov | New voices in the community (Jewish Standard): Mendy Gurkov, son of Michel and Chani | https://jewishstandard.timesofisrael.com/new-voices-in-the-community-5/
 [m:1539663|Mendy Gurkov] of gurk_michel gurk_chani
 == 54594b47f5 | Eidelman, 10 Tammuz 5781: Shlomo Aharon Kazarnovsky and Asher Grossman | https://media.chabadinfo.com/wp-content/uploads/2021/06/הרהח-שלמה-אהרן-קאזארנאווסקי.pdf
@@ -259,9 +257,100 @@ rodal_sd of [a:בונים פייוויש ויינבאום] [m:117825|Tzirel Wein
 [m:118355|Mordechai Rodal] couple rodal_sd
 [m:118400|Yossi Rodal] of [m:118355|Mordechai Rodal] rodal_sd
 [a:יוסף רודל] : ; d 1 Adar I 5749, Montreal ; l Otwock / Montreal
-[a:דובער בוימגרטן] : ; b 25 Av 5682, Brooklyn
-[a:מנחם מענדל בוימגרטן] : ; b 15 Shevat 5687, Brooklyn
+[a:דובער בוימגרטן] : ; b 25 Av 5682 ; l Brooklyn
+[a:מנחם מענדל בוימגרטן] : ; b 15 Shevat 5687 ; l Brooklyn
 [a:בן ציון ריידר>m] nee Waterman/ווטרמן
 [a:בן ציון ריידר>m] dad Yaakov|Waterman/יעקב|ווטרמן ; b , Mezritch ; l London
 [a:בן ציון ריידר>w:הינדה ריידר] nee Garfinkel/גרפינקל
 [a:בן ציון ריידר] : ; b 5685, London ; l London
+== 98452331fb | Kaminetzky–Gurevitch, 5 Elul 5783: Mir Zeinen Fun Klimovitch, the families of Klimovitch | https://col.org.il/files/uploads/original/2023/08/64e5d942e311a_1692784962.pdf
+[a:ברוך יעקב ריזברג-פבזנר] name Boruch Yaakov|Reisenberg/ברוך יעקב|ריזנברג
+[a:ברוך יעקב ריזברג-פבזנר] wife ?|Reisenberg/?|ריזנברג née Reisenberg/ריזנברג
+[a:ברוך יעקב ריזברג-פבזנר>k:שפרה ריזברג פבזנר] name Shifra|Reisenberg/שפרה|ריזנברג
+[a:שניאור זלמן פבזנר>k:שיינא בתיה] name Shaina Basha|Chazanov/שיינא באשא|חאזאנאווא
+[a:מרדכי חיים פבזנר>k:אסתר הדסה] : ; b , Klimovitch ; d 2 Teves 5722, Kfar Chabad
+[a:אברהם פלדמן>f] : ; d 18 Kislev 5702, Tashkent ; l Klimovitch / Yegoryevsk
+[a:אברהם פלדמן>f] dad Moshe|Feldman/משה|פלדמן ; l Baku
+[a:שניאור זלמן פלדמן (כפר חב"ד)] : ; b 23 Tishrei 5662, Klimovitch ; d 9 Adar 5734, Kfar Chabad ; u Har HaZeisim
+[a:שניאור זלמן פלדמן (כפר חב"ד)>w:פערלא בת] name Perla|Feldman/פערלא|פלדמן ; d , Samarkand
+[a:דניאל אליהו זקס>w:זעלדא] : ; b 17 Iyar 5692, Klimovitch
+[a:יהושע זעליג פלדמן] : ; b 5698, Yegoryevsk
+[a:אברהם פלדמן] : ; b 23 Tishrei 5670, Klimovitch ; d 1 Kislev 5749, Kfar Chabad
+[a:חיים בן ציון וישצקי>w:ציפורה הרב חיים בן ציון וישצקי] name Tzipora|Vishetzky/ציפורה|וישצקי
+[a:שמריהו פלדמן] : ; b 10 Shevat 5672, Klimovitch ; d 18 Iyar 5759
+[a:שלום פלדמן>f] : ; d 5694
+[a:שלום פלדמן] : ; b 15 Av 5693, Klimovitch ; d 27 Nissan 5775 ; l Kfar Chabad
+[a:יהושע זעליג ריבקין>w:שיינע באשע] : ; b 5641, Klimovitch ; d Chanukah 5726, Kfar Chabad
+[a:יהושע זעליג ריבקין] : ; d 5690, Klimovitch ; u Klimovitch
+[a:שמעון ריבקין] : ; d 5681, Klimovitch ; l Khotimsk
+[a:שמעון ריבקין] bro Eliezer|Rivkin/אליעזר|ריבקין
+[a:שמעון ריבקין] bro Nosson Nota|Rivkin/נתן נטע|ריבקין
+[a:שניאור זלמן ריבקין] : ; b 15 Tishrei 5671, Klimovitch ; l Kfar Chabad
+[a:שניאור זלמן ריבקין>k:רבקה] name Rivka|Engel/רבקה|אנגל
+[a:שניאור זלמן ריבקין>k:רבקה>w:גדול אנשיל] name Gedul Anshel|Engel/גדול אנשיל|אנגל
+[a:מרדכי ריבקין] : ; b 14 Adar 5677, Klimovitch ; d 2 Nissan 5768
+[a:מרדכי ריבקין>k:חנה גורביץ] couple [m:246082|Shaina Basha Mintz>f]
+[m:246082|Shaina Basha Mintz] of [m:246082|Shaina Basha Mintz>f] [a:מרדכי ריבקין>k:חנה גורביץ]
+[a:מרדכי ריבקין>k:סימא>w:לייבל שיחי קארפ] name Leibel|Karp/לייבל|קארפ
+[a:משה זלמן קמינצקי] : ; b 14 Elul 5659, Chaussy ; d 15 Cheshvan 5735
+[a:ישראל לוין>w:חנה מיכלא] : ; b 5645, Klimovitch ; d 5744, Kfar Chabad
+[a:מרדכי לוין] of [a:ישראל לוין] [a:ישראל לוין>w:חנה מיכלא]
+[a:ישראל לוין>k:דוד אבא לוין] of [a:ישראל לוין] [a:ישראל לוין>w:חנה מיכלא]
+[a:יצחק מרדכי פבזנר>w:רבקה] of [a:ישראל לוין] [a:ישראל לוין>w:חנה מיכלא]
+[a:ישראל לוין>k:דובער לוין] of [a:ישראל לוין] [a:ישראל לוין>w:חנה מיכלא]
+[a:שמריהו פלדמן>w:שיינא בתיה] of [a:ישראל לוין] [a:ישראל לוין>w:חנה מיכלא]
+[a:זאב וואלף זלמנוב>w:מוסיא] of [a:ישראל לוין] [a:ישראל לוין>w:חנה מיכלא]
+[a:דובער פלטיאל>w:רישא פלטיאל] of [a:ישראל לוין] [a:ישראל לוין>w:חנה מיכלא]
+[a:דובער פלטיאל>w:רישא פלטיאל] : ; d , Yegoryevsk
+[a:דובער פלטיאל>k:אליעזר פלטיאל] of [a:דובער פלטיאל] [a:דובער פלטיאל>w:רישא פלטיאל]
+[a:דובער פלטיאל>k:מרים פלטיאל גורדון] of [a:דובער פלטיאל] [a:דובער פלטיאל>w:רישא פלטיאל]
+[a:יצחק מרדכי פבזנר>w:רבקה] : ; d 28 Adar 5702, Pochep
+[a:ישראל לוין>k:דוד אבא לוין] : ; l Klimovitch
+[a:ישראל לוין] dau Ita Henia|Levin/איטה העניא|לוין ; by [a:ישראל לוין>w:חנה מיכלא] ; b 5682 ; d 26 Shevat 5702, Tashkent
+[a:ישראל לוין] dau Esther Hadassa|Levin/אסתר הדסה|לוין ; by [a:ישראל לוין>w:חנה מיכלא]
+[a:אברהם אשר בלינוב (קלימוביץ')] : ; d 1 Kislev 5704, Klimovitch
+[a:אברהם אשר בלינוב (קלימוביץ')>k:מרדכי בלינוב] : ; d 16 Cheshvan 5704 ; l Shklov
+[a:שמואל דוד בעלינאוו] : ; b 18 Kislev 5670, Klimovitch ; d 14 Shevat 5763 ; l Klimovitch / Paris / Crown Heights
+[a:ירחמיאל גולדשמיד] : ; s Rov in Vinograd/רב בוינוגראד
+[a:שמואל דוד בעלינאוו>k:פרומא בעלינאוו] name Fruma|Belinow/פרומא|בלינוב
+[a:אברהם דוד פוזנר] : ; d 5681, Romny
+[a:אלכסנדר זושא בן נון] of [a:ברוך צדוק פוזנר>k:שיינא רחל>w:אברהם אבא בונין] [a:ברוך צדוק פוזנר>k:שיינא רחל]
+[a:אלכסנדר זושא בן נון] : ; b 5671, Klimovitch
+[a:אברהם אשר בלינוב (קלימוביץ')>k:זלאטע] : ; d 5704
+[a:יחיאל מיכל גולדשמיד>w:חיה גיטא גולדשמיד] : ; d 1 Adar 5731
+[a:אברהם אשר בלינוב (קלימוביץ')>k:איטה שרה] : ; d 9 Cheshvan 5764
+[a:אברהם אשר בלינוב (קלימוביץ')>k:חנה בלינוב] drop 
+[a:אברהם אשר בלינוב (קלימוביץ')>k:ביילא בלינוב] drop 
+[a:אברהם אשר בלינוב (קלימוביץ')>k:פרומה בלינוב] drop 
+[a:מרדכי בלינוב] : ; b 5698, Klimovitch
+[a:מרדכי ריבקין>k:סימא] : ; d +
+[a:יששכר דב גורביץ'>k:שלום גורביץ] wife Chana Sheina|Gurevitch/חנה שיינא|גורביץ' =gur_cs
+[a:יששכר דב גורביץ'>k:שלום גורביץ] : ; l Lyon
+[m:117953|Reuven Kaminezki] wife Esther Hadassa|Kaminezki/אסתר הדסה|קמינצקי née Gurevitch/גורביץ׳ =gur_eh
+gur_eh of [a:יששכר דב גורביץ'>k:שלום גורביץ] gur_cs
+[a:צבי הירש אזימוב] : ; b 5645, Klimovitch ; d 28 Menachem Av 5678
+[a:צבי הירש אזימוב] of [a:צבי הירש אזימוב>f] [a:צבי הירש אזימוב>m]
+[a:ישראל פבזנר] : ; b 10 Nissan 5675, Klimovitch ; d 20 Teves 5756 ; u Har HaZeisim
+[a:שלום דובער פבזנר] : ; b 18 Kislev 5687, Klimovitch ; d 19 Sivan 5747
+[a:חיים הלל אזימוב>w:רישא] : ; b 5677
+[a:מרדכי אליהו שניאור>m] dad Moshe Leib|Paz/משה לייב|פז ; l Klimovitch
+// the shochet Hirshel Pevzner's children (Avrohom Dovid of Klimovitch): two columns, his sisters stand beside the Azimovs'
+[a:אברהם דוד פוזנר] dad Tzvi Hirsh|Pevzner/צבי הירש|פבזנר ; s Shochet in Klimovitch/שוחט בקלימוביץ׳ =pev_hirsh
+[a:אברהם דוד פוזנר] mom Chiena Devorah|Pevzner/חיענא דבורה|פבזנר =pev_chiena
+[a:אלחנן דובער מאראזאוו>w:?אלחנן דובער מאראזאוו>f] : ; l Pochep
+[a:אלחנן דובער מאראזאוו>w:חיה ברכה מאראזאוו] of [a:אלחנן דובער מאראזאוו>w:?אלחנן דובער מאראזאוו>f] -
+[a:אלחנן דובער מאראזאוו>w:?אלחנן דובער מאראזאוו] alone 
+[a:אלחנן דובער מאראזאוו>w:?אלחנן דובער מאראזאוו] of pev_hirsh pev_chiena
+[a:אלחנן דובער מאראזאוו>w:?אלחנן דובער מאראזאוו] name Esther|Morosov/אסתר|מאראזאוו née Pevzner/פבזנר ; d , Lubavitch
+[a:אלחנן דובער מאראזאוו>w:חיה ברכה מאראזאוו] nee Katz/כ״ץ
+[a:אלחנן דובער מאראזאוו>w:חיה ברכה מאראזאוו] : ; d 5747, New York
+pev_hirsh dau Malka|Maarim/מלכה|מערים + Gershon|Maarim/גרשון|מערים =pev_malka,pev_gershon
+pev_hirsh dau Sarah|Malkin/שרה|מלכין + Levi Zev Wolf|Malkin/לוי זאב וולף|מלכין =pev_sarah,malkin_lz
+malkin_lz : ; l Klimovitch / Pochep ; s Shochet and mohel in Klimovitch/שו״ב ומוהל בקלימוביץ׳ ; d , Pochep
+// Meir Zalman of Klimovitch, the ilui of Krotzk, Gershon Ber of Pohar
+[a:מאיר זלמן מקלימוביץ'] dau ?/? + Gershon Ber/גרשון בער =klim_d,klim_gb
+klim_gb : ; s The ilui of Krotzk/העילוי מקרוצע
+[a:גרשון בער מפהר] of klim_gb klim_d
+[a:גרשון בער מפהר] : ; b 5585, Klimovitch ; d Cheshvan 5658 ; l Klimovitch / Pohar / Nevel
+[a:זאב וולף לוויטין>w:טעמא] is [a:זאב וולף לוויטין>w:?זאב וולף לוויטין]
+[a:שמעון ריבקין>w:שטערנא שרה] unwed [a:שמעון ריבקין]
