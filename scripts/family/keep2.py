@@ -86,15 +86,26 @@ if not os.environ.get('NOSAME') and not os.environ.get('NOLCH'):
             for b_ in T_.bad: print('   !!',*b_,sep=' | ')
 # (a couple the l'chaims put there and a teshura or a notice tells of too: they stood twice)
 if not os.environ.get('NOSAME') and not os.environ.get('NOLCH') and not os.environ.get('NOTSH'):
-    import same as Z_
+    import same as Z_,difflib,re
+    # (a wife's maiden name on the map: two couples of one name aren't one when it isn't the other wife's family)
+    _w=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../web/data/centers.geojson')
+    NEE_={(str(c['id']),' '.join(f"{q.get('firstName') or ''} {q.get('lastName') or ''}".split())):q['nee'] for f in json.load(open(_w))['features'] for c in f['properties']['centers'] for q in c.get('personnel') or [] if q.get('nee')}
+    EL_=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'english.json')))['last']
     def eg_(i):
         """[given, family, her own family's], English; or None"""
-        x=X[i]; n=(x.get('née2') or [''])[0]
+        x=X[i]; n=(x.get('née2') or [''])[0] or next((NEE_[c,' '.join(MP[m]['k'].split())] for m in x['mp'] for c in MP[m]['ls'] if (c,' '.join(MP[m]['k'].split())) in NEE_),'')
         if x.get('gl'): return [x['gl'][0],(x.get('sur') or [''])[0],n]
         w=(x['own'][0] if x.get('own') else MP[x['mp'][0]]['k'] if x['mp'] else '').split()
         if not w: return None
         s=(x.get('sur') or [''])[0] or ('' if x.get('whole') and x.get('own') else w[-1]); g=' '.join(w)
         return [g[:-len(s)].strip() if s and g.endswith(s) else g,s,n]
+    def own_(i):
+        """her own family's name: the maiden name told, or her father's (from the Hebrew where he has no English)"""
+        a=(eg_(i) or ['','',''])[2]
+        if a or X[i]['pf'] is None: return a
+        f=tp(X[i]['pf']); a=(eg_(f) or ['',''])[1]; w=re.sub(r'\([^)]*\)','',X[f].get('art') or X[f].get('he') or '').split()
+        l=cl(w[-1]) if len(w)>1 else ''
+        return a or l and (AS_WRITTEN.get(l) or LASTX.get(l) or EL_.get(l) or elast(l)[0])
     def hg_(i): return [TS_.n_(w) for w in (X[i].get('he') or '').split()]
     def gv_(i,j):
         a,b=eg_(i),eg_(j)
@@ -119,8 +130,8 @@ if not os.environ.get('NOSAME') and not os.environ.get('NOLCH') and not os.envir
             h,w,i,j=tp(h),tp(w),tp(i),tp(j)
             if (h,w)==(i,j) or not(h==i or gv_(h,i) and fm_(h,i)) or not(w==j or gv_(w,j)) or not pr_(h,i) or not pr_(w,j): continue
             if w!=j:
-                a,b=[(eg_(z) or ['','',''])[2] or (eg_(tp(X[z]['pf'])) or ['',''])[1] if X[z]['pf'] is not None else (eg_(z) or ['','',''])[2] for z in(w,j)]
-                if a and b and not Z_.sur(a,b): continue
+                a,b=own_(w),own_(j)
+                if a and b and not Z_.sur(a,b) and difflib.SequenceMatcher(None,Z_.vow(a),Z_.vow(b)).ratio()<.6: print('   not one couple:',X[h].get('he'),'+',X[w].get('he'),'| née',a,'and',b); continue
             print('   twice, by hand and by a l\'chaim',X[h].get('he'),'+',X[w].get('he'),'|',X[i].get('he'),'+',X[j].get('he'))
             if w!=j: T_.one(w,j)
             if h!=i: T_.both(h,i)

@@ -290,7 +290,7 @@ for w,he,en in((next(tp(y) for y in X[a_('בן ציון שם טוב')]['sp']),'�
 ev=new(None,0); X[ev].update(sur=('Evreison','יבריסון'),keep=1); em=new(None,1); X[em].update(pf=zr,pm=ts); couple(ev,em)
 yu=own_('יורי יבריסון',0,'Yuri Evreison',ev,em); so=own_('סוניה יבריסון',1,'Sonya Evreison'); couple(yu,so)
 ar=own_('אברהם ארשינוב',0,'Avrohom Arshinov',b=None); ma=own_('מאשה ארשינוב',1,'Masha Arshinov',yu,so); X[ma]['née']='יבריסון'; X[ma]['née2']=('Evreison','יבריסון'); couple(ar,ma)
-zy=own_('זלמן יהודה ארשינוב',0,'Zalman Yehuda Arshinov',ar,ma); own_('יוסף יצחק ארשינוב',0,'Yosef Yitzchok Arshinov',ar,ma); own_('לוי ארשינוב',0,'Levi Arshinov',ar,ma,5765)
+zy=own_('זלמן יודא ארשינוב',0,'Zalman Yuda Arshinov',ar,ma); own_('יוסף יצחק ארשינוב',0,'Yosef Yitzchok Arshinov',ar,ma); own_('לוי ארשינוב',0,'Levi Arshinov',ar,ma,5765)
 # (the Binstoks)
 yb=own_('יעקב דוד בינשטוק',0,'Yaakov Dovid Binstok'); sb=own_('שרה בינשטוק',1,'Sarah Binstok'); X[sb]['née']='שולניק'; X[sb]['née2']=('Scholnick','שולניק'); couple(yb,sb)
 own_('דוד ירדן בינשטוק',0,'David Yarden Binstok',yb,sb); own_('איתן שמחה בינשטוק',0,'Eiton Simcha Binstok',yb,sb); own_('ציפורה בינשטוק',1,'Tzipporah Binstok',yb,sb); own_('נחמה דינה בינשטוק',1,'Nechama Dina Binstok',yb,sb)

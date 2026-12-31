@@ -12553,16 +12553,6 @@
    "source": "Chabadpedia, \"נחמן סגל\" (copy of 24 Dec 2026): born there"
   },
   {
-   "person": "Rivka Mushka Segal",
-   "spouse": "Yosef Menachem Mendel Segal",
-   "centers": [
-    "3494332"
-   ],
-   "from": "Georgetown, New York",
-   "fromHe": "ג׳ורג׳טאון, ניו יורק",
-   "source": "COLlive, 'Wedding: Segal – Holtzberg', 20 Aug 2009 (collive.com/wedding-segal-holtzberg/)"
-  },
-  {
    "person": "Shlomo Segal",
    "centers": [
     "118140"
@@ -12599,16 +12589,6 @@
    "from": "Bnei Brak",
    "fromHe": "בני ברק",
    "source": "Chabadpedia, \"שלמה יהודה סגל (קראון הייטס)\" (copy of 24 Dec 2026): born there"
-  },
-  {
-   "person": "Yosef Menachem Mendel Segal",
-   "spouse": "Rivka Mushka Segal",
-   "centers": [
-    "3494332"
-   ],
-   "from": "Kfar Chabad",
-   "fromHe": "כפר חב״ד",
-   "source": "COLlive, 'Wedding: Segal – Holtzberg', 20 Aug 2009 (collive.com/wedding-segal-holtzberg/)"
   },
   {
    "person": "Yosef Segal",
@@ -13097,24 +13077,24 @@
    "source": "COLlive, 'Wedding: Shuchat – Chazan', 2 Jul 2017 (collive.com/wedding-shuchat-chazan/)"
   },
   {
-   "person": "Sara Leah Shuchat",
+   "person": "Miri Shuchat",
    "spouse": "Shmuel Shuchat",
    "centers": [
     "5688626"
    ],
-   "from": "Crown Heights",
-   "fromHe": "קראון הייטס",
-   "source": "COLlive, 'L’Chaim: Shuchat – Spielman', 21 Nov 2014 (collive.com/lchaim-shuchat-spielman/)"
+   "from": "Montreal",
+   "fromHe": "מונטריאול",
+   "source": "COLlive, 'L’Chaim: Shuchat – Hus', 15 Apr 2010 (collive.com/lchaim-shuchat-hus/)"
   },
   {
    "person": "Shmuel Shuchat",
-   "spouse": "Sara Leah Shuchat",
+   "spouse": "Miri Shuchat",
    "centers": [
     "5688626"
    ],
-   "from": "Toronto",
-   "fromHe": "טורונטו",
-   "source": "COLlive, 'L’Chaim: Shuchat – Spielman', 21 Nov 2014 (collive.com/lchaim-shuchat-spielman/)"
+   "from": "Caracas",
+   "fromHe": "קראקס",
+   "source": "COLlive, 'L’Chaim: Shuchat – Hus', 15 Apr 2010 (collive.com/lchaim-shuchat-hus/)"
   },
   {
    "person": "Yisroel Shuchat",

@@ -4,8 +4,8 @@ Read this first when picking the project up in a new Claude session or account. 
 what the owner wants, what exists, what's still open, and the mistakes to avoid.
 More detail is in `docs/PLAN.md`.
 
-**The family tree has mistakes from the last pass (Dec 31): start with `scripts/family/research/BROKEN-DEC-31.md`.** The owner
-wants the full extent found and fixed. Then go on with `scripts/family/research/WHERE-IT-STOPPED.md`.
+**The family tree:** what a pass of Dec 31 broke has been put right (`scripts/family/research/BROKEN-DEC-31.md`: the kinds of mistake,
+so they aren't made again). What's left to do, the checks and the open questions: `scripts/family/research/WHERE-IT-STOPPED.md`.
 
 **Branches (read first).** The live site is served from `claude/bold-albattani-aqfnj9`. Always push there
 (a session on another account once pushed to `ccr-1f9385a8-jca1nj`; that's merged in and done). The owner switches
@@ -123,11 +123,12 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 "you have 100% permission always to push to main live Branch". Run the tests, then push to `claude/bold-albattani-aqfnj9` without asking (fetch and merge it first; never force).
 
-## ▶ Dec 31 (latest): the family tree's research stopped partway: read `scripts/family/research/WHERE-IT-STOPPED.md`
+## ▶ Dec 31 (latest): the family tree goes on: read `scripts/family/research/WHERE-IT-STOPPED.md`
 
-- Stopped by the owner to save credits, everything pushed to `claude/gallant-ride-ntqhzn`, **not on the live branch**.
-- That file says what's done, which teshuros are read and which aren't, the mistakes left, and the owner's additions not
-  started yet (Hertzel, Groner, Okunov, Brashevitzky).
+- Everything is live. Everybody listed on the map is on the tree, about 39,400 people.
+- Two people can be compared by "Closest", "By blood" or "More ways" (owner: "select from multiple options of how you're related ... also closest blood relation").
+- The owner found people who stood twice again and again ("Yet another never merged"). Before adding anybody by name look him up under other spellings,
+  and run `python3 -s scripts/family/audit.py` after a round of additions.
 - New since the section below: profiles in set wording (`info.py`, `bio.py`, `say.py`, `roles.txt`, `mosdos.txt`,
   `towns.txt`; written to `web/data/people/`), head and former head shluchim joined to their people (`heads.py`,
   `called.txt`), and facts and corrections by hand (`teshuros.py` reads `teshuros.txt` and `fixes.txt`; the notation is at

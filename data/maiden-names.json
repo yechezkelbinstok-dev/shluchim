@@ -4598,8 +4598,9 @@
    "city": "Mishmar David",
    "husband": "Yosef Menachem Mendel Segal",
    "wife": "Rivka Mushka Segal",
-   "nee": "Holtzberg",
-   "source": "COLlive, 'Wedding: Segal – Holtzberg', 20 Aug 2009 (collive.com/wedding-segal-holtzberg/): the groom of Kfar Chabad, Israel, the kallah Mushky Holtzberg of Georgetown, NY"
+   "nee": "Jurkowicz",
+   "source": "Chabadpedia, \"ברוך בועז יורקוביץ'\" (copy of 24 Dec 2026): his son-in-law, R' Menachem Mendel Halevi Segal, the shliach at Mishmar David",
+   "neeHe": "יורקוביץ׳"
   },
   {
    "city": "London",
@@ -5920,15 +5921,16 @@
   {
    "city": "Montreal",
    "husband": "Shmuel Shuchat",
-   "wife": "Sara Leah Shuchat",
-   "nee": "Spielman",
+   "wife": "Miri Shuchat",
+   "nee": "Hus",
    "add": {
-    "firstName": "Sara Leah"
+    "firstName": "Miri",
+    "firstNameHe": "מירי"
    },
    "centers": [
     "5688626"
    ],
-   "source": "COLlive, 'L’Chaim: Shuchat – Spielman', 21 Nov 2014 (collive.com/lchaim-shuchat-spielman/): the groom Shmuli Shuchat of Toronto, Canada, the kallah Sara Leah Spielman of Crown Heights; chabad.org lists him without her"
+   "source": "Anash.org, 'Montreal Families Celebrate at Yagdil Torah', 26 Dec 2022 (anash.org/montreal-families-celebrate-at-yagdil-torah): Yagdil Torah of Montreal, directed by Rabbi Shmuel and Miri Shuchat; COLlive, 'L’Chaim: Shuchat – Hus', 15 Apr 2010 (collive.com/lchaim-shuchat-hus/): Shmuley Shuchat of Caracas, Venezuela and Miri Hus of Montreal; chabad.org lists him without her"
   },
   {
    "city": "Lyon",

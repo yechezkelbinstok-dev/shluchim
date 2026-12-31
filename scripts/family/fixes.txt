@@ -1381,7 +1381,6 @@ el_pinsker couple [a:יהודה לייב פינסקער>m]
 [a:יצחק משען>k:?שלום ברכוכבא>w:שלום ברכוכבא] isx [m:117770|Shalom Bar Cochva]
 [a:מנחם דרוק] isx [m:503725|Mendel Druk]
 [m:117941|Yeruchem Eilfort>k:אליהו נחום איילפורט] isx [m:3354078|Eliahu Eilfort]
-[a:יוסף חיים רוזנפלד>k:שטערנא שרה>w:שמואל בנימין פוגלמן] isx [m:3794545|Shmuel Fogelman]
 [a:משה בנימין פרלשטיין>k:דבורה>w:שמואל זאנוויל גאנץ] isx [m:577207|Shmuel Gancz]
 [a:שלום מרדכי רובשקין>k:מנוחה>w:שניאור זלמן גינזבורג] isx [m:5696796|Schneur Ginsberg]
 [a:יעקב שלמה גולדברג>k:דוד גולדברג] isx [m:117773|Dovid Goldberg]
@@ -1419,7 +1418,6 @@ el_pinsker couple [a:יהודה לייב פינסקער>m]
 [a:נועם וגנר] isx [m:117871|Noam Wagner]
 [a:יוסף דוד וויטמן>k:דובער וויטמאן] isx [m:120175|Berel Weitman]
 [a:יוסף דוד וויטמן>k:יששכר טוביה וויטמאן] isx [m:117773|Toive Weitman]
-[a:פנחס צבי מנדלזון>k:חנה וולס>w:לייבל וולס] isx [m:7392590|Aryeh Wells]
 [a:דוד אליעזרי>k:חנה מאשה>w:שלמה אבא זרחי] isx [m:2025946|Shlomo Zarchi]
 [a:מנחם מענדל מרדכי דייטש>k:שמואל דייטש] isx [a:יעקב משה מנדלזון>k:אילה הינדה>w:שמואל דייטש]
 [a:יצחק גולדברג>k:שניאור זלמן גולדברג] isx [a:בנימין משה ריבקין>k:?שניאור זלמן גולדברג>w:שניאור זלמן גולדברג]
@@ -1579,8 +1577,8 @@ tdw dad Gershom|Balulu/גרשום|בלולו
 [a:דוד אוקינוב>k:איטא>w:יוסף יצחק אלטיין] name Yosef Yitzchok|Altein/יוסף יצחק|אלטיין
 [a:מרדכי דוב אלטיין>k:יוסף יצחק אלטיין] : ; d 23 Nissan 5760
 == binstok | the owner's own family: his listing on the map and he on the tree are one |
-[a:ישראל בער מוועליז'>k:ציפה שרה רובין>k:?>k:יורי יבריסון>k:מאשה ארשינוב>k:זלמן יהודה ארשינוב>w:אסתר בינשטוק>f>k:יחזקאל בינשטוק] is [m:extra-us-cincinnati-yeshiva-gedolah|Yechezkel Binstok]
-[a:ישראל בער מוועליז'>k:ציפה שרה רובין>k:?>k:יורי יבריסון>k:מאשה ארשינוב>k:זלמן יהודה ארשינוב>w:אסתר בינשטוק>f>k:יחזקאל בינשטוק] name Yechezkel|Binstok/יחזקאל|בינשטוק
+[a:ישראל בער מוועליז'>k:ציפה שרה רובין>k:?>k:יורי יבריסון>k:מאשה ארשינוב>k:זלמן יודא ארשינוב>w:אסתר בינשטוק>f>k:יחזקאל בינשטוק] is [m:extra-us-cincinnati-yeshiva-gedolah|Yechezkel Binstok]
+[a:ישראל בער מוועליז'>k:ציפה שרה רובין>k:?>k:יורי יבריסון>k:מאשה ארשינוב>k:זלמן יודא ארשינוב>w:אסתר בינשטוק>f>k:יחזקאל בינשטוק] name Yechezkel|Binstok/יחזקאל|בינשטוק
 == twice-10 | the same couple twice: once by the family, once by the wife's family or the map |
 [m:117555|Boruch S. Cunin] isx [a:שלמה קונין]
 [m:117555|Boruch S. Cunin] name Boruch Shlomo|Cunin/ברוך שלמה|קונין
@@ -2076,7 +2074,7 @@ pal_dv dau Mimi|Bastomski/מימי|בסטומסקי + Ari|Bastomski/ארי|בס�
 bas_ari dad Asher|Bastomski/אשר|בסטומסקי
 pal_y dau Mimi|Hoch/מימי|הוך + Ari|Hoch/ארי|הוך =pal_mh,hoch_ari
 hoch_ari of [a:שלום דובער שפירא (בן ליפמאן)>k:?אבא דייטש>k:ניסן דויטש>w:שיינא>f]
-[a:חיים צבי וולוסוב>k:בערי וולוסוב>w:מרים>f] dau Mushka|Shemtov/מושקא|שם טוב + Mendel|Shemtov/מענדל|שם טוב
+[a:חיים צבי וולוסוב>k:בערי וולוסוב>w:מרים>f] dau Mushka|Shemtov/מושקא|שם טוב + Mendel|Shemtov/מענדל|שם טוב =pal_mu,sht_me
 == newman-b | The Newman family: Rabbi Leibel Newman of Brooklyn, his father Pesach Chaim, and his son Mordechai of Alexandria, Virginia | https://crownheights.info/general/3217/dancing-rabbis-on-i-395/
 [m:118496|Mordechai Newman] of newm_lb
 == newman-k | Mordechai and Yehudis Newman's children of Alexandria, by the l'chaims | https://collive.com/mazel-tov/
@@ -2179,7 +2177,6 @@ ch_br nee Gancz/גאנץ
 [a:ברוך פריזנט>f] is [a:יקותיאל יהודה הלברשטאם>k:?שאול יהודה פריזנט>w:שאול יהודה פריזנט]
 [a:יענקי אלהרר>w:נחמה דינה>f] is [m:1332907|Uzi Shinan]
 [a:אברהם יהודה קיבמן>w:?אברהם יהודה קיבמן>f] is [a:משה רובין>k:רחל דבורה>w:צבי הירש זאב זקלאס]
-[m:1241523|Levi Hodakov>k:שרה>w:שרולי ליברוב>f] is [a:חיים שמואל מנחם מענדל ליברוב>k:בני]
 [m:118146|Michal Nachshon>f] is [m:117934|Ovadya Ma'atuf]
 [m:118123|Rivka Gluckowsky>f] is [a:אברהם יעקב קרוגליאק>f]
 [a:שמעון פרוינדליך>f>k:ישראל פרוינדליך>k:חוה>w:שמולי צייטלין>f] is [a:יחיאל יוסף צייטלין]
@@ -2211,7 +2208,6 @@ ch_br nee Gancz/גאנץ
 [m:6742209|Shterna Sarah Friedland>m] is [m:117756|Esther Gurary]
 bx3957wf is [a:משה אורנשטיין>f]
 lp_z is [m:3486283|Naama Oishie>f]
-[a:אברהם אשר בלינוב (ביתר)>k:שניאור בלינוב>w:רבקה>f] is [a:מנחם מענדל וולף>k:?עזריאל מוזיקנט>w:עזריאל מוזיקנט]
 bo2498m is [a:יחיאל שרגא תרשיש>k:דבורה ארנולד]
 [m:117888|Levi Raices>k:מושקא>w:צבי שפינדלר>m>f>f] is [a:מרדכי מענדל קדנר]
 [a:דוד לייב אופן>k:נחמה דינה>w:ישראל גנזבורג>f] is [a:אבא דוד גורביץ>k:ברכה>w:אברהם שלמה גאנזבורג]
@@ -2500,3 +2496,77 @@ nap_mqw is [m:117848|Yechezkel Naparstek>k:ראובן נפרסטק>w:חיה]
 [m:118049|Faige Batya Fischer] nee Lasau/לאסוו
 [a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן>k:חני ליבליך] husb Moshe|Lieblich/משה|ליבליך
 [m:extra-us-cincinnati-yeshivas-lubavitch|Levi Simpson] dad Avrohom|Simpson/אברהם|סימפסון
+== map-names | On the map under one spelling and in the family's article or l'chaim under another: the same first names, and the town, the parents or the wife the same | https://chabadpedia.co.il/
+[a:אברהם לייב שוחט>k:יוסלה שוחט] is [m:117662|Yosef Yitzchok Shuchat]
+[a:יהודה יעקב רפסון>k:שולי רפסון] is [m:118419|Sholom Refson]
+[m:117889|Yoseph Kahanov>k:מושקי>w:Effie Zimmerman , Chicago, IL] is [m:1689667|Ephraim Zimmerman]
+sud_mn is [a:נחמן סודק>k:מנחם מענדל סודאק]
+[a:יצחק פושניץ>k:לייבל פושניץ] is [a:יצחק פושניץ>k:חיים ליב]
+[a:שמעון אהרן ייאכיל>k:חאשע סימפסון] is [a:שמעון אהרן ייאכיל>k:חאשע חסיה נחמה]
+bmg_yo is [a:שלום בער אייכהורן>w:יאכיט]
+[a:חיים מאיר בוקיעט>k:חיה] is [a:חיים מאיר בוקיעט>k:רבקה]
+[a:מאיר משה תמרין>k:יונתן תמרין#1] is [a:מאיר משה תמרין>k:יונתן תמרין#0]
+[a:שמעון פרוינדליך>f>k:ישראל פרוינדליך>k:חוה>w:שמולי צייטלין] is [a:יחיאל יוסף צייטלין>k:שמואל מנחם מענדל צייטלין]
+[a:יוסף ירחמיאל הבלין>k:ארי הבלין] is [a:יוסף ירחמיאל הבלין>k:אהרן הבלין]
+[a:חיים יוסף גולדברג>k:שיינא גולדברג פילדלפיה] is [a:חיים יוסף גולדברג>k:שיינא]
+[a:יונה אבצן>k:שרולי אבצן] is [m:118536|Yisroel Avtzon]
+kng_sz is [a:שניאור זלמן קעניג (אופקים)]
+[a:אריאל גורן>k:?שניאור קפלן>w:שניאור קפלן] is [m:576927|Shneur Eliezer Kaplan]
+[a:משה פרידמן>k:שומי פרידמן] is [m:117741|Shmuel Freedman]
+[a:מרדכי ביסטריצקי>k:?פישל הניג>w:פישל הניג] is [a:שניאור זלמן הניג>k:פישי הניג]
+[a:יצחק דב ליברמן>k:?אלעזר הכהן ערנטרוי>w:אלעזר הכהן ערנטרוי] is er_e
+[m:5487881|Yoel Naparstek] is [a:יואל נפרסטק]
+[a:שניאור זלמן הבלין>k:?לוי הרץ>w:לוי הרץ] is [m:419507|Menachem Hertz>k:לוי הרץ]
+[a:חיים מלול>k:מיקי מלול] is [m:117834|Mich'l Mellul]
+[a:יוסף הכט>k:?דובער פרידמן>w:דובער פרידמן] is [a:יוסף הכט>k:שיינא>w:בערלה פרידמן]
+[a:מרדכי צבי ליברוב>k:?מנחם מענדל שמוקלער>w:מנחם מענדל שמוקלער] is [a:מרדכי צבי ליברוב>k:שיינא>w:ממם שמוקלר]
+[a:יוסף חיים קנטור>k:?גבריאל קלטמן>w:גבריאל קלטמן] is [a:יוסף חיים קנטור>k:מושקא>w:גבי קלטמן]
+[a:יהודה טייכטל>k:?זאב קפלן>w:זאב קפלן] is [m:5361702|Zevi Kaplan]
+[m:1241523|Levi Hodakov>k:שרה>w:שרולי ליברוב>f] is lib_bn
+muz_as is [a:מנחם מענדל וולף>k:?עזריאל מוזיקנט>w:עזריאל מוזיקנט]
+[a:אברהם לייב שוחט>k:יוסלה שוחט>w:מרים בריינא] is [m:2263673|Miriam Bryna Shuchat]
+[a:חיים משה בערגשטיין>k:מליה] is [m:118419|Malya Refson]
+[m:117889|Yoseph Kahanov>k:מושקי] is [m:1689667|Mushkie Zimmerman]
+[m:118536|Shlomo Beitsh>k:חיה] is [m:118536|Chaya Avtzon]
+[a:שניאור זלמן קעניג (מגדל העמק)>w:?שניאור זלמן קעניג] is [m:118018|Tovah Kenig]
+[a:אריאל גורן>k:?שניאור קפלן] is [m:576927|Sara Rachel Kaplan]
+[a:משה פרידמן>k:שומי פרידמן>w:שטערני] is [m:117741|Shterni Freedman]
+[a:מרדכי ביסטריצקי>k:?פישל הניג] is gsh
+[a:יצחק דב ליברמן>k:?אלעזר הכהן ערנטרוי] is er_c
+[a:שניאור זלמן הבלין>k:?לוי הרץ] is [a:שניאור זלמן הבלין>k:מושקא הרץ]
+[a:חיים מלול>k:מיקי מלול>w:אסתר] is [m:117834|Esther Hadassa Mellul]
+[a:יוסף הכט>k:?דובער פרידמן] is [a:יוסף הכט>k:שיינא]
+[a:מרדכי צבי ליברוב>k:?מנחם מענדל שמוקלער] is [a:מרדכי צבי ליברוב>k:שיינא]
+[a:יוסף חיים קנטור>k:?גבריאל קלטמן] is [a:יוסף חיים קנטור>k:מושקא]
+[a:יהודה טייכטל>k:?זאב קפלן] is [m:5361702|Mussy Kaplan]
+[a:שי סוקניק>k:מנוחה>w:מרדכי קוט] is [m:5218861|Mordechay Kott]
+== shemtov-k | Kasriel and Chana Shemtov of Crown Heights, son of Mendel and Sarah Shemtov, by his mother's obituary and his children's engagements | https://azjewishpost.com/2010/sarah-shemtov
+[a:מנחם מענדל שם טוב>k:?חיים טרייטל] name Bassie|Treitel/באסי|טרייטל
+[a:מנחם מענדל שם טוב>k:כתריאל שמטוב] wife Chana|Shemtov/חנה|שם טוב =kc_ch
+[m:3829994|Bentzion Shemtov] of [a:מנחם מענדל שם טוב>k:כתריאל שמטוב] kc_ch
+[a:שמעון נויבארט>k:שלמה נויבארט>k:מענדל נויבארט>w:פעסי] of [a:מנחם מענדל שם טוב>k:כתריאל שמטוב] kc_ch
+sht_me of [a:מנחם מענדל שם טוב>k:כתריאל שמטוב] kc_ch
+[a:מנחם מענדל שם טוב>k:כתריאל שמטוב] dau Mushky|Kessler/מושקי|קסלר + Leibel|Kessler/לייבל|קסלר
+[a:מנחם מענדל שם טוב>k:כתריאל שמטוב] son Levi|Shemtov/לוי|שם טוב + Chana Vita|Shemtov/חנה ויטא|שם טוב =kc_lv,kc_cv
+kc_cv nee Wolf/וולף
+kc_cv of [a:יצחק וולף]
+== shemtov-m | Kasriel and Itty Shemtov of West Bloomfield: a son's and a daughter's engagements; Levi and Bassie's two daughters on shlichus in Michigan | https://collive.com/mazel-tov/mendel-serebryanski-ben-r-binyomin-melbourne-australia-to-mussie-shemtov-bas-r-kasriel-west-bloomfield-michiganlchaim-sunday-night-at-the-jcm-downstairs
+[a:מאיר אלעזר קולסקי>k:יצחק דוד שלמה קולסקי>k:אסתר>w:לוי שם טוב] of [a:כתריאל שמטוב (מישיגן)] [m:118292|Itty Shemtov]
+[a:כתריאל שמטוב (מישיגן)] dau Mussie|Serebryanski/מוסי|סרברנסקי + Mendel|Serebryanski/מענדל|סרברנסקי =km_mu,km_se
+km_se of [a:חיים סרברנסקי>k:בנימין סרברנסקי]
+[m:3393324|Mushky Dubov] of [m:117993|Levi Shemtov] [m:117993|Bassie Shemtov]
+[m:4428829|Chana Caytak] of [m:117993|Levi Shemtov] [m:117993|Bassie Shemtov]
+== not-his | Put on another man of the name: the l'chaim names the father, or he has a son of that name with another wife | https://collive.com/mazel-tov/
+[a:בנימין שיימן>k:טייבל] of [a:בנימין שיימן>k:שניאור שיימן]
+[m:117662|Shea Harlig>k:מוטי הרליג] alone 
+[m:4669173|Moche Atlan>k:שטערנא] less f
+[a:אברהם חריטונוב>f>k:מרים חריטונוב] unwed [a:אברהם חריטונוב>f>k:מרים חריטונוב>w:ישעיה פינקלשטיין]
+[a:אברהם חריטונוב>f>k:מרים חריטונוב] unwed [a:אברהם חריטונוב>f>k:מרים חריטונוב>w:אליהו]
+[a:אברהם חריטונוב>f>k:מרים חריטונוב>w:ישעיה פינקלשטיין] is [a:אברהם חריטונוב>f>k:שרה>w:ישעיה פינקלשטיין]
+[a:אברהם חריטונוב>f>k:מרים חריטונוב>w:אליהו] is [a:אברהם חריטונוב>f>k:שיינדל>w:אליהו]
+[m:117733|Leibel Fajnland] dau Mushka|Matuf/מושקא|מעטוף + Mendel|Matuf/מענדל|מעטוף =mt_w,mt_h
+mt_h dad Shalom|Matuf/שלום|מעטוף
+[a:שניאור צבי הירש שניאורסון (צאצא אדמו"ר הזקן)>k:רוזה רבקה] name Roza Rivka|Yuval/רוזה רבקה|יובל
+[a:שניאור צבי הירש שניאורסון (צאצא אדמו"ר הזקן)>k:רוזה רבקה>w:צבי יובל] name Tzvi|Yuval/צבי|יובל
+[a:שניאור צבי הירש שניאורסון (צאצא אדמו"ר הזקן)>k:שושנה] name Shoshana|Yuval/שושנה|יובל
+[a:שניאור צבי הירש שניאורסון (צאצא אדמו"ר הזקן)>k:שושנה>w:צבי יובל] name Tzvi|Yuval/צבי|יובל

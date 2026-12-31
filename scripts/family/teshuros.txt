@@ -572,7 +572,7 @@ elka_az of [a:ישראל דזשייקאבסאן>w:שיינא>f]
 [a:ברוך קפלן>w:מלכה לידר] unwed [a:ברוך קפלן]
 [a:לוי יצחק מטוסוב>w:חנה] husb Levi Yitzchok|Matusof/לוי יצחק|מטוסוב =mt_lc
 [a:עזריאל זעליג וולפא (ביתר)>w:שרה] husb Azriel Zelig|Volpo/עזריאל זעליג|וולפא
-[a:שניאור זלמן קעניג (מגדל העמק)>w:?שניאור זלמן קעניג] husb Schneur Zalman|Kenig/שניאור זלמן|קעניג
+[a:שניאור זלמן קעניג (מגדל העמק)>w:?שניאור זלמן קעניג] husb Schneur Zalman|Kenig/שניאור זלמן|קעניג =kng_sz
 [a:ברוך קפלן>w:מלכה לידר] husb Boruch|Kaplan/ברוך|קפלן
 == onewife2 | The same |
 [m:118665|Ester Marasow] of [a:שמואל אזימוב] [m:119818|Batya Azimov]
@@ -810,7 +810,7 @@ zc_g son Chaim|Gamliel/חיים|גמליאל
 [a:ברוך מרגליות>k:חנה] name Chana Leah|Elfenbein/חנה לאה|אלפנביין
 == 455fa9f0aa | teshura, Belinow and Muzikant wedding, 15 Teves 5785 | https://col.org.il/files/uploads/original/2025/02/67c195f04b7f7_1740740080.pdf
 [a:אברהם אשר בלינוב (ביתר)>k:שניאור בלינוב] wife Rivka|Belinow/רבקה|בלינוב née Muzikant/מוזיקנט =bz_r
-bz_r dad Azriel Sholom|Muzikant/עזריאל שלום|מוזיקנט
+bz_r dad Azriel Sholom|Muzikant/עזריאל שלום|מוזיקנט =muz_as
 == fb8fe61ebb | teshura, Tzeitlin and Nemes wedding, 1 Adar I 5765 | http://old2.ih.chabad.info/images/notimage/56471_he_1.pdf
 [a:יהושע העשיל צייטלין>k:יוסף יצחק צייטלין] wife ?|Tzeitlin/|צייטלין née Wilschanski/ווילשאנסקי =tz_w
 [a:רפאל וילשאנסקי] dau ?/ ; by - =tz_x
@@ -1393,7 +1393,7 @@ al_2 son Dovber|Chanun/דובער|חנון =al_3
 [a:יחיאל נפרסטק] : ; d 19 Nissan 5786
 == same-5 | COLlive, 31 March 2020: Rabbi Chaim Shmuel MM Liberow | https://collive.com/rabbi-chaim-shmuel-mm-liberow-obm/
 [a:אברהם מענדל פרידלנד>k:?ישראל ליברוב>w:ישראל ליברוב] is [a:חיים שמואל מנחם מענדל ליברוב>k:ישראל ליברוב]
-[a:חיים שמואל מנחם מענדל ליברוב] son Benny|Liberow/בני|ליברוב ; l Melbourne ; by [a:חיים שמואל מנחם מענדל ליברוב>w:דאברושא]
+[a:חיים שמואל מנחם מענדל ליברוב] son Benny|Liberow/בני|ליברוב ; l Melbourne ; by [a:חיים שמואל מנחם מענדל ליברוב>w:דאברושא] =lib_bn
 == same-6 | COLlive, 16 August 2016: Rabbi Avrohom Wolowik of Baltimore | https://collive.com/baltimore-hires-monsey-principal/
 [a:נחום יצחק קפלן>k:ביילא>w:אברהם וולוביק] is [a:יהודה לייב וולוביק>k:אברהם וולוביק]
 == same-7 | the same couple and house on the map of shluchim |
@@ -1471,7 +1471,7 @@ co_yi wife Sara|Cohen/שרה|כהן née Dadon/דדון
 [m:225816|Dvora Broner] nee Cohen/כהן
 == fogelman | Chabadpedia: Yosef Chaim Rosenfeld's daughter Shterna Sarah is the wife of Shmuel Binyomin Fogelman; COLlive, September 2017: Shmulik Fogelman of Worcester's wife is Sarah Cohen of Toronto |
 [m:3794545|Sarah Fogelman] alone 
-[a:יוסף חיים רוזנפלד] dau Shterna Sarah|Fogelman/שטערנא שרה|פוגלמן + Shmuel Binyomin|Fogelman/שמואל בנימין|פוגלמן
+[a:יוסף חיים רוזנפלד>k:שטערנא שרה>w:שמואל בנימין פוגלמן] is [m:117633|Mendel Fogelman>f>k:שמואל בנימין פוגלמן]
 == mayz | Anash.org's and COLlive's l'chaim lists: the Mayzlesh family of Mexico City | https://collive.com/lchaim-rosenblum-mayzlesh/
 [a:יוסף יצחק מייזליש] name Yosef Yitzchak|Mayzlesh/יוסף יצחק|מייזליש
 [m:117680|Jana Winner] name Chana|Winner/חנה|ווינר
@@ -1586,7 +1586,7 @@ hl_c of [m:117662|Shea Harlig] [m:117662|Dina Harlig]
 [m:117662|Shea Harlig] son Mendy|Harlig/מענדי|הרליג + Gitty|Harlig/גיטי|הרליג née Wilhelm/ווילהלם
 == sudak | Anash.org, September 2020: Mendel Sudak ben Sholom Ber of London and Miri Presman bas Nochum of Potsdam; chabad.org, June 2014: Nachman Sudak's own son Mendy, of London, is another | https://anash.org/simchas/
 [m:634165|Mendel Sudak] of [m:634165|Sholem Ber Sudak] [m:634165|Devorah Leah Sudak]
-[m:117824|Nachman Sudak] son Mendel|Sudak/מענדל|סודק ; l London
+[m:117824|Nachman Sudak] son Mendel|Sudak/מענדל|סודק ; l London =sud_mn
 == broner-1 | COLlive, January 2016: the engagement of Nissy Deitsch ben R' Avrohom Moshe and Chaya Broner of S. Paulo, her uncle Yirmi Cohen writing | https://collive.com/mazel-tov/new-engagement-12-1-1/
 [a:יצחק ברונר>k:חיה>w:ניסן דייטש] of [a:שלום ישעיה דייטש>k:אברהם משה דייטש] [a:ישראל גורדון>k:רישא]
 == markowitz-gopin | CrownHeights.info, 28 Adar: "The Language of Faith", the teshura of Getzy Markowitz and Shaina Gopin | https://crownheights.info/?p=28028
@@ -1660,7 +1660,7 @@ nlm of [m:117644|Yossi Misholovin] tzm
 == kastel-silberberg | CrownHeights.info: teshura of the wedding of Nachman Yehoshua Kastel and Chana Silberberg, 21 Shevat 5784 | https://crownheights.info/?p=853718
 [a:כתריאל ברוך קסטל] name Kasriel Boruch|Kastel/כתריאל ברוך|קסטל
 [a:דובער בוימגרטן] : ; b! 25 Av 5682, Brownsville
-[a:זאב בוימגרטן] dau Yochit|Baumgarten/יאכיט|בוימגארטען
+[a:זאב בוימגרטן] dau Yochit|Baumgarten/יאכיט|בוימגארטען =bmg_yo
 == new-friedman | CrownHeights.info: teshura of the wedding of Yaakov Moshe New and Chaya Mushka Friedman, 22 Sivan 5786 | https://crownheights.info/?p=949001
 [m:169223|Levi Friedman] dau Chaya Mushka|New/חיה מושקא|ניו + Yaakov Moshe|New/יעקב משה|ניו =cmf,ymn
 ymn dad Avrohom|New/אברהם|ניו =avn
