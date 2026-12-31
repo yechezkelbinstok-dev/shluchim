@@ -1,5 +1,6 @@
 # A father the post names who's on the map with nothing else told of him, read by hand: "yes", it's he (his own town, spelled another way);
 # "new", another man by that name. Day of the post, g(room) or k(allah), family name.
+# "not:HOUSE": the couple of that name with that house on the map isn't they (their house was open long before).
 2020-11-10 k Lipszyc yes
 2021-03-16 k Belinsky yes
 2021-05-05 k Barash yes
@@ -32,3 +33,4 @@
 2026-03-16 g Goldberg new
 2026-09-08 g Davidsohn new
 2026-12-17 k Engle yes
+2023-11-15 g Gurkow not:117632

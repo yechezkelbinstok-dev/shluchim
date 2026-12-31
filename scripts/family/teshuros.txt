@@ -1461,7 +1461,7 @@ co_dn dad Menachem Mendel|Namdar/מנחם מענדל|נמדר ; l Crown Heights
 == zhurba | The owner, December 31: Mendel Zhurba, born 2006, his mother a daughter of R' Chai Cohen, the brother of R' Mendy Cohen of Sacramento's father, his father in Montreal; Chana Zhurba of Montreal under her brother Yirmi Cohen's posts (CrownHeights.info, January 2019; COLlive, April 2019); Avraham Zhurba of Montreal, the one Zhurba told of in the community there | https://crownheights.info/picture-of-the-day/629575/picture-of-the-day-43/
 co_ch dau Chana|Zhurba/חנה|ז'ורבה + Avraham|Zhurba/אברהם|ז'ורבה ; l Montreal =co_zw,co_zh
 co_zh : ; l Montreal
-co_zw son Mendel|Zhurba/מענדל|ז'ורבה ; b 5766
+co_zw son Mendel|Zhurba/מענדל|ז'ורבה ; b 5766 =co_zm
 == cohen-2 | FrumToronto, June 2010: a girl to Yirmi and Sara Cohen of Thornhill, grandparents Chai and Mitzi Cohen of Toronto and Dadon of Eretz Yisroel; COLlive, January 2016, Yirmi Cohen on the engagement of his niece Chaya Broner of S. Paulo, granddaughter of Chai Cohen | https://www.frumtoronto.com/simchas/484
 co_ch wife Mitzi|Cohen/מיצי|כהן
 co_yi wife Sara|Cohen/שרה|כהן née Dadon/דדון

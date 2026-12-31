@@ -15,7 +15,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); FILE=os.path.join(HERE,'teshuro
 n_=lambda s:re.sub(r'\s+',' ',re.sub(r"[\"'׳״’‎]",'',(s or '').replace('-',' '))).strip()
 class Tree:
     def __init__(s,X,up,MP):
-        s.X,s.up,s.MP=X,up,MP; s.art={}; s.at={}; s.kd=collections.defaultdict(set); s.log=[]; s.facts={}; s.new=[]; s.src=''
+        s.X,s.up,s.MP=X,up,MP; s.art={}; s.at={}; s.kd=collections.defaultdict(set); s.log=[]; s.facts={}; s.new=[]; s.parted=[]; s.src=''
         for i in range(len(X)):
             if s.tp(i)!=i or X[i].get('gone'): continue
             if X[i].get('art'): s.art[X[i]['art']]=i
@@ -239,7 +239,7 @@ def apply(X,up,MP,text=None,quiet=0):
                 o=T.par(i,q)
                 if o is not None: T.kd[o].discard(i); X[i][q]=None
         elif v=='part':   # (his listings at these houses are another's of the same name: "@118355|Sara_Rodal part 118355 =label")
-            ci=set(re.split(r'[,\s]+',nm.strip())); j=made(X[i]['f'],['?','','','']); hit=0
+            ci=set(re.split(r'[,\s]+',nm.strip())); j=made(X[i]['f'],['?','','','']); hit=0; T.parted.append(j)
             for m_ in list(X[i]['mp']):
                 q=MP[m_]; a=[z for z in q['ls'] if z in ci]; r_=[z for z in q['ls'] if z not in ci]
                 if not a: continue
@@ -247,7 +247,11 @@ def apply(X,up,MP,text=None,quiet=0):
                 if r_: q['ls']=r_; MP.append({**q,'ls':a}); m2=len(MP)-1
                 else: X[i]['mp'].remove(m_); m2=m_
                 X[j]['mp']=X[j]['mp']+[m2]
-            if not hit: bad.append(('no such listing',T.src,ln))
+            if not hit:   # (the map's cards were put right since, and the match doesn't take them for one any more: the label is his who's listed there)
+                X[j]['gone']=1; T.parted.remove(j); T.new.remove(j); g_=lambda z:X[z]['f']; o_=lambda k:k.split()[-1]; fam_={o_(MP[m_]['k']) for m_ in X[i]['mp']}
+                h_={T.tp(z) for k,z in T.at.items() if k.split('|')[0] in ci and g_(z)==X[i]['f'] and o_(k.split('|')[1]) in fam_ and T.tp(z)!=i}
+                if len(h_)==1: j=h_.pop(); hit=1; c['parted already']+=1
+                else: bad.append(('no such listing',T.src,ln))
             c['parted']+=1
             if labs: L[labs[0]]=j; labs=labs[1:]
         elif v=='drop': X[i]['gone']=1; c['dropped']+=1

@@ -1533,8 +1533,7 @@
   {
    "person": "Menachem Mendel Ashkenazi",
    "centers": [
-    "117931",
-    "5271713"
+    "117931"
    ],
    "father": "Mordechai Shmuel Ashkenazi",
    "fatherHe": "מרדכי שמואל אשכנזי",
@@ -1544,8 +1543,7 @@
    "person": "Rachel Ashkenazi",
    "spouse": "Menachem Mendel Ashkenazi",
    "centers": [
-    "117931",
-    "5271713"
+    "117931"
    ],
    "father": "Reb Tzvi Rosenfeld",
    "fatherHe": "ר׳ צבי רוזנפלד",
@@ -5162,17 +5160,6 @@
    "fatherHe": "הרב איטשל קרסניאנסקי",
    "fatherCenter": "117608",
    "source": "COLlive, 'L’Chaim: Krasnjansky – New', 2 Dec 2015 (collive.com/lchaim-krasnjansky-new/): the groom of Honolulu, Hawaii; Rabbi Itchel Krasnjansky (Chabad of Hawaii) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
-  },
-  {
-   "person": "Chaya Mushka Levitin",
-   "spouse": "Shneor Zalman Levitin",
-   "centers": [
-    "1574082"
-   ],
-   "father": "Rabbi Pinchas Ezagui",
-   "fatherHe": "הרב פנחס אזגי",
-   "fatherCenter": "117969",
-   "source": "COLlive, 'L’Chaim: Levitin – Ezagui', 21 Dec 2011 (collive.com/lchaim-levitin-ezagui/): the kallah of Ormond Beach, FL; Rabbi Pinchas Ezagui (Chabad Lubavitch of Greater Daytona) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
   },
   {
    "person": "Rivki Cheruff",
@@ -11361,16 +11348,6 @@
    "father": "Rabbi Menashe Hadad",
    "fatherHe": "הרב מנשה חדד",
    "source": "Chabadpedia, \"מנשה חדד\" (copy of 24 Dec 2026)"
-  },
-  {
-   "person": "Shmuel Perlstein",
-   "spouse": "Golda Perlstein",
-   "centers": [
-    "3588518"
-   ],
-   "father": "Rabbi Menachem Manis Perlstein",
-   "fatherHe": "הרב מנחם מאניש פרלשטיין",
-   "source": "Chabadpedia, \"מנחם מאניש פרלשטיין\" (copy of 24 Dec 2026)"
   },
   {
    "person": "Menachem Freedman",
@@ -31458,16 +31435,6 @@
    "source": "Chabadpedia, \"אשר גליס\" (copy of 24 Dec 2026)"
   },
   {
-   "person": "Nehama Dina Cohen",
-   "spouse": "Menahem Mendel Cohen",
-   "centers": [
-    "445198"
-   ],
-   "father": "Rabbi Yehoshua Shlomo Zirkind",
-   "fatherHe": "הרב יהושע שלמה צירקינד",
-   "source": "Chabadpedia, \"יהושע שלמה צירקינד\" (copy of 24 Dec 2026): his daughter"
-  },
-  {
    "person": "Rina Elharar",
    "spouse": "Shimon Elharar",
    "centers": [
@@ -31827,17 +31794,6 @@
    "fatherHe": "הרב יוסף יצחק גורביץ׳",
    "fatherCenter": "119338",
    "source": "Chabadpedia, \"יוסף יצחק גורביץ'\" (copy of 24 Dec 2026): his son"
-  },
-  {
-   "person": "Chaya Naparstek",
-   "spouse": "Levi Naparstek",
-   "centers": [
-    "5837382"
-   ],
-   "father": "Rabbi Mendel Raskin",
-   "fatherHe": "הרב מנחם מענדל רסקין",
-   "fatherCenter": "117799",
-   "source": "Chabadpedia, \"מנחם מענדל רסקין (מונטריאול)\" (copy of 24 Dec 2026): his daughter"
   },
   {
    "person": "Devorah Zilber",
@@ -33146,16 +33102,6 @@
    "source": "Chabadpedia, \"דוד יואל ויינפלד\" (copy of 24 Dec 2026): his daughter"
   },
   {
-   "person": "Menachem Mendel Gabay",
-   "spouse": "Batel Pnina Gabay",
-   "centers": [
-    "118158"
-   ],
-   "father": "Rabbi Sasson Aviv Gabay",
-   "fatherHe": "הרב ששון אביב גבאי",
-   "source": "Chabadpedia, \"ששון אביב גבאי\" (copy of 24 Dec 2026): his son"
-  },
-  {
    "person": "Nechama Kurts",
    "spouse": "Dovid Kurts",
    "centers": [
@@ -34424,6 +34370,82 @@
    "father": "Rabbi Yitzchok Rosler",
    "fatherHe": "הרב יצחק רוסלר",
    "source": "By all signs: a Rosler (the owner, 25 Dec 2026), and R' Yitzchok (Izzie) Rosler of Toronto is one of the three directors of the couple's charity, Chabad at Western (the charity's listing)"
+  },
+  {
+   "person": "Menachem Mendel Ashkenazi",
+   "spouse": "Rachel Ashkenazi",
+   "centers": [
+    "5271713"
+   ],
+   "father": "Rabbi Meir Ashkenazi",
+   "fatherHe": "הרב מאיר אשכנזי",
+   "source": "Chabadpedia, \"מנחם מענדל אשכנזי (באר אורה)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rachel Ashkenazi",
+   "spouse": "Menachem Mendel Ashkenazi",
+   "centers": [
+    "5271713"
+   ],
+   "father": "Rabbi Shimon Eisenbach",
+   "fatherHe": "הרב שמעון אייזנבך",
+   "source": "Chabadpedia, \"מנחם מענדל אשכנזי (באר אורה)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Pinson",
+   "spouse": "Mushky Pinson",
+   "centers": [
+    "3409050"
+   ],
+   "father": "Rabbi Yossef Pinson",
+   "fatherHe": "הרב יוסף יצחק פינסון",
+   "fatherCenter": "117841",
+   "source": "CrownHeights.info, 5 Oct 2016 (https://crownheights.info/shlichus/550032/corsica-birthplace-of-napoleon-says-bonjour-to-first-chabad-house): his father, Rabbi Yossef Pinson of Nice"
+  },
+  {
+   "person": "Menachem M. Gurkow",
+   "centers": [
+    "117632"
+   ],
+   "father": "Rabbi Moshe Yitzchok Gurkow",
+   "fatherHe": "הרב משה יצחק גורקוב",
+   "source": "CrownHeights.info, 1 Nov 2024 (https://crownheights.info/chabad-news/885147/bde-harav-moshe-yitzchok-gurkow-obm): the children of Harav Moshe Yitzchok Gurkow, founder of the Shaloh House, Boston"
+  },
+  {
+   "person": "Chaim Zalman Gurkow",
+   "centers": [
+    "118492"
+   ],
+   "father": "Rabbi Moshe Yitzchok Gurkow",
+   "fatherHe": "הרב משה יצחק גורקוב",
+   "source": "CrownHeights.info, 1 Nov 2024 (https://crownheights.info/chabad-news/885147/bde-harav-moshe-yitzchok-gurkow-obm): the children of Harav Moshe Yitzchok Gurkow, founder of the Shaloh House, Boston"
+  },
+  {
+   "person": "Faigy Bronstein",
+   "centers": [
+    "117895"
+   ],
+   "father": "Rabbi Moshe Yitzchok Gurkow",
+   "fatherHe": "הרב משה יצחק גורקוב",
+   "source": "CrownHeights.info, 1 Nov 2024 (https://crownheights.info/chabad-news/885147/bde-harav-moshe-yitzchok-gurkow-obm): the children of Harav Moshe Yitzchok Gurkow, founder of the Shaloh House, Boston"
+  },
+  {
+   "person": "Faigy Bronstein",
+   "centers": [
+    "285958"
+   ],
+   "father": "Rabbi Moshe Yitzchok Gurkow",
+   "fatherHe": "הרב משה יצחק גורקוב",
+   "source": "CrownHeights.info, 1 Nov 2024 (https://crownheights.info/chabad-news/885147/bde-harav-moshe-yitzchok-gurkow-obm): the children of Harav Moshe Yitzchok Gurkow, founder of the Shaloh House, Boston"
+  },
+  {
+   "person": "Lazer Gurkow",
+   "centers": [
+    "117792"
+   ],
+   "father": "Rabbi Moshe Yitzchok Gurkow",
+   "fatherHe": "הרב משה יצחק גורקוב",
+   "source": "CrownHeights.info, 1 Nov 2024 (https://crownheights.info/chabad-news/885147/bde-harav-moshe-yitzchok-gurkow-obm): the children of Harav Moshe Yitzchok Gurkow, founder of the Shaloh House, Boston"
   }
  ]
 }

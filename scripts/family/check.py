@@ -28,3 +28,12 @@ for k,v in M.items():
     me,f,m=v[:3]
     if [f,m]!=(p[me].get('p') or [-1,-1]): print('map file differs',k); break
 rb=next(x for x in p if x['n'][0]=='The Rebbe'); print([p[q]['n'][0] for q in rb['p']],[[p[s]['n'][0] for s in p[q]['s']] for q in rb['p']])
+# ---- who stands where he shouldn't: a man on the tree twice, a listing by itself, the owner's own family (each was once wrong)
+import doubles
+N=doubles.new(p); print('couples who may stand twice (doubles.py):',len(N)); [print('  ',q,r,a,' == ',b) for q,r,a,b,i,j in N[:12]]
+for n in('Yechezkel Binstok',):   # (the page opens at him)
+    w=[i for i,x in enumerate(p) if x['n'][0]==n]
+    if len(w)!=1 or min(p[w[0]].get('p') or [-1])<0 or not p[w[0]].get('c'): print('!! THE ONE THE PAGE OPENS AT:',n,'stands',len(w),'times;',[(bool(p[i].get('p')),p[i].get('c')) for i in w])
+L=collections.Counter(tuple(c) for x in p for c in x.get('c') or []); tw=[k for k,v in L.items() if v>1]; print('listings two people have:',len(tw),tw[:6])
+kd={q for x in p for q in x.get('p') or [] if q>=0}; by=collections.Counter(x['n'][0] for x in p)
+print('listed on the map, tied to nobody, and another by that name stands on the tree:',sum(1 for i,x in enumerate(p) if x.get('c') and not x.get('s') and max(x.get('p') or [-1])<0 and i not in kd and by[x['n'][0]]>1))

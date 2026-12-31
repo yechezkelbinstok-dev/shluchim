@@ -1582,3 +1582,240 @@ tdw dad Gershom|Balulu/גרשום|בלולו
 == binstok | the owner's own family: his listing on the map and he on the tree are one |
 [a:ישראל בער מוועליז'>k:ציפה שרה רובין>k:?>k:יורי יבריסון>k:מאשה ארשינוב>k:זלמן יהודה ארשינוב>w:אסתר בינשטוק>f>k:יחזקאל בינשטוק] is [m:extra-us-cincinnati-yeshiva-gedolah|Yechezkel Binstok]
 [a:ישראל בער מוועליז'>k:ציפה שרה רובין>k:?>k:יורי יבריסון>k:מאשה ארשינוב>k:זלמן יהודה ארשינוב>w:אסתר בינשטוק>f>k:יחזקאל בינשטוק] name Yechezkel|Binstok/יחזקאל|בינשטוק
+== twice-10 | the same couple twice: once by the family, once by the wife's family or the map |
+[m:117555|Boruch S. Cunin] isx [a:שלמה קונין]
+[m:117555|Boruch S. Cunin] name Boruch Shlomo|Cunin/ברוך שלמה|קונין
+[a:ניסן אייזיק אנדרוסיער>k:יהודה לייב אנדרוסיער] isx [a:בנימין לויטין>k:פריידא>w:לייבל אנדרוזיער]
+[m:118070|Shneor Zalman Blau] isx [a:טוביה בלוי>k:יעקב מאיר בלוי>k:שניאור זלמן בלוי]
+[m:4160452|Efraim Blau] isx [a:טוביה בלוי>k:יעקב מאיר בלוי>k:אפרים פישל זאב בלוי]
+[m:119637|Yaakov Meir Bloy] isx [a:טוביה בלוי>k:יעקב מאיר בלוי]
+[m:118203|Moshe Hecht] isx [m:118620|Shmuel Posner>k:חיה>w:משה העכט]
+[a:שמעון יעקובוביץ>k:טוביה יעקובוביץ] isx [a:ברוך יעקובוביץ'>f]
+[a:יעקב בן עגו>k:שמחה>w:יעקב יוסף קריאף] isx [m:118035|Meir Krief>k:יעקב יוסף קריף]
+[a:ברוך לבקיבקר (ניו ג'רזי)] isx [a:חיים שניאור זלמן שור>k:קריינא>w:ברוך לפקיבקר]
+[m:2739542|Dovi Levy] isx [m:118208|Zalman Fischer>k:פעסי>w:דובי לוי]
+[m:117952|Yehezkel Markovitch] isx [a:יונתן בנימין מרקוביץ'>k:יחזקאל מרקוביץ]
+[a:נחמן שפירא>k:מושקא>w:אברהם מטוסוב שליחי הרבי] isx [m:117738|Avremel Matusof]
+[a:הלל זלטופולסקי>k:שושנה>w:יוסף יצחק פרסיץ] isx [a:יהושע זעליג פרסיץ (מוסקבה)>k:יוסף יצחק פרסיץ]
+[m:634165|Mendel Sudak] isx [m:117817|Mendy Sudak]
+[m:117957|Hirshi Sputz] isx [a:יהודה שפוץ>k:אהרון שפוץ>k:צבי הירש שפוץ]
+[a:קלמן ויינפלד>k:מנחם מענדל ויינפלד] isx [m:4508564|Mendel Weinfeld]
+[m:117841|Scholom Pinson] isx [a:יוסף יצחק פינסון>k:שלום פינסון]
+[a:שמואל רודל>k:מושקא>w:ישראל סילברשטיין] isx [m:117862|Yisroel Meir Rodal>k:מושקי>w:ישראל סילברשטיין]
+[a:שלום דובער שארף] isx [a:דב גרוזמן>k:מושקא#1>w:שלומקה שארף]
+[m:118645|Mendel Kesselman] isx [m:118198|Mendel Kesselman]
+[m:118645|Chaya Kesselman] is [m:118198|Chaya Kesselman]
+[m:5381238|Shmuel Shur] isx [m:117722|Yehudah L. Itkin>k:נחמה>w:שמוליק שור]
+[m:471487|Avrohom Goldberg] isx [a:בנימין גבריאל כהן>k:עלקע>w:אברהם זושא גולדברג]
+[m:471487|Elke Goldberg] is [a:בנימין גבריאל כהן>k:עלקע]
+[m:118596|Avraham Freeman] isx [m:7184219|Avraham Freeman]
+[m:7184219|Cherry Freeman] is [m:118596|Cherry Freeman]
+[m:6940306|Choli Mishulovin] isx [m:118186|Choli Mishulovin]
+[m:6940306|Chana Mushka Mishulovin] is [m:4178434|Chana Mushka Mishulovin]
+[m:118476|Mendel Pinson] isx [m:118189|Yisroel Pinson>k:מענדל פינסון]
+[m:118476|Mimi Pinson] is [m:118189|Yisroel Pinson>k:מענדל פינסון>w:מימי]
+[m:118489|Avrohom Baumgarten] isx [m:119921|Avrohom Baumgarten]
+[m:118489|Raizel Baumgarten] is [m:119921|Raizel Baumgarten]
+[m:397245|Asher Hecht] isx [m:1090905|Asher Hecht]
+[m:397245|Dina Hecht] is [m:1090905|Dina Hecht]
+[m:5175431|Yariv Klein] isx [m:5274820|Yariv Klein]
+[m:5175431|Lital Klein] is [m:5274820|Lital Klein]
+[m:7323962|Zelig Baumgarten] isx [m:119792|Leibel Baumgarten>k:זעליג בוימגרטן]
+[m:7323962|Batsheva Baumgarten] is [m:117569|Dovid Smoller>k:בת שבע]
+[m:3608151|Yosef Yitzchak Labi] isx [m:6519995|Yosef Yitzchak Labi]
+[m:3608151|Channa Labi] is [m:6519995|Channa Labi]
+== twice-11 | on the map a second time by himself (herself): the same mosad, town or family, or a name nobody else has |
+[a:שמואל חפר] is [m:117928|Shmuel Chefer]
+[a:שמואל גרייזמן] is [m:117929|Shmuel Greisman]
+[a:גרשון בורקיס>k:אהרן בורקיס] is [m:119619|Aharon Burkis]
+[a:מרדכי בלוך] is [m:119637|Mordechai Bloch]
+[a:דוד רסקין] is [m:117669|Dovid Raskin]
+[a:שמואל מנחם מענדל בוטמן] is [m:117669|Shmuel M. Butman]
+[m:117640|Bat-Sheva Shemtov] is [m:119457|Bat-Sheva Shemtov]
+[a:חיים ברוך הלברשטם] is [m:5965187|Chaim Boruch Halberstam]
+[m:117541|Yitzchak Sapochkinsky>k:אלי ספוצקינסקי] is [m:118186|Eli Sapochkinsky]
+[m:5473825|Chaim Loschak] is [m:118186|Chaim Loschak]
+[m:5473825|Chaim Loschak] is [a:יוסף לושאק>k:חיים לושאק]
+[m:117536|Yossi Bendet] is [m:1601992|Yossi Bendet]
+[m:117885|Fishel Chychelnytskyi] is [m:249597|Fishel Chychelnytskyi]
+[m:117885|Lea Chychelnytskyi] is [m:249597|Lea Chychelnytskyi]
+[a:זלמן טוביה אבלסקי>w:לאה אבלסקי] is [m:6769385|Leah Abelsky]
+[m:118148|Yisroel Gottlib] is [m:117994|Yisroel Gottlib]
+[a:אלישיב קפלון] is [m:5574102|Elyashiv Kaploun]
+[m:118148|Ora Kaploun] is [m:5574102|Ora Kaploun]
+[a:ברוך שלום גרוזמן>w:חיה>f] is [m:118469|Daniel Utinsky]
+[m:117824|Naphtali Tiefenbrun>k:מענדל טיפנברון] is [m:7415385|Mendy Tiefenbrun]
+[a:יהודה צבי פוגלמן>w:רחל פוגלמן] is [m:117633|Rochel Fogelman]
+[a:משה יצחק פורסט>w:דאבא רייזא] is [m:119007|Doba Reiza Vorst]
+[m:767118|Menachem Mendel Levine] is [m:427805|Menachem Mendel Levine]
+[m:767118|Dvora Esther Levine] is [m:427805|Dvora Esther Levine]
+[a:שמעון רייטשיק] is [m:117559|Shimon Raichik]
+[a:עמנואל חביב] is [m:117801|Emmanuel Chaviv]
+[a:דניאל יצחק מוסקוביץ>w:אסתר רחל] is [m:118634|Esther Rochel Moscowitz]
+[a:שמריהו חריטונוב>w:שיינא רחל] is [m:118228|Shaina Rochel Charitonow]
+[a:דוד קאופמן] is [m:117623|Dovid Kaufmann]
+[a:דוד קאופמן>w:נחמה קאופמן] is [m:119695|Nechama Kaufmann]
+[a:מנחם מענדל ששונקין (אקרון)>w:קיילא] is [m:613999|Kaila Sasonkin]
+[m:526300|Moshe Sasonkin>w:מוסי] is [m:613999|Mussie Sasonkin]
+[a:מנחם מענדל עמאר] is [m:1196977|Menachem M. Amar]
+[m:1573394|Shayna Matusof] is [m:1574050|Shayna Matusof]
+[a:משה רפפורט>k:מענדל רפפורט>w:שבע] is [m:117561|Sheva Rapoport]
+[a:יוסף לושאק>w:דבורה לושאק] is [m:117567|Devorah Loschak]
+[a:אברהם לויטנסקי>w:חיה דבורה] is [m:117572|Chaya Devorah Levitansky]
+[m:117592|Yossie Denburg>k:חיה] is [m:117592|Chaya Minsky]
+[m:117592|Yossie Denburg>k:זלמן דנבורג] is [m:117592|Zalman Denburg]
+[a:חיים צימנט>w:אסתר צימנט] is [m:117625|Esther Ciment]
+[a:חיים צימנט>k:יעקב צימנט] is [m:117625|Yaakov Ciment]
+[m:117646|Shloime Greene>w:חנה] is [m:117646|Chana Greene]
+[a:נחמיה ווגל>w:משא וואגעל] is [m:117693|Masha Vogel]
+[m:117749|Yochanan Gordon] is [m:120143|Yochanan Gordon]
+[m:117749|Rochel Gordon] is [m:120143|Rochel Gordon]
+[a:יוסף יצחק גורדון] is [m:120143|Yossi Gordon]
+[a:מנשה פרמן>k:מאיר פרמן] is [m:117811|Meir Perman]
+[m:117824|Elisheva Habib>f] is [m:117824|Daniel Walker]
+[a:מנחם מענדל רייצעס (קראון הייטס)>k:חנה] is [m:117848|Chana Pevzner]
+[a:ניסן פינסון>w:רחל פינסון] is [m:117877|Rochel Pinson]
+[a:משה פרמן>k:גאלדי] is [m:117879|Goldie Slavin]
+[a:שלמה בן טולילא>w:מרים] is [m:117894|Miriam Bentolila]
+[a:ישראל לנדא>k:מנחם מענדל לנדא] is [m:117951|Menachem Mendel Landa]
+[m:7108089|Miri Deutsch] is [m:117964|Miri Deutsch]
+[a:יוסף יצחק רבינוביץ] is [m:118041|Yosef Yitzchok Rabinowitz]
+[a:יהודה לייב ברוד>w:מושקא] is [m:extra-el-salvador-el-tunco|Mushka Brod]
+[a:משה בלומנפלד] is [m:118232|Moshe Blumenfeld]
+[a:גרשון אוברלנדר>w:שרה לאה אוברלנדר] is [m:118239|Sarah Leah Overlander]
+[m:118377|Adel Snetkov] is [m:249409|Adel Snetkov]
+[a:מנחם מענדל דרן>k:יחזקאל דערען] is [m:119382|Yechezkel Deren]
+[a:אפרים רוזנבלום>w:מרים] is [m:120026|Miriam Rosenblum]
+[a:יוסף יצחק גוראריה (דטרויט)>w:חנה] is [m:160380|Chana Gourarie]
+[a:עזריאל שאנוביץ>k:רחל>k:מענדל פולטר>w:קיילא] is [m:160380|Kayla Polter]
+[a:דוד פלוטקה>k:מאיר פלאטקא] is [m:1037533|Meir Plotka]
+[m:2435135|Yisrael Pinson>w:דבורה לאה] is [m:2435135|Devorah Leah Pinson]
+[a:צירי לבנוני] is [m:2758990|Tsiri Levanoni]
+[a:טוביה פלס>k:חיה] is [m:4055177|Chaya Marelus]
+[a:יונתן שפיצר>w:דבורה לאה] is [m:4165972|Devorah Leah Spitzer]
+[a:שלמה תעיזי] is [m:4533902|Shlomo Taizi]
+[m:4881009|Yakov Horowitz>w:שאשי] is [m:4881009|Soshi Horowitz]
+[a:בנימין סוחייק>w:מרים סוחייק] is [m:7056161|Miriam Cohen Suchayek]
+[a:ראובן מטוסוב>k:פרלה] is [m:extra-ca-niagara-falls|Perla Zaltzman]
+[a:דניאל אהרן שהינו>w:אורנה] is [m:extra-us-lauderhill-770-moshiach|Orna Shahino]
+[a:יוסף צבי קרליבך>k:משה קרליבך] is [m:extra-us-ocean-nj-sons-of-israel|Moshe Carlebach]
+[a:יוסף צבי קרליבך>k:אפרים קרליבך] is [m:extra-us-colts-neck-carlebach|Ephraim Carlebach]
+[a:יוסף יצחק קופצ'יק>w:חיה קופציק] is [m:extra-bolivia-la-paz|Chaya Kupchik]
+[a:תומר רותם>w:רבקה] is [m:extra-ecuador-quito|Rivka Rotem]
+[a:בנימין כץ>k:ברכה לרמן>w:בערל לרמן] is [m:extra-us-sag-harbor-lerman|Berel Lerman]
+[m:extra-au-gold-coast-serebryanski|Mosheh Serebryanski] is [m:extra-au-byron-bay-serebryanski|Mosheh Serebryanski]
+[a:עזרא ערד>k:?דותן משה פסטר>w:דותן משה פסטר] is [m:118095|Dotan Moshe Paster]
+[a:עזרא ערד>k:?מיכאל גולכובסקי>w:מיכאל גולכובסקי] is [m:118095|Michoel Gluckowsky]
+[a:יהונתן ג'ונסון] is [m:119912|Yonason Johnson]
+[m:249448|Levi Shabyev] is [m:249442|Levi Shabyev]
+[m:117573|Yisrael Rice] is [m:246082|Yisrael Rice]
+[m:117791|Fajgi Itkin-Lieberman] is [m:117596|Fajgi Itkin-Lieberman]
+[m:117889|Yoseph Kahanov>k:חני>w:חי כהן] is [m:325693|Chai Kohan]
+[a:מנחם שמידט] is [m:118590|Menachem Schmidt]
+[m:5572568|Aaron Modcha Lipsey] is [m:117824|Aaron Modcha Lipsey]
+[m:6562876|Michoel Rose] is [m:117824|Michoel Rose]
+[m:6673125|Aaron Spiro] is [m:117890|Aaron Spiro]
+[a:ראובן הלמן>k:חדוה] is [m:117920|Chedva Federman]
+[m:118216|Levy Loewenthal] is [m:7390615|Levy Loewenthal]
+[a:טל דקל>k:חנה>w:דוד יוסף אליאס] is [m:118299|Dovid Yosef Elias]
+[a:רמיאל מאור] is [m:118445|Ramiel Maor]
+[m:118489|Mendel Sorkin] is [m:119921|Mendel Sorkin]
+[a:חנא ראובן (ריטשי) וויטקעס>k:יוסי וויטקעס] is [m:118590|Yossi Witkes]
+[m:262675|Chaim Langsam] is [m:7381940|Chaim Langsam]
+[m:extra-fr-aix|Asher Geribi] is [m:330228|Asher Geribi]
+[a:יעקב זרביב] is [m:330228|Yaakov Zerbib]
+[a:צבי יוסף רביסקי>w:רחל] is [m:extra-ca-maon-noam-patricia|Rochel Rabiski]
+[m:347029|Avrohom Brashevitzky>k:זלמן ברשביצקי] is [m:extra-us-cincinnati-yeshiva-gedolah|Zalman Brashevitzky]
+co_zm is [m:extra-us-cincinnati-yeshiva-gedolah|Mendel Zhurba]
+[a:שלום מרדכי רובשקין] is [m:117883|Sholom Mordechai Rubashkin]
+[a:שלום דובער גורדון>w:מרים] is [m:117657|Miriam Gordon]
+[a:חיים יפה>k:חנה>w:חיים גרשון שטיינמץ] is [m:118185|Chaim Gershon Steinmetz]
+[m:117724|Heshy Epstein] is [m:246082|Heshy Epstein]
+[m:119792|Leibel Baumgarten] is [m:117682|Leibel Baumgarten]
+[m:118610|Meir Kaplan] is [m:117788|Meir Kaplan]
+[m:1365280|Shmuly Hecht] is [m:117788|Shmuly Hecht]
+[a:יוסף סלמון] is [m:1324248|Yosef Salamon]
+[a:יוסף סלמון] is [m:extra-bulgaria-bansko|Yosef Salamon]
+[a:שלמה קונין>k:מנחם מענדל קונין] is [m:118544|Menachem Mendel Cunin]
+[m:118661|Shlomie Chein] is [m:118590|Shlomie Chein]
+[a:פרץ אוריאל בלוי>w:רבקה] is [m:119322|Rivka Blau]
+[m:2155232|Avraham Kagan] is [m:3708223|Avraham Kagan]
+== part-3 | the map's match (or a l'chaim) had taken two of one name for one |
+[m:117673|Simon Jacobson] part 312032 =jac_pg
+[m:117673|Simon Jacobson] unwed [m:312032|Sheina Jacobson]
+jac_pg couple [m:312032|Sheina Jacobson]
+[m:118035|Menachem Mendel Cohen] part 118035 =coh_bs
+[m:118035|Menachem Mendel Cohen] part 308001,421156 =coh_sal
+[m:308001|Rivka Cohen] part 760436 =coh_ta_w
+[m:308001|Rivka Cohen] part 308001 =coh_sal_w
+[m:118035|Menachem Mendel Cohen] unwed [m:308001|Rivka Cohen]
+coh_bs couple [m:308001|Rivka Cohen]
+[m:118035|Menachem Mendel Cohen] couple coh_ta_w
+coh_sal couple coh_sal_w
+[a:הרצל כהן] son Menachem Mendel|Cohen/מנחם מענדל|כהן =coh_h
+coh_bs is coh_h
+[a:מנחם מענדל אשכנזי] part 5271713 =ash_bo
+[m:117931|Rachel Ashkenazi] part 5271713 =ash_bo_w
+[a:מנחם מענדל אשכנזי (באר אורה)] is ash_bo
+[a:מנחם מענדל אשכנזי (באר אורה)>w:רחל אשכנזי] is ash_bo_w
+[m:1574082|Shneor Zalman Levitin] part 3096341 =lev_sea
+[m:1574082|Chaya Mushka Levitin] part 1574082 =lev_tim_w
+[m:1574082|Shneor Zalman Levitin] unwed [m:1574082|Chaya Mushka Levitin]
+lev_sea is [a:שלום דובער לויטין>k:שניאור זלמן לויטין]
+[a:שלום דובער לויטין>k:שניאור זלמן לויטין] couple [m:1574082|Chaya Mushka Levitin]
+[m:1574082|Shneor Zalman Levitin] couple lev_tim_w
+[m:927742|Chneor Zalman Levy] part 118010,706154 =levy_ba
+[m:927742|Rivka Levy] part 118010,706154 =levy_ba_w
+levy_ba couple levy_ba_w
+levy_ba name Shneur Zalman|Levy/שניאור זלמן|לוי
+[m:118158|Menachem Mendel Gabay] part 118158 =gab_re
+[m:118158|Menachem Mendel Gabay] unwed [m:118158|Batel Pnina Gabay]
+gab_re couple [m:118158|Batel Pnina Gabay]
+[a:שלמה יהודה סגל (פתח תקווה)] part 118257 =seg_kat
+[a:שלמה יהודה סגל (פתח תקווה)] unwed [m:118257|Miryam Segal]
+seg_kat couple [m:118257|Miryam Segal]
+[a:שלמה יהודה סגל (פתח תקווה)] wife Michal|Segal/מיכל|סגל née Tesler/טסלר =seg_mi
+seg_kat name Shlomo Yehuda|Segal/שלמה יהודה|סגל
+[a:שלמה יהודה סגל (פתח תקווה)>k:מנחם מענדל סגל] of [a:שלמה יהודה סגל (פתח תקווה)] seg_mi
+[a:שלמה יהודה סגל (פתח תקווה)>k:מלכה] of [a:שלמה יהודה סגל (פתח תקווה)] seg_mi
+[m:118140|Mushka Marton] of [a:שלמה יהודה סגל (פתח תקווה)] seg_mi
+[a:שלמה יהודה סגל (פתח תקווה)>k:יוסף סגל] of [a:שלמה יהודה סגל (פתח תקווה)] seg_mi
+[a:שמואל פרלשטיין] part 3588518 =per_ga
+[a:שמואל פרלשטיין] unwed [m:3588518|Golda Perlstein]
+per_ga couple [m:3588518|Golda Perlstein]
+[a:מנחם מענדל כהן (ביתר)] part 445198 =coh_ma
+[m:445198|Nehama Dina Cohen] part 445198 =coh_ma_w
+coh_ma couple coh_ma_w
+[m:117799|Levi Naparstek] part 5837382 =nap_nj
+[m:117799|Chaya Mushka Naparstek] part 5837382 =nap_nj_w
+nap_nj couple nap_nj_w
+nap_nj_w nee Schapiro/שפירא
+[a:יעקב יוסף רסקין (ג'מייקה)] part 2613667 =ras_hv
+[m:2581864|Chaya Mushka Raskin] part 2613667 =ras_hv_w
+ras_hv couple ras_hv_w
+ras_hv_w nee Vaisfiche/ווייספיש
+[m:6724874|Mendel Goldman] part 222957 =gol_ct
+[m:6724874|Chaya'le Goldman] part 222957 =gol_ct_w
+gol_ct couple gol_ct_w
+[m:117668|Isser Brikman] part 7011141 =bri_ch
+[m:117668|Isser Brikman] unwed [m:7011141|Leah Brikman]
+[m:7011141|Leah Brikman] part 117668 =bri_sg_w
+bri_ch couple [m:7011141|Leah Brikman]
+[m:117668|Isser Brikman] couple bri_sg_w
+bri_sg_w nee Hertz/הרץ
+[m:419507|Menachem Hertz] dau Chani|Brikman/חני|בריקמן + [m:117668|Isser Brikman] =bri_x
+bri_sg_w is bri_x
+bri_ch of [a:ברוך בריקמן>k:יוסף בריקמן] -
+== corsica | CrownHeights.info, 5 Oct 2016: Levi Pinson of Ajaccio is Rabbi Yossef Pinson of Nice's son | https://crownheights.info/shlichus/550032/corsica-birthplace-of-napoleon-says-bonjour-to-first-chabad-house
+[m:118212|Levi Pinson] of [a:יוסף יצחק פינסון] [m:117841|Shterna Sara Pinson]
+== gurkow-boston | CrownHeights.info, 1 Nov 2024: Harav Moshe Yitzchok Gurkow, founder of the Shaloh House in Boston | https://crownheights.info/chabad-news/885147/bde-harav-moshe-yitzchok-gurkow-obm
+[a:יעקב יוסף גורקוב>k:משה יצחק גורקוב] name Moshe Yitzchok|Gurkow/משה יצחק|גורקוב ; d 5785 ; l Boston =gk_f
+gk_f wife Kraina|Gurkow/קריינא|גורקוב =gk_m
+[m:117632|Menachem M. Gurkow] of gk_f gk_m
+[m:118492|Chaim Zalman Gurkow] of gk_f gk_m
+[m:117895|Faigy Bronstein] of gk_f gk_m
+[m:117792|Lazer Gurkow] of gk_f gk_m
+gk_m dau Chani|Wolowik/חני|וולוביק ; l Toronto
+gk_m son Meir|Gurkow/מאיר|גורקוב ; l Crown Heights
+gk_m son Velvel|Gurkow/וועלוול|גורקוב ; l Montreal
+gk_m dau Sheina|Silver/שיינא|סילבר ; l Crown Heights

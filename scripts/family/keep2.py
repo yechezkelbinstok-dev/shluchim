@@ -112,7 +112,7 @@ if not os.environ.get('NOSAME') and not os.environ.get('NOLCH') and not os.envir
             a,b=tp(a),tp(b)
             if a!=b and X[a].get('he') and X[b].get('he') and not gv_(a,b): return False
         a,b=X[i].get('b'),X[j].get('b'); return not(a and b and a!=b)
-    new_={tp(i) for i in T_.new}; cs_=[(i,j) for i in range(len(X)) if up[i]==i and not X[i].get('gone') and not X[i]['f'] for j in {tp(y) for y in X[i]['sp']} if X[j]['f'] and not X[j].get('gone')]
+    new_={tp(i) for i in T_.new}-{tp(i) for i in T_.parted}; cs_=[(i,j) for i in range(len(X)) if up[i]==i and not X[i].get('gone') and not X[i]['f'] for j in {tp(y) for y in X[i]['sp']} if X[j]['f'] and not X[j].get('gone')]
     W_=[(i,j) for i,j in cs_ if X[i].get('gl') or X[j].get('gl') or X[i].get('wed')]
     for h,w in [c for c in cs_ if c[0] in new_ or c[1] in new_]:
         for i,j in W_:

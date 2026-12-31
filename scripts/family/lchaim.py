@@ -105,8 +105,15 @@ def when(i,y,born=0):
             r=par(q,z) if q>=0 else -1
             if r>=0 and P[r].get('b') and not 52<=y-P[r]['b']<=150: return False
     a=age(i); return a is None or 12<=y-a<=50
-def cand(g,s,f,y,born=0):
-    return sorted({i for i in BYS[f].get(sk(s.split('-')[-1]),[]) if any(sur(s,z) for z in (FA[i] if not f else ([P[i]['m'][0]] if P[i].get('m') else FA[i]))) and any(ok(g,t) for t in GV[i]) and when(i,y,born)})
+HANDF=[l.split()[:4] for l in open(R+'scripts/family/lchaim-fathers.txt',encoding='utf8') if l.strip() and l[0]!='#']
+NOTHIM=collections.defaultdict(set)   # (day, family) -> the people of that name whose l'chaim it isn't, by a house of theirs on the map ("not:117632")
+for d_,z_,s_,w_ in HANDF:
+    if w_[:4]=='not:':
+        q=[i for i,x in enumerate(P) if any(str(c[0])==w_[4:] for c in x.get('c') or []) and any(sur(s_,v) for v in FA[i])]
+        NOTHIM[d_,s_]|=set(q)
+        if not q: print('NOT HIM, NOBODY THERE',d_,s_,w_)
+def cand(g,s,f,y,born=0,day=''):
+    return sorted({i for i in BYS[f].get(sk(s.split('-')[-1]),[]) if any(sur(s,z) for z in (FA[i] if not f else ([P[i]['m'][0]] if P[i].get('m') else FA[i]))) and any(ok(g,t) for t in GV[i]) and when(i,y,born)}-NOTHIM.get((day,s),set()))
 MM_=gk('Menachem Mendel'); YL_=gk('Yehuda'),gk('Leib'),gk('Yehudah')
 def fg(e,z):
     w=(e.get(z+'f') or '').split(' of ')[0].split()   # (without the family's name, where it's told again)
@@ -170,7 +177,7 @@ def fathers(e,z):
     # (another father of that family there, by the lists: whose child it is isn't known)
     if len(o)==1 and any(sur(s,n) and not any(okm(v,w) for w in GV[o[0]]) for q in t for v,n in NAMED[sk(s.split('-')[-1]),q]): return []
     return o
-DADS={tuple(l.split()[:3]):l.split()[3] for l in open(R+'scripts/family/lchaim-fathers.txt',encoding='utf8') if l.strip() and l[0]!='#'}
+DADS={(d_,z_,s_):w_ for d_,z_,s_,w_ in HANDF if w_[:4]!='not:'}
 def fathers2(e,z):
     """the father the post names: a man by that name and family, of the right age, in that town, or a name nobody else would have"""
     f=fg(e,z); s=e[z][1]; t=twn(e[z][2]); y=ypost(e); c=[]
@@ -208,7 +215,7 @@ def already(p,e,z):
 def who(e,z,hide=None):
     """the tree's person for one side of the couple: (person, how) or (None, why not)"""
     f=1 if z=='k' else 0; o='g' if f else 'k'; g=gk(e[z][0]); y=ypost(e); c=[]; fa=fg(e,z)
-    for i in cand(g,e[z][1],f,y,e.get('b')):
+    for i in cand(g,e[z][1],f,y,e.get('b'),e['d']):
         if fok(i,fa) is False: continue
         if f and P[i].get('m') and FA[i] and not sur(FA[i][0],P[i]['m'][0]) and difflib.SequenceMatcher(None,vow(FA[i][0]),vow(e['g'][1])).ratio()<.6: continue   # (she has another husband's name)
         if wifeok(i,gk(e[o][0]),e[o][1],1-f)[0] not in('','open') and i!=hide: continue
@@ -288,7 +295,7 @@ if __name__=='__main__':
         y=ypost(e); done=False
         # both on the tree as a couple already, or he (she) with a nameless one of that family
         for z,o,f in(('g','k',0),('k','g',1)):
-            for i in cand(gk(e[z][0]),e[z][1],f,y,e.get('b')):
+            for i in cand(gk(e[z][0]),e[z][1],f,y,e.get('b'),e['d']):
                 r,w=wifeok(i,gk(e[o][0]),e[o][1],1-f)
                 if r in('yes','blank') and (fok(i,fg(e,z)) is False or fok(w,fg(e,o)) is False):
                     st['the couple, another father']+=1; LOG.append(('OTHER FATHER',show(e),d(i),'+',d(w))); continue

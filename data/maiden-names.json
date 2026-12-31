@@ -18423,17 +18423,6 @@
    "source": "Chabadpedia, \"אשר גליס\" (copy of 24 Dec 2026)"
   },
   {
-   "city": "Marseille",
-   "husband": "Menahem Mendel Cohen",
-   "wife": "Nehama Dina Cohen",
-   "nee": "Zirkind",
-   "neeHe": "צירקינד",
-   "centers": [
-    "445198"
-   ],
-   "source": "Chabadpedia, \"יהושע שלמה צירקינד\" (copy of 24 Dec 2026): his daughter"
-  },
-  {
    "city": "Ein Bokek",
    "husband": "Shimon Elharar",
    "wife": "Rina Elharar",
@@ -18624,12 +18613,12 @@
    "city": "Wharton",
    "husband": "Levi Naparstek",
    "wife": "Chaya Naparstek",
-   "nee": "Raskin",
-   "neeHe": "רסקין",
+   "nee": "Schapiro",
+   "neeHe": "שפירא",
    "centers": [
     "5837382"
    ],
-   "source": "Chabadpedia, \"מנחם מענדל רסקין (מונטריאול)\" (copy of 24 Dec 2026): his daughter"
+   "source": "Anash.org, 20 Jul 2023 (https://anash.org/new-shluchim-to-northwest-new-jersey/): \"Rabbi Levi and Chaya Naparstek (nee Schapiro)\""
   },
   {
    "city": "Safed",
@@ -19838,6 +19827,18 @@
     "559415"
    ],
    "source": "The JRCC's page on Rabbi Levi Jacobson (jrcc.org): \"Nechama Dina Jacobson (née Silberstein) was born in Montreal\""
+  },
+  {
+   "city": "Andover",
+   "husband": "Asher Bronstein",
+   "wife": "Faigy Bronstein",
+   "nee": "Gurkow",
+   "neeHe": "גורקוב",
+   "centers": [
+    "117895",
+    "285958"
+   ],
+   "source": "CrownHeights.info, 1 Nov 2024 (https://crownheights.info/chabad-news/885147/bde-harav-moshe-yitzchok-gurkow-obm): the children of Harav Moshe Yitzchok Gurkow, founder of the Shaloh House, Boston"
   }
  ]
 }
