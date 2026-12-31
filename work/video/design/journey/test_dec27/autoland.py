@@ -55,6 +55,7 @@ def group(j):
     return None
 PREV={q:[list(x) for x in v_['on']] for q,v_ in J['lands'].items()}
 Z=np.load(f'names_plan/ways{part}.npz'); DD={q:Z[q] for q in Z.files}; fr=DD['fr']; mm=(fr>=A+c0-6)&(fr<=B+c0+6); placed=[]; rep=[]; off=set(filter(None,K.get('off','').split(','))); only=set(filter(None,K.get('only','').split(',')))
+PUT={v.split(':')[0]:tuple(int(z) for z in v.split(':')[1:]) for v in K.get('put','').split(',') if v}
 OWN={'T’CHUM HAMOSHAV':None,'WHITE ARMY':0,'RED ARMY':0,'UKRAINIAN NATIONALISTS':0,'GERMAN AND AUSTRIAN ARMIES':0}
 order=sorted(range(len(co.NAMES)),key=lambda j:(not co.NAMES[j][2].startswith('T’CHUM'),-co.NAMES[j][5]))
 for j in order:
@@ -88,12 +89,13 @@ for j in order:
             if e.max()<hh+6: continue
             for y,x in zip(*np.nonzero(e>.72*e.max())):
                 if (y%6==0 and x%max(1,int(24/asp))==0) or e[y,x]==e.max(): C.append(km((x+.5)*asp*4,(y+.5)*4,im))
-        if not C: write([]) if old else None; rep.append(nm+': no room anywhere'); 
-        if not C: continue
+        if not C and nm not in PUT: write([]) if old else None; rep.append(nm+': no room anywhere'); continue
+        if not C: C=[(0.,0.)]
         C=np.array(C)
         far=np.array([[ck[:,0].min()-9000,ck[:,1].min()-9000]]); C=np.vstack([C,far])
         if len(C)>700: C=np.vstack([C[np.linspace(0,len(C)-2,700).astype(int)],far])
     else: C=np.array([spots[0],[ck[:,0].min()-9000,ck[:,1].min()-9000]]); V=[None]*len(R)
+    if nm in PUT: f_,x_,y_=PUT[nm]; C=np.array([km(x_,y_,int(np.abs(F-f_).argmin())),C[-1]])      # (put=NAME:FRAME:X:Y,...: this place, chosen by eye)
     # what stands at the join with the clip before stays where it is
     wk0=key if 'w'+key in DD else key.replace(' ','~'); pin=None; g0=A+c0-1; k0=int(np.abs(fr-g0).argmin())
     if A+c0>0 and ok[0] and 'w'+wk0 in DD and old and any(x[0]<=g0<=x[1] for x in PREV.get(str(j),[])) and fr[k0]<=g0+3:
@@ -140,6 +142,7 @@ for j in order:
                 if tn not in G: G[tn]=np.array(film.pc.ll2(*Tw['at'][tn],s.area) if hasattr(film,'pc') else __import__('prep_common').ll2(*Tw['at'][tn],s.area),float).ravel()
                 x2,y2=scr(np.array(G[tn],float),i); hb+=.12*np.exp(-(np.maximum(np.abs(X-x2)-hw-40,0)/160)**2-(np.maximum(np.abs(Y-y2)-hh,0)/120)**2); hm=(np.abs(X-x2)<hw+(120 if tv.get('must') else 34))&(np.abs(Y-y2)<hh+18); hb+=(4 if tv.get('must') else .35)*hm; hb+=(20 if tv.get('must') and mov[i] else 0)*((np.abs(X-x2)<hw+34)&(np.abs(Y-y2)<hh+18))
         val[i:i+3]-=np.where(out[i],0,hb)*(1 if not mov[i] else .12)
+    if nm in PUT: val[:,0]=1.
     # the best way through: a change of place only out of the picture
     S=val[0].copy(); S[~ok[0]]=0
     if A+c0>0 and ok[0]:

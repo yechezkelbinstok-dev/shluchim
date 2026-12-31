@@ -9,7 +9,7 @@ for k,(lo,la) in J.get('at',{}).items(): G[k]=pc.ll2(lo,la,s.area)
 D=[str(np.datetime64(int(s.date[f]),'ms'))[:10] for f in F]; sc=s.sc[F]; ro=s.cam[F,3]; ck=s.ck[F]
 def scr(P): d=(np.asarray(P,float)-ck)*sc[:,None]; return np.stack([960+np.cos(ro)*d[:,0]-np.sin(ro)*d[:,1],540+np.sin(ro)*d[:,0]+np.cos(ro)*d[:,1]],1)
 v=np.r_[0,np.abs(np.diff(np.log(s.sc)))*900+np.hypot(*np.diff(s.ck,axis=0).T)*s.sc[1:]]; mov=np.array([v[max(0,f-3):f+4].mean()>.12 for f in F])
-N=np.full((n,3,4),np.nan)
+N=np.full((n,4,4),np.nan)
 for i,f in enumerate(F):
     q=next((q for q in s.C['captions'] if q['f0']-4<=f<q['f1']+4),None)
     if q: L=s.caps(q)[1]; N[i,:len(L)]=[(960-width(l,'m',42)/2-8,H-64-(len(L)-1-j)*56-38-14*(j==0),960+width(l,'m',42)/2+8,H-64-(len(L)-1-j)*56+13) for j,l in enumerate(L)]
@@ -57,6 +57,7 @@ for nm,q in J['towns'].items():
                 if u.sum()*ST>150: r=r or (t_+' too long',F[a+np.flatnonzero(u)[0]])
                 pen+=u.sum()*ST/60*(.25 if t_=='caption' else .5)
             for t_,L in LAND:
+                if q.get('must') and t_ in ('UKRAINIAN NATIONALISTS','WHITE ARMY'): continue      # (those two find their own way round the towns: warnames.py)
                 L=L+np.array([16,10,-16,-10]) if id(L) in RG and q.get('must') else L; h=(hit(bx,L[a:b])|(id(L) in RG and hit(np.concatenate([p-3,p+3],1),L[a:b])))&vis
                 if h.any(): r=r or (t_,F[a+np.flatnonzero(h)[0]])
             nd=16; hits=0

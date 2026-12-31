@@ -14,9 +14,9 @@ base=json.load(open(W0+'w3.json'))['towns'] if s.area=='east' else {}
 for n in dict.fromkeys([*TY.YEARS,*TY.SIZE,*base,*KNOWN,*stops]):
     if n in drop or n in T or not n.strip(): continue
     if n not in G and n not in at: continue
-    y=TY.YEARS.get(n); yr=[y[0],y[1]] if y else ['0','9']
+    y=TY.YEARS.get(n); yr=list(y[:len(y)//2*2]) if y else ['0','9']
     if n in stops and not y: yr=['0','9']
-    if n in stops and y and s.date[A]<np.datetime64(yr[0] if len(yr[0])>4 else yr[0].zfill(4)+'-01-01','ms').astype('int64')<=s.date[B-1]: yr=['0',yr[1]]      # (a place he comes to in this stretch is there from its start)
+    if n in stops and y and s.date[A]<np.datetime64(yr[0] if len(yr[0])>4 else yr[0].zfill(4)+'-01-01','ms').astype('int64')<=s.date[B-1]: yr=['0',*yr[1:]]      # (a place he comes to in this stretch is there from its start)
     if n in must: yr=['0','9']
     lk=TY.SIZE.get(n) or [('0','known' if n in KNOWN else base[n]['look'][0][1] if n in base else 'chabad' if y and 'CP' in str(y) else 'town')]; q={'w':0,'look':[list(v) for v in lk],'years':yr}; d0=str(np.datetime64(int(s.date[A]),'ms'))[:10]; now=[v for g,v in lk if g<=d0][-1]; q['w']=WT[now]
     q['w']+=1.5*(n in base)

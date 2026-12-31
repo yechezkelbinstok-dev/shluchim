@@ -243,7 +243,12 @@ class Front:
         s.first = -999
         if name == '1812':                                              # (the French come over the river in one place: the first patch comes up softly, not from one picture to the next)
             f = int(np.searchsorted(s.t, a))
-            while f < len(s.t) - 1 and not any(m.any() for m in shape(s.t[f])): f += 1
+            def seen(q):                                                # (an outline that is really drawn on Russian land)
+                for phi, _, c in w['held'](s.Z, q):
+                    e = np.zeros((H, W), np.uint8); [cv2.fillPoly(e, [np.round((r - (g.x0, g.y0)) / ST * 16).astype(np.int32)], 1, cv2.LINE_8, 4) for r in rings(phi, g)]
+                    if (e.astype(bool) & L.setdefault(c, land(g, w['on'], c))).any(): return True
+                return False
+            while f < len(s.t) - 1 and not seen(s.t[f]): f += 1
             s.first = f
     def at(s, f):
         t = s.t[f]
