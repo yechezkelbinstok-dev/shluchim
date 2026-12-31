@@ -104,6 +104,15 @@ The front pages of all 198 that could be downloaded were gone through. **Entered
 
 Asked by the owner. Told, but not proven, and no list of names: R' Yeshaya Horowitz of Tzfas (Eden Tzion, p. 161) in his father's name, that R' Noach Altschuler, the Tzemach Tzedek's grandfather, was from the stock of R' Yechiel Hillel Altschuler, author of the Metzudos, who's told as from Dovid HaMelech. R' Yehoshua Mondshine and others question it: the author of the Metzudos was still alive in 5553, when the Tzemach Tzedek was a child. (Chabadpedia: יחיאל הלל אלטשולר, מלך מבית דוד.) So it isn't on the tree. The line through the Alter Rebbe and the Maharal is.
 
+## Done Dec 31: kinds of mistake found, and how to look for more
+
+- One man standing twice (a son under his father; the same man under his father-in-law): 28 joined where the name and town are the same, nobody else on the tree fits and the two fathers are of one generation. About 55 more pairs share a name and a town but somebody else could be meant: left apart.
+- One woman twice (a daughter under her father; a wife with no parents): 3 joined, about 25 likely ones left apart (Leah Wolf née Refson, Chani Drizin née Schlanger, Chaya Popack née Rimler, Devorah Hershkop née Kurant...).
+- One woman as two wives of her husband: 11 joined. Four men who were two people of one name parted (Levi Yitzchok Matusof, Azriel Zelig Volpo, Schneur Zalman Kenig, Boruch Kaplan).
+- Wives whose fathers are named in their husbands' articles ("בת ר' ..."): about 90 entered, each read against its sentence. Where a man married twice, look which wife the sentence is about.
+- Still two wives and not settled: Yitzchok Sandroy (Sagiv Amit's daughter?), Avrohom Yitzchak Rabinowitz of Mevaseret Zion (Chana Miriam, on the map Odelia), Moshe Shmuel Oirechman (Nava Pnina, on the map Faiga), Dovid Feldman (Chaya Rivka, on the map Chana), Sholom Bruchstat, Shmuel Perlstein, Nechemia Vogel, Shabsi Alpern (Esther, on the map Yael), Yaakov Stambler.
+- A fresh sample of 60 (seed 3141), read against the sources: no wrong fact, one gap (a wife's parents told in the article and not on the tree; since entered).
+
 ## Mistakes still to fix
 
 **One person or two, not settled:** 15313/19727, 5642/26454, 5834/16183, 6191/11416, 9985/13492, 7477/22206, 10215/21707, 5213/17934, 11579/24395, 1954/11886, 7559/23656, 23935/31164, 20404/27297, 16561/28950, 6420/30151, 22526/29770, 21045/27610, 18907/2498's mother, 11644/12567, 13645/24577, 5193/15672, 5973/9145, 6693/22746, 19850/22625, 14464/23950, 15534/27339. **Two people:** the two wives named Shifra of Moshe Kazarnovsky #1698; Turnheim 3647/19198; Shlomo Galperin 3832/24863.

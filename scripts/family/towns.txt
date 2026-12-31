@@ -86,7 +86,7 @@ Kamenetz|קמניץ
 Kamenetz-Podolsk=Kamenets-Podolsk=Kamianets-Podilskyi|קמניץ פודולסק
 Priluki=Pryluky|פרילוקי
 Miloslavitch=Maloslavitch=Miloslavichi|מילוסלביץ׳
-Beshenkovitch=Beshenkovichi=Beshenkowitz=Bishinkovitch|ביישנקוביץ׳
+Beshenkovitch=Bishinkovitz=Beshenkovichi=Beshenkowitz=Bishinkovitch|ביישנקוביץ׳
 Lukoml|לוקומל
 Shickshinny|שיקישני
 Emunim=Moshav Emunim|מושב אמונים
@@ -293,7 +293,7 @@ Kerestir|קרסטיר
 Borujerd|בורוג׳רד
 Khotimsk=Chotimsk|חוטימסק
 Cradock|קראדוק
-Yegorevsk=Igorevsk (near Moscow)|יגורייבסק
+Yegorevsk=Yegoryevsk=Igorevsk (near Moscow)|יגורייבסק
 Ramatayim|רמתיים
 Ramat Aviv|רמת אביב
 Ramat Aviv Gimmel|רמת אביב ג׳
@@ -668,7 +668,7 @@ Pardes Katz|פרדס כץ
 Rechov Rashi=Rashi Street|רחוב רש״י
 South Florida|דרום פלורידה
 Neve Chof|נווה חוף
-Rishon LeZion|ראשון לציון
+Rishon LeZion=Rishon LeTzion|ראשון לציון
 Yoshivia|יושיביה
 French Hill=HaGivah HaTzarfatit|הגבעה הצרפתית
 Alovitch|אלוביץ׳
@@ -905,3 +905,12 @@ Zolotonosha|זולוטונושא
 Shcherbina|שצ׳רבינה
 Bathurst|באת׳רסט
 Radautz=Radauti=Rădăuți|ראדאוץ
+Tcherny-Ostrah=Tcherny-Ostrov|טשארני אוסטרהא
+Chaussy=Chausy|חאוסי
+Tchernigov=Chernigov|צ׳רניגוב
+Erlau=Eger|ערלוי
+Kimpolung=Campulung|קימפולונג
+Lantzut=Łańcut|לאנצוט
+Grodzisk|גרודז׳יסק
+Dovrat|דברת
+Berezin|בערעזין
