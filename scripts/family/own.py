@@ -101,7 +101,7 @@ def kid(art,given): return next(k for k in KID[tp(A[art])] if (X[k].get('he') or
 H='צבי הירש אוקינוב'
 bz=kid(H,'בן ציון'); X[bz]['own']=('Bentzion Okunov','בן ציון אוקינוב')
 nd=new('נחמה דינה אוקינוב',1,('Nechama Dina Okunov','נחמה דינה אוקינוב')); X[nd]['pf']=kid('אליעזר צבי זאב צירקינד','גרשון'); X[bz]['sp'].add(nd); X[nd]['sp'].add(bz)
-fr=new('הדבר הכי ישר מאז הלחם הפרוס',0,('The straightest thing since sliced bread','הדבר הכי ישר מאז הלחם הפרוס'),5766); X[fr].update(pf=bz,pm=nd,whole=1)
+fr=new('דוד אוקינוב',0,('Dovid Okunov','דוד אוקינוב'),5766); X[fr].update(pf=bz,pm=nd)
 # (Dec 31) Boruch Sholom Schwei, son of Aharon Yaakov: his wife
 bs=kid('אהרן יעקב שוויי','ברוך שלום'); if_=new('איטא פייגא שוויי',1,('Ita Feiga Schwei','איטא פייגא שוויי')); X[if_]['née']='רויטבלט'; X[bs]['sp'].add(if_); X[if_]['sp'].add(bs)
 # (Dec 31) Binyomin Levin's daughter, Shlomo Lifshitz's wife
