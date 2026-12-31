@@ -135,7 +135,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - **State:** 11,093 people, 4,961 of the map's. Fathers now 3,340 people, maiden names 2,014. Everything from Chabadpedia
   alone is LOW as everywhere. A person whose name Chabadpedia doesn't give is shown as "X's daughter". Born after 5765:
   nobody. check.py: no loops, no marriages told one way, no child older than a parent.
-- **13 people the map showed as living have passed away** (Dec 31; found by the tree, each confirmed on a news site):
+- **12 people (13 listings) the map showed as living have passed away** (Dec 31; found by the tree, each confirmed on a news site):
   Alevsky (Cleveland), Itkin (Pittsburgh), Yitzchok Hertz and Sufrin (London), Kalmenson (New Haven, two listings), Hadad
   (Lod), Marton, Presman (Potsdam), Henya Federman (Virgin Islands), Chanunu (Or Yehuda), Shmuel Katz (Lincolnshire),
   Miriam Mintz (Pasadena MD). In data/extra-centers.json `fixes`, `rename: {name: {isDeceased: true}}` with the source in
