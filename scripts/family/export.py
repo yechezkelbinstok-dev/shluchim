@@ -26,7 +26,7 @@ def site(i):
     return out
 order=sorted(K); N={i:n for n,i in enumerate(order)}
 par=lambda i,k:(tp(X[i][k]) if X[i][k] is not None and tp(X[i][k]) in N else None)
-sp=lambda i:[s for s in SP[i] if s in N]
+sp=lambda i:sorted((s for s in SP[i] if s in N),key=(X[i].get('order') or []).index) if X[i].get('line') and X[i].get('order') else [s for s in SP[i] if s in N]
 JOIN=re.compile(r'\s+')
 rec={}
 def first(i):
@@ -134,14 +134,15 @@ def down(n,g):
         lay=[k for z in lay for k in KID[z] if k not in s]; s|=set(lay)
     return s
 top=[]; used=set()
-cand=sorted(((len(down(n,3)&ON),n) for n,o in enumerate(out) if not o.get('x') and o['n'][0]),reverse=True)
+# (a family tree in general, not only who is on shlichus: by all the family, owner, Dec 31)
+cand=sorted(((len(down(n,3)),n) for n,o in enumerate(out) if not o.get('x') and o['n'][0]),reverse=True)
 for c,n in cand:
     if c<8 or order[n] in SPEC: continue
     d=down(n,3); 
     # (one whose family is one son's: the son's)
-    if any(len(down(k,3)&ON)>=.8*c for k in KID[n]): continue
-    if len(d&ON&used)>=.5*c: continue
-    used|=d&ON; top.append([n,c])
+    if any(len(down(k,3))>=.8*c for k in KID[n]): continue
+    if len(d&used)>=.5*c: continue
+    used|=d; top.append([n,c])
     if len(top)==60: break
 print('TOP',' ;; '.join(f"{out[n]['n'][0]} {c}" for n,c in top))
 print('no Hebrew for',miss.most_common(30))

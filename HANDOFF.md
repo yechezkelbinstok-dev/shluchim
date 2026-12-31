@@ -147,6 +147,14 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   father and mother in the tree: brothers and sisters go by it whatever way the father's name is spelled, and a father who
   is on the map himself is linked though the card only names him (231 people). A name changed in edit mode falls back to
   the old way until the tree is made again.
+- **One tree, one title** (Dec 31; owner: "when you click each person, it changes to a new title and to a new family. That
+  feels like very much a clusterfuckery ... You make a new title kind of each one. That feels like AI slop"): the title is
+  always "Family tree". A tap only picks the person: he's marked, his own lines turn blue and he's shown at the bottom;
+  the tree doesn't move or change. The children's buttons and the small tabs over a card grow the same tree. Only the
+  "Family" button, a search, the Families list or a wife's family tab opens it around someone else.
+- **No counts of shlichus on the tree** (owner: "it makes it like this is what it's all about. This is also just overall a
+  Gezhe family tree"): none under the title or in the Families list, which goes by the size of the family, in alphabetical
+  order.
 - **How it's made.** `scripts/family/run.sh` (30 s; needs /home/user/chabadpedia; "fast" skips reading it again; working
   files in work/family, not committed). In order: parse (family facts from every article: infobox, family section, the
   prose), graph, match (a listing to its article: name, wife, father, city), apply, tree (persons joined), fixtree (the
@@ -161,8 +169,9 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   traces the alter Rebbe to Adam Harishon ... add it pls"): the booklet's 114 generations down to the Maharal, with its
   years, over Betzalel Cheruff, whom the tree had. Adam to the Rebbe is 128 people (by Devorah Leah, the Tzemach Tzedek's
   mother). The Families sheet opens it; a straight line of more than three reads "X to Y, N generations" and starts from
-  its top. Chabadpedia's own list differs between Zerubavel and Rav Hai Gaon; the booklet's is used.
-- **State:** 11,715 people, 4,961 of the map's. Fathers now 3,340 people, maiden names 2,014. Everything from Chabadpedia
+  its top, with each one's wife beside him where Tanach, Chazal or the booklet name her (sources in line.py; owner: "you
+  can add wives in that long lineage"). Chabadpedia's own list differs between Zerubavel and Rav Hai Gaon; the booklet's is used.
+- **State:** 11,743 people, 4,961 of the map's. Fathers now 3,340 people, maiden names 2,014. Everything from Chabadpedia
   alone is LOW as everywhere. One whose name isn't known is shown as "Wife", "Daughter" and so on. Born after 5765:
   nobody. check.py: no loops, no marriages told one way, no child older than a parent.
 - **12 people (13 listings) the map showed as living have passed away** (Dec 31; found by the tree, each confirmed on a news site):

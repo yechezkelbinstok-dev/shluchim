@@ -46,7 +46,6 @@ html[dir="rtl"] .bt .i { transform: scaleX(-1); }
 #fam:hover { background: var(--field); }
 #fam b { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 18px; font-weight: 680; letter-spacing: -.01em; white-space: nowrap; }
 #fam b .i { width: 16px; height: 16px; stroke-width: 2.2; color: var(--muted); }
-#fam > span { display: block; font-size: 13px; color: var(--muted); }
 #sb, #sx { display: none; width: 44px; height: 44px; place-items: center; color: var(--muted); }
 .find { position: relative; width: min(300px, 100%); }
 .find .i { position: absolute; inset-inline-start: 12px; top: 10px; color: var(--muted); pointer-events: none; }
@@ -60,7 +59,6 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
 .row > span:nth-child(2) { flex: 1; min-width: 0; }
 .row b { display: block; font-weight: 620; line-height: 1.25; }
 .row .sub { display: block; font-size: 13px; color: var(--muted); line-height: 1.3; }
-.row .n { font-weight: 620; font-variant-numeric: tabular-nums; color: var(--accent); }
 
 /* ---------- a face: his photo, or the outline of a man or a woman */
 .ph { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--man-bg); --a: var(--man-fg); --b: var(--man-hi); }
@@ -150,7 +148,6 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   #fam { padding: 2px 4px; }
   #fam b { font-size: 17px; }
   #fam b span { overflow: hidden; text-overflow: ellipsis; }
-  #fam > span { font-size: 12.5px; }
   .bt { font-size: 14px; }
   .tail { gap: 2px; }
   #sb { display: grid; }
@@ -181,7 +178,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
 </svg>
 <header>
   <div class="lead"><a class="bt" id="map" href="./"><svg class="i" viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span></span></a></div>
-  <button id="fam"><b><span></span><svg class="i" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></b><span></span></button>
+  <button id="fam"><b><span></span><svg class="i" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></b></button>
   <div class="tail"><div class="find" id="find"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div class="hits" hidden></div></div><button id="sx"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button><button id="sb"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg></button><button class="bt" id="lang"></button></div>
 </header>
 <main id="stage"><div id="world"><svg id="lines" width="1" height="1" aria-hidden="true"></svg></div>
@@ -252,7 +249,6 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   const cities = (i) => [...new Map((P[i].c || []).map(([id, k]) => [(H[id] || ['', ''])[HE ? 1 : 0] || '', [id, k]])).entries()].filter(([c]) => c);
   // (the wife or husband shown with someone: the one with children, or the first)
   const mate = (i) => { const s = P[i].s || []; return s.find((j) => KIDS[i].some((k) => KIDS[j].includes(k))) ?? s[0]; };
-  const descOnMap = (i) => { let n = 0; const s = new Set(), q = [i]; while (q.length) for (const k of KIDS[q.pop()]) if (!s.has(k)) { s.add(k); q.push(k); if (onMap(k)) n++; } return n; };
   const sibs = (i) => { const [f, m] = P[i].p || [-1, -1]; const s = new Set(f >= 0 ? KIDS[f] : m >= 0 ? KIDS[m] : []); s.delete(i); return [...s]; };
   const byAge = (ks) => (ks.length && ks.every((k) => P[k].b) ? [...ks].sort((a, b) => P[a].b - P[b].b) : ks);
 
@@ -351,6 +347,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
 
   // ---------- the tree. Everything is worked out left to right; a Hebrew page is its mirror image
   const CW = 122, G = 34, FG = 38, GY = 96, PILL = 22, BAR = 46; // a card's width; between husband and wife; between families; between generations
+  let base = null, said = '';
   let focus = null, side = null, top = null, all = false, way = null; // whom the tree is open at; whose parents are at the top; everyone below him?
   const openDn = new Map(), openUp = new Map(); // what was opened or closed by hand
   const PIN = '<svg viewBox="0 0 11 14"><path d="M5.5 0A5.3 5.3 0 0 0 .2 5.300C.2 9 5.5 14 5.5 14s5.3-5 5.3-8.700A5.3 5.3 0 0 0 5.5 0zm0 7.300a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>';
@@ -376,7 +373,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     const name = nn ? `<b>${esc(nn[0])}${nn[1] ? `<span> ${esc(nn[1])}</span>` : ''}</b>` : `<b class="un">${P[i].x ? (blood ? L('Daughter', 'בת') : L('Wife', 'אשתו')) : blood ? L('Son', 'בן') : L('Husband', 'בעלה')}</b>`;
     const html = `<button type="button" class="in" data-i="${i}">${face(i)}${name}${P[i].m ? `<small>${esc(nee(i))}</small>` : ''}${y ? `<small>${y}</small>` : ''}${at.length ? `<span class="at">${PIN}${esc(at.slice(0, 2).join(', '))}${at.length > 2 ? ` +${at.length - 2}` : ''}</span>` : ''}</button>${up ? `<button type="button" class="up" data-up="${i}" title="${esc(up)}" aria-label="${esc(up)}">${i === mateOfFocus ? `<u>${esc(up)}</u>` : ''}<i></i></button>` : ''}`;
     if (el.html !== html) { el.innerHTML = html; el.html = html; }
-    el.className = `p${P[i].x ? ' w' : ''}${i === focus && !way || way && way.includes(i) ? ' me' : ''}${el.fresh ? ' new' : ''}`; el.style.height = '';
+    el.className = `p${P[i].x ? ' w' : ''}${el.fresh ? ' new' : ''}`; el.style.height = '';
     return el;
   }
   let mateOfFocus = null;
@@ -384,7 +381,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     const el = keep(`k${key}`, () => document.createElement('div'));
     const html = `<button type="button" data-dn="${x.i}" aria-expanded="${!!x.open}">${n} ${n === 1 ? L('child', 'ילד') : L('children', 'ילדים')}<svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>`;
     if (el.html !== html) { el.innerHTML = html; el.html = html; }
-    el.className = `kids${x.open ? ' open' : ''}${x.hot ? ' hot' : ''}`; el.style.setProperty('--wire', x.t ? `var(--t${x.t})` : '');
+    el.className = `kids${x.open ? ' open' : ''}`; el.style.setProperty('--wire', x.t ? `var(--t${x.t})` : '');
     return el;
   }
 
@@ -437,16 +434,15 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     const root = grow(), list = [], ups = [], fam = [];
     (function walk(x) { list.push(x); x.kids.forEach(walk); })(root);
     const mine = list.find((x) => x.i === side) || root;
-    mateOfFocus = !all && focus === side ? couple(side).find((j) => j !== side) ?? null : null;
+    mateOfFocus = !all && base === side ? couple(side).find((j) => j !== side) ?? null : null;
     if (all) { let br = root; while (br.kids.length === 1) br = br.kids[0]; br.kids.forEach((k, n) => { (function tint(x) { x.t = 1 + (n % 8); x.kids.forEach(tint); })(k); }); }
-    mine.hot = !all;
     // the couple at the top: their own parents above them, and further up where opened
-    const above = (i, d) => {
+    const above = (i, d, below) => {
       if (!(openUp.get(i) ?? (d === -1 && !all)) || !known(i).length || d < -12) return null;
-      const who = known(i), u = { i: who[0], who, b: 0, d, over: [], for: i }; ups.push(u); u.over = who.map((q) => above(q, d - 1)); return u;
+      const who = known(i), u = { i: who[0], who, b: 0, d, over: [], for: i, below }; ups.push(u); u.over = who.map((q) => above(q, d - 1, u)); return u;
     };
     for (const x of list) { x.who = couple(x.i); x.b = x.who.indexOf(x.i); }
-    root.over = root.who.map((i) => above(i, -1));
+    root.over = root.who.map((i) => above(i, -1, null));
     const sideOf = (i) => { const f = known(i)[0], n = split(f); return n && n[1] ? L(`${n[1]} family`, `משפחת ${n[1]}`) : L('Parents', 'ההורים'); };
     for (const x of [...list, ...ups]) {
       const upper = x === root || x.over;
@@ -475,7 +471,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     }
     function over(u) {
       const me = { items: [unit(u, 0)], links: [], pills: [], ax: u.who.length > 1 ? (cx(0) + cx(1)) / 2 : cx(0), u }, n = KIDS[u.i].length;
-      if (n > 1) me.pills.push({ key: `a${u.i}_${u.for}`, x: me.ax, y: u.y + u.h + PILL, n, u: { i: u.i, open: false }, stub: false });
+      if (n > 1) me.pills.push({ key: `a${u.i}_${u.for}`, x: me.ax, y: u.y + u.h + PILL, n, u: { i: u.i, open: false, up: u }, stub: false });
       return atop(u, me);
     }
     // the parents of one or both of a couple, over them
@@ -494,6 +490,19 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     for (const p of all_.pills) { p.el = pill(p.key, p.n, p.u); if (p.stub) all_.links.push({ stub: p.u, pts: [[p.x, from(p.u)], [p.x, p.y]] }); }
     settle(cards, rings, all_.pills, all_.links, anchor, root, mine);
   }
+  // his own lines (to his parents, his wife and his children) in colour, whoever is picked: nothing moves
+  function paint(soft) {
+    for (const c of CH.cards) c.el.classList.toggle('me', way ? way.includes(c.i) || c.i === focus : c.i === focus);
+    // lines with round corners; his own (to his parents, his wife and his children) in colour
+    const round = (p) => { let d = `M${p[0].join(' ')}`; const q = p.filter((v, n) => !n || v[0] !== p[n - 1][0] || v[1] !== p[n - 1][1]); for (let n = 1; n < q.length; n++) { const [a, b, c] = [q[n - 1], q[n], q[n + 1]]; if (!c || (a[0] === b[0]) === (b[0] === c[0])) { d += `L${b.join(' ')}`; continue; } const la = Math.hypot(b[0] - a[0], b[1] - a[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(14, la / 2, lc / 2); d += `L${b[0] + (a[0] - b[0]) * r / la} ${b[1] + (a[1] - b[1]) * r / la}Q${b.join(' ')} ${b[0] + (c[0] - b[0]) * r / lc} ${b[1] + (c[1] - b[1]) * r / lc}`; } return d; };
+    const me = CH.cards.find((c) => c.i === focus), U = me && me.n, { rings, links } = CH;
+    const hot = (l) => way || U && (l.k === U || l.u === U || l.stub === U || l.n === U || l.a && (l.a === U || l.a.for === focus)), sd = (r) => `M${r.x - G / 2 - 2} ${r.y}h${G + 4}`;
+    const by = new Map(), add = (c, d) => by.set(c, (by.get(c) || '') + d), hue = (z) => { const x = z.stub || z.n || z.k && z.u.t && z.k; return x && x.t ? ` style="stroke:var(--t${x.t})"` : ''; };
+    for (const l of links) add(hot(l) ? ' class="hot"' : hue(l), round(l.pts)); for (const r of rings) add(hot(r) ? ' class="hot"' : hue(r), sd(r));
+    const ring = (r) => `<g class="rg${hot(r) ? ' hot' : ''}"${hot(r) ? '' : hue(r)}><circle cx="${r.x}" cy="${r.y}" r="10"/><circle cx="${r.x - 2.6}" cy="${r.y}" r="3.7"/><circle cx="${r.x + 2.6}" cy="${r.y}" r="3.7"/></g>`;
+    const svg = lines.cloneNode(false); svg.innerHTML = [...by].sort((a, b) => a[0].includes('hot') - b[0].includes('hot')).map(([c, d]) => `<path${c} d="${d}"/>`).join('') + rings.map(ring).join(''); svg.style.animation = soft ? 'none' : ''; $('#lines').replaceWith(svg);
+    for (const p of CH.pills) p.el.classList.toggle('hot', !!U && (p.u === U || p.u.up === U));
+  }
   function settle(cards, rings, pl, links, anchor, root, mine) {
     if (HE) { for (const c of cards) c.x = -c.x - c.w; for (const r of [...rings, ...pl]) r.x = -r.x; for (const l of links) for (const p of l.pts) p[0] = -p[0]; }
     // (the one pressed stays where he is, and the family settles round him)
@@ -503,13 +512,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     for (const [k, el] of EL) if (!el.live) { el.remove(); EL.delete(k); }
     const put = (el, t) => { if (el.fresh) { el.style.transition = 'none'; el.style.transform = t; el.offsetWidth; el.style.transition = ''; el.fresh = false; } else el.style.transform = t; };
     for (const c of cards) put(c.el, `translate(${c.x}px, ${c.y}px)`); for (const p of pl) put(p.el, `translate(${p.x}px, ${p.y}px)`);
-    // lines with round corners; his own (to his parents, his wife and his children) in colour
-    const round = (p) => { let d = `M${p[0].join(' ')}`; const q = p.filter((v, n) => !n || v[0] !== p[n - 1][0] || v[1] !== p[n - 1][1]); for (let n = 1; n < q.length; n++) { const [a, b, c] = [q[n - 1], q[n], q[n + 1]]; if (!c || (a[0] === b[0]) === (b[0] === c[0])) { d += `L${b.join(' ')}`; continue; } const la = Math.hypot(b[0] - a[0], b[1] - a[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(14, la / 2, lc / 2); d += `L${b[0] + (a[0] - b[0]) * r / la} ${b[1] + (a[1] - b[1]) * r / la}Q${b.join(' ')} ${b[0] + (c[0] - b[0]) * r / lc} ${b[1] + (c[1] - b[1]) * r / lc}`; } return d; };
-    const hot = (l) => way || mine && mine.hot && (l.k === mine || l.u === mine || l.stub === mine || l.n === mine || mine === root && l.a && mine.over.includes(l.a) && l.a.for === side), sd = (r) => `M${r.x - G / 2 - 2} ${r.y}h${G + 4}`;
-    const by = new Map(), add = (c, d) => by.set(c, (by.get(c) || '') + d), hue = (z) => { const x = z.stub || z.n || z.k && z.u.t && z.k; return x && x.t ? ` style="stroke:var(--t${x.t})"` : ''; };
-    for (const l of links) add(hot(l) ? ' class="hot"' : hue(l), round(l.pts)); for (const r of rings) add(hot(r) ? ' class="hot"' : hue(r), sd(r));
-    const ring = (r) => `<g class="rg${hot(r) ? ' hot' : ''}"${hot(r) ? '' : hue(r)}><circle cx="${r.x}" cy="${r.y}" r="10"/><circle cx="${r.x - 2.6}" cy="${r.y}" r="3.7"/><circle cx="${r.x + 2.6}" cy="${r.y}" r="3.7"/></g>`;
-    const svg = lines.cloneNode(false); svg.innerHTML = [...by].sort((a, b) => a[0].includes('hot') - b[0].includes('hot')).map(([c, d]) => `<path${c} d="${d}"/>`).join('') + rings.map(ring).join(''); svg.style.animation = ''; $('#lines').replaceWith(svg);
+    paint();
     requestAnimationFrame(() => world.classList.add('move'));
   }
 
@@ -540,7 +543,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     const w = stage.clientWidth, h = stage.clientHeight, small = w < 700, us = CH.cards.filter((c) => c.n === CH.mine), y0 = CH.cards.filter((c) => c.n === CH.root)[0].y - 26, kids = CH.cards.filter((c) => c.n.up === CH.mine), y1 = Math.max(us[0].y + us[0].h + 44, ...kids.map((c) => c.y + c.h));
     if (all) { const k = Math.max(small ? .5 : .6, Math.min(.8, (h - 44) / (CH.y1 - CH.y0))); if (fitK() >= k) return whole(ms); return fly({ k, x: w / 2 - (us[0].x + us[us.length - 1].x + CW) / 2 * k, y: 26 - y0 * k }, ms); }
     if (fitK() >= .8) return whole(ms);
-    const k = Math.max(small ? .76 : .8, Math.min(1, (h - 24) / (y1 - y0))), mid = (us[0].x + us[us.length - 1].x + CW) / 2, tall = (y1 - y0) * k;
+    const k = Math.max(small ? .76 : .8, Math.min(1, (h - 24) / (y1 - y0))), wide = (us[us.length - 1].x + CW - us[0].x) * k > w - 20, me = us.find((c) => c.i === side), mid = wide && me ? me.x + CW / 2 : (us[0].x + us[us.length - 1].x + CW) / 2, tall = (y1 - y0) * k;
     fly({ k, x: w / 2 - mid * k, y: tall <= h - 20 ? (h - tall) / 2 - y0 * k : 12 - (small ? y0 + 26 : y0) * k }, ms);
   }
   const pts = new Map(); let moved = false, pin0 = null, vel = [0, 0], lastT = 0;
@@ -575,24 +578,32 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   // ---------- opening the tree at someone: his parents at the top. One whose own parents aren't known here: beside the husband or wife whose are
   function openAt(i, o = {}) {
     const m = matesOf(i).find((j) => known(j).length);
-    focus = i; all = !!o.all; side = all || known(i).length || m == null ? i : m; way = null;
+    focus = base = i; all = !!o.all; side = all || known(i).length || m == null ? i : m; way = null;
     const ps = known(side); top = all ? i : ps.find((q) => !P[q].x) ?? ps[0] ?? side;
     openDn.clear(); openUp.clear();
-    bar(); draw(o.ms ? i : null); caption(); if (!o.ms) world.classList.remove('move'); centre(o.ms ?? 0);
+    bar(); draw(o.ms ? i : null); if (!o.ms) world.classList.remove('move'); centre(o.ms ?? 0);
   }
-  function caption() {
-    const n = split(top), t = n && n[1] ? n[1] : '', on = descOnMap(top), c = count(top);
-    $('#fam b span').textContent = t ? L(`${t} family`, `משפחת ${t}`) : L(`${mid(nm(top)).replace(/^the /, 'The ')}’s family`, `משפחת ${nm(top)}`);
-    $('#fam > span').textContent = on ? L(`${on} on shlichus`, `${on} בשליחות`) : c ? L(`${c} descendants`, `${c} צאצאים`) : '';
-    document.title = `${$('#fam b span').textContent}`;
+  // picking someone: he's marked and shown below, and the tree stays as it is
+  function pick(i) {
+    focus = i; bar(); paint(true); history.replaceState(null, '', here());
+    const c = CH.cards.find((x) => x.i === i), k = V.k, w = stage.clientWidth, h = stage.clientHeight, x = c.x * k + V.x, y = c.y * k + V.y, m = 14;
+    const dx = x < m ? m - x : x + c.w * k > w - m ? w - m - x - c.w * k : 0, dy = y < m ? m - y : y + c.h * k > h - m ? h - m - y - c.h * k : 0;
+    if (dx || dy) fly({ k, x: V.x + dx, y: V.y + dy }, 240);
   }
-  const IC = { pin: '<path d="M10 17.500s5.5-4.9 5.5-9.300a5.5 5.5 0 0 0-11 0c0 4.4 5.5 9.3 5.5 9.300z"/><circle cx="10" cy="8.2" r="1.9"/>', tree: '<path d="M10 7v3.500M4.5 13v-2.500h11V13"/><rect x="7.5" y="2.5" width="5" height="4.5" rx="1.2"/><rect x="2" y="13" width="5" height="4.5" rx="1.2"/><rect x="13" y="13" width="5" height="4.5" rx="1.2"/>', rel: '<circle cx="5" cy="10" r="2.8"/><circle cx="15" cy="10" r="2.8"/><path d="M7.8 10h4.4"/>', book: '<path d="M10 5.500C8.5 4.3 6.3 3.8 3 3.800v11.400c3.3 0 5.5.5 7 1.7 1.5-1.2 3.7-1.7 7-1.700V3.800c-3.3 0-5.5.5-7 1.700zM10 5.500v11.4"/>', x: '<path d="M5 5l10 10M15 5 5 15"/>' };
+  // his parents' other children: the same tree, from one generation higher
+  function widen(u) {
+    for (let w = u; w; w = w.below) openDn.set(w.for, true);
+    top = u.i; openUp.clear(); draw(base);
+  }
+  const IC = { pin: '<path d="M10 17.500s5.5-4.9 5.5-9.300a5.5 5.5 0 0 0-11 0c0 4.4 5.5 9.3 5.5 9.300z"/><circle cx="10" cy="8.2" r="1.9"/>', fam: '<circle cx="6" cy="5.8" r="2.6"/><circle cx="14" cy="5.8" r="2.6"/><path d="M8.6 5.800h2.800M10 5.800v5.7"/><circle cx="10" cy="14.2" r="2.6"/>', back: '<path d="M12.5 4.5 7 10l5.5 5.5"/>', tree: '<path d="M10 7v3.500M4.5 13v-2.500h11V13"/><rect x="7.5" y="2.5" width="5" height="4.5" rx="1.2"/><rect x="2" y="13" width="5" height="4.5" rx="1.2"/><rect x="13" y="13" width="5" height="4.5" rx="1.2"/>', rel: '<circle cx="5" cy="10" r="2.8"/><circle cx="15" cy="10" r="2.8"/><path d="M7.8 10h4.4"/>', book: '<path d="M10 5.500C8.5 4.3 6.3 3.8 3 3.800v11.400c3.3 0 5.5.5 7 1.7 1.5-1.2 3.7-1.7 7-1.700V3.800c-3.3 0-5.5.5-7 1.700zM10 5.500v11.4"/>', x: '<path d="M5 5l10 10M15 5 5 15"/>' };
   const ic = (k) => `<svg class="i" viewBox="0 0 20 20">${IC[k]}</svg>`;
   function bar() {
     const i = focus, c0 = P[i].c && P[i].c[0], at = [...new Set(cities(i).map((x) => x[0]))], n = count(i);
     $('#who').innerHTML = `${face(i)}<div class="tx"><h1>${esc(nm(i))}</h1><div class="sub">${[esc(nee(i)), at.length ? esc(at.join(', ')) : '', life(i)].filter(Boolean).join(', ')}</div></div>
-      <div class="acts">${c0 ? `<a href="./?who=${encodeURIComponent(c0.join('|'))}">${ic('pin')}<span>${L('On the map', 'במפה')}</span></a>` : ''}${n > KIDS[i].length || all ? `<button type="button" data-all class="${all ? 'on' : ''}" aria-pressed="${all}">${ic('tree')}<span>${L('Descendants', 'צאצאים')}</span></button>` : ''}<button type="button" data-rel>${ic('rel')}<span>${L('Related to', 'הקשר אל')}</span></button>${P[i].a ? `<a href="https://chabadpedia.co.il/index.php/${encodeURIComponent(P[i].a.replace(/ /g, '_'))}" target="_blank" rel="noopener">${ic('book')}<span>${L('Chabadpedia', 'חב״דפדיה')}</span></a>` : ''}</div>`;
+      <div class="acts">${c0 ? `<a href="./?who=${encodeURIComponent(c0.join('|'))}">${ic('pin')}<span>${L('On the map', 'במפה')}</span></a>` : ''}${way ? `<button type="button" data-way>${ic('back')}<span>${L('Back', 'חזרה')}</span></button>` : ''}${way || i !== base ? `<button type="button" data-open>${ic('fam')}<span>${L('Family', 'משפחה')}</span></button>` : n > KIDS[i].length || all ? `<button type="button" data-all class="${all ? 'on' : ''}" aria-pressed="${all}">${ic('tree')}<span>${L('Descendants', 'צאצאים')}</span></button>` : ''}<button type="button" data-rel>${ic('rel')}<span>${L('Related to', 'הקשר אל')}</span></button>${P[i].a ? `<a href="https://chabadpedia.co.il/index.php/${encodeURIComponent(P[i].a.replace(/ /g, '_'))}" target="_blank" rel="noopener">${ic('book')}<span>${L('Chabadpedia', 'חב״דפדיה')}</span></a>` : ''}</div>`;
   }
+  // the address: whose tree it is, and who's picked
+  const here = () => { const q = way ? `?p=${encodeURIComponent(keyOf(way[0]))}&to=${encodeURIComponent(keyOf(way[1]))}` : `?p=${encodeURIComponent(keyOf(base))}${all ? '&all=1' : ''}`; return focus === (way ? null : base) || focus == null ? q : `${q}&at=${encodeURIComponent(keyOf(focus))}`; };
   const goRel = (a, b) => { history.pushState(null, '', `?p=${encodeURIComponent(keyOf(a))}&to=${encodeURIComponent(keyOf(b))}`); openAt(a, {}); relate(a, b); };
   const go = (i, a) => { history.pushState(null, '', `?p=${encodeURIComponent(keyOf(i))}${a ? '&all=1' : ''}`); openAt(i, { all: a, ms: 450 }); };
 
@@ -604,8 +615,8 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   veil.addEventListener('click', (e) => { if (e.target === veil || e.target.closest('.x')) shut(); const f = e.target.closest('[data-fam]'); if (f) { shut(); go(+f.dataset.fam); } const l = e.target.closest('[data-line]'); if (l) { const [a, z] = l.dataset.line.split(',').map(Number); shut(); goRel(a, z); } });
   $('#fam').onclick = () => {
     const t = L('Families', 'משפחות');
-    const ad = find('~אדם הראשון'), rb = P.findIndex((p) => p.n[0] === 'The Rebbe');
-    sheet(`<h2>${t}</h2>${ad != null ? `<button type="button" class="row" data-line="${ad},${rb}">${face(rb)}<span><b>${esc(L('Adam Harishon to the Rebbe', 'מאדם הראשון עד הרבי'))}</b></span></button>` : ''}${D.t.map(([i, n]) => { const j = matesOf(i)[0], s = split(i); return `<button type="button" class="row" data-fam="${i}">${face(i)}<span><b>${esc(s[1] || s[0])}</b><span class="sub">${esc(s[1] ? s[0] : '')}${j != null && P[j].n[0] ? L(` and ${esc(first(j))}`, ` ו${esc(first(j))}`) : ''}</span></span><span class="n">${n}</span></button>`; }).join('')}`, t);
+    const ad = find('~אדם הראשון'), rb = P.findIndex((p) => p.n[0] === 'The Rebbe'), ar = P.findIndex((p) => p.n[0] === 'The Alter Rebbe');
+    sheet(`<h2>${t}</h2>${ad != null ? `<button type="button" class="row" data-line="${ad},${rb}">${face(rb)}<span><b>${esc(L('Adam Harishon to the Rebbe', 'מאדם הראשון עד הרבי'))}</b></span></button>` : ''}<button type="button" class="row" data-fam="${ar}">${face(ar)}<span><b>${esc(L('Schneersohn', 'שניאורסאהן'))}</b><span class="sub">${esc(L('The Alter Rebbe and Rebbetzin Sterna', 'אדמו״ר הזקן והרבנית סטערנא'))}</span></span></button>${D.t.map(([i]) => i).sort((a, b) => { const x = split(a), y = split(b); return x[1].localeCompare(y[1], HE ? 'he' : 'en') || x[0].localeCompare(y[0], HE ? 'he' : 'en'); }).map((i) => { const j = matesOf(i)[0], s = split(i); return `<button type="button" class="row" data-fam="${i}">${face(i)}<span><b>${esc(s[1] || s[0])}</b><span class="sub">${esc(s[1] ? s[0] : '')}${j != null && P[j].n[0] ? L(` and ${esc(first(j))}`, ` ו${esc(first(j))}`) : ''}</span></span></button>`; }).join('')}`, t);
     $('.sheet button.row', veil).focus({ preventScroll: true });
   };
   function ask(a, b) {
@@ -618,6 +629,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
 
   // ---------- how two are related: the way from one to the other drawn as a tree, generation under generation
   function relate(a, b) {
+    focus = null;
     const w = path(a, b); let say;
     if (!w) say = L('No link between them is known here.', 'לא ידוע כאן קשר ביניהם.'); else if (!w.length) say = L('That’s one person.', 'זה אותו אדם.');
     else {
@@ -628,12 +640,13 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
       chain(a, b, w);
     }
     $('#who').innerHTML = `<div class="tx"><h1>${esc(say)}</h1></div><div class="acts"><button type="button" data-rel>${ic('rel')}${L('Two others', 'שניים אחרים')}</button><button type="button" data-close>${ic('x')}${L('Close', 'סגירה')}</button></div>`;
+    said = $('#who').innerHTML;
     // (a long way: from its top, at a size that reads)
-    if (w && w.length) { if (fitK() < .4) { const k = stage.clientWidth < 700 ? .9 : 1, t = CH.cards.reduce((x, y) => (y.y < x.y ? y : x)); fly({ k, x: stage.clientWidth / 2 - (t.x + CW / 2) * k, y: 20 - t.y * k }, 0); } else whole(0); }
+    if (w && w.length) { if (fitK() < .4) { const k = stage.clientWidth < 700 ? .9 : 1; fly({ k, x: stage.clientWidth / 2 - (CH.x0 + CH.x1) / 2 * k, y: 20 - (CH.y0 + 24) * k }, 0); } else whole(0); }
   }
   function chain(a, b, w) {
     // (brothers and sisters by way of their father, or mother)
-    const st = []; let prev = a;
+    const st = [], long = w.length > 3 && w.every((x) => x.k === w[0].k) && /[pc]/.test(w[0].k); let prev = a;
     for (const x of w) { if (x.k === 'b') { const q = known(prev).find((z) => KIDS[z].includes(x.i)); st.push({ i: q, k: 'p' }, { i: x.i, k: 'c' }); } else st.push(x); prev = x.i; }
     for (const el of EL.values()) el.live = false;
     used = new Map(); way = [a, b]; world.classList.remove('far', 'move');
@@ -643,35 +656,40 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
       if (s.k === 's') { x = q.x + CW + G; dir = ''; } else { if (dir && dir !== s.k) x += CW + 60; if (last.has(r)) x = Math.max(x, last.get(r) + CW + 60); dir = s.k; }
       last.set(r, Math.max(last.get(r) ?? -Infinity, x)); at.push({ i: s.i, r, x, k: s.k, from: q });
     }
+    // (father to son a long way: each with his wife beside him, the next one's mother if he had more than one)
+    if (long) for (let n = 0, m = at.length; n < m; n++) { const c = at[n], k = at[w[0].k === 'c' ? n + 1 : n - 1], j = matesOf(c.i).find((q) => k && KIDS[q].includes(k.i)) ?? matesOf(c.i)[0]; if (j != null) at.push({ i: j, r: c.r, x: c.x + CW + G, k: 's', from: c }); }
     for (const c of at) c.el = card(c.i, '');
     const h = Math.max(130, ...at.map((c) => c.el.offsetHeight)); for (const c of at) { c.el.style.height = `${h}px`; c.y = c.r * (h + 62); c.w = CW; c.h = h; c.n = c; }
     const links = at.filter((c) => c.k === 'p' || c.k === 'c').map((c) => { const [p, k] = c.k === 'p' ? [c, c.from] : [c.from, c], m = p.y + h + 31; return { pts: [[p.x + CW / 2, p.y + h], [p.x + CW / 2, m], [k.x + CW / 2, m], [k.x + CW / 2, k.y]] }; });
     const rings = at.filter((c) => c.k === 's').map((c) => ({ x: c.x - G / 2, y: c.y + h / 2 }));
     settle(at, rings, [], links, null, null, null); world.classList.remove('move');
-    $('#fam b span').textContent = L(`${first(a)} and ${first(b)}`, `${first(a)} ו${first(b)}`).replace(/^the /, 'The '); $('#fam > span').textContent = L('All the families', 'לכל המשפחות'); document.title = $('#fam b span').textContent;
   }
 
   // ---------- the way between pages, and what's pressed
+  $('#fam b span').textContent = document.title = L('Family tree', 'עץ משפחה');
   const HOME = () => find('117640|Berel Shemtov') ?? D.t[0][0];
   function route() {
     const q = new URLSearchParams(location.search), i = find(q.get('p')) ?? HOME(), b = find(q.get('to'));
     $('#q').value = ''; shut(); openAt(i, { all: q.has('all') }); if (b != null) relate(i, b);
+    const at = find(q.get('at')); if (at != null && CH.cards.some((c) => c.i === at)) pick(at);
   }
   world.addEventListener('click', (e) => {
     if (moved) { e.preventDefault(); return; }
     const dn = e.target.closest('[data-dn]'), u = e.target.closest('[data-up]'), c = e.target.closest('[data-i]');
     if (dn) {
       const i = +dn.dataset.dn, x = CH.pills.find((p) => p.el.contains(dn)).u;
-      if (!x.who) { go(i); return; }
+      if (!x.who) { widen(x.up); return; }
       openDn.set(i, !x.open); draw(i);
+      // (closed over the one picked: back to whose tree it is)
+      if (!CH.cards.some((z) => z.i === focus)) { focus = base; if (!CH.cards.some((z) => z.i === base)) focus = i; bar(); paint(true); }
       // (opened: brought into view)
       if (!x.open) { const n = CH.cards.filter((z) => z.n.up && z.n.up.i === i), me = CH.cards.find((z) => z.i === i), k = V.k, bot = Math.max(...n.map((z) => z.y + z.h)) * k + V.y, h = stage.clientHeight; if (n.length && (bot > h - 10)) fly({ k, x: V.x, y: V.y - Math.min(bot - h + 16, me.y * k + V.y - 20) }); }
     } else if (u) {
       const i = +u.dataset.up, x = CH.cards.find((z) => z.el.contains(u)).n;
       if ((x === CH.root || x.over) && !all) { openUp.set(i, true); draw(i); const n = Math.min(...CH.cards.filter((z) => z.n.for === i).map((z) => z.y)) - 26; if (n * V.k + V.y < 0) fly({ k: V.k, x: V.x, y: 12 - n * V.k }); } else go(i);
-    } else if (c && (+c.dataset.i !== focus || all || way)) go(+c.dataset.i);
+    } else if (c && +c.dataset.i !== focus) pick(+c.dataset.i);
   });
-  $('#who').addEventListener('click', (e) => { if (e.target.closest('[data-all]')) go(focus, !all); else if (e.target.closest('[data-rel]')) ask(way ? null : focus, null); else if (e.target.closest('[data-close]')) go(way[0]); });
+  $('#who').addEventListener('click', (e) => { if (e.target.closest('[data-all]')) go(focus, !all); else if (e.target.closest('[data-open]')) go(focus); else if (e.target.closest('[data-way]')) { focus = null; $('#who').innerHTML = said; paint(true); history.replaceState(null, '', here()); } else if (e.target.closest('[data-rel]')) ask(way ? null : focus, null); else if (e.target.closest('[data-close]')) go(way[0]); });
   stage.addEventListener('dblclick', (e) => { if (e.target.closest('.p, .kids, .zoom')) return; const r = stage.getBoundingClientRect(), k = clampK(V.k * 1.7), x = e.clientX - r.left, y = e.clientY - r.top; fly({ k, x: x - (x - V.x) * k / V.k, y: y - (y - V.y) * k / V.k }, 240); });
   world.addEventListener('focusin', (e) => { if (!e.target.matches(':focus-visible')) return; const r = e.target.getBoundingClientRect(), s = stage.getBoundingClientRect(); if (r.left < s.left || r.right > s.right || r.top < s.top || r.bottom > s.bottom) fly({ k: V.k, x: V.x + (s.left + s.width / 2 - r.left), y: V.y + (s.top + s.height / 2 - r.top) }, 200); });
   addEventListener('keydown', (e) => {
