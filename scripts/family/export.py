@@ -86,6 +86,9 @@ for i in order:
     r['en'],r['he']=en,he
     rec[i]=r
 out=[]; houses={}
+# (Chabadpedia often gives no year of passing: whoever was born over 115 years ago isn't shown as living. The Rebbe's years are set in fixtree.py: Chabadpedia doesn't write his passing.)
+for i in order:
+    if (X[i].get('b') or 9999)<5787-115 and not X[i].get('d'): X[i]['d']=1
 # (photos: a head shliach's own, as the map matches them, photos.json; the Rebbeim's)
 PHOTO=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'photos.json')))
 FACE={'The Alter Rebbe':'alter-rebbe','The Mitteler Rebbe':'mitteler-rebbe','The Tzemach Tzedek':'tzemach-tzedek','The Rebbe Maharash':'rebbe-maharash','The Rebbe Rashab':'rebbe-rashab','The Frierdiker Rebbe':'frierdiker-rebbe','The Rebbe':'the-rebbe'}

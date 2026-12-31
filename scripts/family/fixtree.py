@@ -264,8 +264,7 @@ for i in live():
 json.dump(c.most_common(),open(S+'ones.json','w'),ensure_ascii=False)
 aa=lambda t:tp(ART[t])
 SPEC.update({STA:('Rebbetzin Sterna','הרבנית סטערנא'),SHM:('Rebbetzin Sheina','הרבנית שיינא'),CMT:('Rebbetzin Chaya Mushka','הרבנית חיה מושקא'),RIV:('Rebbetzin Rivka','הרבנית רבקה'),STM:('Rebbetzin Sterna','הרבנית שטערנא'),SSR:('Rebbetzin Shterna Sarah','הרבנית שטערנא שרה'),ND:('Rebbetzin Nechama Dina','הרבנית נחמה דינה'),CMR:('Rebbetzin Chaya Mushka','הרבנית חיה מושקא'),aa('חנה שניאורסון'):('Rebbetzin Chana','הרבנית חנה'),aa('לוי יצחק שניאורסאהן (אב הרבי)'):('Reb Levi Yitzchok Schneerson','ר׳ לוי יצחק שניאורסאהן')})
-for i,b,d in((AR,5505,5573),(MR,5534,5588),(TT,5549,5626),(MS,5594,5643),(RS,5621,5680),(FR,5640,5710),(aa('לוי יצחק שניאורסאהן (אב הרבי)'),5638,5704)): X[tp(i)]['b'],X[tp(i)]['d']=b,d
-X[tp(RB)]['d']=None
+for i,b,d in((AR,5505,5573),(MR,5534,5588),(TT,5549,5626),(MS,5594,5643),(RS,5621,5680),(FR,5640,5710),(RB,5662,5754),(aa('לוי יצחק שניאורסאהן (אב הרבי)'),5638,5704)): X[tp(i)]['b'],X[tp(i)]['d']=b,d
 for x in X:
     if x.get('b')==5600 and (x.get('d') or 0)>5712: x['b']=None  # (ת"ר read off half a year)
 for i in live():
