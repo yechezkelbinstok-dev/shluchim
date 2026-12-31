@@ -256,6 +256,8 @@ rodal_sd name Sarah Devorah|Rodal/שרה דבורה|ראדאל née Weinbaum/ו�
 rodal_sd of [a:בונים פייוויש ויינבאום] [m:117825|Tzirel Weinbaum]
 [m:118355|Mordechai Rodal] couple rodal_sd
 [m:118400|Yossi Rodal] of [m:118355|Mordechai Rodal] rodal_sd
+[m:118440|Tzivie Hendel] of [m:118355|Mordechai Rodal] rodal_sd
+[m:118440|Tzivie Hendel] name Tzivie|Hendel/צביה|הנדל
 [a:יוסף רודל] : ; d 1 Adar I 5749, Montreal ; l Otwock / Montreal
 [a:דובער בוימגרטן] : ; b 25 Av 5682 ; l Brooklyn
 [a:מנחם מענדל בוימגרטן] : ; b 15 Shevat 5687 ; l Brooklyn
@@ -547,9 +549,9 @@ fp_zech dad Yechiel|Zecharyahu/יחיאל|זכריהו
 [a:שניאור זלמן שמוטקין (ורשה)>w:מלכה שמוטקין] dad Yosef Shlomo|Mintz/יוסף שלמה|מינץ
 [a:צבי הירש אזימוב] wife Elka|Azimov/עלקא|אזימוב =elka_az
 elka_az of [a:ישראל דזשייקאבסאן>w:שיינא>f]
-[a:דן יפתח] wife Mushka|Iftach/מושקא|יפתח =mushka_if
-mushka_if dad Yossi|Avtzon/יוסי|אבצן ; l Crown Heights
-mushka_if mom Shira|Avtzon/שירה|אבצן
+[m:118543|Dovid Yiftach] of [a:דן יפתח] [a:דן יפתח>w:סניא איטא יפתח]
+[m:118543|Mushky Yiftach] dad Yossi|Avtzon/יוסי|אבצן ; l Crown Heights
+[m:118543|Mushky Yiftach] mom Shira|Avtzon/שירה|אבצן
 [a:שניאור זלמן יצחק וואלשאנאק>w:ראדע פריידא וואלשאנאק] of [a:שניאור שניאורסון (חתן אדמו"ר הצמח צדק)>k:פרומה צוקרמן>w:בנימין צוקרמן ממהליב] [a:שניאור שניאורסון (חתן אדמו"ר הצמח צדק)>k:פרומה צוקרמן]
 == onewife | One woman who stood as two wives of her husband; and wives of another man of the same name |
 [m:118665|Ester Marasow] isx [a:אלחנן דב מרוזוב (פריז)>w:?אלחנן דב מרוזוב]

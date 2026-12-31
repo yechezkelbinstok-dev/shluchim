@@ -199,7 +199,6 @@ bx1068w of [a:ישראל מגידסון>w:ראסיע>f] -
 [a:אהרן שפירא] wife Yuta Leah|Schapiro/יוטא לאה|שפירא née Wax/וקס =bx868w
 bx868w dad Nesanel Tzvi|Wax/נתנאל צבי|וקס ; l Netanya =bx868wf
 [a:אליעזר דון יחיא] wife ?|Yehye/?|יחיא née Tzioni/ציוני =bx842w
-[a:אלכס קאלער] wife Chani|Kaller/חני|קאלער née Altein/אלטיין =bx934w
 [a:אסי שפיגל] wife Aviva|Spiegel/אביבה|שפיגל =bx712w
 [a:בצלאל שיף] couple [a:דוד קיבמן>k:שניאור זלמן חיים ראובן קיובמן>k:מרים]
 [a:דובער קצנלבויגן] wife Roda|Katzenellenbogen/ראדא|קצנלבויגן =bx453w
@@ -2115,6 +2114,154 @@ ch_br nee Gancz/גאנץ
 [m:117867|Shterna Sara Blumenfeld] is [a:שניאור זלמן בלומנפלד>w:שטערנא שרה]
 [m:118432|Tzemach Cunin] is [a:צמח יהושע קונין]
 [m:118432|Ada Cunin] is [a:צמח יהושע קונין>w:אדא קונין]
-[m:118440|Tzivie Hendel] of [m:118355|Mordechai Rodal] [m:118355|Sara Rodal]
 == levin-london | Rabbi Yosef Levin of Palo Alto is the son of Rochel Levin of London, daughter of Yitzchok Elchonon Shagalow and Maryasha Garelik; born in Sunderland | https://jweekly.com/2008/03/21/a-tale-of-one-torah-sad-saga-in-russia-70-years-ago-at-heart-of-new-palo-al
 [m:117564|Yosef Levin>f] is [a:פייטל לוין>k:דובער לוין]
+== doubles-parents | a father or mother known only from a child's article or l'chaim, who already stands on the tree with his own family: the same name, town and years by the articles of both | https://chabadpedia.co.il/
+[a:יואל נפרסטק>f] is [a:ישראל אהרן נפרסטק>k:ברוך נפרסטק]
+[m:117760|Chana Goldman>f] is [a:שמחה יצחק זאיאנץ (ברזיל)>k:ישראל זאיאנץ]
+[m:119584|Estee Stern>f] is [a:צבי ויגלר>f>k:אברהם ויגלר]
+[a:נחמן סודק>k:כתריאל צבי סודאק>k:פינחס סודק>w:חייקי>f] is [m:118489|Mendel Sorkin>f]
+[a:חיים אריה לייב זקס>w:צפורה חייענא>f] is [a:זוסמאן פרדקין>w:פייגל>f]
+[a:שלום יעקב חזן>w:?שלום יעקב חזן>f] is [a:יעקב מנחם מענדל שפרלין>k:חיים ישראל הכהן שפערלין]
+[a:יוסף זליקוביץ>w:מרים>f] is [a:יחיאל אופנר>f]
+[a:מיכאל דור>w:רבקה>f] is [a:יחיאל אופנר>f]
+[m:444449|Chana Isca Gellis>f] is [a:אברהם ליסון>k:שמואל צבי ליסון]
+[a:ישעיהו מרנץ>f] is [a:וועלוועל מרנץ>k:צבי הירש מרנץ]
+[a:בנימין מאירי>w:חנה>f] is [a:וועלוועל מרנץ>k:צבי הירש מרנץ]
+[a:אריה זאב ליפסקר (רחובות)>w:ציפורה קריינדל>f] is [a:מרדכי צבי גרינוולד>k:מנחם מענדל גרינוולד]
+[m:117880|Chaim Shemtov>f] is [m:1618143|Yehuda Shemtov]
+[a:דוד גיל אוריאן>w:שרה>f] is [a:מאיר מור יוסף>w:אתי>f]
+[a:מענדל בלוי (קראון הייטס)>w:אלטא שרה צערטל>f] is [a:נפתלי קרביצקי>k:שמואל קרביצקי]
+[a:מנחם מענדל זלמנוביץ'>w:חיה מושקא>f] is [a:יעקב לייב זאיאנץ>k:יחיאל יוסף זאיאנץ]
+[a:ראובן זאיאנץ>f] is [a:יעקב לייב זאיאנץ>k:יחיאל יוסף זאיאנץ]
+[a:מנחם מענדל קנלסקי>w:?מנחם מענדל קנלסקי>f] is [a:חנן לוין>k:אברהם מרדכי לוין]
+[m:3012063|Chaya Mushka Nisilevitz>f] is [a:מרדכי צבי גרינוולד>k:ישראל גרינוולד]
+[a:קלמן שמולביץ>k:מינדי>w:ישראל גרינוולד] is [a:מרדכי צבי גרינוולד>k:ישראל גרינוולד]
+[a:משה ובר (אוקראינה)>w:שושנה>f] is [m:610139|Tirtza Butman>f]
+[m:117931|Rachel Ashkenazi>f] is [m:610139|Tirtza Butman>f]
+[a:יוסף צבי קרליבך>w:רבקה>f] is [a:מאיר שלום בליז'ינסקי>k:יוסף שמחה בליזינסקי]
+[a:מנחם ישעיהו>w:אתי>f] is [a:ליאור עבאדה>f]
+[a:שניאור זלמן שניאורסון (מוויעליז, לודז')>f] is [a:שניאור שניאורסון (חתן אדמו"ר הצמח צדק)>k:יהודא ליב שניאורסון]
+[a:גבריאל שפירא>w:מאליא רחל>f] is [a:שלום שפלטר>f]
+[a:חי קלנגל>w:חיה מושקא>f] is [m:118086|Chaim Gotlieb]
+[m:704078|Sheiny Rivkin>f] is [m:119521|Mendel Springer]
+[m:1075186|Chana Segal>f] is [a:משה אורנשטיין>f]
+[a:יעקב (יענקי) ברמן>w:שבי>f] is [m:117651|M. Mendel Katzman]
+[a:משה דובער הבר>w:שרה>f] is [a:משה אורנשטיין>f]
+[m:164454|Pnina Glitzenshtein>f] is [a:גרשון שנור>f]
+[m:6286364|Rochel Alperowitz>f] is [a:אברהם בן שמעון>k:?דוד מורוזוב>w:דוד מורוזוב]
+[m:1018094|Sterni Gorelik>f] is [m:119332|Shmuel Frenkel]
+[a:מנחם מענדל הראל>w:חנה>f] is [m:118060|Shlomo Amitai]
+[a:ישראל קוזלובסקי>f] is [a:אפרים פישל קוזלובסקי>k:יעקב יצחק קוזלובסקי]
+[a:פרץ העכט>w:חיה יוטא>f] is [a:אברהם יצחק רוזנפלד>f]
+[a:מנחם מרגולין>f] is [a:זושא מרגולין>k:שלמה מרגולין]
+[a:ישראל נח רייטשיק>w:חיה מושקא רייטשיק>f] is [m:118871|Pinhas Chein]
+[m:3249742|Pessya Brod>f] is [m:118031|Menachem M. Gurelick]
+[m:118064|Mussi Olidort>f] is [m:118031|Menachem M. Gurelick]
+[a:יחזקאל נפרסטק>f] is [a:ישראל אהרן נפרסטק>k:יוסף יצחק נפרסטק]
+[a:חיים שלום דייטש>w:אסתר לאה>f] is [a:יהושע וורנר>f>k:אשר זאב ורנר]
+[a:יהושע סלפושניק>f] is [a:יונה סלפושניק>k:יהודה סלפושניק]
+[a:לייב סקובלו>f] is [a:אברהם סקובלו>k:יצחק סקאבלו]
+[m:119332|Pnina Wolf>f] is [a:אברהם יהושע העשיל הגר>f]
+[a:יוסף יצחק סלווין>f] is [a:שלום דובער סלווין>k:אברהם זרח סלווין]
+[a:משה דובער גנזבורג>w:דובא>f] is [a:משה דוטליבוב>f]
+[a:שלום דב רבינוביץ'>w:עםמטילדה>f] is [a:אברהם יהושע העשיל הגר>f>k:יחיאל מיכל הגר]
+[a:ישראל יעקב לוקשין>f] is [a:מרדכי דובער לאקשין>f]
+[a:שלום דובער גורדון>k:?אברהם משה בייטלמן>w:אברהם משה בייטלמן] is [a:אליהו בייטלמן>f]
+[a:מנחם מענדל גרינפלד>w:חנה>f] is [a:שמעון יעקובוביץ>k:יעקב חיים יעקובוביץ]
+[a:אשר פיזם>w:?אשר פיזם>f] is [a:ברוך גופין>k:יהושע זעליג גופין]
+[a:מנחם מענדל משי זהב>w:חנה בריינדל>f] is [a:שמחה פרידמן>w:שושנה>f]
+[m:593562|Avraham Stolik>k:נתן סטוליק>w:חיהלה>f] is [m:119771|Yisroel Altein>k:מושקא>w:אברהם סורקין>f]
+[m:119521|Mendi Hazan>f] is [m:117861|Igal Hazan]
+[m:4669173|Shmulik Tewel>f] is [a:דוד דב מישולובין>k:בלומה רבקה>w:פינחס טעוול]
+[m:6184526|Mushky Ezagui>f] is [m:6184526|Laizer Raksin>f]
+[a:שי סוקניק>m] is [a:חיים משה אלפרוביץ'>k:גרשון אלפרוביץ>k:שטערנא שרה סוקניק]
+[a:ברוך פריזנט>f] is [a:יקותיאל יהודה הלברשטאם>k:?שאול יהודה פריזנט>w:שאול יהודה פריזנט]
+[a:יענקי אלהרר>w:נחמה דינה>f] is [m:1332907|Uzi Shinan]
+[a:אברהם יהודה קיבמן>w:?אברהם יהודה קיבמן>f] is [a:משה רובין>k:רחל דבורה>w:צבי הירש זאב זקלאס]
+[m:1241523|Levi Hodakov>k:שרה>w:שרולי ליברוב>f] is [a:חיים שמואל מנחם מענדל ליברוב>k:בני]
+[m:118146|Michal Nachshon>f] is [m:117934|Ovadya Ma'atuf]
+[m:118123|Rivka Gluckowsky>f] is [a:אברהם יעקב קרוגליאק>f]
+[a:שמעון פרוינדליך>f>k:ישראל פרוינדליך>k:חוה>w:שמולי צייטלין>f] is [a:יחיאל יוסף צייטלין]
+[a:משה ניו>k:דודז ניו>w:מושקי>f] is [a:יהושע פינסון>k:אברהם אליהו פינסון]
+[a:מנחם מענדל קרומבי>f] is [m:225825|Zeev Crombie]
+[a:אליעזר צבי זאב צירקינד>k:גרשון צירקינד>k:יצחק צירקינד>w:אדל>f] is [a:בנימין יעקובס]
+[m:6567613|Beila Prescott>f] is [a:זלמן שמעון לענט>k:מענדל לנט>w:לאה>f]
+[a:יהודה לייב וולוביק>k:אברהם וולוביק>k:מענדל וולוביק>w:גאלדי>f] is [m:118593|Menachem Mendel Laufer>k:מושקא>w:זלמן דוידסון>f]
+[m:6388831|Mendel Marasow>f] is [m:117897|Shalom Moshe Paltiel>k:חנה>w:דוד לייב מרסוב>f]
+[m:477762|Riky Raichik>f] is [a:נחום וולוסוב>k:ציפורה>w:אברהם סימפסון]
+[m:117636|Sholom Raichik>k:שמואל דוד רייטשיק>w:הינדי>f] is [a:נחום גרינוואלד]
+[m:212289|Menachem Mendel Morozow>f] is [m:117831|Shmuel Morozow>f]
+[m:117582|Yisroel Engel>k:לוי אנגל>w:רחל>f] is [m:347109|Yosef Wolowik]
+[m:118589|Chaim Mendelsohn>k:חני>w:מענדל מנדלסון>f] is [m:117785|Shneur Zalman Mendelson]
+[m:118615|Shmuel Tiechtel>k:צבי טייכטל>w:חיה רחל>f] is [a:שלום דובער קלמנסון>k:שניאור זלמן קלמנסון]
+[a:רחמים בנין>k:חנה רייזל>w:לוי שוחט>f] is [a:משה שוחט>k:מרדכי יהודה שוחאט]
+[a:יואל הר צבי>f] is [m:118158|Menachem Yitzchak Har Tzvi]
+[a:נחום זוין>f] is [a:שלמה יוסף זוין>k:אהרן זווין]
+[m:117642|Yisroel Weingarten>k:רבקה>w:מענדל טורק>f] is [m:117618|Pinchas Turk]
+[m:118233|Chana Cunin>f] is [m:118491|Moshe Eliezer Liberow>k:זלמן ליברוב>w:פריידל>f]
+[a:אריה קירשנזפט>w:דבורה לאה>f] is [a:נחום טרבניק>k:פנחס לייב טרבניק]
+[a:אהרון בוטבול>f] is [m:118148|Shlomo Butbul]
+[a:יהושע סלפושניק>m] is [a:אליעזר גלט>k:?יהודה סלפושניק]
+[a:שלום דובער גורדון>k:?אברהם משה בייטלמן] is [a:אליהו בייטלמן>m]
+[a:אברהם יהושע העשיל הגר>f>k:יחיאל מיכל הגר] wife Bracha|Hager/ברכה|הגר
+[m:249653|Ester Cohen>f] is [m:119384|Yitzchak Ben Shimul]
+[a:מרדכי אליהו שניאור>m>f] is [a:זוסמאן פרדקין>w:פייגל>f]
+[m:6742209|Shterna Sarah Friedland>f] is [m:117756|Mendel Gurary]
+[m:6742209|Shterna Sarah Friedland>m] is [m:117756|Esther Gurary]
+bx3957wf is [a:משה אורנשטיין>f]
+lp_z is [m:3486283|Naama Oishie>f]
+[a:אברהם אשר בלינוב (ביתר)>k:שניאור בלינוב>w:רבקה>f] is [a:מנחם מענדל וולף>k:?עזריאל מוזיקנט>w:עזריאל מוזיקנט]
+bo2498m is [a:יחיאל שרגא תרשיש>k:דבורה ארנולד]
+[m:117888|Levi Raices>k:מושקא>w:צבי שפינדלר>m>f>f] is [a:מרדכי מענדל קדנר]
+[a:דוד לייב אופן>k:נחמה דינה>w:ישראל גנזבורג>f] is [a:אבא דוד גורביץ>k:ברכה>w:אברהם שלמה גאנזבורג]
+tzivin_m is [a:יצחק וולבובסקי>w:פסיה>f]
+sk_y is [a:יעקב יצחק קדנר]
+[m:118158|Menachem Yitzchak Har Tzvi] of [a:ברוך צבי רייניץ]
+== werde | Shlome Werde and Gila Bensusan, daughter of Pinchos of London: their l'chaim | https://collive.com/mazel-tov/
+[m:118491|Moshe Eliezer Liberow>k:זלמן ליברוב>w:פריידל>f] son Shlome|Werde/שלומי|ורדה + Gila|Werde/גילה|ורדה =shl_w,gila_w
+gila_w dad Pinchos|Bensusan/פנחס|בנסוסאן ; l London
+== wrong-wives | His mother, or his son's wife, had been read as his wife | https://chabadpedia.co.il/
+[a:מרדכי לודמיר] of [a:זאב דב לודמיר] [a:זאב דב לודמיר>w:חסיה רבקה]
+[a:זאב דב לודמיר>w:דבורה ציפורה לודמיר] drop 
+[a:מאיר ליבר קלר>w:חנה קלר] drop 
+[a:שמואל גרונם אסתרמן>w:אלול תרעז לפריידא] drop 
+[a:שמואל גרונם אסתרמן>w:אלול תרעז לפריידא>f] drop 
+[a:שמואל גרונם אסתרמן>k:בערל אסתרמן>w:פריידא אסתרמן] dad Mordechai|Rabkin/מרדכי|ראבקין ; l Gomel
+[a:מנחם נחום שניאורסון (בן אדמו"ר האמצעי)>w:להאדיל] drop 
+[a:מנחם נחום שניאורסון (בן אדמו"ר האמצעי)>w:להאדיל>f] drop 
+df_shmuel unwed [a:משה זלמן פייגלין>w:שפרינצא לאה]
+[a:מרדכי אהרון פייגלין] less m
+[a:משה צבי נריה>w:רחל נריה] name Rochel|Neriah/רחל|נריה
+== same-couples | The couple on the map and the couple of the article or the l'chaim: the same names, the same town and parents | https://chabadpedia.co.il/
+[m:extra-us-williamsville-labkovski|Laizer Labkovski] is [a:שניאור זלמן לבקובסקי>k:חיים אליעזר הלוי לבקובסקי]
+[m:extra-us-williamsville-labkovski|Chani Labkovski] is [a:אליהו קוק>k:חנה]
+[m:extra-ca-maon-noam-rutherford|Yisroel Fridman] is [a:ישראל אליהו פרידמן]
+[m:extra-ca-maon-noam-rutherford|Gittele Fridman] is [a:ישראל אליהו פרידמן>w:גיטל]
+[m:5056097|Yitzchak Hershkowitz] is [a:חיים צבי קעניג>k:חיה מושקא>w:יצחק הרשקוביץ]
+[m:5056097|Chaya Mushka Hershkowitz] is [a:חיים צבי קעניג>k:חיה מושקא]
+[m:118594|Alexander Kaller] is [a:אלכס קאלער]
+== names-2 | Names that had come out wrong | https://chabadpedia.co.il/
+[a:בן ציון רובינסון>k:אברהם נהרג ביחד עם] name Avrohom|Rubinson/אברהם|רובינסון
+[a:אליעזר דבוסקין>k:ליבא] name Liba|Rubinson/ליבא|רובינסון
+[a:עופר מיודובניק>f>k:יובל מידובניק] name Yuval|Miodownik/יובל|מיודובניק
+[a:מרדכי אהרון פייגלין>k:משה פייגלין] name Moshe Zalman|Feiglin/משה זלמן|פייגלין
+[m:118383|Nechemia Deitsch] name Nechemia Moshe|Deitsch/נחמיה משה|דייטש
+[a:אברהם חיים לדיוב>k:חייא לדיוב] name Chiya|Ladyov/חייא|לדיוב
+[a:חנוך העניך שיק>k:יום טוב ליפמאן שיק רייזעס] name Yom Tov Lipman|Schick/יום טוב ליפמן|שיק
+[a:חנוך העניך שיק>k:שמואל שיק רייזעס] name Shmuel|Schick/שמואל|שיק
+[a:חנוך העניך שיק>k:יצחק אייזיק שיק רייזעס] name Yitzchok Isaac|Schick/יצחק אייזיק|שיק
+[a:חנוך העניך שיק>k:משה שיק רייזעס] name Moshe|Schick/משה|שיק
+[a:חנוך העניך שיק>k:דרייזע שיק רייזעס] name Draiza|Schick/דרייזע|שיק
+[a:רוני ארד] name Ronnie|Arad/רוני|ארד
+[a:זוהר אייזנברג>k:רוני] name Ronnie|Isenberg/רוני|אייזנברג
+[a:אהרן תומרקין (דוברובנה)>w:בת תומרקין] name ?|Tumarkin/?|תומרקין
+[a:חנוך העניך שיק>k:נוספת ששמה לא ידוע לנו] name ?|Kletzker/?|קלעצקער
+[a:יצחק מאולע>w:בת מאולע] name ?|Yaffe/?|יפה
+[m:118753|Eliyauo Dickshtein] name Eliyahu|Dickstein/אליהו|דיקשטיין
+[m:118753|Leah Dickshtein] name Leah|Dickstein/לאה|דיקשטיין
+[a:שניאור זלמן פרדקין>f>k:דוד פרדקין>w:ליבה בת פייביש פרדקין] name Liba|Fradkin/ליבה|פרדקין
+[a:חיים צבי קעניג>k:צילה מלכה] name Tzila Malka|Ben Shmuel/צילה מלכה|בן שמואל
+[a:חיים צבי קעניג>k:צילה מלכה>w:שניאור זלמן בן שמואל] name Schneur Zalman|Ben Shmuel/שניאור זלמן|בן שמואל
+[a:יעקב בן עגו>k:מנחם מענדל בן עגו] name Menachem Mendel|Benagou/מנחם מענדל|בן עגו
+[m:117654|Boruch Chazanow>k:הינדי>w:Shomie _ _) שכטר] name Shomie|Schechter/שומי|שכטר
