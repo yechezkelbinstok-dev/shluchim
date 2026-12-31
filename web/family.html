@@ -120,6 +120,9 @@ html[dir="rtl"] .p, html[dir="rtl"] .kids button { direction: rtl; }
 html[dir="rtl"] .zoom { right: auto; left: 14px; }
 .zoom button { width: 42px; height: 42px; display: grid; place-items: center; color: var(--muted); }
 .zoom button + button { border-top: 1px solid var(--hair); }
+#forest { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#every { position: absolute; z-index: 2; left: 50%; bottom: 15px; transform: translateX(-50%); height: 40px; padding: 0 18px; border-radius: 20px; background: var(--card); color: var(--accent); font-size: 14.5px; font-weight: 640; white-space: nowrap; box-shadow: 0 0 0 1.5px var(--accent), var(--lift); }
+#every[aria-pressed="true"] { background: var(--accent); color: var(--bar); }
 .zoom button:hover { background: var(--field); color: var(--ink); }
 
 /* ---------- the bar below: the one the tree is open at (pressed, his profile) */
@@ -343,8 +346,9 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
   <button id="fam"><b><span></span><svg class="i" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></b></button>
   <div class="tail"><div class="find" id="find"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div class="hits" hidden></div></div><button id="sx"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button><button id="sb"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg></button><button class="bt" id="lang"></button></div>
 </header>
-<main id="stage"><div id="world"><svg id="lines" width="1" height="1" aria-hidden="true"></svg></div>
+<main id="stage"><canvas id="forest" aria-hidden="true" hidden></canvas><div id="world"><svg id="lines" width="1" height="1" aria-hidden="true"></svg></div>
   <div class="zoom"><button id="zi"><svg class="i" viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button><button id="zo"><svg class="i" viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button><button id="zf"><svg class="i" viewBox="0 0 20 20"><path d="M3.5 7.500v-4h4M12.5 3.500h4v4M16.5 12.500v4h-4M7.5 16.500h-4v-4"/></svg></button></div>
+  <button type="button" id="every" hidden></button>
 </main>
 <section id="who" aria-live="polite"></section>
 <div id="dim"></div>
@@ -617,8 +621,8 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
   const EL = new Map(); // the cards and the children's buttons on the page: kept from one tree to the next, so they glide to their new places
   const keep = (key, make) => { let el = EL.get(key); if (!el) { el = make(); el.fresh = true; world.append(el); EL.set(key, el); } el.live = true; return el; };
   let used = new Map();
-  function card(i, up, blood) {
-    const n = (used.get(i) || 0) + 1; used.set(i, n);
+  function card(i, up, blood, nth) {
+    const n = nth || (used.get(i) || 0) + 1; used.set(i, n);
     const el = keep(`p${i}_${n}`, () => document.createElement('div')), nn = split(i), at = [...new Set(cities(i).map((x) => x[0]))], y = P[i].d > 1 ? life(i) : P[i].d && P[i].b ? `${yr(P[i].b)}–?` : ''; // (no "obm": years or nothing, owner, Dec 31)
     const name = nn ? `<b>${esc(nn[0])}${nn[1] ? `<span> ${esc(nn[1])}</span>` : ''}</b>` : `<b class="un">${P[i].x ? (blood ? L('Daughter', 'בת') : L('Wife', 'אשתו')) : blood ? L('Son', 'בן') : L('Husband', 'בעלה')}</b>`;
     const html = `<button type="button" class="in" data-i="${i}">${face(i)}${name}${P[i].m ? `<small>${esc(nee(i))}</small>` : ''}${y ? `<small>${y}</small>` : ''}${P[i].r ? `<small>${nesius(i)}</small>` : ''}${at.length ? `<span class="at">${PIN}${esc(at.slice(0, 2).join(', '))}${at.length > 2 ? ` +${at.length - 2}` : ''}</span>` : home(i) ? `<span class="at no">${PIN}${esc(home(i))}</span>` : ''}</button>${up ? `<button type="button" class="up" data-up="${i}" title="${esc(up)}" aria-label="${esc(up)}">${i === mateOfFocus ? `<u>${esc(up)}</u>` : ''}<i></i></button>` : ''}`;
@@ -679,6 +683,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
   let CH = null; // the chart as drawn: cards, buttons, lines, its box
   const cx = (k) => k * (CW + G) + CW / 2; // the middle of the couple's k-th card
   function draw(anchor) {
+    if (full) { drawFull(anchor); return; }
     for (const el of EL.values()) el.live = false;
     used = new Map(); world.classList.remove('far');
     const root = grow(), list = [], ups = [], fam = [];
@@ -742,6 +747,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
   }
   // his own lines (to his parents, his wife and his children) in colour, whoever is picked: nothing moves
   function paint(soft) {
+    if (CH.full) { need(); return; }
     for (const c of CH.cards) c.el.classList.toggle('me', way ? way.includes(c.i) || c.i === focus : c.i === focus);
     // lines with round corners; his own (to his parents, his wife and his children) in colour
     const round = (p) => { let d = `M${p[0].join(' ')}`; const q = p.filter((v, n) => !n || v[0] !== p[n - 1][0] || v[1] !== p[n - 1][1]); for (let n = 1; n < q.length; n++) { const [a, b, c] = [q[n - 1], q[n], q[n + 1]]; if (!c || (a[0] === b[0]) === (b[0] === c[0])) { d += `L${b.join(' ')}`; continue; } const la = Math.hypot(b[0] - a[0], b[1] - a[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(14, la / 2, lc / 2); d += `L${b[0] + (a[0] - b[0]) * r / la} ${b[1] + (a[1] - b[1]) * r / la}Q${b.join(' ')} ${b[0] + (c[0] - b[0]) * r / lc} ${b[1] + (c[1] - b[1]) * r / lc}`; } return d; };
@@ -753,12 +759,15 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
     const svg = lines.cloneNode(false); svg.innerHTML = [...by].sort((a, b) => a[0].includes('hot') - b[0].includes('hot')).map(([c, d]) => `<path${c} d="${d}"/>`).join('') + rings.map(ring).join(''); svg.style.animation = soft ? 'none' : ''; $('#lines').replaceWith(svg);
     for (const p of CH.pills) p.el.classList.toggle('hot', !!U && (p.u === U || p.u.up === U));
   }
+  // the pressed one stays where he is, whatever is drawn anew round him
   function settle(cards, rings, pl, links, anchor, root, mine) {
+    if (!cards[0].full) { cv.hidden = true; for (const [k, el] of EL) if (el.map) { el.remove(); EL.delete(k); } }
     if (HE) { for (const c of cards) c.x = -c.x - c.w; for (const r of [...rings, ...pl]) r.x = -r.x; for (const l of links) for (const p of l.pts) p[0] = -p[0]; }
     // (the one pressed stays where he is, and the family settles round him)
     if (anchor && CH) { const a = CH.cards.find((c) => c.i === anchor), b = cards.find((c) => c.i === anchor); if (a && b) { const dx = a.x - b.x, dy = a.y - b.y; for (const c of [...cards, ...rings, ...pl]) { c.x += dx; c.y += dy; } for (const l of links) for (const p of l.pts) { p[0] += dx; p[1] += dy; } } }
     const x0 = Math.min(...cards.map((c) => c.x)), x1 = Math.max(...cards.map((c) => c.x + c.w)), y0 = Math.min(...cards.map((c) => c.y)) - 24, y1 = Math.max(...cards.map((c) => c.y + c.h), ...pl.map((p) => p.y + 14));
     CH = { cards, rings, pills: pl, links, x0, x1, y0, y1, root, mine };
+    if (cards[0].full) { CH.full = true; for (const el of EL.values()) el.remove(); EL.clear(); $('#lines').innerHTML = ''; world.classList.remove('move'); cv.hidden = false; need(); return; }
     for (const [k, el] of EL) if (!el.live) { el.remove(); EL.delete(k); }
     const put = (el, t) => { if (el.fresh) { el.style.transition = 'none'; el.style.transform = t; el.offsetWidth; el.style.transition = ''; el.fresh = false; } else el.style.transform = t; };
     for (const c of cards) put(c.el, `translate(${c.x}px, ${c.y}px)`); for (const p of pl) put(p.el, `translate(${p.x}px, ${p.y}px)`);
@@ -766,15 +775,105 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
     requestAnimationFrame(() => world.classList.add('move'));
   }
 
+  // ---------- everyone who comes from someone, every branch open at once (owner, Dec 31: "literally see every single branch, the entire
+  // tzetza'im of any individual person"). Drawn the way a map is: all of it on one canvas; cards of their own only for those on the
+  // screen, and from afar each branch by the name of whoever it comes from. Children who have none are hung one under the other
+  let full = false, due = 0; const cv = $('#forest'), cc = cv.getContext('2d');
+  const need = () => { if (!due) due = requestAnimationFrame(() => { due = 0; scene(); }); };
+  function drawFull(anchor) {
+    const seen = new Set([top]), root = { i: top, d: 0, kids: [] }, list = [root], cards = [], rings = [], nth = new Map();
+    for (const x of list) { x.ks = kidsOf(x.i); x.open = true; for (const k of x.ks) if (!seen.has(k)) { seen.add(k); const c = { i: k, d: x.d + 1, up: x, kids: [] }; x.kids.push(c); list.push(c); } }
+    for (let n = list.length; n--;) { const x = list[n]; x.n = x.kids.reduce((a, k) => a + k.n, 1); }
+    let br = root; while (br.kids.length === 1) br = br.kids[0]; br.kids.forEach((k, n) => { const t = [k]; for (const x of t) { x.t = 1 + (n % 8); t.push(...x.kids); } });
+    const H = 186, SG = 34, IN = 26, TOP = H + GY - 14, A = Math.max(.7, Math.min(1.9, stage.clientWidth / stage.clientHeight));
+    for (const x of list) { x.who = couple(x.i); x.b = x.who.indexOf(x.i); x.w = x.who.length * (CW + G) - G; }
+    const joint = (x, k) => { if (x.who.length < 2) return cx(0); let o = x.who.findIndex((q) => q !== x.i && KIDS[q].includes(k)); if (o < 0) o = x.who.findIndex((q) => q !== x.i); return (cx(Math.max(o, x.b)) + cx(Math.max(o, x.b) - 1)) / 2; };
+    const lower = (b, dy) => { for (const u of b.items) u.y += dy; for (const l of b.links) for (const q of l.pts) q[1] += dy; return b; }, all_in = (o, b) => { for (const q of ['items', 'links']) for (const z of b[q]) o[q].push(z); };
+    const size = (b) => { b.x0 = Infinity; b.x1 = -Infinity; b.h = 0; for (const u of b.items) { if (u.x < b.x0) b.x0 = u.x; if (u.x + u.w > b.x1) b.x1 = u.x + u.w; if (u.y + u.h > b.h) b.h = u.y + u.h; } return b; };
+    // (a family's branches: side by side, or some of them one under the other along a line of their own, whichever keeps the whole nearest to the screen's shape)
+    function column(bs) {
+      if (bs.length < 2) return bs[0];
+      const o = { items: [], links: [], pills: [], ax: 0, of: bs[0].of, hung: 1 }; let y = 0;
+      for (const b of bs) { shift(b, IN - b.x0); lower(b, y); all_in(o, b); o.links.push({ k: b.of, u: b.of.up, pts: [[0, -30], [0, y - 15], [b.ax, y - 15], [b.ax, y]] }); y += b.h + SG; }
+      return size(o);
+    }
+    function sub(x) {
+      const me = { x: 0, y: 0, w: x.w, h: H, n: x }; if (!x.kids.length) return size({ items: [me], links: [], pills: [], ax: cx(x.b), of: x });
+      const ks = x.kids.map(sub), sum = ks.reduce((n, b) => n + b.h + SG, 0); let best = null;
+      for (let c = ks.length; c > 0; c--) {
+        const cols = [[]]; let y = 0; for (const b of ks) { if (cols[cols.length - 1].length && (c === ks.length || y + b.h / 2 > sum / c)) { cols.push([]); y = 0; } cols[cols.length - 1].push(b); y += b.h + SG; }
+        const w = cols.reduce((n, q) => n + Math.max(...q.map((b) => b.x1 - b.x0)) + (q.length > 1 ? IN : 0) + FG, 0), h = TOP + Math.max(...cols.map((q) => q.reduce((n, b) => n + b.h + SG, 0))), v = Math.max(w, h * A) * (c === ks.length ? 1 : 1.08);
+        if (!best || v < best[0]) best = [v, cols];
+      }
+      const bs = abreast(best[1].map(column), FG), js = bs.map((b) => joint(x, b.of.i)), lv = [...new Set(js)].sort((a, b) => a - b), out = { items: [], links: [], pills: [], of: x };
+      let X = (bs[0].ax + bs[bs.length - 1].ax) / 2 - (Math.min(...js) + Math.max(...js)) / 2; const near = bs.map((b, n) => b.ax - js[n] - X).sort((a, b) => Math.abs(a) - Math.abs(b))[0]; if (Math.abs(near) > 110) X += near;
+      bs.forEach((b, n) => { all_in(out, lower(b, TOP)); const j = X + js[n], y = H + BAR - 8 - lv.indexOf(js[n]) * 8; out.links.push({ k: b.of, u: x, pts: [[j, x.who.length < 2 ? H : H / 2], [j, y], [b.ax, y], [b.ax, TOP - (b.hung ? 30 : 0)]] }); });
+      me.x = X; out.items.push(me); out.ax = X + cx(x.b); return size(out);
+    }
+    const all_ = sub(root);
+    for (const u of all_.items) u.n.who.forEach((i, k) => { const m = (nth.get(i) || 0) + 1; nth.set(i, m); cards.push({ i, x: u.x + k * (CW + G), y: u.y, w: CW, h: H, n: u.n, full: 1, nth: m }); if (k) rings.push({ x: u.x + (cx(k) + cx(k - 1)) / 2, y: u.y + H / 2, n: u.n }); });
+    settle(cards, rings, [], all_.links, anchor, root, root);
+    const at = new Map(); for (const c of CH.cards) if (c.i === c.n.i) at.set(c.n, c); CH.big = list.map((n) => at.get(n)).sort((a, b) => b.n.n - a.n.n); CH.said = [];
+    for (const l of CH.links) { const X = l.pts.map((p) => p[0]), Y = l.pts.map((p) => p[1]); l.box = [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)]; }
+  }
+  function scene() {
+    if (!CH || !CH.full || !CH.big) return;
+    const r = Math.min(2, devicePixelRatio || 1), w = stage.clientWidth, h = stage.clientHeight, k = V.k, px = CW * k, css = getComputedStyle(document.documentElement), col = (n) => css.getPropertyValue(n).trim(), wire = col('--wire'), man = col('--man'), woman = col('--woman'), paper = col('--card'), ink = col('--ink'), acc = col('--accent'), tint = Array.from({ length: 9 }, (_, n) => (n ? col(`--t${n}`) : wire));
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    const m = 40, a = (-V.x - m) / k, b = (w + m - V.x) / k, c0 = (-V.y - m) / k, d0 = (h + m - V.y) / k, vis = CH.cards.filter((c) => c.x < b && c.x + c.w > a && c.y < d0 && c.y + c.h > c0), near = k >= .3 && vis.length <= (w < 700 ? 130 : 260);
+    CH.near = near;
+    // the cards themselves, for those on the screen
+    for (const el of EL.values()) el.live = false;
+    if (near) for (const c of vis) {
+      const key = `p${c.i}_${c.nth}`, had = EL.get(key);
+      if (had && had.at === c) { had.live = true; c.el = had; } else { c.el = card(c.i, known(c.i).length && c.i !== c.n.i ? L('Parents', 'ההורים') : '', c.i === c.n.i && c.n !== CH.root, c.nth); c.el.map = 1; c.el.at = c; c.el.style.height = `${c.h}px`; c.el.style.transform = `translate(${c.x}px, ${c.y}px)`; c.el.classList.remove('new'); c.el.fresh = false; }
+      c.el.classList.toggle('me', c.i === focus);
+    }
+    for (const [q, el] of EL) if (!el.live) { el.remove(); EL.delete(q); }
+    // the lines, each branch in its colour; and from afar, everybody as a box
+    cc.setTransform(r, 0, 0, r, 0, 0); cc.clearRect(0, 0, w, h); cc.setTransform(r * k, 0, 0, r * k, V.x * r, V.y * r); cc.lineJoin = 'round';
+    const by = new Map(), me = CH.cards.find((c) => c.i === focus && c.n.i === focus) || CH.cards.find((c) => c.i === focus);
+    for (const l of CH.links) { const q = l.box; if (q[0] > b || q[2] < a || q[1] > d0 || q[3] < c0) continue; const t = me && (l.k === me.n || l.u === me.n) && k > .12 ? acc : tint[(l.u.t && l.k.t) || 0]; if (!by.has(t)) by.set(t, []); by.get(t).push(l.pts); }
+    cc.lineWidth = Math.max(2, 1.1 / k);
+    for (const [t, ls] of [...by].sort((x, y) => (x[0] === acc) - (y[0] === acc))) { cc.strokeStyle = t; cc.beginPath(); for (const q of ls) { cc.moveTo(q[0][0], q[0][1]); for (let n = 1; n < q.length; n++) if (k > .12 && n < q.length - 1) cc.arcTo(q[n][0], q[n][1], q[n + 1][0], q[n + 1][1], Math.min(14, Math.hypot(q[n][0] - q[n - 1][0], q[n][1] - q[n - 1][1]) / 2, Math.hypot(q[n][0] - q[n + 1][0], q[n][1] - q[n + 1][1]) / 2)); else cc.lineTo(q[n][0], q[n][1]); } cc.stroke(); }
+    if (k > .12) { cc.strokeStyle = wire; cc.beginPath(); for (const q of CH.rings) if (q.x > a && q.x < b && q.y > c0 && q.y < d0) { cc.moveTo(q.x - G / 2 - 2, q.y); cc.lineTo(q.x + G / 2 + 2, q.y); } cc.stroke(); }
+    if (!near) for (const f of [0, 1]) {
+      cc.beginPath(); for (const c of vis) if (!!P[c.i].x === !!f) { if (px > 14) cc.roundRect(c.x, c.y, c.w, c.h, 14); else cc.rect(c.x, c.y, c.w, c.h); }
+      if (px > 14) { cc.fillStyle = paper; cc.fill(); cc.strokeStyle = f ? woman : man; cc.lineWidth = Math.max(3, 1.2 / k); cc.stroke(); } else { cc.fillStyle = f ? woman : man; cc.fill(); }
+    }
+    if (me && !near) { cc.beginPath(); cc.roundRect(me.x - 8 / k, me.y - 8 / k, me.w + 16 / k, me.h + 16 / k, 10 / k); cc.strokeStyle = acc; cc.lineWidth = 2.5 / k; cc.stroke(); }
+    // the names: each one's own while there's room in his box, else those most people come from, as many as fit
+    cc.setTransform(r, 0, 0, r, 0, 0); cc.textAlign = 'center'; cc.textBaseline = 'middle'; cc.direction = HE ? 'rtl' : 'ltr'; CH.said = [];
+    if (near) return;
+    const font = HE ? 'Heebo' : 'Inter', big = w < 700 ? 26 : 60;
+    for (const c of me && me.n.i === focus ? [me, ...CH.big] : CH.big) {
+      if (CH.said.length >= big) break; const x = (c.x + c.w / 2) * k + V.x, y = (c.y + c.h / 2) * k + V.y; if (x < 0 || x > w || y < 0 || y > h || !P[c.i].n[0]) continue;
+      const t = nm(c.i), z = c === me || c.n.n > CH.root.n / 12 ? 14 : 12.5; cc.font = `640 ${z}px ${font}, sans-serif`; const tw = (c.tw || (c.tw = cc.measureText(t).width / z)) * z, W = tw + 14, Hh = z + 9, X = Math.max(4 + W / 2, Math.min(w - 4 - W / 2, x));
+      if (CH.said.some((s) => Math.abs(s.x - X) < (s.w + W) / 2 + 5 && Math.abs(s.y - y) < (s.h + Hh) / 2 + 4)) continue;
+      CH.said.push({ x: X, y, w: W, h: Hh, c }); cc.beginPath(); cc.roundRect(X - W / 2, y - Hh / 2, W, Hh, Hh / 2); cc.fillStyle = c === me ? acc : paper; cc.fill(); cc.strokeStyle = c === me ? acc : tint[c.n.t || 0]; cc.lineWidth = 1.5; cc.stroke(); cc.fillStyle = c === me ? paper : ink; cc.fillText(t, X, y + 1);
+    }
+  }
+  // (pressed from afar: up to whoever is there, at a size that reads)
+  stage.addEventListener('click', (e) => {
+    if (!CH || !CH.full || CH.near || moved || e.target.closest('button')) return;
+    const q = stage.getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top, l = CH.said.find((s) => Math.abs(s.x - x) < s.w / 2 + 4 && Math.abs(s.y - y) < s.h / 2 + 6);
+    let c = l && l.c, d = 60; if (!c) for (const z of CH.cards) { const g = Math.hypot(Math.max(0, z.x * V.k + V.x - x, x - (z.x + z.w) * V.k - V.x), Math.max(0, z.y * V.k + V.y - y, y - (z.y + z.h) * V.k - V.y)); if (g < d) { d = g; c = z; } }
+    if (!c) return; focus = c.i; bar(); history.replaceState(mark(), '', here()); const k = Math.max(V.k, stage.clientWidth < 700 ? .62 : .8); fly({ k, x: stage.clientWidth / 2 - (c.x + c.w / 2) * k, y: stage.clientHeight / 2 - (c.y + c.h / 2) * k }, 700);
+  });
+  // (the button for it: over the descendants, when some of the branches are closed)
+  const every = $('#every');
+  const chip = () => { const on = all && !way && (full || CH && CH.pills.some((p) => p.stub)); every.hidden = !on; if (on) { const n = count(base).toLocaleString('en-US'); every.textContent = L(`All ${n} descendants`, `כל ${n} הצאצאים`); every.setAttribute('aria-pressed', full); } };
+  every.onclick = () => { const f = !full; history.pushState(mark(), '', `?p=${encodeURIComponent(keyOf(base))}&all=${f ? 2 : 1}`); openAt(base, { all: true, full: f }); };
+
   // ---------- moving about: drag, pinch, wheel, and the buttons
   const V = { x: 0, y: 0, k: 1 }; let anim = 0;
-  const fitK = () => (CH ? Math.min((stage.clientWidth - 40) / (CH.x1 - CH.x0), (stage.clientHeight - 40) / (CH.y1 - CH.y0)) : 1);
+  const fitK = () => (CH ? Math.min((stage.clientWidth - 40) / (CH.x1 - CH.x0), (stage.clientHeight - (CH.full ? 104 : 40)) / (CH.y1 - CH.y0)) : 1);
   const KMIN = () => Math.min(.4, fitK() * .85), KMAX = 2, clampK = (k) => Math.max(KMIN(), Math.min(KMAX, k));
   function look() {
     const w = stage.clientWidth, h = stage.clientHeight, m = 110;
     if (CH) { V.x = Math.max(m - CH.x1 * V.k, Math.min(w - m - CH.x0 * V.k, V.x)); V.y = Math.max(m - CH.y1 * V.k, Math.min(h - m - CH.y0 * V.k, V.y)); }
     world.style.transform = `translate(${V.x}px, ${V.y}px) scale(${V.k})`;
-    world.classList.toggle('far', V.k < .46);
+    world.classList.toggle('far', V.k < .46); if (CH && CH.full) need();
   }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fly(to, ms = 450) {
@@ -787,10 +886,11 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
   }
   const zoomAt = (x, y, k) => { k = clampK(k); V.x = x - (x - V.x) * k / V.k; V.y = y - (y - V.y) * k / V.k; V.k = k; look(); };
   const zoomBy = (f) => { const k = clampK(V.k * f), x = stage.clientWidth / 2, y = stage.clientHeight / 2; fly({ k, x: x - (x - V.x) * k / V.k, y: y - (y - V.y) * k / V.k }, 220); };
-  const whole = (ms) => { const k = Math.min(1, fitK()); fly({ k, x: (stage.clientWidth - (CH.x0 + CH.x1) * k) / 2, y: (stage.clientHeight - (CH.y0 + CH.y1) * k) / 2 }, ms); };
+  const whole = (ms) => { const k = Math.min(1, fitK()); fly({ k, x: (stage.clientWidth - (CH.x0 + CH.x1) * k) / 2, y: (stage.clientHeight - (CH.full ? 56 : 0) - (CH.y0 + CH.y1) * k) / 2 }, ms); };
   // the couple in the middle, their parents over them and their children under them, at a size that reads
   function centre(ms) {
     const w = stage.clientWidth, h = stage.clientHeight, small = w < 700, us = CH.cards.filter((c) => c.n === CH.mine), y0 = CH.cards.filter((c) => c.n === CH.root)[0].y - 26, kids = CH.cards.filter((c) => c.n.up === CH.mine), y1 = Math.max(us[0].y + us[0].h + 44, ...kids.map((c) => c.y + c.h));
+    if (full) return whole(0);
     if (all) { const k = Math.max(small ? .5 : .6, Math.min(.8, (h - 44) / (CH.y1 - CH.y0))); if (fitK() >= k) return whole(ms); return fly({ k, x: w / 2 - (us[0].x + us[us.length - 1].x + CW) / 2 * k, y: 26 - y0 * k }, ms); }
     if (fitK() >= .8) return whole(ms);
     const k = Math.max(small ? .76 : .8, Math.min(1, (h - 24) / (y1 - y0))), wide = (us[us.length - 1].x + CW - us[0].x) * k > w - 20, me = us.find((c) => c.i === side), mid = wide && me ? me.x + CW / 2 : (us[0].x + us[us.length - 1].x + CW) / 2, tall = (y1 - y0) * k;
@@ -828,10 +928,10 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
   // ---------- opening the tree at someone: his parents at the top. One whose own parents aren't known here: beside the husband or wife whose are
   function openAt(i, o = {}) {
     const m = matesOf(i).find((j) => known(j).length);
-    focus = base = i; all = !!o.all; side = all || known(i).length || m == null ? i : m; way = null;
+    focus = base = i; all = !!o.all; full = !!(o.all && o.full); side = all || known(i).length || m == null ? i : m; way = null;
     const ps = known(side); top = all ? i : ps.find((q) => !P[q].x) ?? ps[0] ?? side;
     openDn.clear(); openUp.clear();
-    bar(); draw(o.ms ? i : null); if (!o.ms) world.classList.remove('move'); centre(o.ms ?? 0);
+    bar(); draw(o.ms ? i : null); if (!o.ms) world.classList.remove('move'); centre(o.ms ?? 0); chip();
   }
   // picking someone: he's marked and shown below, and the tree stays as it is
   function pick(i, how = 'replaceState') {
@@ -966,7 +1066,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
     prof.addEventListener('touchend', end); prof.addEventListener('touchcancel', end);
   }
   // the address: whose tree it is, and who's picked
-  const here = () => { const q = way ? `?p=${encodeURIComponent(keyOf(way[0]))}&to=${encodeURIComponent(keyOf(way[1]))}${way[2] ? `&way=${way[2]}` : ''}` : `?p=${encodeURIComponent(keyOf(base))}${all ? '&all=1' : ''}`; return focus === (way ? null : base) || focus == null ? q : `${q}&at=${encodeURIComponent(keyOf(focus))}`; };
+  const here = () => { const q = way ? `?p=${encodeURIComponent(keyOf(way[0]))}&to=${encodeURIComponent(keyOf(way[1]))}${way[2] ? `&way=${way[2]}` : ''}` : `?p=${encodeURIComponent(keyOf(base))}${all ? `&all=${full ? 2 : 1}` : ''}`; return focus === (way ? null : base) || focus == null ? q : `${q}&at=${encodeURIComponent(keyOf(focus))}`; };
   const goRel = (a, b) => { history.pushState(null, '', `?p=${encodeURIComponent(keyOf(a))}&to=${encodeURIComponent(keyOf(b))}`); openAt(a, {}); relate(a, b); };
   const go = (i, a) => { history.pushState(mark(), '', `?p=${encodeURIComponent(keyOf(i))}${a ? '&all=1' : ''}`); openAt(i, { all: a, ms: 450 }); };
 
@@ -1002,7 +1102,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
   const list = (a, b) => { if (LIST[0] !== a || LIST[1] !== b) LIST = [a, b, ways(a, b)]; return LIST[2]; };
   const by = (k) => { const [a, b] = way; history.pushState(null, '', `?p=${encodeURIComponent(keyOf(a))}&to=${encodeURIComponent(keyOf(b))}${k ? `&way=${k}` : ''}`); relate(a, b, k); };
   function relate(a, b, k = '') {
-    focus = null;
+    focus = null; full = false; every.hidden = true;
     const near = path(a, b), red = near && near.length ? blood(a, b) : []; let w = near, say, more = '';
     if (k === 'blood') { if (red.length) w = red[0]; else k = ''; } else if (k) { const o = /^\d+$/.test(k) && near && near.length ? list(a, b)[+k] : null; if (o) w = o.w; else k = ''; }
     if (!w) say = L('No link between them is known here.', 'לא ידוע כאן קשר ביניהם.'); else if (!w.length) say = L('That’s one person.', 'זה אותו אדם.');
@@ -1072,7 +1172,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
     else {
       base = b; if (o.open != null) openDn.set(o.open, true);
       if (side != null) { const was = side; side = to(side); if (P[side].gone) side = b; top = to(top); if (P[top].gone || was !== side) top = side; }
-      if (i === b || !CH.cards.some((c) => to(c.i) === i)) openAt(b, { all, ms: 450 }); else { const h = V.k; focus = i; bar(); draw(i); if (!CH.cards.some((c) => c.i === i)) openAt(i, { ms: 450 }); V.k = h; look(); }
+      if (i === b || !CH.cards.some((c) => to(c.i) === i)) openAt(b, { all, full, ms: 450 }); else { const h = V.k; focus = i; bar(); draw(i); if (!CH.cards.some((c) => c.i === i)) openAt(i, { ms: 450 }); V.k = h; look(); }
       history.replaceState(mark(), '', here());
     }
     toast(ok);
@@ -1243,7 +1343,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
   const HOME = () => { const y = (p) => p.n[0] === 'Yechezkel Binstok'; let i = P.findIndex((p) => y(p) && p.p); if (i < 0) i = P.findIndex(y); return i >= 0 ? i : find('117640|Berel Shemtov') ?? D.t[0][0]; };
   function route() {
     const q = new URLSearchParams(location.search), i = find(q.get('p')) ?? HOME(), b = find(q.get('to'));
-    $('#q').value = ''; shut(); openAt(i, { all: q.has('all') }); if (b != null) relate(i, b, q.get('way') || '');
+    $('#q').value = ''; shut(); openAt(i, { all: q.has('all'), full: q.get('all') === '2' }); if (b != null) relate(i, b, q.get('way') || '');
     const at = find(q.get('at')); if (at != null && CH.cards.some((c) => c.i === at)) pick(at, '');
   }
   world.addEventListener('click', (e) => {
@@ -1292,7 +1392,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
     const q = new URLSearchParams(location.search), at = find(q.get('at')) ?? base;
     unshot(); up = !wide.matches && !!(e.state && e.state.prof);
     // (the same tree: only whoever was picked before)
-    if (!way && !q.has('to') && (find(q.get('p')) ?? HOME()) === base && q.has('all') === all && CH.cards.some((c) => c.i === at)) { shut(); pick(at, ''); } else route();
+    if (!way && !q.has('to') && (find(q.get('p')) ?? HOME()) === base && q.has('all') === all && (q.get('all') === '2') === full && CH.cards.some((c) => c.i === at)) { shut(); pick(at, ''); } else route();
   });
   searchBox($('#find'), (i, f) => { f.value = ''; seek(0); go(i); });
   // (a phone: the search is a button, and opens over the bar)
