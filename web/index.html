@@ -569,6 +569,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-nb { white-space: nowrap; } /* (the last word and the arrow after it: never the arrow alone on a line) */
 /* a name on a card: pressed, the person's profile (a quiet dotted line under it says so) */
 #card .cc-who { cursor: pointer; border-radius: 3px; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 34%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+#card a.cc-who { color: inherit; }
 #card .cc-who:hover { color: var(--accent); text-decoration-color: currentColor; }
 #card .cc-who:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* ---- a person's profile: a panel at the side, on a phone a sheet from below ---- */
@@ -4396,11 +4397,17 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     ['yaakov', 'yakov', 'jacob'], ['shimon', 'shimkeh', 'shimke'], ['pinchas', 'pinny', 'pini'], ['aryeh', 'arie', 'arye'], ['boruch', 'baruch'], ['sholom', 'shalom'],
     ['yosef', 'joseph', 'yossi', 'yosel', 'yoske'], ['yitzchok', 'yitzchak', 'yitzi'], ['shmukler', 'schmukler'], ['lowenthal', 'loewenthal']];
   const nameForm = (w) => { const n = String(w || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); const f = NAME_FORMS.find((g) => g.includes(n)); return f ? f[0] : n; };
-  const isHead = (man, head) => {
-    const h = String(head || '').split(/\s+/).filter(Boolean), last = h.pop(), given = h.map(nameForm);
+  // (and what he's called for the name he's listed under: Berel Mochkin is Sholom Dovber, Kuti Alperowitz Yekusiel; owner, Dec 31:
+  // "Berel head shliach doesn't even have a line under his name to link")
+  const CALLED = [['dovber', 'berel', 'berl', 'ber', 'dov'], ['bentzion', 'bentzi', 'benzion', 'benjy'], ['yekusiel', 'kuti'], ['zalman', 'zalmy', 'shneur', 'schneur', 'shneor'], ['shmuel', 'shmuly', 'shmuli', 'shmulik'], ['yosef', 'yossel']];
+  const calledForm = (w) => { const n = nameForm(w), f = CALLED.find((g) => g.includes(n)); return f ? f[0] : n; };
+  const oneBer = (t) => String(t || '').replace(/\bsh[ao]lom\s+(?:dov\s*)?(?:ber\b|b\.|d\.)/i, 'Dovber');
+  const isHead = (man, head) => sameHead(man, head, String) || sameHead(man, head, oneBer);
+  const sameHead = (man, head, as) => {
+    const h = as(head || '').split(/\s+/).filter(Boolean), last = h.pop(), given = h.map(calledForm);
     if (!man || !last || !given.length || nameForm(man.lastName) !== nameForm(last)) return false;
-    const ws = String(man.firstName || '').split(/\s+/).filter(Boolean), full = ws.find((w) => nameForm(w).length > 1);
-    return (full && given.includes(nameForm(full))) || ws.some((w) => nameForm(w).length === 1 && given[0][0] === nameForm(w));
+    const ws = as(man.firstName || '').split(/\s+/).filter(Boolean), full = ws.find((w) => nameForm(w).length > 1);
+    return (full && given.includes(calledForm(full))) || ws.some((w) => nameForm(w).length === 1 && given[0][0] === nameForm(w));
   };
   // (owner, Dec 22, on Rabbi Chaim Tzvi Groner at Beis Chabad Ohel Devorah: "you have a pic of him"): beside the head on any
   // card he leads, not only at his flagship; a two-head shetach's (Australia's) each beside his own
@@ -4739,14 +4746,23 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const shetachOfL = (L) => { const d = dotOfCenter.get(L.c.id), g = d && pieceById.get(d.piece); return g ? shetachOf(g) : null; };
   const tintOfL = (L) => (L.c.formerly ? 'var(--former-av)' : L.c.mushroom ? 'var(--mush-av)' : tintOf(shetachOfL(L)));
   // what he heads: a shetach (its flagship one of his houses, its head his name) or a sub-shetach (the same)
+  // (listed at its flagship; or, where nobody of his name is, the one man of that name at a house in the shetach: Mendy Herson at
+  // Basking Ridge, Zushe Greenberg at Solon)
+  const headAt = (s, en) => {
+    peopleIndex();
+    for (const x of s.capitals || (s.capital ? [s.capital] : [])) { const c = centerAnywhere(String(x.centerId)), p = c && (c.personnel || []).find((q) => isMale(q) && isHead(q, en)), L = p && listingOf(p); if (L) return L; }
+    const seen = new Map();
+    for (const P of PIDX.persons) if (P.male && isHead(P.ls[0].p, en)) { const L = P.ls.find((y) => !y.p.isDeceased && shetachOfL(y) === s); if (L) seen.set(P, L); }
+    return seen.size === 1 ? [...seen.values()][0] : null;
+  };
   function headOf(P) {
     const ids = new Set(P.ls.map((L) => L.id)), man = P.ls[0].p, out = [];
     if (!P.male) return out;
     for (const s of shetachById.values()) {
-      const caps = (s.capitals || (s.capital ? [s.capital] : [])).map((x) => String(x.centerId));
-      if (!caps.some((x) => ids.has(x))) continue;
       const names = headsIn(enHeadOf(s)), i = names.findIndex((n) => isHead(man, n));
       if (i < 0) continue;
+      const caps = (s.capitals || (s.capital ? [s.capital] : [])).map((x) => String(x.centerId));
+      if (!caps.some((x) => ids.has(x)) && (headAt(s, names[i]) || {}).P !== P) continue;
       const photo = HEADS_PHOTOS[s.id] ? HEADS_PHOTOS[s.id][i] || '' : HEAD_PHOTO.has(s.id) ? s.id : '';
       out.push({ kind: 'shetach', s, name: s.name, title: s.headTitle || tr('Head shliach'), age: ageOf(AGES.shetachim[s.id], names[i]), photo });
     }
@@ -4773,7 +4789,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     for (const id of ids) { const c = centerAnywhere(String(id)), p = c && (c.personnel || []).find((q) => isMale(q) && isHead(q, en)); if (p) return pidOf(p); }
     return '';
   };
-  const shetachHeadPid = (s, en) => (s ? headPid((s.capitals || (s.capital ? [s.capital] : [])).map((x) => x.centerId), en) : '');
+  const shetachHeadPid = (s, en) => { const L = s && en ? headAt(s, en) : null; return L ? pidOf(L.p) : ''; };
   const PIN_SVG = '<svg class="pf-pin" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2s4.3-4.1 4.3-7.6a4.3 4.3 0 1 0-8.6 0c0 3.5 4.3 7.6 4.3 7.6z" fill="currentColor" opacity=".18"/><path d="M8 14.2s4.3-4.1 4.3-7.6a4.3 4.3 0 1 0-8.6 0c0 3.5 4.3 7.6 4.3 7.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/></svg>';
   const CHEV_SVG = '<svg class="pf-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const BOOK_SVG = '<svg class="pf-tr" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.6 2.7 4.6 2.5 2 2.6v9.6c2.6-.1 4.6.1 6 1 1.4-.9 3.4-1.1 6-1V2.6c-2.6-.1-4.6.1-6 1Zm0 0v9.6"/></svg>';
@@ -5319,7 +5335,11 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     if (!rows || !rows.length) return '';
     const yrs = (r) => { const a = polYear(r.from), b = polYear(r.to);
       return a && b ? (a === b ? a : `${a}–${b}`) : a ? (HE ? `מ${a}` : `from ${a}`) : b ? (HE ? `עד ${b}` : `until ${b}`) : ''; };
-    const line = (r) => `${esc(HE ? r.he || r.name : r.name)}${yrs(r) ? `, <span class="yrs">${esc(yrs(r))}</span>` : ''}`;
+    // (his profile where he's still on the map; else himself on the family tree)
+    const at = (r) => { const pid = shetachHeadPid(s, r.name), t = `former:${s.id}|${r.name}`, nm = esc(HE ? r.he || r.name : r.name);
+      return pid ? whoWrap(pid, nm) : FAM && FAM[t] ? `<a class="cc-who" href="family.html?p=%23${FAM[t][0]}">${nm}</a>` : `<span data-former="${esc(t)}">${nm}</span>`; };
+    if (!FAM && loadFam()) loadFam().then(() => document.querySelectorAll('[data-former]').forEach((x) => { const v = FAM && FAM[x.dataset.former]; if (v) { const a = document.createElement('a'); a.className = 'cc-who'; a.href = `family.html?p=%23${v[0]}`; a.textContent = x.textContent; x.replaceWith(a); } }));
+    const line = (r) => `${at(r)}${yrs(r) ? `, <span class="yrs">${esc(yrs(r))}</span>` : ''}`;
     const many = rows.length > 1, lbl = HE ? (many ? 'שלוחים ראשיים לשעבר' : 'שליח ראשי לשעבר') : (many ? 'Former head shluchim' : 'Former head shliach');
     const pol = polBlock('heads', [s.id], (p) => p.former && rows.some((r) => polLast(r.name) === polLast(p.name)), true);
     return `<div class="cc-flagrow cc-headrow cc-former">${HEAD_ICON}<span><span class="lbl">${lbl}:</span>${many ? `<br>${rows.map(line).join('<br>')}` : ` ${line(rows[0])}`}</span></div>${pol}`;
@@ -5705,7 +5725,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     if (ns) { const n = networks().get(ns.dataset.net); if (n && netPinned === n) unpinNet(); else if (n) pinNet(n); return; }
     const go = e.target.closest('.cc-flaglink');
     if (go) { e.preventDefault(); goToCenter(go.dataset.center); return; } // (a mushroom's or kicked-off house, its switch off: on first)
-    const who = e.target.closest('.cc-who');
+    const who = e.target.closest('.cc-who[data-pid]');
     if (who) { showProfile(who.dataset.pid); return; }
     const ed = e.target.closest('.cc-editbtn');
     if (ed) { loadHebrew().then(() => { centerDuals(); openEditor(ed.dataset.edit); }); return; }
@@ -5717,7 +5737,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !closeProfile()) hideCard(); });
-  card.addEventListener('keydown', (e) => { const who = (e.key === 'Enter' || e.key === ' ') && e.target.closest('.cc-who'); if (who && e.target === who) { e.preventDefault(); showProfile(who.dataset.pid); } });
+  card.addEventListener('keydown', (e) => { const who = (e.key === 'Enter' || e.key === ' ') && e.target.closest('.cc-who[data-pid]'); if (who && e.target === who) { e.preventDefault(); showProfile(who.dataset.pid); } });
   card.addEventListener('toggle', (e) => { const d = e.target; if (d.classList && d.classList.contains('cc-pol') && d.open && card.scrollHeight > card.clientHeight) card.scrollTop = Math.max(0, d.offsetTop - 10); }, true);
 
   // ---------- options ----------

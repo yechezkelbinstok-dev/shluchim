@@ -1,0 +1,903 @@
+# Towns the tree tells of that aren't on the map: how it's said, =other spellings met in the sources | the Hebrew. (say.py)
+Rudnya=Rodnya|רודניא=רודניה
+Pleshtchenitz=Pleshnitz=Pleshchenitz=Plescenitz=Pleshchenitsy=Pleshtchenitz=Pleshchenitz|פלשצ׳ניץ
+Pozna=Poznań=Poznan=Pozna (Poznań)|פוזנא
+Niezhin=Nizhyn=Nezhin=Nizhin|נייז׳ין=ניעזין=ניעז׳ין=נעזין
+Shiraka|שיראקא
+Gori|גורי
+Sabinov|סבינוב
+Drancy|דראנסי
+Asmara|אסמרה
+Bat Ayin|בת עין
+Shepherd’s Bush|שפרד׳ס בוש
+Dobraya=Dobra|דוברה
+Shaarei Tikva=Sha’arei Tikva|שערי תקווה
+Osveya=Osvei=Asviye=Osvet=Asvei|אסווייא
+Germanovitch=Germanovich|גרמנוביץ׳
+Kokand|קוקנד
+Korma|קורמא
+Lower East Side=East Side=the Lower East Side|לואר איסט סייד
+Upper West Side|אפר ווסט סייד
+Taanachim=Ta’anach=Taanach=the Taanach region|תענכים
+Kfar Maimon|כפר מיימון
+Babinovitch|בבינוביץ׳
+Kaldi|קאלדי
+Anipoli=Anopol=Hanipoli|אניפולי
+Mezritch=Mezeritch=Mezeritz=Mezhirichi|מזריטש
+Noe Valley|נו ואלי
+Rogatchov=Rogachev=Rogatchev=Rogachov|רוגצ׳וב
+Hendon|הנדון
+Yalta|יאלטה
+Ujazd|אויאזד
+Atlantic City|אטלנטיק סיטי=אטלנטיק סיטי
+Horodna|הורודנא
+Horodnia=Gorodnya|הורודניא
+Pahar=Fahar=Pohar=Pohr|פאהאר
+Berezna|ברזנה
+Pochep|פוצ׳פ
+Kliadi|קליאדי
+Azaritch=Azaritch (Ozarichi)=Ozarich=Ozarichi=Ozaritch|אזאריץ׳
+Chalishtonavka|חלישטונאווקע
+Torutz|טורוץ
+Bakhmut|בחמוט
+Delaware County|דלאוור קאונטי
+Westchester County=Westchester|וסטצ׳סטר
+Nassau County|נסאו קאונטי
+Rudnik|רודניק
+Yakobstadt=Jakobstadt|יעקובשטט
+Britain=Great Britain|בריטניה
+Senno=Senna=Sienno|סעננא
+Kublitch=Kublichi|קובליץ׳
+Ladispoli|לדיספולי
+Sanok=Sonik|סאנוק
+Sarny|סרני
+Dribin|דריבין
+Tropitz|טרופיץ
+Brahin=Bragin|בראהין
+Century City|סנצ׳ורי סיטי
+Ula=Olle|אולה
+Lemberg=Lvov=Lviv|למברג
+Chereya=Tshari=Tcherei|צ׳ריי
+Chashnik=Chashniki=Tchashnik|צ׳שניק
+Shumiatz=Shumyachi=Shumyatch=Shumyatz|שומיאץ
+Krupka=Krupki|קרופקי
+Pulmat|פולמט
+Timorim|תימורים
+Ein HaNatziv=Kibbutz Ein HaNatziv=Kibbutz Ein HaNetziv=Ein HaNetziv|עין הנצי״ב
+Avital=Moshav Avital|מושב אביטל
+Elizabeth|אליזבת׳
+Zembin=Zhembin=Zhebin|זמבין=זעמבין
+Jackson Hole|ג׳קסון הול
+Krasnovitch=Krasnovichi|קרסנוביץ׳
+Kushka|קושקה
+Smila=Smela|סמילא
+Cherkasy=Cherkas=Tcherkas|צ׳רקאס
+Bocheikov=Botchekov=Botcheikov|באצ׳ייקוב
+Smilyan|סמיליאן
+Smilovitch|סמילוביץ׳
+Liberty|ליברטי
+Shtcherbina|שצ׳רבינה
+Kreuzburg|קרייצבורג
+Linz|לינץ
+Podobranka=Podobryanka=Padibranka=Podobranka (Belarus)|פודוברנקה
+Radomishl=Radomyshl|רדומישל
+Yanushpol|יאנושפול
+Kamenetz|קמניץ
+Kamenetz-Podolsk=Kamenets-Podolsk=Kamianets-Podilskyi|קמניץ פודולסק
+Priluki=Pryluky|פרילוקי
+Miloslavitch=Maloslavitch=Miloslavichi|מילוסלביץ׳
+Beshenkovitch=Beshenkovichi=Beshenkowitz=Bishinkovitch|ביישנקוביץ׳
+Lukoml|לוקומל
+Shickshinny|שיקישני
+Emunim=Moshav Emunim|מושב אמונים
+Koskovo|קוסקובו
+Shedlitz=Siedlce=Shedlitz (Siedlce)|שדליץ
+Durban|דרבן
+Bern|ברן
+Chaslavitch=Chislavitch=Khislavichi=Chislavich=Khislavitch|חאסלאוויטש
+Shavei Shomron|שבי שומרון
+Narol|נארול
+Mishagola|מישגולה
+Sadigura|סדיגורה
+Ludmir=Ladmir|לודמיר
+Igren|איגרן
+Kopatkevitch=Kopatkevichi|קופטקביץ׳
+Dobrianka|דוברינקה
+Volkovisk=Volkovysk|וולקוביסק
+Holsk|הולסק
+Tamrat|תמרת
+Teschen|טשן
+Novgorod|נובגורוד
+Novgorod-Seversk=Novgorod-Seversky|נובגורוד סברסק
+Telz|טלז
+The Hague=Hague|האג
+Konotop|קונוטופ
+Flores|פלורס
+Avivim=Moshav Avivim|מושב אביבים
+Mozhaysk|מוז׳ייסק
+Yasi=Iasi=Yasi (disputed)=Iași=Yassy|יאסי
+Sokolov=Sokolow|סוקולוב
+Kfar Gideon|כפר גדעון
+Karmei Gat|כרמי גת
+Ben Gardane|בן גרדאן
+Lubny|לובני
+Modiin Illit=Kiryat Sefer (Modiin Illit)=Kiryat Sefer|מודיעין עילית
+Nafakh|נפח
+Neve Monosson|נווה מונוסון
+Mirgorod=Miragrad=Myrhorod|מירגורוד
+Mekor Baruch|מקור ברוך
+Bridgeport|ברידג׳פורט
+Tehran=Teheran|טהרן
+Dolinsk|דולינסק
+Kiryat Kaliv|קריית קאליב
+Tishint|טישינט
+Tafilalt|תאפילאלת
+Rissani=Risani|ריסאני
+Kraskovo|קרסקובו
+Kabilnik=Kabilak|קאבילניק
+Kiryat Ata=Kfar Ata (today Kiryat Ata)=Kfar Ata|קריית אתא
+Kfar Maas=Kfar Ma’as|כפר מעש
+Brody=Brod|ברודי
+Chafetz Chaim=Kibbutz Chafetz Chaim|קיבוץ חפץ חיים
+Tchechanovitz=Ciechanowiec|צ׳כנוביץ
+Tchechanov|צ׳כנוב
+Dluga Shadla|דלוגא שאדלא
+Freiburg|פרייבורג
+Abolitz|אבוליץ
+Kartusha|קרטושה
+Paritch=Parichi|פאריטש
+Pikov|פיקוב
+Yanovitch=Yanovichi|ינוביץ׳
+Abel|אבל
+Slutzk=Slutsk|סלוצק
+Retzitza=Rechitsa=Retchitza|רציצא
+Kletzk=Kletsk|קלצק
+Polesia|פולסיה
+Surazh|סורז׳
+Neve Shaanan=Neve Sha’anan|נווה שאנן
+Yessentuki|יסנטוקי
+Suffern|סאפרן
+Fastov|פסטוב
+Dubbeln|דובלן
+Yanov|ינוב
+Pierrefitte|פיירפיט
+Drissa=Drisa=Verkhnedvinsk|דריסה
+Dreitzin|דרייצין
+Husiatin=Husiatyn|הוסיאטין
+Glukhov=Hlukhiv|גלוחוב
+Luban|לובאן
+Vlarada|ולראדא
+Givat HaPerachim=Givat HaPerachim-Afridar|גבעת הפרחים
+Romen=Romen (in childhood)=Romny|ראמען
+Beit Gamliel=Moshav Beit Gamliel|מושב בית גמליאל
+Pisgat Zeev=Pisgat Ze’ev|פסגת זאב
+Lutzin|לוצין
+Zhuravitch=Zhuravitz=Zhuravichi|ז׳ורוביץ׳
+Kaminka|קאמינקא
+Ponevezh=Panevezys|פוניבז׳
+Monastyrshchina=Monastirshchina|מונסטירשצ׳ינה
+Monastrishtch=Monastyrishche|מונסטרישץ׳
+Vilkomir|וילקומיר
+Gzhatsk|גז׳אטסק
+Kurenitz=Kurnitz=Krenitz|קורניץ
+Püspökladány|פישפקלדאן
+Voznesensk=Vozdisensk|ווזנסנסק
+Snovsk|סנובסק
+Ganei Yochanan|גני יוחנן
+Krasnoluki=Krasnaluki|קרסנולוקי
+Bielsk|ביילסק
+Kasovrov|קסברוב
+Pacanow=Pacanów|פאצ׳נוב
+Zarnuga|זרנוגה
+Leipzig|לייפציג
+Sosnitza=Sosnytsia=Sosnitsa|סוסניצה
+Kudrovka|קודרובקה
+Baghdad|בגדד
+Pinsk|פינסק
+Zabelye|זבליה
+East New York|איסט ניו יורק
+Kalisk|קאליסק
+Kalish=Kalisz|קאליש
+Brisk=Brest-Litovsk|בריסק
+Djibouti|ג׳יבוטי
+Ponar|פונאר
+Puchovitch|פוחוביץ׳
+Pocking=Poking=Pocking refugee camp=Pocking displaced persons camp|פוקינג
+Bensonhurst|בנסונהרסט
+Zhlobin|ז׳לובין
+Danzig|דנציג
+Dorchester|דורצ׳סטר
+Mikhailovka|מיכאילובקה
+Chamical|צ׳מיקל
+Magal=Kibbutz Magal|קיבוץ מגל
+Orla|אורלא
+Santana|סנטנה
+Batei Warsaw|בתי ורשא
+Binghamton|בינגהמטון
+Chechersk=Tchetchersk|צ׳צ׳רסק
+Kamai|קאמיי
+Frampol|פרמפול
+Sverzhin|סברז׳ין
+Ushpol|אושפול
+Reisha=Reisha (Rzeszów)=Rzeszów=Rzeszow|רישא
+Swierze|שוויירזה
+Kalvarija=Kalvaria|קלווריה
+Kamin|קמין
+Krasnostav|קרסנוסטב
+Montauk|מונטוק
+Dubrei|דוברי
+Shepparton|שפרטון
+Sea Gate|סי גייט
+Svarish|סוואריש
+Pudong|פודונג
+Nachalas Yitzchok=Nachalat Yitzchak|נחלת יצחק
+Krivitch|קריביץ׳
+Hornosteipel=Hornostaipl|הורנסטייפל
+Druya|דרויה
+Lutishe|לוטישע
+Donitevitz|דוניטוביץ
+Sighet|סיגט
+Pechinov|פצ׳ינוב
+Tomashov=Tomaszów|טומשוב
+Suvalk=Suwalki|סובאלק
+Ilya|איליה
+Tarasovka|טרסובקה
+Tzafria|צפריה
+Plissa|פליסא
+Babinitz|באביניץ
+Tashan|טאשאן
+Kfar Shmaryahu|כפר שמריהו
+Toropetz=Toropets|טורופץ
+Tarnogrod=Tarnogród|טרנוגרוד
+Hadar Beitar|הדר ביתר
+Kiryat Chabad Tzfas=Kiryat Chabad Tzfat|קריית חב״ד צפת
+Kiryat Chabad|קריית חב״ד
+Safi|סאפי
+Kensington|קנזינגטון
+Lipovaya Dolina|ליפובאיה דולינה
+Ramot Alef|רמות א׳
+Ramot Gimmel|רמות ג׳
+Ramot=Ramot neighborhood|רמות
+Kashovata|קאשוואטא
+Tarashcha|טאראשטשא
+Belgravia|בלגרביה
+Shpelevitch=Shpelevich|שפלביץ׳
+Vinnitza=Vinnytsia=Vinnitsa|ויניצה
+Kfar HaRoeh|כפר הרא״ה
+Karalovitz=Karlovich|קרלוביץ
+Normandy|נורמנדי
+Tomashpol=Tomashpil|טומשפול
+Sherpetz|שערפעץ
+Garvolin=Garwolin|גרבולין
+Verkhnodniprovsk|ורחנודניפרובסק
+Yafeh Nahar=Bulhakov (Yafeh Nahar)|יפה נהר
+Nahar Tov=Nahar-Tov=Bereznegovate (Nahar Tov)=Ragoznevate (Nahar Tov)|נהר טוב
+Nikolsburg|ניקלשבורג
+Krilov=Krylov|קרילוב
+Repki=Harpki|רעפקי
+Romanovka|רומנובקה
+Zaporozhye=Zaporozhe=Zaporizhzhia=Zaporizhia=Zaporozhya|זאפורוז׳יה=זפרוז׳ה=זפורוז׳יה=זפרוז׳יה
+Teplik|טפליק
+Mevo Modiim=Mevo Modi’im|מבוא מודיעים
+Mattersdorf=Matersdorf|מטרסדורף
+Pressburg=Pressburg (today Bratislava)=Bratislava|פרשבורג
+Chmelnik|חמלניק
+Ayelet HaShachar=Kibbutz Ayelet HaShachar|איילת השחר
+Kagan=Kagan (Bukhara)|קאגאן
+Stopnitz|סטופניץ
+Pondel=Pundel (Panedys)|פונדל
+Agastronom|אגסטרונום
+Atarot|עטרות
+Neidorf|ניידורף
+Kerestir|קרסטיר
+Borujerd|בורוג׳רד
+Khotimsk=Chotimsk|חוטימסק
+Cradock|קראדוק
+Yegorevsk=Igorevsk (near Moscow)|יגורייבסק
+Ramatayim|רמתיים
+Ramat Aviv|רמת אביב
+Ramat Aviv Gimmel|רמת אביב ג׳
+North Tel Aviv|צפון תל אביב
+Corsica|קורסיקה
+Harlem|הארלם
+Istra|איסטרה
+Bober|באבער
+Shikun Dan|שיכון דן
+Offenbach|אופנבך
+Braila=Brăila=Briala|בראילה
+Pereyaslav|פריאסלב
+Tbilisi=Tiflis|טביליסי
+Semyonovka|סמיונובקה
+Dukla|דוקלה
+Dubenitz|דובניץ
+Portsmouth|פורטסמות׳
+Hlusk|הלוסק
+Givat HaRakafot|גבעת הרקפות
+Chukok=Kibbutz Hukok|קיבוץ חוקוק
+Har Bracha|הר ברכה
+Pushkin=Pushkino|פושקינו
+Pinheiros|פינהיירוס
+Telenesht|טלנשט
+Stry=Stryi|סטרי
+Postov=Pastavy|פוסטוב
+Khimki|חימקי
+Tzahala|צהלה
+Yifat=Kibbutz Yifat|יפעת
+Teveria Illit=Tveria Illit|טבריה עילית
+Alkara|אלכארא
+Africa|אפריקה
+Gimzo=Moshav Gimzo|מושב גמזו
+Erfoud|ארפוד
+Habban|חבאן
+Vila Mariana|וילה מריאנה
+Yesud HaMaala=Yesud HaMa’ala=Yesod HaMa’ala|יסוד המעלה
+Beis Yisroel|בית ישראל
+Armon HaNatziv|ארמון הנציב
+Ocean Springs|אושן ספרינגס
+Florentin|פלורנטין
+Lyubesha|ליובשה
+Nesvizh|נסביז׳
+Airport City=Kiryat Sde HaTe’ufah (Airport City)|קריית שדה התעופה
+Starodub|סטרדוב
+Ovrutch=Ovruch|אוברוץ׳
+Olgopol|אולגופול
+Shimberg|שימברג
+Kashau=Kashau (Košice)=Košice|קאשוי
+Ignalina|איגנלינה
+Sventzian=Shvintzian=Shventzian|שווינציאן
+Nei-Sventzian|ניי שווינציאן
+Sentzov|סענצוב
+Krivoy Rog=Krivoi Rog=Kryvyi Rih=Krivoi-Rog|קריבוי רוג
+Nisko|ניסקו
+Zivastov=Zhivotov|ז׳יבוטוב
+Shchevrina|שצ׳ברינה
+Nur|נור
+Itaim|איטאים
+Mill Basin|מיל בייסין
+Mill Hill|מיל היל
+Kutno|קוטנה
+Mush|מוש
+Utica|יוטיקה
+Medenitch=Medenychi|מדיניץ׳
+Tulchin|טולצ׳ין
+Bletchley|בלצ׳לי
+Kfar Pines|כפר פינס
+Prohobisht=Prohobitch (Pohrebyshche)|פרוהוביטש
+Skvira=Skver|סקווירא
+Zholkva|ז׳ולקווה
+Nitzan|ניצן
+Shaarayim|שעריים
+Nosovka|נוסובקה
+Azriel=Moshav Azriel|מושב עזריאל
+Tolochin|טולוצ׳ין
+Berezdov|ברזדוב
+Givat Shoshana|גבעת שושנה
+Yanov-Lubelsk=Janów Lubelski|יאנוב לובלסקי
+Willowdale|וילודייל
+Ndola|נדולה
+Kfif|כפיף
+Tatarsk=Tatusrek=Tetersk|טטרסק
+Kapust=Kopust=Kopys=Kopisht|קאפוסט
+Bendigo|בנדיגו
+Ballarat|בלארט
+Biysk=Biysk (Siberia)|ביסק
+Lozovitch=Lazovich=Lazovitch|לוזוביץ׳
+Davenport|דבנפורט
+Tiraspol|טירספול
+Vlotzlavek=Włocławek|ולוצלבק
+Perlovka|פרלובקה
+Kritchev=Krichev|קריצ׳ב
+Munkatch=Munkacs|מונקאטש
+Coolgardie|קולגרדי
+Kiskorina|קיסקורינא
+Biala=Biele|ביאלה
+Ein Kerem=Ein Karem (Jerusalem)=Ein Karem|עין כרם
+Rechavia|רחביה
+Nachlaot=Nachlaot-Rechavia|נחלאות
+Ferghana=Ferghana (in exile)=Fergana|פרגנה
+Georgina|ג׳ורג׳ינה
+Livani=Lievenhof=Līvāni|ליבנהוף
+Belitza=Bielica=Belitsa|בליצה
+Sloboda|סלובודה
+Borzna|בורזנה
+Kfar Yechezkel|כפר יחזקאל
+Sukhumi|סוחומי
+Saratov=Sartov|סרטוב
+Yelisavetgrad=Elisavetgrad|יליסבטגרד
+Vinograd|וינוגרד
+Opotzk=Opotsk|אופוצק
+Krynki=Krinik|קריניק
+Zambrov=Zambrow=Zambrów|זמברוב
+Lukniya|לוקניה
+Mezhisk|מז׳יסק
+Roselle|רוזל
+Gorki=Gorky=Nizhny Novgorod|גורקי
+Komemiyus=Komemiyut|קוממיות
+Manila|מנילה
+Malaga=Málaga|מלאגה
+Barbovitch|ברבוביץ׳
+Canarsie|קנארסי
+Merom HaGalil|מרום הגליל
+Safsufa=Sifsufa|ספסופה
+Davidovka|דוידובקה
+Sebezh|סבז׳
+Koidanov|קוידנוב
+Ryki|ריקי
+Lukima|לוקימא
+Libau=Libuy=Liepaja|ליבוי
+Achramovo|אחרמובו
+Serdahel=Serdahely (Dunajská Streda)=Dunajská Streda|סרדהלי
+Nikopol|ניקופול
+Lepitz=Lapitz=Lapitch|לאפיץ׳
+Kobishtcha=Kobyshcha|קובישצ׳ה
+Kunming|קונמינג
+Ramat Mamre|רמת ממרא
+Pardes Chana=Pardes Hana-Karkur=Karkur=Pardes Hanna-Karkur|פרדס חנה
+Tefen|תפן
+Gary|גארי
+Atzmona|עצמונה
+Yesodot=Moshav Yesodot|מושב יסודות
+Cherikov=Tcherikov|צ׳ריקוב
+Lechovitch=Lachovitz|לחוביץ׳
+Rezhitza=Rezhitsa=Rezekne|רז׳יצה
+Taroudant|תרודנט
+Dushanbe|דושנבה
+Tucuman=Tucumán|טוקומן
+Roseville|רוזוויל
+Sunderland|סנדרלנד
+Zilbe|זילבה
+Oryol=Orel|אוריול
+Wiener Neustadt|וינר נוישטאט
+Charan|חרן
+Ostrovtza=Ostrowiec|אוסטרובצה
+Sosnovitz=Sosnowiec|סוסנוביץ
+Kaprest|קפרסט
+Givat Mordechai|גבעת מרדכי
+Vrbova=Vrbové|ורבובה
+Merin|מערין
+Jizzakh|ג׳יזאק
+Lyubonitch=Lyubonichi|ליובוניץ׳
+Cabo San Lucas|קאבו סן לוקאס
+Chashmonaim|חשמונאים
+Neve Yehoshua|נווה יהושע
+Bacau=Bacău|באקאו=בקאו
+Avdeyevka=Avdiivka|אבדייבקה
+Klein|קליין
+Vani|ואני
+Amtchislav=Mstislavl=Mstislav|אמציסלב
+Pruzhan=Pruzhany=Prozhny|פרוז׳ני
+Radzin|ראדזין
+Minkovitz|מינקוביץ׳
+Sirotin|סירוטין
+Stoibtz|סטויבץ
+Sednev=Sedniv|סדנב
+Ungvar=Uzhhorod=Uzhgorod|אונגוואר
+Perdizes|פרדיזס
+Nayot|ניות
+Neve Ofer|נווה עופר
+Ingulets|אינגולץ
+Skliniki|סקליניקי
+Kfar Ganim|כפר גנים
+Burtyuk|בורטיוק
+Gagarin|גגארין
+Malat=Maliat|מאליאט
+Putivl|פוטיבל
+Baturin|באטורין
+Dunilovitch|דונילוביץ׳
+Boguslav|בוגוסלב
+Bender=Tighina (Bender)=Bendery|בנדר
+Hrubishov=Rubashov=Hrubieszow|הרוביישוב
+Avarovitch|אוורוביץ׳
+Ihumen=Igumen|איהומן
+Krucha|קרוצ׳ה
+Kalushin=Kaluszyn|קלושין
+Naan=Na’an=Kibbutz Naan|נען
+Kfar Vradim|כפר ורדים
+Novozibkov=Novozybkov|נובוזיבקוב
+Holovchin|הולובצ׳ין
+Beit El|בית אל
+Kommunarka|קומונארקה
+Korelitz=Korelichi|קורליץ
+Shezor=Moshav Shezor|מושב שזור
+Givat Olga|גבעת אולגה
+Lohoisk=Lahoysk|לוהויסק
+Givat HaIrusim|גבעת האירוסים
+Wegscheid|וגשייד
+Padanov|פאדנוב
+Orot=Moshav Orot|מושב אורות
+Bal Harbour|בל הארבור
+Libivne=Lubomil|ליבוונא
+Park Slope|פארק סלופ
+Sinai|סיני
+Otchakov=Ochakov|אוצ׳קוב
+Pest|פשט
+Magdiel|מגדיאל
+Chatzna|חצ׳נה
+Pisgot Afek|פסגות אפק
+Mlava=Mlawa|מלאווה
+Chardzhou=Charjou|צ׳רג׳ואו
+Turkmenistan|טורקמניסטן
+Har Choma=Har Choma (Chomat Shmuel)=Homat Shmuel|הר חומה
+Tishevitz|טישוביץ
+Abinitz|אביניץ
+Frunze=Frunze (Bishkek)|פרונזה
+Preslov=Prešov|פרשוב
+Akhaltsikhe|אחלציחה
+Konskovola=Konskowola|קונסקובולה
+Mezhibuzh=Medzhybizh=Mezibuz=Medzhibozh|מז׳יבוז׳
+Borsha|בורשא
+Chernika|צ׳רניקה
+Batyu|באטיו
+Yuchovitch|יוחוביץ׳
+Binda=Binda (Boida)|בינדא
+Izium|איזיום
+Kansk|קאנסק
+Hoshaya|הושעיה
+Vislitza=Wislica|ויסליצה
+Petrovitch|פטרוביץ׳
+Ganei Aviv|גני אביב
+Asbury Park|אסברי פארק
+Shaarei Chesed|שערי חסד
+Kruhla|קרוהלה
+Harazava|ארזאווא
+Uzda|אוזדא
+Novosokolniki|נובוסוקולניקי
+Viazyn|ויאזין
+Puerto Madero|פוארטו מאדרו
+Saverne|סאבערן
+Alsace|אלזס
+Margareten|מרגרטן
+Yavorov|יאברוב
+Sheri|שרי
+Brasilia|ברזיליה
+Malmo|מאלמו
+Otvotzk=Otwock=Otwotzk=Otvotsk|אוטבוצק=אטוואצק=אטווצק=אוטווצק=אוטבוצק=אטוואצק
+Dnepropetrovsk=Dnipropetrovsk|דנייפרופטרובסק
+Dnepr=Dnipro=Dnieper|דנייפר
+Reshafim=Kibbutz Reshafim|קיבוץ רשפים
+Beit Shean Valley=Beit She’an Valley=Emek HaMaayanot|עמק המעיינות
+Minsk-Mazovietzk=Mińsk Mazowiecki|מינסק מזוביצק
+Ostrov-Mazovietzk=Ostrów Mazowiecka|אוסטרוב מזוביצק
+Tri-Valley|טריי ואלי
+Santiago de Cuba|סנטיאגו דה קובה
+Al Ain=Al-Ain|אל עין
+Mglin|מגלין
+Staraya Russa=Stara-Russia|סטאראיא רוסא
+Harbin|חרבין
+Tziganesht=Țigănași|ציגנשט
+Lomza=Łomża=Lomzha|לומז׳ה
+Nuremberg|נירנברג
+Nizhankovitz=Niżankowice|ניז׳נקוביץ
+Brooklyn Heights|ברוקלין הייטס
+Washington Heights|וושינגטון הייטס
+Zinkov|זינקוב
+Kzyl-Orda=Kyzylorda|קזיל אורדה
+Eritrea|אריתריאה
+Novo-Alexandrovsk|נובו אלכסנדרובסק
+Gitit=Moshav Gitit|גיתית
+Turku=Åbo=Åbo (Turku)|טורקו
+Côte Saint-Luc=Cote Saint-Luc=Cote St. Luc=Côte St. Luc|קוט סיינט לוק
+Ramat Beit Shemesh=Ramat Beit Shemesh Alef=Ramat Beit Shemesh Bet|רמת בית שמש
+Hlyboka|הליבוקה
+Koinsk=Końskie|קוינסק
+Hostomel|הוסטומל
+Geva=Kibbutz Geva|קיבוץ גבע
+Buda-Koshelevo|בודה קושלבו
+Cherkizovo=Cherkizovo (Moscow)|צ׳רקיזובו
+Solok=Salakas (Solok)|סאלאק
+Pshevorsk=Przeworsk|פשעווארסק
+Vabkent|וואבקנט
+Washington DC=Washington D.C=Washington D.C.=Washington, D.C.|וושינגטון די.סי.
+Neot Afeka|נאות אפקה
+HaMashtela|המשתלה
+Tel Baruch|תל ברוך
+Atlit|עתלית
+Novi Bichov=Novy Bykhov=Novy Bychov=Novi Bykhov|נובי ביחוב
+Stari Bichov=Stary Bykhov=Stari Bichov=Bichov=Bykhov|סטארי ביחוב
+Wimbledon|וימבלדון
+Pottsville|פוטסוויל
+Shpitchinetz|שפיצ׳ינץ
+Strizhavka=Stryzhavka|סטריז׳בקה
+Crimea=Crimean Peninsula|קרים
+Tasmania|טסמניה
+Tskhinvali|צחינוולי
+Gesher HaZiv=Kibbutz Gesher HaZiv|גשר הזיו
+Brinitz|בריניץ
+Rozhan=Różan|רוז׳אן
+Novardok=Novogrudok|נובהרדוק
+Heftziba|חפציבה
+Bobruisk|בוברויסק
+Maccabim-Reut=Maccabim-Re’ut|מכבים רעות
+Ostrolenka=Ostrołęka|אוסטרולנקה
+Belz|בעלז
+Breslov|ברסלב
+Sanz|צאנז
+Chortkov|צ׳ורטקוב
+Bendin=Będzin|בנדין
+Dvinsk=Dünaburg (Dvinsk)=Dunaburg=Daugavpils|דווינסק
+Warmbaths|וורמבאתס
+Vattakanal|ואטאקאנאל
+Lashtchov=Łaszczów|לאשטשוב
+Elon Moreh|אלון מורה
+Malachovka=Malakhovka=Malachovka near Moscow|מלחובקה
+Homel=Gomel=Homil=Homiel|הומיל=הומל=האמיל
+Rotmistrovka=Rotmistrivka|רוטמיסטרובקה
+Newcastle|ניוקאסל
+New South Wales|ניו סאות׳ ויילס
+Visoka-Litovsk=Vysokaye-Litovsk|ויסוקו ליטובסק
+Almaty=Alma-Ata=Alma Ata|אלמא אטא
+Radom|ראדום
+Hampstead Garden Suburb|המפסטד גארדן סבורב
+Guercif|גרסיף
+Konstantinograd|קונסטנטינוגרד
+Emek Hefer|עמק חפר
+Ostashkov|אוסטשקוב
+Had Nes|חד נס
+Yugoslavia|יוגוסלביה
+Czechoslovakia|צ׳כוסלובקיה
+Tzur Yitzchak=Tzur Yitzhak|צור יצחק
+Gilo=Gilo Alef|גילה
+Besancon=Besançon|בזאנסון
+Caribbean=the Caribbean|האיים הקריביים
+Central Asia|אסיה התיכונה
+Dolhinov|דולהינוב
+Yanuv=Moshav Yanuv=moshav Yanuv|מושב ינוב
+Bareket=Moshav Bareket|מושב ברקת
+Dubrovna|דוברובנה
+Velizh|וליז׳
+Bet Ezra=Beit Ezra=Moshav Beit Ezra|מושב בית עזרא
+Dharamshala|דרמסאלה
+Quintana Roo|קינטנה רו
+Kochav HaTzafon|כוכב הצפון
+Neve Zeev=Neve Ze’ev|נווה זאב
+Ein Tzurim|עין צורים
+Shafir=Moshav Shafir|מושב שפיר
+Sunny Isles=Sunny Isles Beach|סאני איילס
+Midtown Manhattan=Midtown|מידטאון מנהטן
+Upper East Side|אפר איסט סייד
+Downtown Manhattan|דאונטאון מנהטן
+Skulen|סקולען
+Bobov|באבוב
+Vizhnitz|ויז׳ניץ
+Piryatin|פיריאטין
+Georgetown|ג׳ורג׳טאון
+Cheviot Hills|צ׳ביוט הילס
+Kopitchinitz|קופיצ׳יניץ
+South Bay|סאות׳ ביי
+Pardes Katz|פרדס כץ
+Rechov Rashi=Rashi Street|רחוב רש״י
+South Florida|דרום פלורידה
+Neve Chof|נווה חוף
+Rishon LeZion|ראשון לציון
+Yoshivia|יושיביה
+French Hill=HaGivah HaTzarfatit|הגבעה הצרפתית
+Alovitch|אלוביץ׳
+Strashelye|סטראשעלע
+Nachalat Binyamin|נחלת בנימין
+Meitav=Moshav Meitav|מושב מיטב
+Upper Afula=Afula Illit|עפולה עילית
+Tannersville|טאנרסוויל
+Silicon Valley|עמק הסיליקון
+Central Arava=the Central Arava=Sapir|הערבה התיכונה
+Kiryat Nordau|קריית נורדאו
+Kfar Chassidim|כפר חסידים
+Giv’at Shmuel=Givat Shmuel|גבעת שמואל
+Northwest Arkansas|צפון מערב ארקנסו
+Ganei Ayalon|גני איילון
+Kostanai|קוסטנאי
+Romema|רוממה
+Neve Achiezer|נווה אחיעזר
+Paterson|פטרסון
+Hadar Ganim|הדר גנים
+Meah Shearim=Me’ah She’arim|מאה שערים
+Kerem Avraham|כרם אברהם
+Batei Ungarin|בתי אונגרין
+Geulah=Geula|גאולה
+Sanhedria|סנהדריה
+Har Nof|הר נוף
+Bayit VeGan=Bayit Vegan|בית וגן
+Sanhedria Murchevet|סנהדריה המורחבת
+Ramat Eshkol|רמת אשכול
+Ezras Torah|עזרת תורה
+Kiryat Mattersdorf|קריית מטרסדורף
+Neve Yaakov|נווה יעקב
+Kiryat HaYovel|קריית היובל
+Kiryat Moshe|קריית משה
+Talpiot|תלפיות
+Katamon|קטמון
+German Colony|המושבה הגרמנית
+Old City=Old City of Jerusalem=the Old City of Jerusalem=the Jewish Quarter=Jewish Quarter|העיר העתיקה
+Bukharim=Shchunat HaBucharim=Bukharian Quarter|שכונת הבוכרים
+Yad Eliyahu|יד אליהו
+Neve Tzedek|נווה צדק
+Kiryat Shalom|קריית שלום
+Hadar HaCarmel=Hadar|הדר הכרמל
+Ramat Shalom|רמת שלום
+Ramat Shlomo|רמת שלמה
+Beitar Illit|ביתר עילית
+Gaza Strip=Gaza|עזה
+Gush Katif|גוש קטיף
+Neve Dekalim|נווה דקלים
+Sdot Dan|שדות דן
+Emek Lod|עמק לוד
+Tarnopol|טרנופול
+Kovno=Kaunas|קובנה
+Slonim|סלונים
+Baranovitch=Baranovichi|ברנוביץ׳
+Grodno|גרודנא
+Zhitomir|ז׳יטומיר=זיטומיר=זשיטאמיר
+Berditchev|ברדיטשוב
+Shpola|שפולה
+Uman|אומן
+Zlatopol|זלטופול
+Yampola|ימפולה
+Chernobyl|צ׳רנוביל
+Tolna|טולנא
+Ruzhin|רוז׳ין
+Lizhensk|ליזענסק
+Karlin|קרלין
+Apta|אפטא
+Zhidatchov|זידיטשוב
+Komarna|קאמארנא
+Sde Yaakov|שדה יעקב
+Beit Rimon|בית רימון
+Tekoa|תקוע
+Beit Chilkiya|בית חלקיה
+Kfar HaNagid|כפר הנגיד
+Shaar HaGai=Bab al-Wad (Sha’ar HaGai)|שער הגיא
+Rumbula=Rumbula forest|רומבולה
+Kaiserwald|קייזרוולד
+Auschwitz|אושוויץ
+Treblinka|טרבלינקה
+Majdanek|מיידנק
+Ninth Fort|המבצר התשיעי
+Seventh Fort|המבצר השביעי
+Congo=Democratic Republic of the Congo=DR Congo|קונגו
+Land of Canaan=Canaan|ארץ כנען
+Siberia|סיביר
+Chotovitch=Chatovitch|חטוביץ׳
+Yarun|ירון
+Kfar Tavor|כפר תבור
+Eretz Yisroel=the Holy Land=Holy Land=Israel=Eretz HaKodesh=the Land of Israel=Land of Israel|ארץ הקודש
+Kiryat Arba=Kiryat Arba-Chevron|קריית ארבע
+Shomron=the Shomron=Samaria|השומרון
+Kfar Bilu|כפר ביל״ו
+Balfouria=Moshav Balfouria|מושב בלפוריה
+Tatarstan|טטרסטן
+Mishmar HaYarden|משמר הירדן
+Machanayim|מחניים
+Anishuk|אנישוק
+Atzmona=Atzmona-Shomriya|עצמונה
+Rachmastrivka|רחמסטריווקא
+Gederot|גדרות
+Voronezh|וורונז׳=ווארוניז׳=וורוניז׳
+Dankere|דנקרה
+Dobroye|דוברויה
+Forsyth County|פורסיית׳ קאונטי
+Soviet Union=Soviet Russia=the USSR=USSR=the former Soviet Union=the Soviet Union=The Soviet Union=former Soviet Union|ברית המועצות
+United States=the US=the U.S.=the United States=USA=the USA=America=U.S.|ארצות הברית
+Twin Cities=the Twin Cities|מיניאפוליס וסנט פול
+Ramat HaRazim|רמת הרזים
+the Kosel=Western Wall=the Western Wall=Kotel=the Kotel|הכותל המערבי
+Lower Galilee=the Lower Galilee|הגליל התחתון
+Upper Galilee=the Upper Galilee|הגליל העליון
+Galilee=the Galilee|הגליל
+Negev=the Negev|הנגב
+Golan Heights=the Golan Heights=the Golan|רמת הגולן
+Mitzpa=Moshav Mitzpa|מושב מצפה
+Boulogne=Boulogne-Billancourt|בולוניי
+Bad Homburg|באד הומבורג
+South Bend|סאות׳ בנד
+Los Cabos|לוס קאבוס
+Koh Phangan|קו פנגן
+Orange County|אורנג׳ קאונטי
+Chester County|צ׳סטר קאונטי
+Montgomery County|מונטגומרי קאונטי
+Bucks County|באקס קאונטי
+Rockland County|רוקלנד קאונטי
+Suffolk County|סאפוק קאונטי
+Bergen County|ברגן קאונטי
+Riverdale|ריברדייל
+the Caucasus=Caucasus|קווקז
+Tel HaShomer=Sheba Medical Center=Tel HaShomer Hospital|תל השומר
+Shikun Chabad|שיכון חב״ד
+Avital=Moshav Avital|אביטל
+Meitav=Moshav Meitav|מיטב
+Beit Gamliel=Moshav Beit Gamliel|בית גמליאל
+Ula|אולע
+Kherson colonies=The Jewish Colonies in Kherson Province|מושבות חרסון
+Worms|וורמיזא
+Kiryas Joel|קריית יואל
+Volozhin|וולוז׳ין
+Yampol=Yampoli|ימפולי
+Radin|ראדין
+Kiryat Herzog|קריית הרצוג
+Neshchiz|נעשכיז
+Boyan|בויאן
+Troyes|טרואה
+Damascus|דמשק
+Algiers|אלג׳יר
+Ostroh=Ostroha=Ostrog=Ostraha|אוסטרהא
+Koritz=Korets|קוריץ
+Shepetivka=Shepetovka|שפיטובקה
+Gur=Ger|גור
+Kotzk|קוצק
+Peshischa|פשיסחא
+Grosswardein=Oradea|גרוסוורדיין
+Zhetel|זשעטל
+Ostropoli=Ostropol|אוסטרופולי
+Tzippori|ציפורי
+Zamosc=Zamość=Zamoshtch|זמושטש
+Polnoye=Polonne=Polonnoye|פולנאה
+Chmelnik=Chmielnik|חמלניק
+Boryslav|בוריסלב
+Kfar Gideon|כפר גדעון
+Nadvirna=Nadvorna|נדבורנה
+Morristown|מוריסטאון=מוריסטון=מאריסטאון=מוריסטאן
+Brunoy|ברינואה=ברינוא=ברינווא=ברונואה
+Yekaterinoslav|יקטרינוסלב=יקטרינסלב=יעקאטרינסלאב
+Vilna|וילנה=וילנא=ווילנא
+Seattle|סיאטל=סיאטעל
+Myrtle Beach|מירטל ביץ׳=מירטל ביץ׳=החוף מירטל
+Kovel|קובל=קאוועל
+S. Paulo|סאו פאולו=סן פאולו=סאן פאולו=ס. פאולו
+Newark|ניוארק=נוארק=נוורק
+Haditch|האדיטש=האדיטש=הדיטש=האדיץ׳
+Nevel|נעוול=נעוול=נעוועל=נבל
+Vitebsk|וויטבסק=ויטבסק=ויטעבסק=וויטעבסק
+Polotzk|פולוצק=פולוצק=פאלאצק
+Borisov|בוריסוב=באריסאוו
+Kremenchug|קרמנצ׳וג=קרמנצ׳וג=קרעמענטשוג=קרמנצוג
+Maryland|מרילנד=מרילנד=מארילנד
+Tucson|טוסון=טוסון
+Pune|פונה=פונה
+Jaipur|ג׳ייפור=ג׳ייפור
+Eugene|יוג׳ין=יוג׳ין
+Guayaquil|גואיאקיל=גואיאקיל
+Geneva|ז׳נבה
+Cebu|סבו
+Alexandria|אלכסנדריה
+Bariloche|ברילוצ׳ה
+Cuba|קובה
+Charleston|צ׳רלסטון
+Nancy|נאנסי
+Osaka|אוסקה
+Laos|לאוס
+Markham|מרקהם
+Monterey|מונטריי
+Ostrov|אוסטרוב
+Sumgait|סומגאיט
+Khmelnytskyi|חמלניצקי
+Luhansk=Lugansk|לוגנסק
+Konstanz|קונסטנץ
+Königsberg|קניגסברג
+Mariampol|מריאמפול
+Zanzibar|זנזיבר
+Zelenograd|זלנוגרד
+Bila Tserkva|ביאלה צרקוב
+Tidewater|טיידווטר
+Christchurch|קרייסטצ׳רץ׳
+Akhtyrka|אחטירקה
+Bashkiria=Bashkortostan|בשקיריה=בשקורטוסטן
+Andorra|אנדורה
+Monaco|מונקו
+Northern Cyprus|צפון קפריסין
+Lansing|לנסינג
+Durham|דורהאם
+Kobilyak=Kobelyaki|קובילאק=קאביליאק
+Kozelets|קוזלץ
+Ushach|אושאץ
+Vidz=Vidzy|וידז
+Tchebin|טשעבין
+Chof HaCarmel|חוף הכרמל
+Moshav Migdal|מושב מגדל
+Millburn|מילברן
+Monterrey|מונטריי
+Greenspring|גרינספרינג
+Bushwick|בושוויק
+Norwalk|נורווק
+Bloomfield|בלומפילד
+Roosevelt Island|רוזוולט איילנד
+Rockland|רוקלנד
+the Hamptons|המפטונס
+Hilton Head|הילטון הד

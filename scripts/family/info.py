@@ -79,7 +79,7 @@ def date(v):
     if not(e or ge): return None
     return [e,h],[ge,gh],int(y[1]) if y else None
 # ---------- places: the Hebrew of each
-CITY=dict(HE['cities']); ART_H={}
+CITY=dict(HE['cities'])
 PL='''near ליד|Montefiore Cemetery בית העלמין מונטיפיורי|Montefiore cemetery בית העלמין מונטיפיורי|Russia רוסיה|Poland פולין|Har HaMenuchos הר המנוחות|Chabad section חלקת חב״ד|England אנגליה|Canada קנדה|France צרפת|Kutaisi כותאיסי|Mount of Olives הר הזיתים|Har HaZeisim הר הזיתים|Mount of Olives Cemetery הר הזיתים|United States ארצות הברית|Leningrad לנינגרד|White Russia רוסיה הלבנה|Soviet Union ברית המועצות|Ukraine אוקראינה|Germany גרמניה|Israel ישראל|Belarus בלארוס|Latvia לטביה|Segula Cemetery בית העלמין סגולה|Ireland אירלנד|Czechoslovakia צ׳כוסלובקיה|Eretz Yisroel ארץ הקודש|the Holy Land ארץ הקודש|The Holy Land ארץ הקודש|Holy Land ארץ הקודש|Eretz HaKodesh ארץ הקודש|Long Island לונג איילנד|Kulashi קולאשי|Polotsk פולוצק|Galicia גליציה|Hungary הונגריה|South Africa דרום אפריקה|Morocco מרוקו|Belgium בלגיה|Romania רומניה|Lithuania ליטא|Chelm חלם|Shikun Chabad שיכון חב״ד|Georgia גאורגיה|Bessarabia בסרביה|Australia אוסטרליה|Wyszków וישקוב|Slonim סלונים|Uzbekistan אוזבקיסטן|Siberia סיביר|Mir מיר|Katamon קטמון|Chernobyl צ׳רנוביל|Meah Shearim מאה שערים|Brazil ברזיל|Switzerland שווייץ|Lodz לודז׳|Volhynia ווהלין|Argentina ארגנטינה|Kyiv קייב|Kiev קייב|Har Nof הר נוף|Denmark דנמרק|East Flatbush איסט פלטבוש|Chevron חברון|Neve Yaakov נווה יעקב|Austria אוסטריה|Finland פינלנד|Colombia קולומביה|Treblinka טרבלינקה|Auschwitz אושוויץ|Velikiye Luki וויליקי לוקי|Elon Moreh אלון מורה|Rishon LeZion ראשון לציון|Bialystok ביאליסטוק|Manhattan מנהטן|Upper East Side אפר איסט סייד|Virgin Islands איי הבתולה|Lepel ליעפלי|Velizh ועליז׳|Berditchev ברדיצ׳ב|Podolia פודוליה|Ruzhin רוז׳ין|Tel HaShomer תל השומר|Crown Heights קראון הייטס|Tzfat צפת|Tzfas צפת|Golan Heights רמת הגולן|China סין|Bayit VeGan בית וגן|Kovel קובל|Ramot רמות|Bukovina בוקובינה|Yemen תימן|Aleppo ארם צובא|Italy איטליה|Shklov שקלוב|Rostov רוסטוב|Uzhhorod אונגוואר|Afghanistan אפגניסטן|Batei Ungarin בתי אונגרין|Yekaterinoslav יקטרינוסלב|Ecuador אקוודור|Europe אירופה|Rehovot רחובות|Rechovot רחובות|Tel Aviv תל אביב|Tel Aviv-Yafo תל אביב|Yafo יפו|Jaffa יפו|New York ניו יורק|New York City ניו יורק|Vienna וינה|Pleshchenitz פלשצ׳ניץ|Vietka ויעטקא|Vetka ויעטקא|Nikolayev ניקולייב|Nikolaev ניקולייב|Sri Lanka סרי לנקה|Abu Dhabi אבו דאבי|Menachemia מנחמיה|Petrikov פטריקוב|Estonia אסטוניה|Donetsk דונייצק|Shchedrin שצעדרין|Chernovitz צ׳רנוביץ|Mariupol מריופול|Miami Beach מיאמי ביץ׳|Budapest בודפשט|Pardes Hanna פרדס חנה|Philippines הפיליפינים|Horki הורקי|Hong Kong הונג קונג|Uman אומן|Brighton Beach ברייטון ביץ׳|United Arab Emirates איחוד האמירויות|Lublin לובלין|Barcelona ברצלונה|770 770|Boro Park בורו פארק|Borough Park בורו פארק|Brooklyn ברוקלין|Williamsburg וויליאמסבורג|Flatbush פלטבוש|Bronx ברונקס|the Bronx ברונקס|Queens קווינס|London לונדון|Stamford Hill סטמפורד היל|Golders Green גולדרס גרין|Manchester מנצ׳סטר|Paris פריז|Montreal מונטריאול|Toronto טורונטו|Melbourne מלבורן|Sydney סידני|Jerusalem ירושלים|Old City העיר העתיקה|Moscow מוסקבה|Warsaw ורשה|Vilna וילנה|Kovno קובנה|Riga ריגא|Samarkand סמרקנד|Tashkent טשקנט|Japan יפן|India הודו|Turkey טורקיה|Greece יוון|Spain ספרד|Holland הולנד|Netherlands הולנד|Iran איראן|Persia פרס|Iraq עיראק|Syria סוריה|Egypt מצרים|Lebanon לבנון|Tunisia תוניסיה|Algeria אלג׳יריה|Libya לוב|Djerba ג׳רבה|Czech Republic צ׳כיה|Slovakia סלובקיה|Bulgaria בולגריה|Sweden שוודיה|Norway נורווגיה|Moldova מולדובה|Kazakhstan קזחסטן|Azerbaijan אזרבייג׳ן|Dagestan דגסטן|Crimea קרים|Caucasus קווקז|Bukhara בוכרה|Mexico מקסיקו|Chile צ׳ילה|Peru פרו|Venezuela ונצואלה|Uruguay אורוגוואי|Panama פנמה|Thailand תאילנד|Vietnam וייטנאם|Singapore סינגפור|South Korea דרום קוריאה|New Zealand ניו זילנד|Scotland סקוטלנד|Wales ויילס|Great Britain בריטניה|United Kingdom בריטניה|USA ארצות הברית|U.S. ארצות הברית|the United States ארצות הברית|Lubavitch ליובאוויטש|Liozna ליאזנא|Liadi ליאדי|Vitebsk וויטבסק|Minsk מינסק|Homel הומיל|Nevel נעוול|Krislava קרסלבה|Dvinsk דווינסק|Kherson חרסון|Poltava פולטבה|Kharkov חרקוב|Odessa אודסה|Lod לוד|Haifa חיפה|Ashdod אשדוד|Ashkelon אשקלון|Beersheba באר שבע|Eilat אילת|Netanya נתניה|Petach Tikva פתח תקווה|Bnei Brak בני ברק|Kfar Chabad כפר חב״ד|Nachlas Har Chabad נחלת הר חב״ד|Kiryat Malachi קריית מלאכי|Kiryat Gat קריית גת|Beitar Illit ביתר עילית|Beitar ביתר עילית|Elad אלעד|Migdal HaEmek מגדל העמק|Nof HaGalil נוף הגליל|Kazimirov קזימירוב|Montrouge מונרוז׳|Lakewood לייקווד|Monsey מונסי|Stamford סטמפורד|Kever Rochel קבר רחל|Tzfat Cemetery בית העלמין בצפת|Tzfas Cemetery בית העלמין בצפת|Old Jewish cemetery בית העלמין היהודי הישן|Jewish cemetery בית העלמין היהודי|Jewish Cemetery בית העלמין היהודי|Old cemetery בית העלמין הישן|Old Cemetery בית העלמין הישן|New cemetery בית העלמין החדש|Ohel of the Rebbetzins אוהל הרבניות|Ohel of the Rebbe Rashab אוהל אדמו״ר הרש״ב|Displaced persons camp מחנה עקורים|Riga Ghetto גטו ריגא|Warsaw Ghetto גטו ורשה|Ivano-Frankivsk איוונו־פרנקיבסק|Gorky גורקי|Kuibyshev קויבישב|St. Petersburg פטרבורג|Saint Petersburg פטרבורג|St Petersburg פטרבורג|Petersburg פטרבורג|Petrograd פטרוגרד|Judea יהודה|Hudson Valley עמק ההדסון|Long Beach לונג ביץ׳|Los Angeles לוס אנג׳לס|Miami מיאמי|Chicago שיקגו|Detroit דטרויט|Pittsburgh פיטסבורג|Boston בוסטון|Philadelphia פילדלפיה|Baltimore בולטימור|Buffalo באפלו|Washington, D.C. וושינגטון|Washington וושינגטון|Milwaukee מילווקי|Cleveland קליבלנד|Cincinnati סינסינטי|Seattle סיאטל|San Francisco סן פרנסיסקו|San Diego סן דייגו|Houston יוסטון|Dallas דאלאס|Atlanta אטלנטה|St. Louis סנט לואיס|St. Paul סנט פול|New Haven ניו הייבן|Morristown מוריסטאון|Newark ניוארק|Johannesburg יוהנסבורג|Cape Town קייפטאון|Pretoria פרטוריה|Sao Paulo סאו פאולו|São Paulo סאו פאולו|Rio de Janeiro ריו דה ז׳ניירו|Buenos Aires בואנוס איירס|Milan מילאנו|Rome רומא|Venice ונציה|Antwerp אנטוורפן|Brussels בריסל|Berlin ברלין|Frankfurt פרנקפורט|Zurich ציריך|Lyon ליון|Marseille מרסיי|Strasbourg שטרסבורג|Nice ניס|Cannes קאן|Brunoy ברינואה|Casablanca קזבלנקה|Fez פאס|Marrakesh מרקש|Meknes מקנס'''
 PLH={}
 for z in PL.split('|'):
@@ -98,58 +98,6 @@ for z in """Safed Tzfas>Tzfat|Rehovot>Rechovot|Migdal ha-Emek>Migdal HaEmek|Be'e
     a,b=z.split('>'); ALIAS[a]=b
 ALIAS.update({'Yerushalayim':'Jerusalem','Teveria':'Tiberias','Jaffa':'Yafo','Czernowitz':'Chernovitz','Chernivtsi':'Chernovitz','Nezhin':'Niezhin','Safed':'Tzfat','Tzfas':'Tzfat','Holon':'Holon'}); 
 NOTOWN=re.compile(r"University|Hospital|Medical|Defense|Mashpia|Library|[Nn]eighborhood|world|[Cc]emetery|Chabad House|Tomchei|Yeshiv|Council|Center$|HaMenuchos")
-def arttext(a):
-    if a not in ART_H:
-        r=res(a); t=strip_t(nq(open(idx[r]).read())) if r else ''
-        t=LK.sub(lambda m:m[2] or bare(m[1]),t); ART_H[a]=[w for w in re.findall(r"[א-ת][א-ת\"']*",t)]
-    return ART_H[a]
-MISS=collections.Counter()
-def onep(w,link,a):
-    """one name of a place -> Hebrew, or ''"""
-    w=re.sub(r'\s*\(.*$','',w).strip(" .()"); w0=re.sub(r'^the ','',w)
-    for z in(w,w0):
-        if z in PLH: return PLH[z]
-        if z in CITY: return CITY[z]
-    for z in(link,w):
-        if z:
-            for q in(z,eres(z)):
-                if q in E2H: return fin_h(bare(nq(E2H[q])))
-    if re.search(r"\b[Cc]emetery$",w):
-        z=onep(re.sub(r'\s*(?:Jewish )?[Cc]emetery$','',w),None,a); return f'בית העלמין {z}' if z else ''
-    m=re.match(r'(.+?) [Pp]rovince$|(.+?) [Gg]overnorate$|(.+?) [Rr]egion$|(.+?) district$',w)
-    if m: z=onep(next(g for g in m.groups() if g),None,a); return f"{'פלך' if m[1] or m[2] else 'אזור'} {z}" if z else ''
-    # as his own article writes it
-    e=[z for z in re.split(r'[\s\-]+',w) if z]; H=arttext(a) if a else []
-    if e and all(re.match(r"[A-Z]",z) for z in e) and len(e[0])>2:
-        c=collections.Counter()
-        for i in range(len(H)-len(e)+1):
-            for cut in(1,0):
-                h=[H[i][cut:]]+H[i+1:i+len(e)]
-                if cut and (H[i][0] not in 'במלהו' or len(H[i])<4): continue
-                if all(len(z)>1 and alike(x,z) for x,z in zip(e,h)): c[' '.join(h)]+=2 if cut and H[i][0] in 'במל' else 1; break
-        if c: return fin_h(c.most_common(1)[0][0])
-    MISS[w]+=1; return ''
-def places(v,a):
-    """-> [[English, Hebrew], ...]: '; ' parts two; a comma: a town and its land, or two towns, as written"""
-    out=[]
-    for part in re.split(r';|\bthen\b|\blater\b',LK.sub(lambda m:m[0] if ',' not in m[0] else re.sub(', ','‚ ',m[2] or bare(m[1])),plain(v,1))):
-        part=re.sub(r'\s*\((?:from|until|since|in|at)?[^()\[\]]*\d{3,4}[^()\[\]]*\)','',part).strip(' ,.')
-        if not part or re.search(r'\bunknown\b|[Uu]nmarked|\bhis\b|\bher\b',part): continue
-        at=[]
-        for z in re.split(r'[,‚]\s*| and (?=[A-Z\[])',part):
-            pre=re.match(r'^(near(?: the)?|[Nn]ear|formerly|[Oo]ld [Cc]ity of|the)\s+',z); link=None; q=z[pre.end():] if pre else z
-            m=LK.search(q); txt=LK.sub(lambda m:m[2] or bare(m[1]),q).strip(' .'); txt=ALIAS.get(txt,txt)
-            if m and LK.sub('',q).strip(' .')=='': link=m[1].split('#')[0].strip()
-            if not txt: continue
-            h=onep(txt,link,a); pw=(pre[1].lower() if pre else '')
-            if pw=='the': e=f'the {txt}' if not at else txt
-            elif pw: e=('near ' if pw.startswith('near') else 'formerly ' if pw=='formerly' else 'Old City of ')+txt; h=h and ('ליד ' if pw.startswith('near') else 'בעבר ' if pw=='formerly' else 'העיר העתיקה, ')+h
-            else: e=txt
-            at.append((e,h))
-        if not at or len(at)>6: continue
-        e=', '.join(x for x,_ in at); h=', '.join(y for _,y in at if y) if at[0][1] else ''
-        out.append([cap(fin_e(e)),h])
-    seen=set(); return [z for z in out if not(z[0] in seen or seen.add(z[0]))]
 # ---------- what he was
 RE=r"(?:[Ss]hl(?:iach|ucha|uchim)|[Rr]abbi|[Rr]av|[Rr]ov|[Rr]osh|[Mm]ashpia|[Mm]ashgiach|[Mm]aggid|[Mm]elamed|[Tt]eacher|[Ee]ducator|[Dd]irector|[Pp]rincipal|[Hh]ead|[Ff]ounder|[Cc]o-|[Mm]ember|[Cc]hairman|[Ss]ecretary|[Ee]ditor|[Aa]uthor|[Ss]ofer|[Ss]hochet|[Mm]ohel|[Gg]abbai|[Cc]hazzan|[Dd]ayan|[Mm]oreh|[Mm]enahel|[Mm]anager|[Bb]usinessman|[Pp]hilanthropist|[Aa]skan|[Aa]ctivist|[Cc]hassid|[Cc]hief|[Dd]eputy|[Aa]dministrator|[Cc]EO|[Ll]ecturer|[Ww]riter|[Jj]ournalist|[Pp]rofessor|[Dd]octor|[Pp]hysician|[Ll]awyer|[Aa]ttorney|[Aa]v [Bb]eis|[Mm]eshiv|[Rr]am\b|[Cc]antor|[Mm]usician|[Ss]inger|[Cc]ounselor|[Tt]amim|[Aa]lumnus|[Ss]tudent|[Oo]wner|[Bb]aker|[Mm]erchant|[Aa]dmor|[Rr]ebbe\b|[Kk]ashrus|[Ff]arbrenger|[Ss]peaker|[Mm]eshamesh|[Aa]ssistant|[Ss]pokesman|[Rr]esident|[Bb]aal|[Cc]hoizer|[Cc]oordinator|[Oo]ne of|[Aa]mong|[Ss]erves?|[Ff]ormer|[Pp]resident|[Vv]ice|[Rr]epresentative|[Ss]cholar|[Pp]ublisher|[Pp]hotographer|[Aa]rtist|[Ee]ngineer|[Pp]sychologist|[Tt]herapist|[Aa]ccountant|[Pp]rograms?|[Ss]hadar|[Cc]haplain|[Pp]osek|[Ss]pir)"
 def desc_e(s):
@@ -226,23 +174,6 @@ def desc_h(a):
     # (what says the least, last)
     if len(o2)>1 and re.fullmatch(r'(?:חסיד|מחסידי|איש|תושב|מאנשי)(?: חב״ד| חסידות חב״ד| חב״די| חסד| חינוך)?',o2[0]): o2=o2[1:]
     return o2[:7]
-# (one place written after another with a comma: "Moscow, Kfar Chabad"; but "Gilo, Jerusalem" is one)
-BIG=set('''Lubavitch|Rostov|Riga|Warsaw|Otwock|Leningrad|St. Petersburg|Moscow|Kiev|Kharkov|Samarkand|Tashkent|Minsk|Vitebsk|Homel|Nevel|Kherson|Odessa|Nikolayev|Kremenchug|Poltava|Chevron|Jerusalem|Tzfat|Tel Aviv|Kfar Chabad|Nachlas Har Chabad|Crown Heights|Lod|Haifa|Netanya|Bnei Brak|Ramat Gan|Petach Tikva|Rechovot|Beersheba|Rishon LeZion|Paris|London|Berlin|Vienna|Budapest|Milan|Montreal|Toronto|Philadelphia|Pittsburgh|Chicago|Melbourne|Sydney|Lodz|Rochester|Caracas|Casablanca|Mohilev|Niezhin|Batumi|Givatayim|Gedera|Afula|Kiryat Gat|Kiryat Ata|Nof HaGalil|Arad|Rudnya|Liadi|Yekaterinoslav|Zaporozhye|Shickshinny|Boro Park'''.split('|'))
-def apart(w):
-    o=[]
-    for en,he in w:
-        en=re.sub('^Formerly ','',en).replace('Washington, D.C','Washington D.C'); e=en.split(', '); h=he.split(', ')
-        if len(e)<2 or he and len(h)!=len(e): o.append([en,he]); continue
-        h=h if he else ['']*len(e); every=len(e)>2 and (not any(z in AREA for z in e) or e[0] in AREA); g=[[e[0],h[0]]]
-        for n in range(1,len(e)):
-            a,b=e[n-1],e[n]
-            one=re.match('near |by ',b) or re.search('rovince|egion|ouncil|Valley|County',b) or b in AREA and a not in AREA or (a,b) in{('Crown Heights','Brooklyn'),('Boro Park','Brooklyn'),('Nachlas Har Chabad','Kiryat Malachi'),('Ukraine','Soviet Union'),('Rochester','New York')}
-            if every or not one and (a in BIG or a in AREA): g.append([b,h[n]])
-            else: g[-1][0]+=', '+b; g[-1][1]+=', '+h[n] if h[n] else ''
-        o+=g
-    return [z for n,z in enumerate(o) if z[0] not in[y[0] for y in o[:n]]]
-# (the Rebbeim's towns, told here: the boxes give the countries)
-REBW={'The Alter Rebbe':[['Liozna','ליאזנא'],['Liadi','ליאדי']],'The Frierdiker Rebbe':[['Lubavitch','ליובאוויטש'],['Rostov','רוסטוב'],['Leningrad','לנינגרד'],['Riga','ריגא'],['Warsaw','ורשה'],['Otwock','אוטבוצק'],['Crown Heights','קראון הייטס']],'Reb Levi Yitzchok Schneerson':[['Yekaterinoslav','יקטרינוסלב']]}
 # ---------- the English article's first lines, where it has no box
 def intro_e(e):
     p=EPATH.get(e)
@@ -345,9 +276,6 @@ for k,g in FN.items():
         if len(s)==1: who=s[0]
     LINES[who].append((f[5] or '',e,f[1])); 
     if who!=n: LINES[n].append(('\0'+(f[5] or ''),'',f[1]))
-def over(a,b):
-    w=lambda t:{z.lower()[:6] for z in re.findall(r'[A-Za-zא-ת]{3,}',t)}-{'the','and','rebbe','rabbi'}
-    x,y=w(a),w(b); return len(x&y)/max(1,min(len(x),len(y)))
 # (bio.py: his life by the years, where he learned, the pictures and the rest)
 BIO=json.load(open(S+'bio.json')) if os.path.exists(S+'bio.json') else {}
 RY={str(r[0]):r[7] for r in json.load(open(R+'web/data/research.json'))['rows'] if r[7] and r[10]!='low'}   # (when each house was founded, where that's sure)
@@ -367,68 +295,110 @@ def folk(v,me=None):
             z=fin_e(re.sub(r"^(?:Rabbi|R['’]|Reb|the)\s+",'',z.strip()))
             if re.fullmatch(r"[A-Z][\w’'.-]+(?: (?:[A-Z][\w’'.-]+|of|ben|HaLevi|HaKohen)){1,4}",z): ts.append([z,''])
     return [z for i,z in enumerate(ts) if z not in ts[:i] and z!=me][:8]
+import say as SY
+# (the seven Rebbeim: their lines and towns are told here)
+REBL={'The Alter Rebbe':['The first Rebbe of Chabad','האדמו״ר הראשון של חב״ד'],'The Mitteler Rebbe':['The second Rebbe of Chabad','האדמו״ר השני של חב״ד'],'The Tzemach Tzedek':['The third Rebbe of Chabad','האדמו״ר השלישי של חב״ד'],'The Rebbe Maharash':['The fourth Rebbe of Chabad','האדמו״ר הרביעי של חב״ד'],'The Rebbe Rashab':['The fifth Rebbe of Chabad','האדמו״ר החמישי של חב״ד'],'The Frierdiker Rebbe':['The sixth Rebbe of Chabad','האדמו״ר השישי של חב״ד'],'The Rebbe':['The seventh Rebbe of Chabad','נשיא דורנו, האדמו״ר השביעי של חב״ד']}
+REBW={'The Alter Rebbe':[['Liozna','ליאזנא'],['Liadi','ליאדי']],'The Mitteler Rebbe':[['Lubavitch','ליובאוויטש']],'The Tzemach Tzedek':[['Lubavitch','ליובאוויטש']],'The Rebbe Maharash':[['Lubavitch','ליובאוויטש']],'The Rebbe Rashab':[['Lubavitch','ליובאוויטש'],['Rostov','רוסטוב']],'The Frierdiker Rebbe':[['Lubavitch','ליובאוויטש'],['Rostov','רוסטוב'],['Leningrad','לנינגרד'],['Riga','ריגא'],['Warsaw','ורשה'],['Otvotzk','אוטבוצק'],['Crown Heights','קראון הייטס']],'The Rebbe':[['Crown Heights','קראון הייטס']],'Reb Levi Yitzchok Schneerson':[['Yekaterinoslav','יקטרינוסלב']]}
+def told(en,he,woman):
+    """what he was, in the set wording: [[English, Hebrew], ...]"""
+    return SY.both([z for z in en if z],[z for z in he if z],1 if woman else 0)
+def town_in(v):
+    """(the town of his first position: "Shliach in Calgary" -> Calgary)"""
+    for e,h in v:
+        m=re.search(r' (?:in|of|at) ([^,]+(?:, [^,]+)?)$',e); t=m and SY.town(m[1].split(' in ')[-1])
+        if t and t[0] not in SY.AREA and t[0]!='770': return list(t)
+    return None
+# ("Known as": only the names in called.txt, as they're said there)
+CALLED={}
+for l in open('called.txt',encoding='utf8'):
+    if l.strip() and l[0]!='#': z=[x.strip() for x in l.rstrip('\n').split('|')]+['','']; CALLED[z[0]]=[z[0] if z[1]=='=' else z[1],z[2]] if z[1] not in('','-') else None
+NOTC=collections.Counter()
+def called(k,nm):
+    if k not in CALLED: NOTC[k]+=1; return None
+    z=CALLED[k]; w=lambda x:{re.sub('[^a-z]','',y.lower()) for y in x.split()}-{'r','rabbi','reb','the'}
+    return z if z and not w(z[0])<=w(nm) else None
+# (whoever heads a shetach says so first, and what he's called there: "Berel"; owner, Dec 31)
+import heads as HD
+THEH=set('West Coast|Upper Midwest|Maritimes|Lower Balkans|South Area|Merrimack Valley|North Shore|Inland Empire|East Valley|South Bay|Greater South Bay|Florida Panhandle|Cayman Islands|U.S. Virgin Islands|Mexican Caribbean'.split('|'))|SY.THE
+FM=json.load(open(R+'web/data/family-map.json')); HEADS=HD.heads(P,FM)
+json.dump(FM,open(R+'web/data/family-map.json','w'),ensure_ascii=False,separators=(',',':'))   # (with the former heads: "former:illinois|Shlomo Zalman Hecht")
+def headline(l,dead):
+    """[[kind, id, [English, Hebrew], [from, to]], ...] -> his line"""
+    now=[z for z in l if z[0] in('shetach','sub','within')]; was=[z for z in l if z[0]=='former']; k=now or was
+    if not k: return None
+    e=[re.sub('^The ','the ',z[2][0]) for z in k]; e=[('the ' if x in THEH else '')+x for x in e]; e=['Eretz Yisroel' if x=='Israel' else x for x in e]; h=['ארץ הקודש' if z[2][0]=='Israel' else z[2][1] for z in k]
+    inh=lambda x:'ב'+x[1:] if re.match('ה(?:חוף|מערב|קרוליינות|מחוזות|קריביים|רפובליקה|איים|ברונקס|אי |עמק|פרברים|עיר |איסט)',x) else SY.bh(x)
+    if e==['Virginia']: return ['Executive director of Chabad of Virginia','מנכ״ל חב״ד וירג׳יניה']
+    t={'shetach':('Head shliach','השליח הראשי'),'former':('Head shliach','השליח הראשי'),'sub':('Regional head shliach','השליח הראשי האזורי'),'within':('Local head shliach','השליח הראשי המקומי')}[k[0][0]]
+    a,b=f"{t[0]} of {SY.lst(e,1)}",f"{t[1]} {SY.lst([inh(x) for x in h],0)}"
+    if not now:
+        y=[x[:4] for x in was[0][3]]; y=f", {y[0]}–{y[1]}" if y[0] and y[1] else f" until {y[1]}" if y[1] else ''; a+=y; b+=y.replace('until','עד')
+        if not dead and not y: a='Formerly h'+a[1:]; b=b.replace(' הראשי',' הראשי לשעבר',1)
+    return [a,b]
+def goes(n,p):
+    """(what he goes by on the map, where it isn't the name here)"""
+    own=set(HD.parts(p['n'][0]+' x')[0])|{re.sub('[^a-z]','',w.lower()) for w in p['n'][0].split()}; words={re.sub('[^a-z]','',w.lower()) for w in p['n'][0].split()}
+    for w in [z for z in HEADNAME.get(n,())]+[k for _,k in p.get('c') or []]:
+        g=w.split()[:-1]
+        if g and len(g[0])>2 and not g[0].endswith('.') and re.sub('[^a-z]','',g[0].lower()) not in words: return g[0]
+    return None
+HEADNAME=collections.defaultdict(list); _l=[]; HD.heads(P,FM,_l)
+for z in _l:
+    if z[3] is not None: HEADNAME[z[3]].append(z[2])
+DISP={s['id'] for s in json.load(open(R+'web/data/shetachim.json'))['shetachim'] if re.match('Disputed',s.get('headShliach') or '')}
 st=collections.Counter()
 for n,p in enumerate(P):
-    o={}; a=p.get('a'); reb=p['n'][0]=='The Rebbe'
-    card=None
+    o={}; a=p.get('a'); nm=p['n'][0]; reb=nm=='The Rebbe'; w_=p.get('x')==1; tanach=(p.get('b') or p.get('d') or 9999)<4000
+    card=None; en=[]; he=[]
     if a and a in B:
-        b=dict(B[a]['e'] or {}); h=B[a]['h'] or {}; en=B[a].get('en')
-        if en:
-            for k,v in intro_e(en).items(): b.setdefault(k,v)
-        s=desc_e(B[a].get('s') or ''); hs=desc_h(a); s=re.sub(r'\s*\(.*$','',s) if s.count('(')!=s.count(')') else s
-        r=roles_e(b.get('roles') or '')
-        if not s and r: s=r.pop(0)
-        if s or hs: o['s']=[s,hs[0] if hs else '']
-        if reb: o['s']=['The seventh Rebbe of Chabad','נשיא דורנו, האדמו״ר השביעי של חב״ד']; r=[]; hs=[]
-        # (the positions: when they say more than the one line)
-        if len(r)==1 and over(r[0],s)>=.5: r=[]
-        r=[z for z in r if not(over(z,s)>=.99 and len(z)<=len(s)+4)]
-        if r or hs[1:]: o['r']=[r,hs[1:]]
+        b=dict(B[a]['e'] or {}); h=B[a]['h'] or {}; ea=B[a].get('en')
+        if ea:
+            for k,v in intro_e(ea).items(): b.setdefault(k,v)
+        en=[desc_e(B[a].get('s') or '')]+roles_e(b.get('roles') or ''); he=desc_h(a)
         for q,k in(('b','birth'),('d','death')):
             if reb: continue
-            z={}; t=date(b[k+'_date']) if b.get(k+'_date') else None
-            y=p.get(q)
+            z={}; t=date(b[k+'_date']) if b.get(k+'_date') else None; y=p.get(q)
             if t and (not y or y==1 or not t[2] or t[2]==y): z['d'],z['g']=t[0],t[1]
-            if b.get(k+'_place'):
-                w=places(b[k+'_place'],a)
-                if w: z['p']=w[0]
-            elif h.get('מקום לידה' if q=='b' else 'מקום פטירה'): pass
+            w=SY.places(b.get(k+'_place') or '',1)
+            if w: z['p']=w[0]
             z={k:v for k,v in z.items() if v and v[0]}
             if q=='d' and not y: z={}
             if z: o[q]=z
         if not reb:
-            w=places(b.get('burial_place') or '',a)
-            if w: o['u']=w[0]
-        l=apart(places(b.get('residence') or '',a)); w=REBW.get(p['n'][0]) or apart(places(b.get('activity_place') or '',a))
+            u=SY.buried(b.get('burial_place') or '') if b.get('burial_place') else None
+            if u: o['u']=u
+        l=SY.places(b.get('residence') or ''); w=REBW.get(nm) or SY.places(b.get('activity_place') or '')
+        if nm in REBW: l=[]
         if l: o['l']=l
-        if w and [z[0] for z in w]!=[z[0] for z in l]: o['w']=w
-        if reb: l=[['Crown Heights','קראון הייטס']]; w=[]; o['l']=l; o.pop('w',None)
+        if w and [z[0] for z in w]!=[z[0] for z in l]: o['l' if reb else 'w']=w
         # (on the card: where he served, or lived, last)
-        ok=lambda y:not NOTOWN.search(y[0].split(', ')[0]); w1=[y for y in w if ok(y)]; l1=[y for y in l if ok(y)]; land=lambda y:y[0] in AREA
-        w1=w1[::-1]; z=[y for y in w1 if not land(y)] or [y for y in l1[::-1] if not land(y)] or w1 or l1[::-1]
+        land=lambda y:y[0] in SY.AREA
+        z=[y for y in w[::-1] if not land(y)] or [y for y in l[::-1] if not land(y)] or w[::-1] or l[::-1]
         if z: card=z[0]
-        if b.get('nickname') and not reb:
+        if b.get('nickname') and nm not in REBL:
             k=[cap(fin_e(z)) for z in re.split(r'[;,]|\bor\b',plain(b['nickname'])) if z.strip()]; _,l1=intro(a)
             m=re.search(r"(?:מכונה|ידוע בכינוי|הידוע בכינוי|בכינוי|ידוע כ|הידוע כ|נודע בכינוי)[^'א-ת\"]*(?:בפי כל )?['\"]{2,3}([^'\"]+(?:['\"][^'\"]+)?)['\"]{2,3}",l1); kh=fin_h(plain(h.get('כינוי') or (m[1] if m else '')))
-            if k and len(k)<4 and sum(map(len,k))<70: o['k']=[', '.join(k),kh if len(kh)<50 else '']
+            k=called(', '.join(k),nm)
+            if k: o['k']=k
         for k,q in(('teachers','t'),('predecessor','pr'),('successor','su'),('students','td')):
             if b.get(k) and not reb:
                 ts=folk(b[k],n)
                 if ts: o[q]=ts[:6]
         g=BIO.get(a) or {}
-        if not reb:
+        if nm not in REBL and not tanach:
             for k,q in(('y','e'),('learned','y'),('at','i'),('mem','m'),('craft','j')):
                 if g.get(k): o[q]=g[k]
             v={k:g[k] for k in('kv','mk','sem','left','jail','army','era','desc') if g.get(k)}
-            if v.get('desc') is not None and any('Alter Rebbe' in (o.get('s') or [''])[0] for _ in [0]): v.pop('desc')
             if v: o['v']=v
-            if g.get('g'): o['g']=g['g']
+        if g.get('g') and not tanach and not reb: o['g']=g['g']
         if b.get('works') and 'See' not in b['works']:
             w=[fin_e(z) for z in plain(b['works']).split(';') if z.strip()]; hw=[fin_h(z) for z in re.split(r'[;,](?![^()]*\))',plain(h.get('חיבוריו') or '')) if z.strip()]
             w=[z for z in w if len(z)<90 and not re.match(r'and |See',z)]
             if w or hw: o['o']=[w[:6],hw[:6]]
         st['article']+=1
-    if not a or not o.get('s'):
+    v=[list(REBL[nm])] if nm in REBL else [] if tanach else told(en,he,w_)
+    if not v and nm not in REBL and not tanach:
+        # (one with no article, or none that says: the line that names him in his father's)
         sh=se=''; tw=None
         for hl,el,rel in LINES.get(n,[]):
             fr=hl.startswith('\0'); s,t=line_h(hl.lstrip('\0'))
@@ -437,19 +407,23 @@ for n,p in enumerate(P):
             if s and (not sh or len(s)>len(sh)): sh=s
             z=line_e(el) if el else ''
             if z and len(z)>len(se): se=z
-        # ("shliach in X", where only one of the two has it)
-        if sh and not se:
-            m=re.match(r'^שליח(?: הרבי| חב״ד)?(?: ב| ל|[ ]בעיר )?(.+)$',sh)
-            if m and tw and hq(m[1].split(',')[0]).endswith(hq(tw[1])) and len(m[1].split(',')[0].split())<=len(tw[1].split())+1: se='Shliach in '+tw[0]
-        if se and not sh and tw and re.match(r'Shliach (?:in|to) '+re.escape(tw[0])+r'\b',se): sh='שליח הרבי ב'+tw[1]
-        if p.get('x') and (se or sh) and re.match('Shliach|שליח ',se or sh): se=re.sub('^Shliach','Shlucha',se); sh=re.sub('^שליח ','שלוחת ',sh)
         nw={z.lower() for z in p['n'][0].split() if len(z)>3}
         if se and nw&{z.lower() for z in re.findall(r"[A-Za-z']+",se)} and not re.match('Shliach|Shlucha|Rabbi of|Rav of|Director|Author',se): se=''
-        if re.match(r'(?:The )?(?:King|Melech|of the Rebbe)|Shliach of the Rebbe$|Mashpia$',se): se=''
-        if (se or sh) and 's' not in o: o['s']=[se,sh]; st['by a line']+=1
-        if tw and not card:
-            card=[tw[0],tw[1]]
-            if 'l' not in o and 'w' not in o and not (se and tw[0] in se and sh): o['l']=[card]
+        v=told([se],[sh],w_); st['by a line']+=bool(v)
+        t=town_in(v) or (tw and SY.town(tw[0]))
+        if t and not card:
+            card=list(t)
+            if 'l' not in o and 'w' not in o and not any(t[0] in e for e,_ in v): o['l']=[card]
+    hd=headline([z for z in HEADS.get(n,[]) if z[1] not in DISP],p.get('d'))
+    if hd: v=[hd]+[z for z in v if not re.match(r"(?:Formerly )?(?:[Hh]ead |[Cc]hief )?[Ss]hliach(?: (?:in|of|to) .*)?$",z[0]) and z[0]]; st['heads']+=1; v=v[:1]+[[(lambda y:y[:1].upper()+y[1:])(re.sub(r'^[Hh]ead shliach (?:and|,) ?','',e)),re.sub(r'^(?:השליח הראשי|שליח ראשי) ו','',h)] for e,h in v[1:]]; v=[z for i,z in enumerate(v) if z not in v[:i]]
+    else: v=[z for z in ([re.sub(r'^((?:Chief rabbi|Rav) and )?[Hh]ead shliach (?:of|in) (?!the .* kehillah)|^Head shliach$',lambda m:'Shliach' if m[0]=='Head shliach' else (m[1] or '')+('shliach in ' if m[1] else 'Shliach in '),e),h.replace('השליח הראשי','שליח')] for e,h in v) if z[0] or z[1]]
+    if 'k' not in o:
+        k=goes(n,p); k=k and called(k,nm)
+        if k: o['k']=k; st['called']+=1
+    # (his house on the map says it already: "Shliach in Calgary")
+    if v: o['s']=v[0]
+    if v[1:]: o['r']=v[1:9]
+    if not card and v: card=town_in(v)
     if p.get('c'):
         hh=[]
         for cid,k in p['c']:
@@ -457,10 +431,10 @@ for n,p in enumerate(P):
             pos=(m.get('position') or '').strip(); pos='' if re.fullmatch(r'(?i)of blessed memory|o\.?b\.?m\.?',pos) else pos; ph=HP.get(pos,'') if pos else ''
             if isinstance(ph,list): ph=ph[1 if p.get('x') else 0]
             if re.search('[א-ת]',pos): pos={'מנהל':'Director','שליחה':'Shlucha','רב בית הכנסת המקומי':'Rabbi of the local shul'}.get(pos,'')
-            pos=pos.replace("''","’"); nm=(c.get('name') or '').strip(); hh.append([cid,[nm,c.get('nameHe') or HC.get(nm) or nm],[pos,ph]]+([RY[str(cid)]] if str(cid) in RY else []))
+            pos=pos.replace("''","’"); nc=(c.get('name') or '').strip(); hh.append([cid,[nc,c.get('nameHe') or HC.get(nc) or nc],[pos,ph]]+([RY[str(cid)]] if str(cid) in RY else []))
             if m.get('from') and 'f' not in o: o['f']=[m['from'],m.get('fromHe') or '']
         if hh: o['h']=hh; st['on the map']+=1
-    if card: short[n]=[card[0].split(', ')[0] if not card[0].lower().startswith('near') else card[0],(card[1].split(', ')[0] if card[1] else '')]
+    if card: short[n]=[card[0].split(', ')[0],card[1].split(', ')[0] if card[1] else '']
     if o: o['n']=p['n'][0]; info[n]=o
 # ---------- written
 out=R+'web/data/people'; os.makedirs(out,exist_ok=True); PACKS=128; pk=collections.defaultdict(dict)
@@ -481,5 +455,4 @@ json.dump(D,open(R+'web/data/family.json','w'),ensure_ascii=False,separators=(',
 json.dump({str(k):v for k,v in info.items()},open(S+'info.json','w'),ensure_ascii=False)
 F_=lambda k:sum(1 for o in info.values() if k in o)
 print('profiles',len(info),dict(st),{k:F_(k) for k in ['s','b','d','u','l','w','r','k','t','o','h','e','y','i','m','j','v','g','f','pr','su','td']},'a place on the card',len(short),'places',len(pl))
-print('one line: both',sum(1 for o in info.values() if o.get('s') and all(o['s'])),'English only',sum(1 for o in info.values() if o.get('s') and o['s'][0] and not o['s'][1]),'Hebrew only',sum(1 for o in info.values() if o.get('s') and o['s'][1] and not o['s'][0]))
-print('no Hebrew for',len(MISS),sum(MISS.values()),MISS.most_common(150))
+print('not in called.txt:',dict(NOTC)); print('one line: both',sum(1 for o in info.values() if o.get('s') and all(o['s'])),'English only',sum(1 for o in info.values() if o.get('s') and o['s'][0] and not o['s'][1]),'Hebrew only',sum(1 for o in info.values() if o.get('s') and o['s'][1] and not o['s'][0]))

@@ -161,8 +161,8 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
 #prof dd > span + span { margin-top: 2px; }
 #prof dd.li > span + span { margin-top: 6px; }
 #prof dd .no { color: var(--muted); }
-#prof dd button { color: var(--accent); font-weight: 550; }
-#prof dd button:hover, #prof .doc:hover span { text-decoration: underline; text-underline-offset: 2.5px; }
+#prof dd button, #prof .ev button { color: var(--accent); font-weight: 550; }
+#prof dd button:hover, #prof .ev button:hover, #prof .doc:hover span { text-decoration: underline; text-underline-offset: 2.5px; }
 #prof section { margin: 18px 18px 0; padding-top: 14px; border-top: 1px solid var(--hair); }
 #prof h2 { margin: 0 0 4px; font-size: 14.5px; font-weight: 660; }
 #prof h2 span { color: var(--muted); font-weight: 500; margin-inline-start: 5px; }
@@ -721,6 +721,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     const rows = [], add = (t, v, li) => { v = v.filter(Boolean); if (v.length) rows.push(`<dt>${t}</dt><dd${li ? ' class="li"' : ''}>${v.map((x) => `<span>${x}</span>`).join('')}</dd>`); };
     const when = (z, y) => [z && z.d ? esc(one(z.d)) : y > 1 ? yr(y) : '', z && z.g && one(z.g) !== one(z.d) ? `<span class="no"><bdi>${esc(one(z.g))}</bdi></span>` : '', z && z.p ? esc(any(z.p)) : ''];
     const towns = new Set((p.c || []).map(([id]) => (H[id] || [])[0])), out = (o.w || []).filter((x) => !towns.has(x[0].split(',')[0]) && !(o.l || []).some((y) => y[0] === x[0]));
+    const ev_ = (re) => (o.e || []).some((x) => re.test(x[2])); // (told in the years below: not twice)
     add(L('Known as', 'כינוי'), [esc(one(o.k))]);
     if (p.r) add(L('Nesius', 'נשיאות'), [`${yr(p.r[0])}–${p.r[1] ? yr(p.r[1]) : ''}`]);
     if (!reb) { add(L('Born', 'לידה'), when(o.b, p.b)); add(L('Passed away', 'פטירה'), when(o.d, p.d)); if (o.u) add(L('Buried', 'קבורה'), [esc(any(o.u))]); }
@@ -729,10 +730,10 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     add(L('From', 'במקור מ'), o.f && !(o.b && o.b.p) ? [esc(any(o.f))] : []);
     add(L('Home', 'מגורים'), (o.l || []).map((x) => esc(any(x))));
     add(L('Active in', 'מקום פעילות'), out.map((x) => esc(any(x))));
-    add(L('Positions', 'תפקידים'), ((o.r || [])[HE ? 1 : 0] || []).map(esc), 1);
+    add(L('Positions', 'תפקידים'), (o.r || []).map((x) => esc(one(x))), 1);
     add(L('Work', 'מלאכה'), o.j ? [esc(o.j.map(one).join(', '))] : []);
     add(L('Learned in', m ? 'למדה ב' : 'למד ב'), (o.y || []).map((x) => esc(one(x))), 1);
-    add(L('Kvutzah', 'קבוצה'), v.kv && !((o.e || [])[HE ? 1 : 0] || []).some((x) => /Kvutzah|קבוצה/.test(x[1])) ? [yr(v.kv)] : []);
+    add(L('Kvutzah', 'קבוצה'), v.kv && !ev_(/^Kvutzah/) ? [yr(v.kv)] : []);
     add(L('Learned from', m ? 'למדה אצל' : 'למד אצל'), who(o.t));
     add(L('Semicha from', 'סמיכה מאת'), who(v.sem));
     add(L('Students', 'תלמידים'), who(o.td));
@@ -743,10 +744,10 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     add(L('Chassid of', m ? 'מחסידות' : 'מחסידי'), who(v.era));
     add(L('Descends from', 'מצאצאי'), who(v.desc == null ? [] : [v.desc]));
     add(L('Kiddushin by', 'מסדר קידושין'), who(v.mk == null ? [] : [v.mk]));
-    add(L('Left Russia', m ? 'יצאה מרוסיה' : 'יצא מרוסיה'), v.left ? [esc(one(v.left))] : []);
-    add(L('Arrested', m ? 'נאסרה' : 'נאסר'), v.jail ? [esc(one(v.jail))] : []);
+    add(L('Left Russia', m ? 'יצאה מרוסיה' : 'יצא מרוסיה'), v.left && !ev_(/^Left Russia/) ? [esc(one(v.left))] : []);
+    add(L('Arrested', m ? 'נאסרה' : 'נאסר'), v.jail && !ev_(/^Arrested/) ? [esc(one(v.jail))] : []);
     add(L('Army', 'צבא'), v.army ? [esc(one(v.army))] : []);
-    add(L('Books', 'ספרים'), ((o.o || [])[HE ? 1 : 0] || []).map(esc), 1);
+    add(L('Seforim', 'ספרים'), ((o.o || [])[HE ? 1 : 0] || []).map(esc), 1);
     const at = (p.c || []).map((c, n) => { const h = (o.h || [])[n], e = h && h[0] === c[0] ? h : (o.h || []).find((z) => z[0] === c[0]) || [], w = H[c[0]] || [], t = [w[HE ? 1 : 0] || w[0], HE ? w[3] || w[2] : w[2]].filter(Boolean).join(', '); return `<a class="row at" href="./?who=${encodeURIComponent(c.join('|'))}">${PIN}<span><b>${esc(any(e[1]) || t)}</b>${one(e[2]) ? `<span class="sub">${esc(one(e[2]))}</span>` : ''}${any(e[1]) ? `<span class="sub">${esc(t)}${e[3] ? L(`, founded ${e[3]}`, `, נוסד ב־${e[3]}`) : ''}</span>` : ''}</span></a>`; });
     // (the family: whom each is married to, and where; the years of those who've passed away)
     const kin = (j, who, say) => `<button type="button" class="row" data-go="${j}">${face(j)}<span><b${P[j].n[0] || P[j].n[1] ? '' : ' class="un"'}>${esc(P[j].n[0] || P[j].n[1] ? nm(j) : who[P[j].x ? 1 : 0])}</b>${say.filter(Boolean).length ? `<span class="sub">${say.filter(Boolean).join(', ')}</span>` : ''}</span></button>`;
@@ -758,7 +759,8 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     const bt = bs.every((j) => P[j].x) ? [L('Sister', 'אחות'), L('Sisters', 'אחיות')] : bs.every((j) => !P[j].x) ? [L('Brother', 'אח'), L('Brothers', 'אחים')] : ['', L('Brothers and sisters', 'אחים ואחיות')];
     // (a long list shows its first ones, and a press the rest)
     const few = (t, list, n, k = 5) => (list.length > k + 2 ? `<section><h2>${t}${n ? `<span>${list.length}</span>` : ''}</h2>${list.slice(0, k).join('')}<div hidden>${list.slice(k).join('')}</div><button type="button" class="more" data-more>${L(`Show all ${list.length}`, `כל ה־${list.length}`)}</button></section>` : sec(t, list, n));
-    const ev = ((o.e || [])[HE ? 1 : 0] || []).map(([d, t]) => `<div class="ev"><span>${esc(d)}</span><p>${esc(t)}</p></div>`);
+    const wedded = (x) => { const q = x[4], w = q != null && P[q] && (P[q].n[0] || P[q].n[1]) ? nm(q) : ''; return w ? `${esc(L('Married to', x[3]))} <button type="button" data-go="${q}">${esc(HE ? le(w) : mid(w))}</button>` : esc(one([x[2], x[3]])); };
+    const ev = (o.e || []).filter((x) => x[HE ? 3 : 2]).map((x) => `<div class="ev"><span>${esc(one(x))}</span><p>${wedded(x)}</p></div>`);
     const src = (f, w) => { const u = `https://chabadpedia.co.il/images/`, e = f.split('/').map(encodeURIComponent).join('/'); return w ? `${u}thumb/${e}/${w}px-${e.split('/').pop()}` : u + e; };
     const pics = (o.g || []).map((g, n) => `<button type="button" data-pic="${n}" aria-label="${esc(g[HE ? 2 : 1] || L('Picture', 'תמונה'))}"><img src="${src(g[0], 320)}" data-o="${src(g[0])}" alt="" loading="lazy" draggable="false"></button>`);
     // (the family further on: his wife's parents, his parents' parents, his children's children)

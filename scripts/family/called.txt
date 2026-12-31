@@ -1,0 +1,344 @@
+# "Known as": what Chabadpedia's box (or the map's list) calls him -> what's shown, English | Hebrew. What isn't here isn't shown (info.py prints those). "=" keeps the English.
+Folleh | = | פאלע
+Fole | = | פאלע
+Tzvika | = | צביקה
+Rafi | = | רפי
+Pole | = | פאלע
+Leizer Zhlobiner | = | לייזער זלאבינער
+Hilke | = | הילקע
+The Maggid of Mezritch, The Great Maggid | The Great Maggid | המגיד הגדול
+Betzalel the Storyteller | = | בצלאל המספר
+Gil | = | גיל
+Charlie Buttons | = | צ׳ארלי בוטנס
+Zvi |
+Yossi | = | יוסי
+Mendel der Soldat | = | מענדל דער סאלדאט
+R’ Abba Batim Macher | = | ר׳ אבא בתים מאכער
+R’ Hershel | Hershel | הערשל
+Tzvi Yair | = | צבי יאיר
+Grinke | = | גרינקע
+Hershel Dribiner | = | הערשל דריבינער
+Berel | = | בערל
+Velvel | = | וועלוול
+Mr. Manchester | = | מר מנצ׳סטר
+Velvel Tcherkasser | = | וועלוול טשערקאסער
+Velvel Botchekover | = | וועלוול בוטשעקאווער
+Zusha Gross | = | זושא גרוס
+Velvel’e | = | וועלוועלע
+Berke | = | בערקע
+Dani | = | דני
+Berel Panteliev | = | בערל פאנטעלייעוו
+The Radatz | = | הרד״צ
+Dovid Horodoker | = | דוד האראדאקער
+Bere Volf Kozhevnikov | Bere Volf | בערע וואלף
+Berel Shchedriner | = | בערל שצעדרינער
+Bere Avramkes | = | בערע אברהמ׳קעס
+Dovid Abbale der Melamed | = | דוד אבא׳לע דער מלמד
+Dovi | = | דובי
+Berel Moshe’s | = | בערל משה׳ס
+R’ Dovid Ramener | = | ר׳ דוד ראמענער
+Der Frumer Yid | = | דער פרומער איד
+Berel Merkes | = | בערל מערקעס
+Berel Kabiliaker | = | בערל קאביליאקער
+Berel Moshe | = | בערל משה
+Adi | = | עדי
+Avraham Liepler | Avrohom Lepler | אברהם לעפלער
+Avraham der Moreh Tzedek | Avrohom der moreh tzedek | אברהם דער מורה צדק
+The Even HaEzel | = | האבן האזל
+Baba Elazar | = | באבא אלעזר
+Ahad Ha’am | = | אחד העם
+R’ Eli | Eli | אלי
+Eliyahu Leib Meshares | = | אליהו לייב משרת
+Rabbi Aharon the Great | R’ Aharon the Great | רבי אהרן הגדול
+Isser der Chazzan | Isser der chazzan | איסר דער חזן
+“HaMalach” (the Angel), “the Holy One” | The Malach | המלאך
+The Sadigura Rebbe | The Sadigerer Rebbe | האדמו״ר מסדיגורה
+Arik Lipsker | Arik | אריק
+The Beshenkovitcher | = | דער בעשענקאוויטשער
+Albert | = | אלברט
+Aharon Shlomo Kabilniker | = | אהרן שלמה קאבילניקער
+Ashi | = | אשי
+R’ Leib Homler / Smilovitzer | R’ Leib Homler | ר׳ לייב האמלער
+Avremel | = | אברמל
+Avi | = | אבי
+Aharon’le | = | אהרל׳ה
+Avraham Liadier, Avraham the Melamed | Avrohom Liadier | אברהם ליאדיער
+Abba Romner | = | אבא ראמנער
+Freddy | = | פרדי
+R’ Avraham Eli’ Surazher, Der Dribiner Rov | Avrohom Eli’ Surazher, the Dribiner Rov | אברהם אלי׳ סוראזער, דער דריבינער רב
+Leibel | = | לייבל
+Levik | = | לוי׳ק
+R’ Avraham Maiorer | R’ Avrohom Mayorer | ר׳ אברהם מאיארער
+Avramke Zembiner | = | אברהמ׳קע זעמבינער
+Zhamke | = | זשאמקע
+R’ Alter Shochet | = | ר׳ אלטער שוחט
+Bentzi | = | בנצי
+Lemmy | = | למי
+Ohad Bar Sela (pen name) | = | אוהד בר סלע (שם עט)
+Eli | = | אלי
+Abba Dovid of Polotzk | Abba Dovid Polotzker | אבא דוד פאלאצקער
+Avush | = | אבוש
+Kalisker | = | קאליסקער
+Zalman Kurnitzer | Zalman Kurenitzer | זלמן קורעניצער
+Avraham Chaim of Pleshchenitz | Avrohom Chaim of Pleshchenitz | אברהם חיים מפלעשטשעניץ
+Der Dokshitzer Rov | The Dokshitzer Rov | דער דאקשיצער רב
+Chonye Puchovitcher | = | חוניע פוחאוויטשער
+Aharon Chozer | = | אהרן חוזר
+Avraham and a half | Avrohom and a half | אברהם וחצי
+Avreml | Avremel | אברמל
+The father of the prisoners, The tzaddik of Jerusalem | The Tzaddik of Yerushalayim | הצדיק הירושלמי
+Avraham Hersh | Avrohom Hersh | אברהם הערש
+Baal HaShiurim | = | בעל השיעורים
+Eliyahu Paritcher | = | אליהו פאריטשער
+R’ Leizer Chechersker | = | ר׳ לייזער טשעטשערסקער
+Bumi | = | בומי
+Berel Yermi’s, Avraham Berel | Berel Yermi’s | בערל ירמי׳ס
+Leizer Nanes, Subota | Leizer Nanes, Subbota | לייזער נאנעס, סובוטה
+A.A. Gershoni | A. A. Gershuni | א. א. גרשוני
+A. Avraham (pen name) | = | א. אברהם (שם עט)
+Ingy | = | אינגי
+HaRaMaR | The Ramar | הרמ״ר
+Rabbi Morris Drazin | Morris Drazin | מוריס דרייזין
+Meir Gershon Patshefer | = | מאיר גרשון פאטשעפער
+Moti | = | מוטי
+Menashe Ben Porat | = | מנשה בן פורת
+Mendy | = | מענדי
+R’ Moshe Vitebsker | = | ר׳ משה וויטעבסקער
+R’ Leibel Kahan | Leibel Kahan | לייבל כהן
+Rabbi Meni Even Yisroel | Meni | מני
+Di Bobe Menucha Rochel | = | די באבע מנוחה רחל
+Manya Manesson | Manye | מאניע
+R’ Mendel Zhembiner | = | ר׳ מענדל זשעמבינער
+Zishka Kurenitzer, Ziskind Kurenitzer | Zishke Kurenitzer | זישקע קורעניצער
+R’ Mordechai Liepler | R’ Mordechai Lepler | ר׳ מרדכי לעפלער
+Motel | = | מאטל
+Mottel | = | מאטל
+Max | = | מקס
+Mamyofe | = | ממיופי
+R’ Monye | = | ר׳ מאניע
+Moshke Bulhakover, Moshe Yehudah Greenberg | Moshke Bulhakover | משה׳קע בולהאקאווער
+The Maharal of Prague | = | המהר״ל מפראג
+The Chasam Sofer | = | החתם סופר
+Malkali | = | מלכה׳לי
+Mendy Axelrod | Mendy | מענדי
+R’ Motte Pondeler | = | ר׳ מאטע פאנדעלער
+Mendele | = | מענדל׳ה
+Morris Krinsky | Morris | מוריס
+R’ Shilem Disner | = | ר׳ שילעם דיסנער
+The Raml | The Ramal | הרמ״ל
+Mordko, Motel, Misha | = | מרדכי׳קע, מאטל, מישא
+Tz. Mar Dror (pen name) | = | צ. מר דרור (שם עט)
+R’ Mottel Kozliner | Mottel | מאטל
+Menke | = | מענקע
+R’ Nachum of Nezhin | R’ Nochum of Nezhin | ר׳ נחום מניעזין
+Pinye | = | פיניע
+R’ Pesach Malastovker | = | ר׳ פסח מאלאסטאווקער
+Pinye Althaus | Pinye | פיניע
+The Gvir of Kovno | = | הגביר מקובנה
+Peishe | = | פיישע
+R’ Peretz Neveler | = | ר׳ פרץ נעוולער
+Rabbi Pesach Zinger | Pesach Zinger | פסח זינגר
+Freidke | = | פריידקע
+Pinny | = | פיני
+Dem Rebbin’s guter-Yid | Dem Rebben’s guter Yid | דעם רבי׳נס גוטער איד
+Reb Levik | = | ר׳ לוי׳ק
+Levi Itche | = | לוי איטשע
+Leibke | = | לייבקע
+Itche | = | איטשע
+Leivik Meshares, Der Milchiger | Leivik Meshares, der Milchiger | לייוויק משרת, דער מילכיגער
+“The Rosh” | The Rosh | הראש
+Rishon LeZion, Maran | Maran | מרן
+Nutke | = | נוטקע
+Nosson Bilayevker | = | נתן ביליאעווקער
+Nissan the Melamed | Nissan der melamed | ניסן דער מלמד
+Tali | = | טלי
+Nos’ke | = | נתנ׳קע
+Neta Ozaricher | Nota Ozaritcher | נטע אזאריטשער
+Yehuda HaGadol | = | יהודה הגדול
+Yoske | = | יוסקע
+Zusha | = | זושא
+Yossi Michelson | = | יוסי מיכאלסון
+Yanki | = | ינקי
+J.J | J. J. | ג׳יי ג׳יי
+Chilik | = | חיליק
+Yossel | = | יוסל
+Zusha Taganker | = | זושא טאגאנקער
+The Maharid | = | המהרי״ד
+Yaakov of Orsha | = | ר׳ יעקב מאורשה
+Yashe Kushies | = | יאשע קושיע׳ס
+Itzikel Zholkver | = | איציקל זאלקווער
+R’ Hoshaya der Shatz | R’ Hoshaya der sha״tz | ר׳ הושעיה דער ש״ץ
+Leibel, Leibke | = | לייבל, לייבקע
+Chezi | = | חזי
+Yisroel Neveler | = | ישראל נעוולער
+Yaakov Leizer | = | יעקב לייזער
+Kulasher | = | קולאשר
+Yasha Vilga | Yasha | יאשא
+Itche Disner | = | איטשע דיסנער
+Itche Leimes | = | איטשע לאמעס
+Dovid Babrinitzer | = | דוד באברינעצער
+Yaske Tiraspoler | = | יאסקע טיראספאלער
+Uncle Yossi | = | דוד יוסי
+Heshel Neta | = | העשל נטע
+R’ Yozik Varshever | = | ר׳ יאזיק ווארשעווער
+Yisroel Paretzkin | = | ישראל פארעצקין
+The Maharin, Rebbe of Chabad, Niezhin | The Maharin | המהרי״ן
+R’ Fitche Ofen | R’ Fitche | ר׳ פיטשע
+The Rogatchover Gaon (the Rogatchover) | The Rogatchover Gaon | הגאון הרוגוצ׳ובי
+Itzik | = | איציק
+Yitzi | = | איצי
+R’ Yankele R’ Yosseles | = | ר׳ יענקעלע ר׳ יאסעלעס
+Kuti | = | קותי
+Yankele | = | יענקעלע
+R’ Kushia Dokshitzer | = | ר׳ קושיע דאקשיצער
+The Maharil | = | המהרי״ל
+Paltin (pen name) | = | פלטין (שם עט)
+Chatzkel | = | חאצקל
+Zalman Bober | = | זלמן באבער
+Yisroelik | = | ישראליק
+Motel, “Di Baker” | Motel der baker | מאטל דער בעקער
+Yehuda Leib “Batlan” | Yehuda Leib Batlan | יהודה לייב בטלן
+Shea | = | שייע
+R’ Itche der Masmid | = | ר׳ איטשע דער מתמיד
+Leibke the Homeler | Leibke Homler | לייבקע האמלער
+Chatshe | = | חאטשע
+Melech | = | מלך
+Yudel der Shuster | = | יודל דער שוסטער
+Raleigh Halperin | Raleigh | רלי
+Chatzkel | = | חאצקל
+Rabbi Tzedakah, Chacham Yehuda, Kol Yehuda | Chacham Yehuda | חכם יהודה
+Zalman Kursker | = | זלמן קורסקער
+Pinye Rakishker | = | פיניע ראקישקער
+The Rebbe of Rachmastrivka | The Rachmastrivka Rebbe | האדמו״ר מרחמסטריווקה
+R’ Leib | Leib | לייב
+The Maharil of Kapust, Rebbe of Chabad-Kopust | The Maharil of Kopust | המהרי״ל מקאפוסט
+Yoshe HaChevroni | = | יאשע החברוני
+R’ Yisroel Lipovitzer | = | ר׳ ישראל ליפאוויצער
+Der Dvinsker Rosh Yeshivah | The Dvinsker rosh yeshiva | דער דווינסקער ראש ישיבה
+Itche Mendel | = | איטשע מענדל
+The Tzaddik of Leningrad | = | הצדיק מלנינגרד
+Yerucham Bobruisker | Yeruchem Bobruisker | ירוחם באברויסקער
+Yankl Zhuravitcher | Yankel Zhuravitcher | יענקל זוראוויטשער
+R’ Aizik of Homel, R’ Aizik Homiler | R’ Aizik Homler | ר׳ אייזיק האמלער
+Yankel | = | יענקל
+Yudi | = | יודי
+Michel Shtcherbiner | = | מיכל שטשערבינער
+Yosef the Wagon Driver | Yosef the wagon driver | יוסף בעל העגלה
+Itche Raskin | Itche | איטשע
+R’ Itzele of Ula | = | ר׳ איצעלע מאולא
+Boruch Yosef der Melamed | Boruch Yosef der melamed | ברוך יוסף דער מלמד
+Benke | = | בענקע
+Sol Rotter | Sol | סול
+Yehudale | = | יהודל׳ה
+Motel Berel Merkes | = | מאטל בערל מערקעס
+Boruch Poilisher | = | ברוך פוילישער
+R’ Boruch Mordechai of Bobruisk | R’ Boruch Mordechai Bobruisker | ר׳ ברוך מרדכי באברויסקער
+Beinush, Binyomin Minsker | = | ביינוש, בנימין מינסקער
+Benjy | = | בנג׳י
+Mottel der Shoichet | Mottel der shochet | מאטל דער שוחט
+Bentche | = | בענטשע
+Bruce | = | ברוס
+Benye | = | בעניע
+Sholomke | = | שלומקע
+Mumeh Sarah | Mume Sarah | די מומע שרה
+Shmuel der Shneider | = | שמואל דער שניידער
+R’ Berel | Berel | בערל
+Zalman Kurenitzer | = | זלמן קורעניצער
+Shmuel Leib Paritcher | = | שמואל לייב פאריטשער
+Shmuel Polotzker | = | שמואל פאלאצקער
+Zalmanke | = | זלמנקע
+Sidney Katz | Sidney | סידני
+Carlo | = | קרלו
+Shai Gefen (pen name) | = | שי גפן (שם עט)
+Shimke | = | שימקע
+Mule | = | מולע
+Gronem, Rashag | R’ Groinem | ר׳ גרונם
+Mulia | Mulye | מוליע
+Shmerel | = | שמערל
+Mula | Mulle | מולע
+HaRashdam | The Rashdam | הרשד״ם
+Melech der Shvartzer | = | מלך דער שווארצער
+The Rashag | = | הרש״ג
+Velvel, Volodya | = | וועלוול, וולודיה
+Zalman der Kohen | = | זלמן דער כהן
+The Rashd"b | The Rashdab | הרשד״ב
+The Raza | = | הרז״א
+Berele | = | בערעלע
+Zalman the Small | Zalman der kleiner | זלמן דער קליינער
+Sam Melamed | Sam | סם
+Shmulik | = | שמוליק
+The Toras Chesed, The Gaon of Lublin | The Toras Chesed | התורת חסד
+The Rashbatz | = | הרשב״ץ
+Shlomke | = | שלמה׳קע
+Shlomi | = | שלומי
+Shadar | = | שד״ר
+Shaya | = | שייע
+Rebbe of Chabad-Kopust, The “Magen Avos” | The Magen Avos | המגן אבות
+The Rashan of Bobruisk | = | הרש״נ מבאברויסק
+Shmuel Ramener | = | שמואל ראמענער
+Baal Shevet HaLevi | The Shevet HaLevi | בעל שבט הלוי
+Shimshi | = | שמשי
+The Rebbe of Liadi | The Liadi Rebbe | האדמו״ר מליאדי
+Chazak, Mr. “Hyman” | Hyman | היימן
+Reb Yaakov Kopisker, The Moskover Rov | R’ Yaakov Kopisker, the Moskover Rov | ר׳ יעקב קאפיסקער, דער מאסקווער רב
+A. Y. Chananel (pen name) | = | א. י. חננאל (שם עט)
+Chaim der Kleiner | Chaim der kleiner | חיים דער קליינער
+The Partisan | = | הפרטיזן
+Shaul Snovsker | = | שאול סנאווסקער
+Berel, Bere Shilm’s | = | בערל, בערע שילם׳ס
+Itzel | = | איצל
+Mordechai Chersoner | = | מרדכי חערסאנער
+Chaim Ber Rogatchover | = | חיים בער ראגאטשאווער
+Yani | = | יאני
+Victor | = | ויקטור
+Mussia | = | מוסיא
+Lazar der Melamed | Lazar der melamed | לאזאר דער מלמד
+Ber | = | בער
+Chizkiyah ben Menachem (radio name) | = | חזקיה בן מנחם (שם ברדיו)
+Sheindy | = | שיינדי
+Reb Mendel | = | ר׳ מענדל
+Benjy | = | בנג׳י
+Hershel | = | הערשל
+Zushe | = | זושא
+Nussi | = | נוסי
+Yoely | = | יואלי
+Motty | = | מוטי
+Motti | = | מוטי
+Mulik | = | מוליק
+Pini | = | פיני
+Sruly | = | שרולי
+Srulik | = | שרוליק
+Shmuly | = | שמולי
+Shmuli | = | שמולי
+Zalmy | = | זלמי
+Zalmi | = | זלמי
+Moishe | = | מוישי
+Moshie | = | מוישי
+Dovy | = | דובי
+Levi’k | = | לוי׳ק
+Chezky | = | חזקי
+Heshy | = | העשי
+Hershy | = | הערשי
+Leiby | = | לייבי
+Meilech | = | מיילך
+Kushi | = | קושי
+Nochi | = | נוחי
+Getzy | = | געצי
+Yitzy | = | איצי
+Itchke | = | איטשקע
+Chanchy | = | חנצ׳י
+Chany | = | חני
+Chani | = | חני
+Chanie | = | חני
+Rivky | = | רבקי
+Rivkie | = | רבקי
+Mushky | = | מושקי
+Mushkie | = | מושקי
+Goldie | = | גאלדי
+Esty | = | אסתי
+Estie | = | אסתי
+Dini | = | דיני
+Sheina | = | שיינא
+Devory | = | דבורי
+Bassie | = | באסי
+Batya | -

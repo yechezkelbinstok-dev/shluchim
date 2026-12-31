@@ -1,0 +1,117 @@
+# The words for what someone was (say.py): key ¦ English, a man's / a woman's ¦ Hebrew, the same ¦ how the English articles put it ¦ how the Hebrew ones do ¦ of or in, before a mosad
+headshliach ¦ Head shliach ¦ השליח הראשי ¦ (?:[Hh]ead|[Cc]hief|[Ss]enior) (?:Chabad |Lubavitch )?[Ss]hl(?:iach|uchah?)(?: of the Rebbe)? ¦ ה?שליח ה?ראשי ¦ of
+shliach ¦ Shliach/Shlucha ¦ שליח/שליחה ¦ (?:Chabad |Lubavitch |Jewish )?[Ss]hl(?:iach|uchah?|uchim)(?: of the (?:Lubavitcher )?Rebbe)? ¦ מ?(?:השליח|שליח|שלוחת|שליחת|שלוחי|שליחי|שלוח|שליחה|שלוחה)(?: ה?רבי| חב"ד| ליובאוויטש| כ"ק אדמו"ר(?: שליט"א)?| אדמו"ר שליט"א)?(?: מליובאוויטש)? ¦ in
+chiefrav ¦ Chief rabbi ¦ הרב הראשי ¦ [Cc]hief [Rr]abbi ¦ (?:ה?רב|רבה) ה?ראשי ¦ of
+rav ¦ Rav ¦ רב ¦ (?:(?:[Cc]ommunity|[Cc]ity|[Tt]own|[Nn]eighborhood|[Ll]ocal|[Ss]ynagogue|[Ss]hul|[Cc]ongregational|[Oo]fficiating|[Cc]hassidic|[Pp]ulpit|[Rr]egional|[Dd]istrict|[Oo]rthodox) )?(?:[Rr]abb(?:i|is|onim)|[Rr]av|[Rr]ov|[Mm]ara [Dd][’']?[Aa]sra)(?! [A-Z][a-z]+ [A-Z][a-z]+,) ¦ (?:ה?רב|רבה|רבו|מרא דאתרא)(?: ה?(?:שכונה|קהילה|מקומי|היישוב|הישוב|העיר|העיירה|המושב|המקום))? ¦ of
+rosh ¦ Rosh yeshiva ¦ ראש ישיבה ¦ (?:[Rr]osh [Yy]eshivah?|[Hh]ead of (?:the |a )?[Yy]eshivah?) ¦ (?:ראש|מראשי) (?:ה?ישיבה|ישיבת|ה?ישיבות) ¦ of
+mesivta ¦ Rosh mesivta ¦ ראש מתיבתא ¦ (?:[Rr]osh [Mm]e[ts]i[vb]ta|[Hh]ead of (?:the |a )?[Mm]esivta) ¦ ראש (?:ה?מתיבתא|מתיבתת) ¦ in
+roshkollel ¦ Rosh kollel ¦ ראש כולל ¦ (?:[Rr]osh (?:HaKollel|[Kk]ollel)|[Kk]ollel [Hh]ead|[Hh]ead of (?:the |a )?[Kk]ollel) ¦ ראש (?:ה?כולל) ¦ of
+headmashpia ¦ Head mashpia ¦ משפיע ראשי ¦ (?:[Hh]ead|[Cc]hief|[Pp]rincipal|[Gg]eneral) [Mm]ashpia ¦ ה?משפיע ה?(?:ראשי|כללי) ¦ in
+mashpia ¦ Mashpia ¦ משפיע/משפיעה ¦ (?:[Cc]ommunity |[Cc]hassidic )?[Mm]ashpi(?:a|im) ¦ (?:ה?משפיעה?|ממשפיעי) ¦ in
+headmashgiach ¦ Head mashgiach ¦ משגיח ראשי ¦ (?:[Hh]ead|[Cc]hief) [Mm]ashgiach ¦ ה?משגיח ה?(?:ראשי|כללי) ¦ in
+kashmash ¦ Kashrus mashgiach ¦ משגיח כשרות ¦ (?:[Kk]ashr(?:us|ut) (?:[Ss]upervisor|[Mm]ashgiach|[Ii]nspector)|[Mm]ashgiach [Kk]ashrus) ¦ משגיח ב?כשרות ¦ in
+mashgiach ¦ Mashgiach ¦ משגיח ¦ [Mm]ashgiach(?: [Rr]uchni)? ¦ ה?משגיח(?: רוחני)? ¦ in
+ram ¦ Maggid shiur ¦ ר״מ ¦ (?:[Rr]am|R[’'"“”]?[Mm]|RaM)\b ¦ ה?ר"מ ¦ in
+magid ¦ Maggid shiur ¦ מגיד שיעור ¦ [Mm]agg?id [Ss]hiur ¦ ה?מגידי? שיעור(?:ים)? ¦ in
+meishiv ¦ Meishiv ¦ משיב ¦ [Mm]ei?shiv(?: [Bb][’']?(?:halacha|nigleh|chassidus))? ¦ ה?משיב(?: ב?(?:נגלה|הלכה|חסידות))? ¦ in
+nosen ¦ Nosei venosen ¦ נושא ונותן ¦ [Nn]osei [Vv][’']?e?[Nn]osen ¦ (?:נושא ונותן|נו"נ)(?: ב(?:הלכה|נגלה|חסידות))? ¦ in
+chozer ¦ Chozer ¦ חוזר ¦ [Cc]ho[iy]?zer ¦ ה?חוזר ¦ of
+melamed ¦ Melamed ¦ מלמד ¦ [Mm]elamed(?: [Tt]inokos| [Dd]ardeki)? ¦ ה?מלמד(?: תינוקות| תשב"ר| דרדקי)? ¦ in
+mechanech ¦ Mechanech/Mechaneches ¦ מחנך/מחנכת ¦ (?:[Cc]hassidic |[Vv]eteran |[Cc]habad )?(?:[Ee]ducator|[Mm]echanech(?:es)?|[Pp]edagogue) ¦ (?:ה?מחנך|ה?מחנכת|איש חינוך|אשת חינוך)(?: ותיק| חב"די| חסידי)?(?: ב?כיתה [א-ח]'?)? ¦ in
+teacher ¦ Teacher ¦ מורה ¦ (?:[Ss]chool)?[Tt]eacher ¦ ה?מורה(?! ה?צדק| ה?הורא) ¦ in
+menruchni ¦ Menahel ruchni ¦ מנהל רוחני ¦ (?:[Ss]piritual (?:[Dd]irector|[Aa]dministrator|[Mm]anager|[Hh]ead|[Pp]rincipal|[Ss]upervisor)|[Mm]enahel [Rr]uch(?:a)?ni) ¦ ה?מנהל ה?רוחני ¦ of
+mengashmi ¦ Menahel gashmi ¦ מנהל גשמי ¦ (?:(?:[Mm]aterial|[Aa]dministrative|[Pp]hysical) (?:[Dd]irector|[Aa]dministrator|[Mm]anager)|[Mm]enahel [Gg]ashmi) ¦ ה?מנהל ה?(?:גשמי|אדמיניסטרטיבי) ¦ of
+menchin ¦ Educational director ¦ מנהל חינוכי/מנהלת חינוכית ¦ (?:[Ee]ducational|[Pp]edagogical) (?:[Dd]irector|[Ss]upervisor) ¦ ה?מנהלת? ה?(?:חינוכית?|פדגוגית?) ¦ of
+deputy ¦ Deputy director ¦ סגן מנהל/סגנית מנהל ¦ (?:[Dd]eputy|[Aa]ssistant|[Aa]ssociate|[Vv]ice) (?:[Dd]irector|[Pp]rincipal|[Mm]enahel|CEO|[Hh]ead) ¦ (?:סגן|סגנית|ס\.) (?:ה?מנהלת?|מנכ"ל) ¦ of
+ceo ¦ CEO ¦ מנכ״ל/מנכ״לית ¦ (?:CEO|[Dd]irector[ -][Gg]eneral|[Ee]xecutive [Dd]irector|[Gg]eneral [Mm]anager|[Cc]hief [Ee]xecutive(?: [Oo]fficer)?) ¦ ה?מנכ"לי?ת? ¦ of
+menahel ¦ Menahel/Menaheles ¦ מנהל/מנהלת ¦ (?:(?:[Ss]chool |Talmud Torah |[Cc]heder )?(?:[Pp]rincipal|[Mm]enahel(?:es)?|[Hh]eadmaster|[Hh]eadmistress)) ¦ \0 ¦ of
+mazkir ¦ Mazkir ¦ מזכיר ¦ (?:[Pp]ersonal |[Hh]ead |[Cc]hief )?(?:[Ss]ecretary|[Mm]azkir)(?= (?:of|to) the (?:Rebbe|Frierdiker|Tzemach|Alter|Mitteler)) ¦ (?:ה?מזכירו האישי של|מזכירו של|ממזכירי|ממזכיריו של|מזכיר)(?= ה?(?:רבי|אדמו"ר|כ"ק)) ¦ of
+hanhala ¦ On the hanhalah ¦ חבר הנהלה ¦ (?:(?:[Mm]ember|[Oo]ne|[Pp]art) of the )?(?:[Aa]dministration|[Mm]anagement|[Bb]oard(?: of [Dd]irectors)?|[Hh]anhalah?|[Ee]xecutive(?: [Bb]oard| [Cc]ommittee)?)(?: [Mm]ember)? ¦ (?:חברת? ב?ה?(?:הנהלת|הנהלה|נשיאות)|ממנהלי|מהנהלת) ¦ of
+editors ¦ On the editorial board ¦ חבר מערכת ¦ (?:(?:[Mm]ember|[Oo]ne|[Pp]art) of the )?[Ee]ditorial (?:[Bb]oard|[Ss]taff|[Tt]eam)(?: [Mm]ember)? ¦ (?:חברת? ב?ה?מערכת|ממערכת|מראשי מערכת) ¦ of
+staff ¦ On the staff ¦ חבר צוות ¦ (?:(?:[Mm]ember|[Oo]ne|[Pp]art) of the )?(?:[Ss]taff|[Tt]eam|[Ff]aculty)(?: [Mm]ember)? ¦ (?:חברת? ב?ה?(?:צוות|סגל)|איש צוות|מצוות) ¦ of
+vchair ¦ Deputy chairman ¦ סגן יו״ר/סגנית יו״ר ¦ (?:[Dd]eputy|[Vv]ice)[ -][Cc]hair(?:man|woman|person)? ¦ (?:סגן|סגנית) (?:ה?יו"ר|יושבת? ראש) ¦ of
+chair ¦ Chairman/Chairwoman ¦ יו״ר ¦ [Cc]hair(?:man|woman|person)?\b ¦ (?:ה?יו"ר|ה?יושבת?[ -]ראש) ¦ of
+vpres ¦ Vice president ¦ סגן נשיא/סגנית נשיא ¦ [Vv]ice[ -][Pp]resident ¦ (?:סגן|סגנית) ה?נשיאה? ¦ of
+presisrael ¦ President of Israel ¦ נשיא המדינה ¦ (?:[Tt]hird |3rd )?[Pp]resident of (?:the )?(?:State of )?Israel ¦ (?:ה?נשיא השלישי של מדינת ישראל|נשיא המדינה(?: השלישי)?|(?:ה?נשיא|פרזידנט) מדינת ישראל) ¦ of
+president ¦ President ¦ נשיא/נשיאת ¦ [Pp]resident ¦ ה?נשיאת? ¦ of
+treasurer ¦ Treasurer ¦ גזבר/גזברית ¦ [Tt]reasurer ¦ ה?גזברי?ת? ¦ of
+secretary ¦ Secretary ¦ מזכיר/מזכירת ¦ (?:[Gg]eneral )?[Ss]ecretary(?:[ -][Gg]eneral)? ¦ ה?מזכיר(?:ה|ת)? ¦ of
+spokes ¦ Spokesman/Spokeswoman ¦ דובר/דוברת ¦ [Ss]pokes(?:man|woman|person) ¦ ה?דוברת? ¦ of
+cofounder ¦ One of the founders ¦ ממייסדי ¦ (?:[Cc]o-?[Ff]ounder|[Oo]ne of the (?:first )?[Ff]ounders|[Aa] [Ff]ounder|[Aa]mong the [Ff]ounders) ¦ (?:ממייסדי|ממקימי|ממייסדות|מראשוני המייסדים) ¦ of
+founder ¦ Founder ¦ מייסד/מייסדת ¦ (?:[Ff]ounder|[Ee]stablisher) ¦ ה?(?:מייסדת?|מקים|מקימה|מקימת) ¦ of
+settler ¦ One of the first settlers ¦ מראשוני המתיישבים ¦ (?:[Oo]ne of the )?(?:[Ff]irst|[Ee]arly|[Ff]ounding) (?:[Ss]ettlers?|[Rr]esidents?) ¦ (?:מראשוני|מוותיקי) (?:ה?מתיישבים|ה?תושבים|תושבי) ¦ in
+meshamesh ¦ Meshamesh ¦ משמש בקודש ¦ (?:[Mm]eshamesh(?: [Bb]a[Kk]odesh)?|(?:[Pp]ersonal )?[Aa]ttendants?|[Gg]abbai)(?= (?:of|to) the (?:Rebbe|Frierdiker|Tzemach|Alter|Mitteler)) ¦ (?:ה?משמש|מהמשמשים) ב?ה?קודש(?: אצל| של)? ¦ of
+gabbai ¦ Gabbai ¦ גבאי/גבאית ¦ (?:[Hh]ead |[Cc]hief )?[Gg]abb?a(?:i|it|is|im) ¦ (?:ה?גבאית?|מגבאי)(?: ה?ראשי)? ¦ of
+shamash ¦ Shamash ¦ שמש ¦ (?:[Ss]hamm?[ae]s(?:h)?|[Bb]eadle|[Cc]aretaker) ¦ ה?שמש ¦ of
+chazzan ¦ Chazzan ¦ חזן ¦ (?:[Cc]hazzan|[Cc]antor) ¦ ה?חזן ¦ of
+tefillah ¦ Baal tefillah ¦ בעל תפילה ¦ [Bb]a(?:al|alei) [Tt]efillah? ¦ ה?בעל ה?תפילה ¦ in
+koreh ¦ Baal koreh ¦ בעל קורא ¦ (?:[Bb]aal [Kk]or(?:eh?|ei)|[Tt]orah [Rr]eader) ¦ ה?בעל ה?קורא ¦ in
+menagen ¦ Baal menagen ¦ בעל מנגן ¦ [Bb]aal [Mm]enagen(?: \([^)]*\))? ¦ ה?(?:בעל מנגן|מנגן) ¦ in
+shemuah ¦ Baal shemuah ¦ בעל שמועה ¦ [Bb]aal [Ss]hemuah ¦ ה?בעל שמועה ¦ in
+sofer ¦ Sofer ¦ סופר סת״ם ¦ (?:[Ss]ofer(?: [Ss][Tt][Aa]["”“’']?[Mm])?|[Ss]ta["”]?m [Ss]cribe|STaM [Ss]cribe|(?:Torah )?[Ss]cribe) ¦ ה?סופר סת"ם ¦ in
+shochet ¦ Shochet ¦ שוחט ¦ (?:[Cc]hassidic )?[Ss]hochet(?:(?: and| [Uu][’']?)[ -]?[Bb]odek)? ¦ ה?(?:שוחט(?: ו?בודק)?|שו"ב) ¦ in
+mohel ¦ Mohel ¦ מוהל ¦ [Mm]ohel ¦ ה?מוהל(?: מומחה)? ¦ in
+badchan ¦ Badchan ¦ בדחן ¦ [Bb]adchan ¦ ה?בדחן ¦ in
+composer ¦ Composer of niggunim ¦ מלחין ניגונים ¦ (?:[Cc]omposer|[Mm]elodist)(?: of (?:[Cc]hassidic |[Cc]habad )?niggunim)? ¦ (?:ה?מלחין|מחבר ניגונים)(?: ניגונים)? ¦ in
+singer ¦ Singer ¦ זמר/זמרת ¦ (?:[Cc]hassidic )?(?:[Ss]inger|[Vv]ocalist) ¦ ה?זמרת?(?: חסידי)? ¦ in
+musician ¦ Musician ¦ מוזיקאי ¦ (?:[Mm]usician|[Kk]lezmer) ¦ ה?(?:מוזיקאי|מוסיקאי|כליזמר|נגן) ¦ in
+dayan ¦ Dayan ¦ דיין ¦ [Dd]ayan ¦ ה?דיין ¦ in
+moreh ¦ Moreh tzedek ¦ מורה צדק ¦ [Mm]oreh [Tt]zedek ¦ ה?(?:מורה צדק|מו"צ) ¦ in
+horaah ¦ Moreh horaah ¦ מורה הוראה ¦ [Mm]oreh [Hh]ora[’']?a[’']?h ¦ מורה ה?הוראה ¦ in
+avbd ¦ Av beis din ¦ אב״ד ¦ (?:[Aa]v [Bb]e(?:i|t)[st]? ?[Dd]in|[Hh]ead of (?:the )?[Bb]eis [Dd]in|A\.?B\.?D\.?) ¦ (?:אב"ד|אב בית ה?דין|ראש (?:ה?בד"ץ|בית ה?דין)|ראב"ד) ¦ of
+posek ¦ Posek ¦ פוסק ¦ (?:[Pp]osek|[Hh]alachic [Aa]uthority) ¦ ה?פוסק(?: הלכה)? ¦ in
+shadar ¦ Shadar ¦ שד״ר ¦ [Ss]hadar ¦ ה?שד"ר ¦ of
+seforim ¦ Author of seforim ¦ מחבר ספרים ¦ [Aa]uthor(?: and [Ee]ditor)? of (?:(?:Torah|Chassidic|Chabad|children[’']s|halachic|halacha|many|several|Jewish|numerous|dozens of) )*(?:books|works|[Ss]e[fp]h?orim)|(?:[Tt]orah|[Cc]hassidic|[Hh]alachic|Chabad) [Aa]uthor ¦ (?:מחברת?|כותב) (?:ספרים|ספרי [א-ת]+|תורני)(?: תורניים)? ¦ of
+author ¦ Author ¦ מחבר/מחברת ¦ [Aa]uthor ¦ ה?(?:מחברת?)(?: ה?(?:ספר|ספרים|סדרת(?: ה?ספרים)?|סדרה))? ¦ of
+teditor ¦ Torah editor ¦ עורך תורני ¦ (?:[Tt]orah|[Tt]orani) [Ee]ditor ¦ עורך תורני ¦ in
+edchief ¦ Editor ¦ עורך/עורכת ¦ (?:[Cc]hief [Ee]ditor|[Ee]ditor[ -]in[ -][Cc]hief|[Ss]enior [Ee]ditor|[Mm]anaging [Ee]ditor) ¦ ה?(?:עורך|עורכת) ה?(?:ראשית?|בכיר) ¦ of
+editor ¦ Editor ¦ עורך/עורכת ¦ (?:(?:[Bb]ook|[Ff]ormer|[Ll]iterary) )?[Ee]ditor ¦ ה?(?:עורך|עורכת)(?! ה?דין) ¦ of
+translator ¦ Translator ¦ מתרגם/מתרגמת ¦ [Tt]ranslator ¦ ה?(?:מתרגם|מתרגמת) ¦ of
+publisher ¦ Publisher ¦ מוציא לאור/מוציאה לאור ¦ [Pp]ublisher ¦ (?:ה?מו"ל|ה?מוציאה? לאור) ¦ of
+journalist ¦ Journalist ¦ עיתונאי/עיתונאית ¦ (?:[Jj]ournalist|[Rr]eporter|[Cc]olumnist) ¦ ה?(?:עיתונאית?|איש תקשורת|בעל טור) ¦ in
+historian ¦ Historian ¦ היסטוריון ¦ (?:[Cc]habad |[Jj]ewish )?[Hh]istorian ¦ ה?(?:היסטוריון|חוקר (?:ה?היסטוריה|תולדות)(?: [א-ת"]+)?) ¦ of
+researcher ¦ Researcher ¦ חוקר/חוקרת ¦ [Rr]esearcher ¦ ה?חוקרת?(?: תורני)? ¦ of
+lecturer ¦ Speaker ¦ מרצה ¦ (?:[Ll]ecturer|(?:[Pp]ublic )?[Ss]peaker|[Oo]rator) ¦ ה?(?:מרצה|נואם)(?: מבוקש)? ¦ in
+photographer ¦ Photographer ¦ צלם ¦ (?:[Cc]ourt )?[Pp]hotographer ¦ ה?צלם ¦ of
+artist ¦ Artist ¦ צייר/ציירת ¦ (?:[Cc]hassidic )?(?:[Aa]rtist|[Pp]ainter) ¦ ה?(?:ציירת?|אמן)(?: חסידי)? ¦ in
+librarian ¦ Librarian ¦ ספרן ¦ (?:[Cc]hief |[Hh]ead )?[Ll]ibrarian ¦ ה?ספרן(?: ה?ראשי)? ¦ of
+writer ¦ Writer ¦ סופר/סופרת ¦ (?:[Ww]riter|[Nn]ovelist) ¦ ה?סופרת?(?! סת"ם)(?: חב"די| חסידי)? ¦ in
+askan ¦ Askan/Askanis ¦ עסקן/עסקנית ¦ (?:(?:[Cc]ommunal|[Cc]ommunity|[Pp]ublic|[Ss]ocial|[Cc]hassidic|[Cc]habad|[Vv]eteran|[Pp]rominent|[Uu]nderground|[Jj]ewish|[Cc]hessed|[Cc]hesed) )*(?:[Aa]ctivist|[Aa]skan(?:is)?|(?:public|communal|community) (?:figure|leader|worker)) ¦ (?:ה?עסקן|ה?עסקנית|ה?פעילה?|מעסקני|מפעילי|איש ציבור)(?: ה?(?:ציבורית?|חב"ד|חב"דית?|חסידית?|ציבור|נמרצת?|בולטת?|מרכזית?))* ¦ in
+gvir ¦ Gvir ¦ גביר ¦ (?:[Cc]hassidic |[Cc]habad |[Pp]rominent |[Nn]oted )*(?:[Pp]hilanthropist|[Gg]vir|[Bb]enefactor|[Ww]ealthy (?:[Cc]hassid|[Mm]an|[Jj]ew)) ¦ ה?(?:גביר|נגיד|פילנתרופ|נדבן)(?: חסידי| חב"די| ידוע)? ¦ in
+diamond ¦ Diamond merchant ¦ סוחר יהלומים ¦ [Dd]iamond (?:[Mm]erchant|[Dd]ealer|[Bb]roker|[Tt]rader) ¦ (?:סוחר|מתווך|איש) ה?יהלומים ¦ in
+business ¦ Businessman/Businesswoman ¦ איש עסקים/אשת עסקים ¦ (?:[Cc]hassidic |[Cc]habad )?(?:[Bb]usiness(?:man|woman|person)|[Ee]ntrepreneur|[Ii]ndustrialist) ¦ (?:איש ה?עסקים|אשת עסקים|בעל עסק(?:ים)?|יזם|איש נדל"ן|תעשיין)(?: חב"די| חסידי)? ¦ in
+merchant ¦ Merchant ¦ סוחר ¦ (?:[Cc]hassidic |[Ww]ealthy )?(?:[Mm]erchant|[Tt]rader|[Dd]ealer) ¦ ה?סוחר(?: אמיד| חסידי)? ¦ in
+doctor ¦ Doctor ¦ רופא/רופאה ¦ (?:[Cc]hassidic )?(?:[Dd]octor|[Pp]hysician|[Ss]urgeon|[Pp]ediatrician|[Dd]entist)(?! of) ¦ ה?רופאה?(?: ילדים| שיניים| חסידי)? ¦ in
+lawyer ¦ Lawyer ¦ עורך דין/עורכת דין ¦ (?:[Ll]awyer|[Aa]ttorney) ¦ (?:(?:עורך|עורכת) ה?דין|עו"ד) ¦ in
+toen ¦ Toen rabbani ¦ טוען רבני ¦ (?:[Rr]abbinical (?:[Cc]ourt )?(?:[Aa]dvocate|[Pp]leader)|[Tt]oen [Rr]abb?ani) ¦ טוען רבני ¦ in
+accountant ¦ Accountant ¦ רואה חשבון ¦ (?:[Aa]ccountant|[Bb]ookkeeper|CPA) ¦ (?:רואה חשבון|רו"ח|מנהל חשבונות) ¦ in
+engineer ¦ Engineer ¦ מהנדס ¦ [Ee]ngineer ¦ ה?מהנדס ¦ in
+architect ¦ Architect ¦ אדריכל ¦ [Aa]rchitect ¦ ה?(?:אדריכל|ארכיטקט) ¦ in
+professor ¦ Professor ¦ פרופסור ¦ (?:[Uu]niversity )?[Pp]rofessor ¦ ה?פרופסור ¦ in
+scientist ¦ Scientist ¦ מדען ¦ (?:[Ss]cientist|[Pp]hysicist|[Mm]athematician|[Cc]hemist|[Bb]iologist) ¦ ה?(?:מדען|פיזיקאי|מתמטיקאי|כימאי) ¦ in
+psych ¦ Psychologist ¦ פסיכולוג/פסיכולוגית ¦ [Pp]sychologist ¦ ה?פסיכולוגי?ת? ¦ in
+yoetz ¦ Educational counselor ¦ יועץ חינוכי/יועצת חינוכית ¦ [Ee]ducational (?:[Cc]ounselor|[Cc]onsultant|[Aa]dviser|[Aa]dvisor) ¦ (?:יועץ|יועצת) חינוכית? ¦ in
+therapist ¦ Therapist ¦ מטפל/מטפלת ¦ (?:[Tt]herapist|[Cc]ounselor) ¦ ה?מטפלת? ¦ in
+chosson ¦ Chosson teacher ¦ מדריך חתנים ¦ (?:[Cc]h(?:osson|assan|atan)|[Gg]rooms?[’']?) (?:[Tt]eacher|[Ii]nstructor|[Gg]uide) ¦ מדריך חתנים ¦ in
+kallah ¦ Kallah teacher ¦ מדריכת כלות ¦ (?:[Kk]allah|[Bb]rides?[’']?) (?:[Tt]eacher|[Ii]nstructor|[Gg]uide) ¦ מדריכת כלות ¦ in
+chaplain ¦ Chaplain ¦  ¦ (?:[Mm]ilitary |[Aa]rmy |[Pp]rison |[Hh]ospital )?[Cc]haplain ¦ רב צבאי ¦ in
+printer ¦ Printer ¦ מדפיס ¦ [Pp]rinter ¦ ה?(?:מדפיס|בעל ה?דפוס) ¦ in
+baker ¦ Baker ¦ אופה ¦ [Bb]aker ¦ ה?אופה ¦ in
+travel ¦ Travel agent ¦ סוכן נסיעות ¦ [Tt]ravel [Aa]gent ¦ סוכן נסיעות ¦ in
+rebbe ¦ Rebbe ¦ אדמו״ר ¦ (?:[Rr]ebbe|[Aa]dmor|[Aa]dmur)(?! Rashab| Rayatz| Maharash) ¦ ה?אדמו"ר(?! ה?(?:זקן|אמצעי|מהר"ש|רש"ב|ריי"צ|צמח|שליט|זי|מליובאוויטש)) ¦ of
+head ¦ One of the heads ¦ מראשי ¦ (?:[Oo]ne of the (?:heads|leaders|directors)|[Aa] (?:head|leader)|[Aa]mong the (?:heads|leaders)) ¦ (?:מראשי|ממנהיגי) ¦ of
+director ¦ Director/Director ¦ מנהל/מנהלת ¦ (?:[Mm]anaging )?(?:[Dd]irector|[Mm]anager|[Aa]dministrator|[Hh]ead) ¦ ה?(?:מנהלת?|ראש)(?! ה?ישיב| ה?כולל| ה?עיר| ה?קהל) ¦ of
+member ¦ Member ¦ חבר/חברת ¦ (?:[Ff]ounding |[Vv]eteran |[Ss]enior )?[Mm]ember ¦ (?:ה?חברת?|מחברי) ¦ of
+tokea ¦ Baal tokea ¦ בעל תוקע ¦ [Bb]aal [Tt]okea ¦ ה?בעל תוקע ¦ in
+owner ¦ Owner ¦ בעלים ¦ (?:[Cc]o-)?[Oo]wner ¦ (?:ה?בעלים|בעל|בעלת) (?=של|ה?חנות|מאפיית|מפעל|דפוס|הוצאת|חברת|רשת|מסעדת) ¦ of
+designer ¦ Graphic designer ¦ מעצב גרפי/מעצבת גרפית ¦ [Gg]raphic (?:[Dd]esigner|[Aa]rtist) ¦ (?:מעצבת?|גרפיקאית?)(?: גרפית?)? ¦ in
+butcher ¦ Butcher ¦ קצב ¦ [Bb]utcher ¦ (?:קצב|בעל איטליז) ¦ in
+watch ¦ Watchmaker ¦ שען ¦ [Ww]atchmaker ¦ שען ¦ in
+tailor ¦ Tailor ¦ חייט ¦ [Tt]ailor ¦ חייט ¦ in
+politician ¦ Knesset member ¦ חבר כנסת ¦ (?:[Mm]ember of (?:the )?Knesset|Knesset [Mm]ember|MK) ¦ (?:חבר ה?כנסת|ח"כ) ¦ of
+mayor ¦ Mayor ¦ ראש העיר ¦ [Mm]ayor ¦ ראש ה?עי(?:ר|ריית|רייה) ¦ of
+dmayor ¦ Deputy mayor ¦ סגן ראש העיר ¦ (?:[Dd]eputy|[Vv]ice)[ -][Mm]ayor ¦ סגן ראש ה?עי(?:ר|ריית|רייה) ¦ of
+council ¦ City council member ¦ חבר מועצת העיר ¦ (?:[Cc]ity )?[Cc]ouncil [Mm]ember ¦ חבר (?:ב?מועצת ה?עיר(?:ייה)?|ב?עיריית|מועצת עיריית) ¦ of
+nshei ¦ Askanis ¦ עסקנית ¦ Nshei Chabad (?:[Aa]ctivist|[Ll]eader) ¦ מפעילות נשי(?: ובנות)? חב"ד ¦ in
+kabbalist ¦ Mekubal ¦ מקובל ¦ [Kk]abbalist ¦ ה?מקובל ¦ in
+tehillim ¦ Producer ¦ מפיק ¦ [Pp]roducer ¦ ה?מפיק ¦ of
