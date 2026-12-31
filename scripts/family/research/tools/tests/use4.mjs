@@ -1,0 +1,28 @@
+// the tree used the way a person uses it: does it stay one tree, under one title
+import { createRequire } from 'module';
+const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright');
+const [lang, W, H, theme] = process.argv.slice(2);
+const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: +W < 500, colorScheme: theme });
+await ctx.addInitScript(() => localStorage.setItem('shetachim-unlock', '986b5e71d314e3a0d9da59fce7ac736348e92877b5304330f35c76a50da04edf'));
+const page = await ctx.newPage(); page.setDefaultTimeout(2500); page.on('pageerror', (e) => console.log('ERROR', e.message));
+let last = null;
+const st = async (w) => { await page.waitForTimeout(700); const o = await page.evaluate(() => { const c = window.__tree.chart(), m = [...document.querySelectorAll('.p.me')], r = m[0] && m[0].getBoundingClientRect(), s = document.querySelector('#stage').getBoundingClientRect(); return { fam: document.querySelector('#fam b span').textContent, who: (document.querySelector('#who h1') || {}).textContent, me: m.length, cards: c.cards.length, seen: !!r && r.left >= s.left - 1 && r.right <= s.right + 1 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1, acts: [...document.querySelectorAll('.acts > *')].map((x) => x.textContent.trim()).join('/'), q: decodeURIComponent(location.search).slice(0, 80), sig: c.cards.map((x) => `${x.i}:${Math.round(x.x)},${Math.round(x.y)}`).sort().join(' ') }; }); const same = last === o.sig; last = o.sig; delete o.sig; console.log(lang, W, w.padEnd(20), same ? 'SAME' : 'new ', JSON.stringify(o)); await page.screenshot({ path: `shots/u4-${lang}-${W}-${w.replace(/\W+/g, '_')}.png` }); };
+const el = (s) => (+W < 500 ? page.tap(s) : page.locator(s).locator('visible=true').first().click()), step = async (w, f) => { try { await f(); await st(w); } catch (e) { console.log('FAILED', w, e.message.split('\n')[0]); } };
+const inSight = (f) => page.evaluate((f) => { const s = document.querySelector('#stage').getBoundingClientRect(), c = window.__tree.chart(), g = new Function('x', 'c', 'return ' + f); const z = c.cards.filter((x) => g(x, c)).find((x) => { const r = x.el.getBoundingClientRect(); return r.left > s.left && r.right < s.right && r.top > s.top && r.bottom < s.bottom; }); return z && z.i; }, f);
+await page.goto(`http://127.0.0.1:8765/web/family.html?lang=${lang}&p=${encodeURIComponent("117640|Berel Shemtov")}`); await page.waitForSelector('html[data-ready]'); await st('open');
+await step('tap a child', async () => el(`.in[data-i="${await inSight('x.n.up === c.mine && x.i === x.n.i')}"]`));
+await step('tap the wife', async () => el(`.in[data-i="${await inSight('x.n === c.mine && x.i !== x.n.i')}"]`));
+await step('tap a parent', async () => el(`.in[data-i="${await inSight('x.n === c.root')}"]`));
+await step('family of parent', () => el('[data-open]'));
+await step('back', () => page.goBack());
+await step('children button', async () => { const n = await page.evaluate(() => { const s = document.querySelector('#stage').getBoundingClientRect(); return [...document.querySelectorAll('.kids:not(.open):not(.hot) button')].findIndex((e) => { const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.top > s.top && r.bottom < s.bottom && h && e.contains(h); }); }); if (n < 0) return; await page.evaluate((n) => document.querySelectorAll('.kids:not(.open):not(.hot) button')[n].click(), n); });
+await step('reload', () => page.reload().then(() => page.waitForSelector('html[data-ready]')));
+await step('her side', () => el('.up:has(u)'));
+await step('higher', async () => { await page.evaluate(() => { const p = window.__tree.chart().pills.find((p) => !p.u.who); if (!p) throw new Error('none'); p.el.querySelector('button').click(); }); });
+await step('whole', () => page.evaluate(() => window.__tree.whole(0)));
+await step('families', () => el('#fam')); await step('a family', () => el('[data-fam] >> nth=3'));
+await step('descendants', () => el('[data-all]')); await step('family again', () => el('[data-all]'));
+await step('relate', async () => { await el('[data-rel]'); await page.keyboard.type(lang === 'he' ? 'בערל שם טוב' : 'berel shemtov'); }); await step('related', () => page.keyboard.press('Enter'));
+await step('tap one of them', async () => el(`.in[data-i="${await inSight('true')}"]`)); await step('back to relation', () => el('[data-way]')); await step('close', () => el('[data-close]'));
+await step('families 2', () => el('#fam')); await step('the line', () => el('[data-line]')); await step('tap in the line', async () => el(`.in[data-i="${await inSight('true')}"]`)); await step('back to line', () => el('[data-way]'));
+await b.close();

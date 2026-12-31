@@ -1,0 +1,12 @@
+import { createRequire } from 'module'; const { chromium, devices } = createRequire('/opt/node22/lib/node_modules/')('playwright');
+const b = await chromium.launch(), c = await b.newContext({ ...devices['Pixel 7'] }); await c.addInitScript(() => { try { localStorage.setItem('shetachim-unlock', '986b5e71d314e3a0d9da59fce7ac736348e92877b5304330f35c76a50da04edf'); localStorage.setItem('shetachim-lang', 'en'); } catch (e) {} });
+const p = await c.newPage(); await p.goto('http://127.0.0.1:8765/web/family.html'); await p.waitForSelector('#who .nm, #who h1');
+const cdp = await c.newCDPSession(p);
+const drag = async (x, y, dy) => { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); for (let k = 1; k <= 12; k++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + dy * k / 12 }] }); await p.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(400); };
+await p.click('[data-rel]'); await p.waitForSelector('.ask'); await p.locator('.ask input').nth(0).fill('Levin'); await p.waitForSelector('.ask + .hits button');
+const vp = p.viewportSize(); await p.setViewportSize({ width: vp.width, height: 480 }); await p.waitForTimeout(200);
+let m = await p.locator('.ask + .hits').boundingBox(); await drag(m.x + 120, m.y + m.height - 30, -240); console.log('two people list', await p.evaluate(() => document.querySelector('.ask + .hits').scrollTop));
+await p.setViewportSize(vp); await p.goto('http://127.0.0.1:8765/web/family.html'); await p.waitForSelector('#who .nm, #who h1'); await p.click('#sb'); await p.fill('#q', 'Cohen'); await p.waitForSelector('#find .hits button'); await p.setViewportSize({ width: vp.width, height: 480 }); await p.waitForTimeout(200);
+m = await p.locator('#find .hits').boundingBox(); await drag(m.x + 120, m.y + m.height - 40, -240); console.log('main search list', await p.evaluate(() => document.querySelector('#find .hits').scrollTop)); await p.setViewportSize(vp);
+await p.goto('http://127.0.0.1:8765/web/family.html?p=' + encodeURIComponent('#' + (await p.evaluate(async () => (await (await fetch('data/family.json')).json()).p.findIndex((x) => x.n[0] === 'Mendel Zhurba'))))); await p.waitForTimeout(1200);
+await b.close();

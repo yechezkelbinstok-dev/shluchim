@@ -68,6 +68,12 @@ for key,t in PG.items():
             if not r: continue
             if re.search(r'\bbaby\b|\btwins?\b|\btriplets',r,re.I) or re.match(r'(?:boy|girl) to',r,re.I): birth(r,day(b),h[2])
             else: eng(r,day(b),h[2])
+# (what's there from pages read before stays: a run on new pages only adds)
+try: _o=json.load(open(ROOT+'/data/mazal.json'))
+except FileNotFoundError: _o={'e':[],'b':[]}
+_k=lambda x:json.dumps([x.get('u'),x['g'][:2],x['k'][:2],x['d']],ensure_ascii=False)
+for new,old in((E,_o['e']),(B,_o['b'])):
+    h={_k(x) for x in new}; new+=[x for x in old if _k(x) not in h]
 E.sort(key=lambda x:x['d']); B.sort(key=lambda x:x['d'])
 seen=set(); E=[x for x in E if not((k:=json.dumps([x['g'],x['k'],x['d'][:7]]))in seen or seen.add(k))]
 json.dump({'e':E,'b':B},open(ROOT+'/data/mazal.json','w'),ensure_ascii=False,separators=(',',':')); print(len(E),'engagements, with a father',sum(1 for x in E if x.get('gf') or x.get('kf')),'|',len(B),'births',dict(st))
