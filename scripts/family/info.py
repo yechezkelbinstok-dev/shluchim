@@ -467,6 +467,24 @@ for n,p in enumerate(P):
         if hh: o['h']=hh; st['on the map']+=1
     if card: short[n]=[card[0].split(', ')[0],card[1].split(', ')[0] if card[1] else '']
     if o: o['n']=p['n'][0]; info[n]=o
+# ---------- whom he comes from (einikel.py, einikel.txt)
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from einikel import descends
+DS,DT,DBAD,DD=descends(P)   # (z: by a line on the tree; zx: only told, not shown on the page)
+def above(i):
+    s=set(); q=[i]
+    while q:
+        for z in P[q.pop()].get('p',[]):
+            if z>=0 and z not in s: s.add(z); q.append(z)
+    return s
+for n in {*DS,*DT,*[n for n,o in info.items() if isinstance((o.get('v') or {}).get('desc'),int)]}:
+    if not any(P[n]['n']): continue
+    o=info.setdefault(n,{'n':P[n]['n'][0]}); d=(o.get('v') or {}).pop('desc',None); l=list(DS.get(n,[])); t=list(DT.get(n,[]))
+    if isinstance(d,int) and d not in l:
+        if d not in above(n): t=[d]+[z for z in t if z!=d]
+        elif not any(z in DD.get(d,()) for z in l): l=[d]+l
+    if l: o['z']=l
+    if t: o['zx']=t
+print('descends from',sum(1 for o in info.values() if 'z' in o),'only told',sum(1 for o in info.values() if 'zx' in o),'NOT FOUND' if DBAD else '',*DBAD)
 # ---------- written
 out=R+'web/data/people'; os.makedirs(out,exist_ok=True); PACKS=128; pk=collections.defaultdict(dict)
 for n,o in info.items(): pk[n%PACKS][n]=o

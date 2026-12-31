@@ -372,3 +372,42 @@ df_cho of [m:118383|Nechemia Deitsch] [m:118383|Devorah Deitsch]
 [a:חיים צבי גרונר] son Yochanan|Groner/יוחנן|גרונר =ow_yg
 [m:347029|Avrohom Brashevitzky] couple [m:347029|Zelda Brashevitzky]
 [m:347029|Avrohom Brashevitzky] son Zalman|Brashevitzky/זלמן|ברשביצקי =ow_zb
+== 5d443cd137 | Beuthner–Baumgarten | https://media.col.org.il/files/uploads/original/2023/12/657c27dc38af4_1702635484.pdf
+[a:חיים יעקב ליפא בוימגארטען] wife Beila|Baumgarten/ביילא|בוימגארטען =fp_beila
+[a:דוד בויטנר>w:עלקא] of [a:חיים יעקב ליפא בוימגארטען] fp_beila
+== 455fa9f0aa | Belinow–Muzikant | https://col.org.il/files/uploads/original/2025/02/67c195f04b7f7_1740740080.pdf
+[a:אברהם אשר בלינוב (ביתר)>k:שניאור בלינוב] name Schneur Zalman|Belinow/שניאור זלמן|בלינוב
+[a:אברהם אשר בלינוב (ביתר)>k:שניאור בלינוב] wife Rivka|Belinow/רבקה|בלינוב née Muzikant/מוזיקנט
+== 8196e2b995 | Weintraub–Lifshitz | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2025/01/02-01-2025-12-33-36-תשורה-ויינטראוב-ליפשיץ.pdf
+[a:שמואל שלמה ליפשיץ>k:?ישראל ויינטראוב] name Chana|Weintraub/חנה|ויינטראוב
+== 87862c161a | Slonim–Teichman | https://chabad.info/wp-content/uploads/2020/12/31-12-2020-18-19-16-פניני-שליחות-כהלכה.pdf
+[a:מנחם מענדל טייכמן>k:?משה שלמה סלונים] name Sheina|Slonim/שיינא|סלונים
+[a:מנחם מענדל טייכמן>k:?משה שלמה סלונים>w:משה שלמה סלונים] of [m:118231|Chaim Slonim] [m:405367|Chana Slonim]
+== 2860a4f6cf | Tamarin–Shulkin | https://chabad.info/wp-content/uploads/2023/09/07-09-2023-03-31-53-תשורה-שולקין-תמרין-לדפוס.pdf
+[a:נחום תמרין>k:שלום דובער תמרין] wife Menucha Rochel|Tamarin/מנוחה רחל|טמרין née Shulkin/שולקין
+== 727788b1be | Goldschmid–Chein | https://col.org.il/files/uploads/original/2022/02/6214a3a14a5f6_1645519777.pdf
+[m:117851|Moshe Chein>k:מושקא>w:מוישע גולדשמיד] name Moshe Aharon|Goldshmid/משה אהרן|גולדשמיד
+[m:117851|Moshe Chein>k:מושקא] name Chaya Mushka|Goldshmid/חיה מושקא|גולדשמיד
+== 7e8dc7a34e | Zilber | https://col.org.il/files/uploads/original/2025/02/67b5993ebccfc_1739954494.pdf
+[a:אברהם חיים זילבר>k:משה יעקב זילבר] wife Rivka|Zilber/רבקה|זילבר
+[a:שניאור זלמן ברגר>k:?אהרן יצחק זילבר] name Chaya Mushka|Zilber/חיה מושקא|זילבר
+[a:אליעזר זילבר] : ; d 19 Adar 5770
+[a:אהרן יצחק לייכטר] : ; d 19 Menachem Av 5754
+== cdaafffba6 | Telsner–Wilhelm | https://files.anash.org/uploads/2022/01/תשורה-טלזנר-וילהלם.pdf
+[a:לוי טלזנר>w:חילה טלזנר] name Chaya Beila|Telsner/חיה ביילא|טלזנר
+== a96dd491eb | Zecharyahu–Bass | https://chabad.info/wp-content/uploads/2026/08/22-08-2026-18-10-41-תשורה-זכריה-לקריאה.pdf
+[a:אפרים בס>k:יאיר בס] dau Chana|Zecharyahu/חנה|זכריהו + Schneur|Zecharyahu/שניאור|זכריהו =fp_cbass,fp_zech
+fp_zech dad Yechiel|Zecharyahu/יחיאל|זכריהו
+== 6123f68bb9 | Antian–Schmerling | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2016/04/11-04-2016-12-04-12-%D7%AA%D7%A9%D7%95%D7%A8%D7%94-%D7%90%D7%A0%D7%98%D7%99%D7%90%D7%9F-%D7%A9%D7%9E%D7%A2%D7%A8%D7%9C%D7%99%D7%A0%D7%92.pdf
+[a:רחמים אנטיאן>k:עובדיה מנשה>w:חי מושקא אנטיאן מנשה] name Chaya Mushka|Antian/חיה מושקא|אנטיאן
+[a:רחמים אנטיאן>k:עובדיה מנשה>w:חי מושקא אנטיאן מנשה] dad Mordechai|Schmerling/מרדכי|שמערלינג
+[a:רחמים אנטיאן>k:עובדיה מנשה>w:חי מושקא אנטיאן מנשה] mom Rus Pesil|Schmerling/רות פעסיל|שמערלינג
+== 4b3b283f0e | Niazov–Schwab | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2019/08/23-08-2019-13-12-31-תשורה-חתונה-ניאזוב-שוואב-איכות-אינטרנט.pdf
+[a:רפאל שוואב>k:?שניאור זלמן ניאזוב] name Kaila Rivka|Niazov/קיילא רבקה|ניאזוב
+== 9297d92902 | Tawil–Stoler | https://col.org.il/files/uploads/original/2019/09/5d8f9387428cf_1569690503.pdf
+[m:117747|Shlomo Tawil] son Yosef Yitzchok|Tawil/יוסף יצחק|טוויל + Shaina Bracha|Tawil/שיינא ברכה|טוויל née Stoler/סטולר
+== a0d6b5209d | Wolf–HaCohen | https://col.org.il/files/uploads/original/2025/02/67c01264ad773_1740640868.pdf
+[a:זושא וולף>k:שלום דובער וולף] wife Rivka Matil|Wolf/רבקה מאטיל|וולף née HaCohen/הכהן =fp_matil
+== own2 | l'chaim posts: collive.com/lchaim-herzog-brashevitzky, collive.com/lchaim-brashevitzky-levilev (of Doral, Florida) |
+[m:347029|Avrohom Brashevitzky] dau Mushkie|Herzog/מושקי|הרצוג + Ari|Herzog/ארי|הרצוג
+[m:347029|Avrohom Brashevitzky] son Yossi|Brashevitzky/יוסי|ברשביצקי + Sarah|Brashevitzky/שרה|ברשביצקי née Levilev/לוילב

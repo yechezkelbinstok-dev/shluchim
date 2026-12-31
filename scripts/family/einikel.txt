@@ -1,0 +1,110 @@
+# Whom the families descend from, as told in Chabadpedia's articles (Dec 31): ARTICLE[>f|m|w|k:NAME...] | whom. Read by einikel.py (from info.py), which carries it
+# down to everyone who comes from him. >f his father, >m his mother, >w his wife: on whose side it is.
+# "= key | (#his article, where he's on the tree) | English | Hebrew"; "==" the gedolim before Chassidus and outside it: told only where none of the others is, or in one's own article.
+= sz | The Shpoler Zeide | הסבא משפולי
+= bst | The Baal Shem Tov | הבעל שם טוב
+= mag | #המגיד ממזריטש | The Maggid of Mezritch | המגיד ממעזריטש
+= ber | R’ Levi Yitzchok of Berditchev | ר׳ לוי יצחק מברדיטשוב
+= eli | R’ Elimelech of Lizhensk | ר׳ אלימלך מליזענסק
+= zus | R’ Zusha of Anipoli | ר׳ זושא מאניפולי
+= kor | R’ Pinchas of Koritz | ר׳ פנחס מקאריץ
+= zlo | R’ Yechiel Michel of Zlotchov | ר׳ יחיאל מיכל מזלאטשוב
+= koz | The Kozhnitzer Maggid | המגיד מקאזניץ
+= che | #מנחם נחום מצ'רנוביל | R’ Menachem Nochum of Chernobyl | ר׳ מנחם נחום מטשערנאביל
+= ruz | #ישראל מרוז'ין | R’ Yisroel of Ruzhin | ר׳ ישראל מרוזשין
+= alt | #רבי שניאור זלמן מליאדי (אדמו"ר הזקן) | The Alter Rebbe | אדמו״ר הזקן
+= toy | The Toldos Yaakov Yosef | בעל התולדות יעקב יוסף
+== mhl | #מהר"ל מפראג | The Maharal | המהר״ל מפראג
+== shl | The Shaloh | השל״ה הקדוש
+== shk | The Shach | הש״ך
+== ram | The Rama | הרמ״א
+== msa | The Maharsha | המהרש״א
+== msl | The Maharshal | המהרש״ל
+== tyt | The Tosfos Yom Tov | בעל התוספות יום טוב
+== meg | The Megaleh Amukos | בעל המגלה עמוקות
+== lev | The Levush | בעל הלבוש
+== chz | The Chacham Tzvi | החכם צבי
+== nod | The Noda BiYehuda | הנודע ביהודה
+== cht | #משה סופר | The Chasam Sofer | החתם סופר
+= shi | R’ Shimshon of Ostropoli | ר׳ שמשון מאוסטרופולי
+== ras | Rashi | רש״י
+פסח משה זיידה>f | sz
+משה אהרון גייסינסקי>f | sz
+דוד גייסינסקי>f | sz
+מרדכי לייב קלמנסון>w | sz
+יואל הורנשטיין>k:רחל>w | sz ber
+אהרן חזן>f | bst
+בערל סלבודיאנסקי>f | bst
+גבריאל נח ורבקה הולצברג | bst zlo eli
+דוד נחמן קראסניאנסקי | bst
+יגאל פיזם | bst
+יצחק שובל | bst
+מרדכי זאב אווערבוך>f | bst toy
+שלמה מאיר יששכר מארק>m | bst
+שמואל בוגרד | bst
+גדליה מזל | zus kor mag
+נתן קוק | mag
+זוסיא פרידמן | mag
+מנחם מענדל מישולובין>f | mag
+מנחם מענדל מישולובין>m | alt
+שרה פייגל מנדלסון>f | mag
+שלמה מיידנצ'יק>f | mhl
+שלמה מיידנצ'יק>m | ruz che
+נפתלי יוניק>w | ber kor che
+דוד אריה פוגאטש | ber
+משה אהרן פטרבורסקי | ber
+שניאור זלמן שניאורסון (פריז)>m | ber
+אברהם יצחק קורנבליט>w | eli
+אלעזר קלמן טיפנברון>m | eli
+משולם זוסיא ברוקמן>m | zus
+אהרן ברנשטיין | zlo
+לייב בוימגארטען>w | zlo
+יהודה לייב סלונים (חברון)>w | zlo
+מאיר נתן הופשטיין | koz
+אברהם פרשן>m | mhl
+מרדכי אברהם ישעיה גרונר | mhl msl
+משה יעקב ווייס | mhl
+נפתלי הורנשטיין | mhl
+נתן גוראריה (מונטריאול)>f | mhl
+שרה לבקובסקי>f | mhl
+אהרן מסטרשלה>f | shl
+געצל רובשקין | shl
+דוד שטוקהאמר | shl
+הלל הלוי הורביץ>f | shl
+הלל משה מעשיל גלבשטיין>m | shl
+חיים אליעזר גורביץ>f | shl
+יהודה זרחיה סגל>f | shl
+יונתן בנימין מרקוביץ' | shl
+ישעיה מטלין | shl
+ישעיהו הורביץ (צפת) | shl
+ישעיהו משולם זושא שוב | shl
+ישראל דזשייקאבסאן>f | shl
+יששכר דב גורביץ'>f | shl
+נחום זלמן גורביץ>f | shl
+משה צבי סגל>f | shl
+זלמן זזמר | shk
+ישראל יוסף זלמנוב | shk
+איסר קישעס>f | meg msa ram
+אליעזר גרייבר | meg msa ram
+אהרן שפירא>f | meg
+דוד מנדלבוים>f | ram nod
+משה שוחט>m | msa
+ברוך פורטוגלי-בטלן>w | msl
+אפרים הלל הלר>f | tyt
+מרדכי מרגליות | tyt
+אשר אברמסון>m | tyt
+אשר מרגליות | tyt
+חיים אשר כהנוב>m | tyt
+דב בעריש רוזנברג>m | tyt
+יחיאל מאיר יהודה גולדברג (ירושלים)>f | tyt
+ישראל יפה (בעל הדפוס)>f | lev
+מיכאל פנחס לייבוש הרצל>f | chz
+מרדכי זיסקינד לנדא>f | nod chz
+אברהם צבי סגל לנדא>f | nod
+יקותיאל זלמן לנדא | nod
+שמואל חפר>f | nod
+חיים יצחק שפיגל | cht
+חיים בנימין ברוד (מז'יבוז')>w | shi
+אליעזר זוסיא פורטוגל | ras
+מנחם בן ציון וייספיש | ras
+מרדכי אליהו שווי | ras

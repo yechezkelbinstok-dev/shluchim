@@ -1210,7 +1210,8 @@ bo2947m dad Levi Yitzchok|of Berditchev/לוי יצחק|מברדיטשוב ; b 5
 [a:הלל כצמן>k:נחמה דינה>w:אהרן גרונר] isx [a:יהודה ליב גראנער>k:אהרן גרונר]
 [m:5702437|Sholom Ber Stock] isx [a:יחזקאל שפרינגר>k:חיה>w:שלום בער שטאק]
 [m:extra-fr-le-cannet|Levi Gurevitch] part extra-fr-le-cannet =gur_lecannet
-[m:117838|Levy Yitzchok Gurewitz] isx [m:extra-fr-le-cannet|Levi Gurevitch]
+// (Levi of Le Cannet's wife is Mouchka, Levy Yitzchok of Villeurbanne's is Nehama: not the same man)
+gur_lecannet couple [m:extra-fr-le-cannet|Mouchka Gurevitch]
 [a:אברהם חיים לדיוב>k:חייא לדיוב] name Chiya/חייא
 [a:יהודה לייב פינסקער] dad Eliyahu|Pinsker/אליהו|פינסקער ; l Shklov =el_pinsker
 el_pinsker couple [a:יהודה לייב פינסקער>m]

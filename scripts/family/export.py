@@ -233,6 +233,13 @@ print('no Hebrew for',miss.most_common(30))
 nam=lambda o:o['n'][0]
 print(len(out),'nameless',sum(1 for o in out if not o['n'][0]),'no English',sum(1 for o in out if o['n'][1] and not o['n'][0]),'no Hebrew',[o['n'][0] for o in out if o['n'][0] and not o['n'][1]][:20],sum(1 for o in out if o['n'][0] and not o['n'][1]))
 print('men without a family name',sum(1 for o in out if not o.get('x') and len(o['n'][1].split())<2))
+# (her maiden name in her father's own English spelling, where the Hebrew is one: Fischer's daughter isn't née Fisher)
+nf=0
+for o in out:
+    if not o.get('m') or not o.get('p') or o['p'][0]<0: continue
+    f=out[o['p'][0]]; k=f.get('k',[1,1]); e,h=(' '.join(f['n'][z].split()[-k[z]:]) if k[z] and f['n'][z] else '' for z in(0,1))
+    if e and h==o['m'][1] and e!=o['m'][0] and o['m'][0] not in('Farouz','Wolles'): o['m'][0]=e; nf+=1
+print('maiden names spelled as the father',nf)
 print('Latin in the Hebrew',[o['n'] for o in out if re.search('[A-Za-z]',o['n'][1])][:10],'Hebrew in the English',[o['n'] for o in out if re.search('[א-ת]',o['n'][0])][:10])
 print('city Hebrew missing',[k for k,v in houses.items() if v[0]==v[1]][:10],sum(1 for v in houses.values() if v[0]==v[1]))
 json.dump({'_about':'The families of the shluchim, from Chabadpedia (copy of 24 Dec 2026) and the map. p: each person: n name [English, Hebrew], x 1 a woman, k words in the family name [English, Hebrew] where not one, m maiden name, b and d Hebrew years of birth and passing (d 1: passed away, year not known), p [father, mother], s husband or wife, c [house on the map, name there], r a Rebbe\'s nesius [from, to; 0 till today], a the Chabadpedia article, f a photo in web/img. h: the houses\' cities. t: the families with the most on shlichus [head, how many].','p':out,'h':houses,'t':top},open(R+'web/data/family.json','w'),ensure_ascii=False,separators=(',',':'))
@@ -241,7 +248,7 @@ fm={}
 for i in order:
     s=site(i)
     for cid,q in s:
-        f,m=par(i,'pf'),par(i,'pm'); fm[f"{cid}|{q['firstName']} {q['lastName']}".strip()]=[N[i],N[f] if f is not None else -1,N[m] if m is not None else -1]
+        f,m=par(i,'pf'),par(i,'pm'); fm[re.sub(r'\s+',' ',f"{cid}|{q['firstName']} {q['lastName']}").strip()]=[N[i],N[f] if f is not None else -1,N[m] if m is not None else -1]
 # (the fourth: his article on Chabadpedia, read on web/article.html, not the Rebbe's; the fifth: his photo)
 for k,v in fm.items():
     o=out[v[0]]; t=o.get('a') if o['n'][0]!='The Rebbe' else None

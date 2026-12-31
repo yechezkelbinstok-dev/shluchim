@@ -730,7 +730,9 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     add(L('From', 'במקור מ'), o.f && !(o.b && o.b.p) ? [esc(any(o.f))] : []);
     add(L('Home', 'מגורים'), (o.l || []).map((x) => esc(any(x))));
     add(L('Active in', 'מקום פעילות'), out.map((x) => esc(any(x))));
-    add(L('Positions', 'תפקידים'), (o.r || []).map((x) => esc(one(x))), 1);
+    // (his main one, said under his name, is the first of them)
+    const main = o.s && o.s[0] && (o.r || /^Head shl/.test(o.s[0])) && !/^(great-|grand)*(son|daughter|brother|sister|father|mother|uncle|aunt|one of|wife|nephew|niece|relative|cousin|descendant|talmid|chassid)\b/i.test(o.s[0]) ? [o.s] : [];
+    add(L('Positions', 'תפקידים'), [...new Set([...main, ...(o.r || [])].map((x) => esc(one(x))))], 1);
     add(L('Work', 'מלאכה'), o.j ? [esc(o.j.map(one).join(', '))] : []);
     add(L('Learned in', m ? 'למדה ב' : 'למד ב'), (o.y || []).map((x) => esc(one(x))), 1);
     add(L('Kvutzah', 'קבוצה'), v.kv && !ev_(/^Kvutzah/) ? [yr(v.kv)] : []);
@@ -742,7 +744,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     add(L('Predecessor', m ? 'קודמתה' : 'קודמו'), who(o.pr));
     add(L('Successor', m ? 'יורשתה' : 'יורשו'), who(o.su));
     add(L('Chassid of', m ? 'מחסידות' : 'מחסידי'), who(v.era));
-    add(L('Descends from', 'מצאצאי'), who(v.desc == null ? [] : [v.desc]));
+    add(L('Descends from', 'מצאצאי'), who(o.z));
     add(L('Kiddushin by', 'מסדר קידושין'), who(v.mk == null ? [] : [v.mk]));
     add(L('Left Russia', m ? 'יצאה מרוסיה' : 'יצא מרוסיה'), v.left && !ev_(/^Left Russia/) ? [esc(one(v.left))] : []);
     add(L('Arrested', m ? 'נאסרה' : 'נאסר'), v.jail && !ev_(/^Arrested/) ? [esc(one(v.jail))] : []);

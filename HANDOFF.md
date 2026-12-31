@@ -116,6 +116,10 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Pushing to the live site: standing permission (owner, Dec 31)
+
+"you have 100% permission always to push to main live Branch". Run the tests, then push to `claude/bold-albattani-aqfnj9` without asking (fetch and merge it first; never force).
+
 ## ▶ Dec 31 (latest): the family tree's research stopped partway: read `scripts/family/research/WHERE-IT-STOPPED.md`
 
 - Stopped by the owner to save credits, everything pushed to `claude/gallant-ride-ntqhzn`, **not on the live branch**.

@@ -10,9 +10,9 @@ Read this first, then the family section of `HANDOFF.md`. The owner stopped the 
 | Berel Mochkin and every head shliach linked | Done |
 | Teshuros dug through properly, for the tree | **Not finished: 15 entered in full, about 35 good ones still to read** |
 | Mistakes in the tree: people doubled, couples not joined, wrong years | **Mostly done; list below** |
-| Ancestry covered better (the Shpoler Zeide was only an example) | **Barely started** |
-| Owner's additions (Hertzel, Groner, Okunov, Brashevitzky) | **Not started** |
-| Live site | **Not updated.** Everything is on `claude/gallant-ride-ntqhzn`; the live branch is `claude/bold-albattani-aqfnj9`, and the owner's OK is needed once before pushing there |
+| Ancestry covered better (the Shpoler Zeide was only an example) | Partly: `einikel.txt` has whom 80 families are told to come from. The profile's "Descends from" shows only those reached by an unbroken line on the tree; the rest is in the data (`zx` in web/data/people) and not shown (owner: "kinda dumb if there's no actual continuous link") |
+| Owner's additions (Hertzel, Groner, Okunov, Brashevitzky) | Done |
+| Live site | Up to date (Dec 31). The owner, Dec 31: "you have 100% permission always to push to main live Branch": test, then push to `claude/bold-albattani-aqfnj9` without asking |
 
 ## How to go on
 
@@ -45,16 +45,10 @@ The front pages of all 198 that could be downloaded were gone through. **Entered
 
 ### Couples told on the front pages, not entered yet
 
-- 5d443cd137: Dovid, son of Avrohom Tzvi and Sarah Simcha Buitner; Elka (#6545), daughter of Chaim Yaakov Lipa (#4558) and Beila Baumgarten.
 - cef1696d44: Sholom Dovber Wolf and Chaya Mushka; grandparents Efraim Wolf and Pesia née Paris (her mother Beila Paris, Petach Tikva).
-- 455fa9f0aa: Schneur Zalman Blinov (#10407, son of Avrohom Asher Belinow #1187), grandson of Chananya Yosef Eisenbach; Rivka Muzikant of Nachlas Har Chabad; brother-in-law Yosef Yitzchok Kaplun (#10404).
 - a6528666ad: Chaskind; chosson son of Shlomo and Leah, grandson of Sholom and Marisha Chaskind and of Chanoch Henoch and Chana Rapoport (brother Avrohom, London); kallah granddaughter of Schneur Zalman Butman and Avrohom Yeshayahu Sverdlov.
-- 8196e2b995: Yisroel Weintraub, great-great-grandson of Chaim Shaul Brook; Chana Lifshitz, granddaughter of Sholom Dovber Lifshitz and Yosef Yitzchok Wilschansky.
-- 87862c161a: Moshe Shlomo, son of Chaim and Chana Slonim; Sheina, daughter of Menachem Mendel and Chaya Musia Teichman, granddaughter of Dov Teichman of Teveria.
-- 77de880cf0: Sholom Dovber Liberow, Chaya Mushka Braun.
 - c8621dcb73: Chanan Labkovsky, his mother a daughter of Sholom Dovber Gurary (son of Moshe Gurary, son-in-law of Yirmiya Aloy); Eidel Dina, granddaughter of Elimelech Zweibel. (Sara Labkowski née Belinow #11927.)
 - ec005df763: Yosef Yitzchok Wenkert (grandmother Leah); Elka, granddaughter of Menachem Mendel Wolf.
-- 2860a4f6cf: Sholom Dovber Tamarin, grandson of Kalman Melech; Menucha Rochel Shulkin.
 - 863bfdcd6a: Nachman Yehoshua, grandson of Kasriel Kastel (#4357), whose grandfather was Yosef Dov; Chana Silberberg, first cousin of Menachem Mendel Baumgarten.
 - 727788b1be: Moshe Aharon Goldschmid (#31737) and Chaya Mushka née Chein (#31738); his grandmother Esther, daughter of Moshe Sofer-Schreiber of Bnei Brak (Chasam Sofer); great-grandfather Nochum Goldschmid, m. 5697 Chaya Devorah, daughter of Yechiel Tzvi (Hirshel) and Toiba Gurary; uncle Zushe Wolf; her grandparents Yosef Yitzchok and Esther Hadassah Matusof of Toulouse.
 - c717d0ebe6: Yosef Menachem Mendel Namirovsky, grandson of Pinchas Korf; Shaindel Reizes.
@@ -62,7 +56,6 @@ The front pages of all 198 that could be downloaded were gone through. **Entered
 - d842e66165: Schneur Zalman Elfenbein and Chana; father Yisroel Yehuda (b. 18 Tammuz 5731), brother Yechiel. 3cd029f093: Dovid Elfenbein and Chana Leah Margaliyot.
 - 7e8dc7a34e, 0d1a1f7e7d: Moshe Yaakov Zilber and Rivka; Aharon Yitzchok and Chaya Mushka; father Avrohom Chaim #747; grandfather Eliezer (son of Moshe Yaakov, grandson of Avrohom Chaim Naeh), d. 19 Adar 5770; grandmother Rochel Miriam, daughter of Pinchas Hamburger, d. 19 Nissan 5774; other grandfather Aharon Yitzchok Leichter, d. 19 Menachem Av 5754.
 - 171d840587: life of Menachem Mendel Morozov (son of Chonye); chosson's great-grandfather Moshe Axelrod; kallah's grandfather Daniel Goldberg, Morozov's son-in-law, and Gershon Mendel Garelik of Milan.
-- cdaafffba6: Levi, son of Tzvi Hirsh Telsner, grandson of Yitzchok Dovid Groner; Chaya Beila Wilhelm; Moshe Aharon Geisinsky (descendants of the Shpoler Zeide).
 - eab7658f6f: Maman, father Shlomo Chananya; Menachem Zev Greenglass.
 - 3018691e73: Menachem Mendel Shmukler and Shaina Bracha; grandfather Yitzchok Dov Ushpal.
 - a9cede5640: Meir Shlomo Wilhelm and Chasya Yocheved; Chaim Dovid Wilhelm grandfather on both sides; Moshe Aharon and Nachman Wilhelm, Azriel Zelig Slonim, Shmuel Elazar Heilprin.
@@ -83,11 +76,9 @@ The front pages of all 198 that could be downloaded were gone through. **Entered
 - a96dd491eb: Schneur Zecharyahu and Chana Bass; Yechiel Zecharyahu; mother's father Dovid Cohen (b. 20 Adar I 5706 Yerushalayim); her father Yair Bass of Kiryat Gat, grandfather Efraim Bass #1135.
 - 8c2b552bfe: Elazar Ehrentreu and Chaya Mushka; grandfathers Elazar Ehrentreu and Yitzchok Yehuda Kubitshek.
 - f9038714f2: Yisroel Bloy, grandson of Tuvia; Chana, granddaughter of Elimelech Shachar of Rechovot and Meir Friman.
-- 6123f68bb9: Ovadia Menashe, son of Rachamim (#75) and Dorit Antian (m. 16 Sivan 5739); Chaya Mushka, daughter of Mordechai and Rus Pesil Schmerling.
 - 6c766eb825: Shemaya Hecht, grandson of Moshe Yitzchok and Rivka (née Krinsky, daughter of Shemaya; m. R"Ch Elul 5701); Hadassa Rechel, daughter of Meir Yechiel Yehuda and Chaya Musia Goldberg.
-- 83facc86a4: Menachem Mendel Kramer and Mushka; uncle Yosef Kramer, Little Rock. 755e003fed: Menachem Mendel Spindler and Rivka. 588de32e83: Yaakov, son of Avrohom and Tikva Gindi, and Gal. 4b3b283f0e: Schneur Zalman and Kaila Rivka Niazov, her father Rafael Schwab of Tzfas.
+- 83facc86a4: Menachem Mendel Kramer and Mushka; uncle Yosef Kramer, Little Rock. 755e003fed: Menachem Mendel Spindler and Rivka. 588de32e83: Yaakov, son of Avrohom and Tikva Gindi, and Gal. 4b3b283f0e: 
 - 3970488c33: Menachem Mendel, son of Yitzchok and Rochel Sarah Shloma; Raizel, granddaughter of Yosef Yitzchok Gutnick.
-- 9297d92902: Yosef Yitzchok Tawil, grandson of Aharon Tawil and Shimon Dahan (parents Shlomo of Rosario #27115 and Chaya Sarah #27116); Shaina Bracha Stoler.
 - Bar mitzvah teshuros (79c7dc3877, 8e389c1fcf, c43bd6d966, bec0a3d4f2, 9d18298f83): only the grandparents matter; nobody under 18 goes on.
 
 ### Read in d8be3be081 (Beis Rabbi, ch. 24), not entered yet
@@ -109,12 +100,9 @@ The front pages of all 198 that could be downloaded were gone through. **Entered
 - On it already, with descendants to compare: the Maggid #110, Avrohom HaMalach #684, Aharon of Karlin #660, Asher of Stolin #885, Chernobyl #1603 and #1114, Cherkas #3045, Hornosteipel #1291, Ruzhin #2536 (mother Chava, daughter of Malka, daughter of R' Menachem Nochum of Chernobyl), the Chasam Sofer #1690, R' Levi Yitzchok of Berditchev (daughter Liba Tirtza, wife of Aharon Walless; Yosef Simcha Bunim; Yekusiel Zalman).
 - Chasam Sofer's children: Ksav Sofer #12677 (sons Simcha Bunim, father of Akiva; Shimon of Erlau #12678), Shimon of Cracow (son-in-law Akiva Kornitzer #2238), Yozef Yuspa (son-in-law Yehuda Grunwald); sons-in-law Dovid Tzvi Ehrenfeld #12680, Eliyahu Kornitzer then Shlomo Zalman Spitzer (Gittel), Moshe Tuvia Lehman (Simcha).
 
-## Owner's additions (his last request)
+## The Rebbe ben achar ben to Dovid HaMelech
 
-- A Hertzel in Postville with a son Yehuda Ephraim. No Hertzel is listed there, so find who the father is first. "Yehuda Hertzel" is a shliach in listing `extra-us-cincinnati-yeshiva-gedolah`.
-- Mordechai and Yochanan, sons of the head shliach of Australia, Chaim Tzvi Groner #4518 (not #3245, Yossi Groner of the Carolinas). See #18394 "Mordechai Groner" first.
-- "The straightest thing since sliced bread" becomes Dovid Okunov / דוד אוקינוב: the line `fr=new(…)` near the end of `own.py`; drop `whole=1`.
-- Only if easy: Avrohom and Zelda Brashevitzky (347029, Doral) and their son Zalman ("Zalman Brashevitzky" is in the Cincinnati listing).
+Asked by the owner. Told, but not proven, and no list of names: R' Yeshaya Horowitz of Tzfas (Eden Tzion, p. 161) in his father's name, that R' Noach Altschuler, the Tzemach Tzedek's grandfather, was from the stock of R' Yechiel Hillel Altschuler, author of the Metzudos, who's told as from Dovid HaMelech. R' Yehoshua Mondshine and others question it: the author of the Metzudos was still alive in 5553, when the Tzemach Tzedek was a child. (Chabadpedia: יחיאל הלל אלטשולר, מלך מבית דוד.) So it isn't on the tree. The line through the Alter Rebbe and the Maharal is.
 
 ## Mistakes still to fix
 
