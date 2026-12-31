@@ -212,14 +212,16 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   // ---------- names and years
   const CHABAD_YEARS = { 672: 'תער״ב', 698: 'תרח״צ', 744: 'תשד״מ', 751: 'תנש״א' };
   function gem(n) {
-    if (CHABAD_YEARS[n]) return CHABAD_YEARS[n];
+    return CHABAD_YEARS[n] || gemOf(n);
+  }
+  function gemOf(n) {
     const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], hund = ['', 'ק', 'ר', 'ש', 'ת'];
     let h = Math.floor(n / 100), s = ''; const r = n % 100;
     while (h > 4) { s += 'ת'; h -= 4; }
     s += hund[h] + (r === 15 ? 'טו' : r === 16 ? 'טז' : tens[Math.floor(r / 10)] + ones[r % 10]);
     return s.length > 1 ? `${s.slice(0, -1)}״${s.slice(-1)}` : `${s}׳`;
   }
-  const yr = (y) => (HE ? `<span class="yl">${gem(y % 1000)}</span>` : String(y));
+  const yr = (y) => (HE ? `<span class="yl">${y < 5000 ? `${y >= 1000 ? `${' אבגד'[Math.floor(y / 1000)]}׳` : ''}${gemOf(y % 1000)}` : gem(y % 1000)}</span>` : String(y));
   const male = (i) => !P[i].x;
   // (one known only as somebody's: "Berel Levin's daughter")
   function nm(i, deep = 0) {
@@ -235,7 +237,9 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   // (inside a sentence: the Rebbe; and לרבי, not להרבי)
   const mid = (n) => n.replace(/^The /, 'the ');
   const le = (n) => (/^(הרבי|הרבנית|הצמח) /.test(n) ? `ל${n.slice(1)}` : `ל${n}`);
-  const first = (i) => { const p = P[i], n = nm(i); if (!p.n[0] || REB.test(n)) return mid(n); const w = n.split(' '), k = p.k ? p.k[HE ? 1 : 0] : 1; return w.length > k ? w.slice(0, w.length - k).join(' ') : n; };
+  // (one with no family name: Adam Harishon, Rav Hai Gaon)
+  const lone = (i) => REB.test(nm(i)) || !!P[i].k && P[i].k[HE ? 1 : 0] === 0;
+  const first = (i) => { const p = P[i], n = nm(i); if (!p.n[0] || lone(i)) return mid(n); const w = n.split(' '), k = p.k ? p.k[HE ? 1 : 0] : 1; return w.length > k ? w.slice(0, w.length - k).join(' ') : n; };
   const nee = (i) => { const m = P[i].m; return m ? L(`née ${m[0]}`, `לבית ${m[1] || m[0]}`) : ''; };
   const life = (i) => {
     const { b, d, x } = P[i];
@@ -253,9 +257,9 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   const byAge = (ks) => (ks.length && ks.every((k) => P[k].b) ? [...ks].sort((a, b) => P[a].b - P[b].b) : ks);
 
   // ---------- one person's address: as listed on the map, or by the article; so a link holds when the file is redone
-  const keyOf = (i) => (P[i].c ? P[i].c[0].join('|') : P[i].a ? `~${P[i].a}` : `#${i}`);
+  const keyOf = (i) => (P[i].c ? P[i].c[0].join('|') : P[i].n[0] === 'The Rebbe' ? 'The Rebbe' : P[i].a && BY.get(`~${P[i].a}`) === i ? `~${P[i].a}` : `#${i}`);
   const BY = new Map();
-  P.forEach((p, i) => { for (const c of p.c || []) BY.set(c.join('|'), i); if (p.a) BY.set(`~${p.a}`, i); });
+  P.forEach((p, i) => { for (const c of p.c || []) BY.set(c.join('|'), i); if (p.a && !BY.has(`~${p.a}`)) BY.set(`~${p.a}`, i); if (p.n[0] === 'The Rebbe') BY.set('The Rebbe', i); });
   const find = (k) => (k == null ? null : BY.has(k) ? BY.get(k) : /^#\d+$/.test(k) && P[+k.slice(1)] ? +k.slice(1) : null);
 
   // ---------- search: every word typed begins a word of the name, in either language
@@ -313,6 +317,10 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   // ---------- how two are related: the shortest way through parents, children, brothers and sisters, and marriages
   function path(a, b) {
     if (a === b) return [];
+    // (father to son, however many: that way, not by a marriage)
+    const line = (lo, hi) => { const from = new Map([[lo, null]]); for (const i of from.keys()) { if (i === hi) break; for (const j of P[i].p || []) if (j >= 0 && !from.has(j)) from.set(j, i); } if (!from.has(hi)) return null; const out = []; for (let t = hi; t !== null; t = from.get(t)) out.push(t); return out; };
+    const dn = line(b, a), up = dn ? null : line(a, b);
+    if (dn) return dn.slice(1).map((i) => ({ i, k: 'c' })); if (up) return up.reverse().slice(1).map((i) => ({ i, k: 'p' }));
     const from = new Map([[a, null]]); let q = [a];
     while (q.length) {
       const nx = [];
@@ -354,7 +362,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   const count = (i) => { const s = new Set(), q = [i]; while (q.length) for (const k of KIDS[q.pop()]) if (!s.has(k)) { s.add(k); q.push(k); } return s.size; };
   const split = (i) => {
     const p = P[i], n = p.n[HE ? 1 : 0] || p.n[HE ? 0 : 1];
-    if (!n || REB.test(n)) return n ? [n, ''] : null;
+    if (!n || lone(i)) return n ? [n, ''] : null;
     const w = n.split(' '), k = p.k ? p.k[HE ? 1 : 0] : 1;
     return w.length > k ? [w.slice(0, w.length - k).join(' '), w.slice(w.length - k).join(' ')] : [n, ''];
   };
@@ -585,6 +593,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     $('#who').innerHTML = `${face(i)}<div class="tx"><h1>${esc(nm(i))}</h1><div class="sub">${[esc(nee(i)), at.length ? esc(at.join(', ')) : '', life(i)].filter(Boolean).join(', ')}</div></div>
       <div class="acts">${c0 ? `<a href="./?who=${encodeURIComponent(c0.join('|'))}">${ic('pin')}<span>${L('On the map', 'במפה')}</span></a>` : ''}${n > KIDS[i].length || all ? `<button type="button" data-all class="${all ? 'on' : ''}" aria-pressed="${all}">${ic('tree')}<span>${L('Descendants', 'צאצאים')}</span></button>` : ''}<button type="button" data-rel>${ic('rel')}<span>${L('Related to', 'הקשר אל')}</span></button>${P[i].a ? `<a href="https://chabadpedia.co.il/index.php/${encodeURIComponent(P[i].a.replace(/ /g, '_'))}" target="_blank" rel="noopener">${ic('book')}<span>${L('Chabadpedia', 'חב״דפדיה')}</span></a>` : ''}</div>`;
   }
+  const goRel = (a, b) => { history.pushState(null, '', `?p=${encodeURIComponent(keyOf(a))}&to=${encodeURIComponent(keyOf(b))}`); openAt(a, {}); relate(a, b); };
   const go = (i, a) => { history.pushState(null, '', `?p=${encodeURIComponent(keyOf(i))}${a ? '&all=1' : ''}`); openAt(i, { all: a, ms: 450 }); };
 
   // ---------- a sheet over the page: the families, or two people to relate
@@ -592,10 +601,11 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   const X = `<button type="button" class="x" aria-label="${L('Close', 'סגירה')}">${ic('x')}</button>`;
   const shut = () => { if (veil.hidden) return; veil.hidden = true; veil.innerHTML = ''; if (back) back.focus({ preventScroll: true }); back = null; };
   const sheet = (html, label) => { back = document.activeElement; veil.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${label}">${X}${html}</div>`; veil.hidden = false; };
-  veil.addEventListener('click', (e) => { if (e.target === veil || e.target.closest('.x')) shut(); const f = e.target.closest('[data-fam]'); if (f) { shut(); go(+f.dataset.fam); } });
+  veil.addEventListener('click', (e) => { if (e.target === veil || e.target.closest('.x')) shut(); const f = e.target.closest('[data-fam]'); if (f) { shut(); go(+f.dataset.fam); } const l = e.target.closest('[data-line]'); if (l) { const [a, z] = l.dataset.line.split(',').map(Number); shut(); goRel(a, z); } });
   $('#fam').onclick = () => {
     const t = L('Families', 'משפחות');
-    sheet(`<h2>${t}</h2>${D.t.map(([i, n]) => { const j = matesOf(i)[0], s = split(i); return `<button type="button" class="row" data-fam="${i}">${face(i)}<span><b>${esc(s[1] || s[0])}</b><span class="sub">${esc(s[1] ? s[0] : '')}${j != null && P[j].n[0] ? L(` and ${esc(first(j))}`, ` ו${esc(first(j))}`) : ''}</span></span><span class="n">${n}</span></button>`; }).join('')}`, t);
+    const ad = find('~אדם הראשון'), rb = P.findIndex((p) => p.n[0] === 'The Rebbe');
+    sheet(`<h2>${t}</h2>${ad != null ? `<button type="button" class="row" data-line="${ad},${rb}">${face(rb)}<span><b>${esc(L('Adam Harishon to the Rebbe', 'מאדם הראשון עד הרבי'))}</b></span></button>` : ''}${D.t.map(([i, n]) => { const j = matesOf(i)[0], s = split(i); return `<button type="button" class="row" data-fam="${i}">${face(i)}<span><b>${esc(s[1] || s[0])}</b><span class="sub">${esc(s[1] ? s[0] : '')}${j != null && P[j].n[0] ? L(` and ${esc(first(j))}`, ` ו${esc(first(j))}`) : ''}</span></span><span class="n">${n}</span></button>`; }).join('')}`, t);
     $('.sheet button.row', veil).focus({ preventScroll: true });
   };
   function ask(a, b) {
@@ -612,12 +622,14 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     if (!w) say = L('No link between them is known here.', 'לא ידוע כאן קשר ביניהם.'); else if (!w.length) say = L('That’s one person.', 'זה אותו אדם.');
     else {
       const k = KIN[w.map((x) => x.k).join('')], g = P[b].x ? 1 : 0, one = k && (HE ? k[2 + (P[a].x ? 2 : 0) + g] : k[g]);
-      if (one) say = L(`${nm(b)} is ${first(a)}’s ${one}`, `${nm(b)}: ${one} של ${first(a)}`);
+      if (!one && w.length > 3 && w.every((x) => x.k === w[0].k) && /[pc]/.test(w[0].k)) { const [o, y] = w[0].k === 'c' ? [a, b] : [b, a]; say = L(`${nm(o)} to ${mid(nm(y))}, ${w.length + 1} generations`, `מ${nm(o)} עד ${nm(y)}, ${w.length + 1} דורות`); }
+      else if (one) say = L(`${nm(b)} is ${first(a)}’s ${one}`, `${nm(b)}: ${one} של ${first(a)}`);
       else { let pv = a; const s = w.map((x) => { const t = STEP[x.k], f = P[x.i].x ? 1 : 0, r = HE ? t[1][P[pv].x ? 2 + f : f] : t[0][f]; pv = x.i; return r; }); say = HE ? `${nm(b)}: ${s.reverse().map((t, n) => (n < s.length - 1 ? t : `${t} של ${first(a)}`)).join(' של ')}` : `${nm(b)} is ${first(a)}’s ${s.join('’s ')}`; }
       chain(a, b, w);
     }
     $('#who').innerHTML = `<div class="tx"><h1>${esc(say)}</h1></div><div class="acts"><button type="button" data-rel>${ic('rel')}${L('Two others', 'שניים אחרים')}</button><button type="button" data-close>${ic('x')}${L('Close', 'סגירה')}</button></div>`;
-    if (w && w.length) whole(0);
+    // (a long way: from its top, at a size that reads)
+    if (w && w.length) { if (fitK() < .4) { const k = stage.clientWidth < 700 ? .9 : 1, t = CH.cards.reduce((x, y) => (y.y < x.y ? y : x)); fly({ k, x: stage.clientWidth / 2 - (t.x + CW / 2) * k, y: 20 - t.y * k }, 0); } else whole(0); }
   }
   function chain(a, b, w) {
     // (brothers and sisters by way of their father, or mother)

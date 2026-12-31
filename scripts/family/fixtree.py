@@ -269,4 +269,5 @@ for x in X:
     if x.get('b')==5600 and (x.get('d') or 0)>5712: x['b']=None  # (ת"ר read off half a year)
 for i in live():
     if (X[i].get('he') or '').split()[:1] in (['איילה'],['אילה']) : X[i]['f']=1
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'line.py')).read())
 pickle.dump((X,up,fam,mi,{tp(k):v for k,v in SPEC.items()}),open(S+'tree2.pkl','wb'))

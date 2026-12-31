@@ -14,7 +14,7 @@ for i,x in enumerate(p):
         for q in (f,m):
             if q>=0 and x.get('b') and p[q].get('b') and not 14<=x['b']-p[q]['b']<=75: no('age of parent',nm(i),x['b'],nm(q),p[q]['b'])
         if f>=0 and x.get('b') and (p[f].get('d') or 0)>1 and x['b']>p[f]['d']+1: no('born after father',nm(i),x['b'],nm(f),p[f]['d'])
-    if x.get('b') and (x.get('d') or 0)>1 and not 0<=x['d']-x['b']<=112: no('lifetime',nm(i),x['b'],x['d'])
+    if (x.get('b') or 0)>2300 and (x.get('d') or 0)>1 and not 0<=x['d']-x['b']<=112: no('lifetime',nm(i),x['b'],x['d'])
     s={i};q=[i]
     while q:
         for r in p[q.pop()].get('p',[]):

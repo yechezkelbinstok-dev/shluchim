@@ -36,6 +36,7 @@ def first(i):
         # (a name the map has no Hebrew for: as his article has it)
         if not a and X[i].get('he'): f,l=split(X[i]['he'],X[i]['f']); a=f
         return q['firstName'].strip(),a
+    if X[i].get('first') and i not in SPEC: h=X[i]['first']; return ' '.join(ename(cl(w),1)[0] for w in h.split()),h
     h=X[i].get('he') or ''
     if not h: return '',''
     f,l=split(h,X[i]['f']); w=f.split()
@@ -47,6 +48,7 @@ def first(i):
 def last(i,seen=()):
     # (his or her own family name: as written; or the father's)
     if i in seen: return '',''
+    if X[i].get('line'): return '',''
     if i in SPEC: return {'The Alter Rebbe':('',''),'The Mitteler Rebbe':('Schneuri','שניאורי')}.get(SPEC[i][0],('Schneerson','שניאורסון')) if not X[i]['f'] else ('','')
     s=site(i)
     if s and not X[i]['f']: q=s[0][1]; return q['lastName'].strip(),hw1(q['lastName'],'last')
@@ -65,12 +67,15 @@ for i in order:
     x=X[i]; f=first(i); r={}
     hus=[s for s in sp(i)] if x['f'] else []
     s=site(i)
-    if i in SPEC: en,he=SPEC[i]
+    if i in SPEC:
+        en,he=SPEC[i]
+        if x.get('line'): r['k']=[0,0]
     elif not (f[0] or f[1]):
         p=par(i,'pf'); en=he=''
     else:
         if x['f']:
             own=last(i); hl=('','')
+            if x.get('née') and par(i,'pf') is None and not s: own=(elname(cl(x['née']))[0],x['née'])
             if s: q=s[0][1]; hl=(q['lastName'].strip(),hw1(q['lastName'],'last'))
             elif len(hus)>=1:
                 # (whose name she's under in her own article, or the last husband's)
@@ -99,7 +104,7 @@ for i in order:
     o={'n':[r['en'],r['he']]}
     if x['f']: o['x']=1
     if r.get('k') not in (None,[1,1]): o['k']=r['k']
-    if r.get('n'): o['m']=list(r['n'])
+    if r.get('n') and not r['n'][0].startswith('of '): o['m']=list(r['n'])
     if x.get('b'): o['b']=x['b']
     if x.get('d'): o['d']=x['d']
     elif s and any(q.get('isDeceased') for _,q in s): o['d']=1

@@ -150,12 +150,19 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - **How it's made.** `scripts/family/run.sh` (30 s; needs /home/user/chabadpedia; "fast" skips reading it again; working
   files in work/family, not committed). In order: parse (family facts from every article: infobox, family section, the
   prose), graph, match (a listing to its article: name, wife, father, city), apply, tree (persons joined), fixtree (the
-  Rebbeim's family set by hand from their articles; doubles joined; sexes), keep2 (who belongs: the map's people, their
+  Rebbeim's family set by hand from their articles; doubles joined; sexes), line.py (run inside fixtree: the line from
+  Adam Harishon), wives.py (the wives' names, their fathers and maiden names, from the running text of the husbands'
+  articles; a dead wife only where the text says so), keep2 (who belongs: the map's people, their
   forefathers, and their brothers' and children's families), export, check. Never run tree without apply after match.
   Spellings by hand in spell.py and names.py (SPELL: the map's לזרוף is Chabadpedia's לזרוב). `write.py --write` adds
   the fathers and maiden names it finds to data/fathers.json, data/maiden-names.json and the map (then run it all again);
   its BLOCK list holds the matches found wrong.
-- **State:** 11,093 people, 4,961 of the map's. Fathers now 3,340 people, maiden names 2,014. Everything from Chabadpedia
+- **From Adam Harishon to the Alter Rebbe** (Dec 31; owner, with a family's simcha booklet: "here's the direct lineage that
+  traces the alter Rebbe to Adam Harishon ... add it pls"): the booklet's 114 generations down to the Maharal, with its
+  years, over Betzalel Cheruff, whom the tree had. Adam to the Rebbe is 128 people (by Devorah Leah, the Tzemach Tzedek's
+  mother). The Families sheet opens it; a straight line of more than three reads "X to Y, N generations" and starts from
+  its top. Chabadpedia's own list differs between Zerubavel and Rav Hai Gaon; the booklet's is used.
+- **State:** 11,715 people, 4,961 of the map's. Fathers now 3,340 people, maiden names 2,014. Everything from Chabadpedia
   alone is LOW as everywhere. One whose name isn't known is shown as "Wife", "Daughter" and so on. Born after 5765:
   nobody. check.py: no loops, no marriages told one way, no child older than a parent.
 - **12 people (13 listings) the map showed as living have passed away** (Dec 31; found by the tree, each confirmed on a news site):

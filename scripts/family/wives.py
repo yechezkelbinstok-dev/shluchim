@@ -1,10 +1,9 @@
-# STOPPED by the owner's interruption, Dec 31, unfinished and not part of run.sh: it goes after fixtree.py, and export.py then needs
-# the maiden name it leaves in x['née'] where her father isn't in the tree. Not run on the data that's published.
 # after fixtree.py: a wife named only in the running text of her husband's article ("נשא את רעייתו מלכה למשפחת מנקין"),
 # which the family sections (parse.py) don't have. Only first names women are known by here, only where the sentence is about
 # himself; two different names in one article are left alone unless a second marriage is spoken of (then the first one named).
 import pickle,collections,sys,json,re
 from en import *
+from spell import LASTX,TOWN
 exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'parse.py')).read().split('def name(')[0]) # (its index of the articles, and the years)
 X,up,fam,mi,SPEC=pickle.load(open(S+'tree2.pkl','rb'))
 def tp(i):
@@ -125,7 +124,10 @@ for i in live:
             elif z: pf=None; c['her father has her, married']+=1
         if y is None: X.append({'pf':pf,'pm':None,'sp':set(),'f':1,'mp':[],'he':'','art':None,'b':None,'d':None,'desc':''}); up.append(len(up)); y=len(up)-1; c['new']+=1; c['with a father']+=pf is not None
         X[y]['sp'].add(i); x['sp'].add(y)
-    if not X[y].get('he') or y in blank or len(X[y]['he'].split())<2: X[y]['he']=f"{nm} {hs[0]}".strip()
+    if not X[y].get('he') or y in blank or len(X[y]['he'].split())<2: X[y]['he']=f"{nm} {hs[0]}".strip(); X[y]['first']=nm
+    # (not a place, "of Posen", nor a word that isn't a name)
+    if dad and dad[0].endswith('האמצעי'): pf=X[y]['pf']=next(k for k,v in SPEC.items() if v[0]=='The Mitteler Rebbe'); nee=''
+    if nee and (nee in('לבית','מאניא','מיכלא','זיסל') or nee[0]=='מ' and nee not in LASTX and cl(nee) in TOWN or nee=='משיטיווע'): nee=''
     if nee and not skel(cl(nee))&skel(hs[0]): X[y]['née']=nee
     if d and not X[y].get('d'): X[y]['d']=d
     show.append((x['art'],nm,nee,dad,d,first[5]))
