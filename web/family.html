@@ -139,6 +139,21 @@ html[dir="rtl"] #who button.tx > .i { transform: rotate(90deg); }
 .acts .on { background: var(--accent); color: var(--bar); }
 .acts .i { width: 18px; height: 18px; }
 
+/* (how two are related: the nearest way, the one by blood, or any other) */
+.seg { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--field); }
+.seg button { height: 36px; padding: 0 14px; text-align: center; border-radius: 9px; font-size: 14px; font-weight: 580; white-space: nowrap; color: var(--muted); }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--bar); color: var(--ink); box-shadow: 0 1px 3px rgb(10 18 26 / .16); }
+.seg button.off { opacity: .45; }
+.sheet .wy { display: block; width: 100%; padding: 11px 12px; border-radius: 12px; text-align: start; }
+.sheet .wy + .wy { margin-top: 2px; }
+.sheet .wy[aria-current="true"] { background: var(--field); }
+@media (hover: hover) { .sheet .wy:hover { background: var(--field); } }
+.sheet .wy b { display: block; font-size: 15.5px; font-weight: 620; line-height: 1.3; }
+.sheet .wy .sub { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.4; margin-top: 2px; }
+.sheet .wy i { display: block; font-style: normal; font-size: 12.5px; font-weight: 620; color: var(--accent); margin-bottom: 1px; }
+.sheet .wait { height: 120px; }
+
 /* ---------- a person's profile (owner, Dec 31: "a proper profile for people like complete with locations for example and info
    about them … proper info presented well"): beside the tree; on a phone, a sheet over it */
 #prof { display: none; background: var(--bar); z-index: 4; overflow: hidden auto; overscroll-behavior: contain; outline: none; position: relative; }
@@ -233,7 +248,8 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   #who { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
   #who .ph { width: 44px; height: 44px; }
   #who h1, #who .nm { font-size: 17px; }
-  .acts { width: 100%; }
+  .acts, .seg { width: 100%; }
+  .seg button { flex: 1 1 0; padding: 0 4px; min-width: 0; }
   .acts > * { flex: 1 1 0; flex-direction: column; height: 48px; padding: 0 2px; font-size: 11.5px; gap: 2px; min-width: 0; }
   .zoom #zi, .zoom #zo { display: none; }
   .zoom button + button { border: 0; }
@@ -419,6 +435,51 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   // (p up, c down, b brother or sister, s husband or wife; U an uncle of any kind, N a nephew or cousin, d further down)
   const NEXT = { '': { p: 'p', c: 'c', b: 'b', s: 's' }, p: { p: 'q', b: 'pb' }, q: { p: 'q', b: 'U' }, b: { c: 'N', s: 'bs' }, pb: { c: 'N', s: 'pbs' }, U: { c: 'N' }, N: { c: 'N' }, c: { c: 'd', s: 'cs' }, d: { c: 'd' }, s: { p: 'sp', b: 'sb' }, sb: { s: 'sbs', c: 'sbc' }, cs: { p: 'csp' }, bs: {}, pbs: {}, sp: {}, sbs: {}, sbc: {}, csp: {} };
   const LEG = Object.keys(NEXT), TURN = LEG.map((st) => Object.fromEntries([...'pcbs'].map((k) => [k, [[NEXT[st][k], 0], [NEXT[''][k], 1]].filter(([n, cut]) => n && !(cut && !st)).map(([n, cut]) => [LEG.indexOf(n), cut, 1 + (cut || !st ? 4 : 0) + (/^(cs|sp|sb|bs|pbs|csp|sbs|sbc)$/.test(n) ? 1 : 0)])])));
+  // (by blood: up to a forebear the two have in common and down from there, the nearest first; one of the two may be the other's own)
+  function blood(a, b) {
+    const up = (i) => { const m = new Map([[i, [0, -1]]]); for (const j of m.keys()) for (const q of P[j].p || []) if (q >= 0 && !m.has(q)) m.set(q, [m.get(j)[0] + 1, j]); return m; };
+    const down = (m, t) => { const o = []; for (let j = m.get(t)[1]; j >= 0; j = m.get(j)[1]) o.push(j); return o; };
+    const A = up(a), B = up(b), out = [], seen = new Set();
+    if (a === b) return []; if (B.has(a)) return [down(B, a).map((i) => ({ i, k: 'c' }))]; if (A.has(b)) return [[...down(A, b).reverse().slice(1), b].map((i) => ({ i, k: 'p' }))];
+    for (const [z, [, x]] of A) {
+      const y = B.has(z) ? B.get(z)[1] : -1; if (y < 0 || x === y || seen.has(`${x},${y}`)) continue; seen.add(`${x},${y}`);
+      out.push([...down(A, z).reverse().slice(1).map((i) => ({ i, k: 'p' })), ...down(B, z).map((i, n) => ({ i, k: n ? 'c' : 'b' }))]);
+    }
+    return out.filter((w) => clean(a, w)).sort((x, y) => x.length - y.length);
+  }
+  // (nobody met twice on the way, and nobody close to someone further along it: else there's a shorter way to say it)
+  const kins = (x, y) => { const p = P[x].p || [], q = P[y].p || []; return p.includes(y) || q.includes(x) || (P[x].s || []).includes(y) || p.some((z) => z >= 0 && q.includes(z)) || KIDS[x].some((k) => KIDS[y].includes(k)); };
+  const clean = (a, w) => { const l = [a, ...w.map((x) => x.i)], z = l.length - 1; return new Set(l).size > z && !l.some((x, m) => l.some((y, n) => n > m + 1 && !(m === 0 && n === z) && kins(x, y))); };
+  // every way worth telling: the nearest, those by blood, and others, each for the most part by way of other people than the ones before it
+  function ways(a, b) {
+    const near = path(a, b), out = []; if (!near || !near.length) return [];
+    const add = (w, red) => { const mid = w.slice(0, -1).map((x) => x.i); if (out.some((o) => { const m = new Set(o.w.slice(0, -1).map((x) => x.i)); return mid.filter((i) => !m.has(i)).length < Math.max(1, mid.length / 2); })) return; out.push({ w, red }); };
+    const isRed = (w) => /^(p+|c+|p*bc*)$/.test(w.map((x) => x.k).join(''));
+    add(near, isRed(near)); for (const w of blood(a, b).slice(0, 3)) add(w, true);
+    // (from the one and back from the other, over everybody; whoever stands on a way hardly longer than the nearest gives one)
+    const N = P.length, S = LEG.length, KS = 'pcbs', F = new Int16Array(N * S).fill(32767), B = new Int16Array(N * S).fill(32767), pf = new Int32Array(N * S).fill(-1), pb = new Int32Array(N * S).fill(-1), kf = new Uint8Array(N * S), kb = new Uint8Array(N * S), MORE = 14;
+    const next = (i, k) => (k === 'p' ? P[i].p || [] : k === 'c' ? KIDS[i] : k === 'b' ? sibs(i) : P[i].s || []);
+    const INTO = LEG.map(() => ({ p: [], c: [], b: [], s: [] })); TURN.forEach((t, st) => { for (const k of KS) for (const [n, cut, v] of t[k]) INTO[n][k].push([st, cut, v]); });
+    let lim = 32767, at = [[a]]; F[a] = 0;
+    for (let c = 0; c < at.length && c <= lim; c++) for (const z of at[c] || []) {
+      if (F[z] !== c) continue; const i = z % N, t = TURN[(z - i) / N]; if (i === b) { if (lim === 32767) lim = c + MORE; continue; }
+      for (let q = 0; q < 4; q++) if (t[KS[q]].length) for (const j of next(i, KS[q])) if (j >= 0) for (const [n, cut, v0] of t[KS[q]]) { const y = n * N + j, v = c + v0; if (v < F[y]) { F[y] = v; pf[y] = z; kf[y] = q | cut << 2; (at[v] = at[v] || []).push(y); } }
+    }
+    const met = []; at = [[]]; for (let st = 0; st < S; st++) if (F[st * N + b] < 32767) { B[st * N + b] = 0; at[0].push(st * N + b); }
+    for (let c = 0; c < at.length && c <= lim; c++) for (const z of at[c] || []) {
+      if (B[z] !== c) continue; const j = z % N, t = INTO[(z - j) / N]; met.push(z); if (j === a) continue;
+      for (let q = 0; q < 4; q++) if (t[KS[q]].length) for (const i of next(j, KS[[1, 0, 2, 3][q]])) if (i >= 0) for (const [n, cut, v0] of t[KS[q]]) { const y = n * N + i, v = c + v0; if (v + F[y] <= lim && v < B[y]) { B[y] = v; pb[y] = z; kb[y] = q | cut << 2; (at[v] = at[v] || []).push(y); } }
+    }
+    const been = new Set(); let tries = 0;
+    for (const z of met.sort((x, y) => F[x] + B[x] - F[y] - B[y])) {
+      if (out.length > 6 || tries > 6000) break; if (been.has(z)) continue; tries++;
+      const w = []; been.add(z);
+      for (let t = z; pf[t] >= 0; t = pf[t]) { w.unshift({ i: t % N, k: KS[kf[t] & 3], cut: kf[t] >> 2 }); been.add(pf[t]); }
+      for (let t = z; pb[t] >= 0; t = pb[t]) { w.push({ i: pb[t] % N, k: KS[kb[t] & 3], cut: kb[t] >> 2 }); been.add(pb[t]); }
+      if (clean(a, w)) add(w, isRed(w));
+    }
+    return out;
+  }
   // (who is linked to whom at all: a number for each separate family)
   let GRP = null;
   const group = (i) => { if (!GRP) { GRP = new Int32Array(P.length).fill(-1); for (let a = 0; a < P.length; a++) if (GRP[a] < 0) { const q = [a]; GRP[a] = a; while (q.length) { const x = q.pop(); for (const j of [...(P[x].p || []), ...KIDS[x], ...(P[x].s || [])]) if (j >= 0 && GRP[j] < 0) { GRP[j] = a; q.push(j); } } } } return GRP[i]; };
@@ -821,7 +882,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     prof.addEventListener('touchend', end); prof.addEventListener('touchcancel', end);
   }
   // the address: whose tree it is, and who's picked
-  const here = () => { const q = way ? `?p=${encodeURIComponent(keyOf(way[0]))}&to=${encodeURIComponent(keyOf(way[1]))}` : `?p=${encodeURIComponent(keyOf(base))}${all ? '&all=1' : ''}`; return focus === (way ? null : base) || focus == null ? q : `${q}&at=${encodeURIComponent(keyOf(focus))}`; };
+  const here = () => { const q = way ? `?p=${encodeURIComponent(keyOf(way[0]))}&to=${encodeURIComponent(keyOf(way[1]))}${way[2] ? `&way=${way[2]}` : ''}` : `?p=${encodeURIComponent(keyOf(base))}${all ? '&all=1' : ''}`; return focus === (way ? null : base) || focus == null ? q : `${q}&at=${encodeURIComponent(keyOf(focus))}`; };
   const goRel = (a, b) => { history.pushState(null, '', `?p=${encodeURIComponent(keyOf(a))}&to=${encodeURIComponent(keyOf(b))}`); openAt(a, {}); relate(a, b); };
   const go = (i, a) => { history.pushState(mark(), '', `?p=${encodeURIComponent(keyOf(i))}${a ? '&all=1' : ''}`); openAt(i, { all: a, ms: 450 }); };
 
@@ -830,7 +891,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   const X = `<button type="button" class="x" aria-label="${L('Close', 'סגירה')}">${ic('x')}</button>`;
   const shut = () => { if (veil.hidden) return; veil.hidden = true; veil.innerHTML = ''; if (back) back.focus({ preventScroll: true }); back = null; };
   const sheet = (html, label) => { back = document.activeElement; veil.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${label}">${X}${html}</div>`; veil.hidden = false; };
-  veil.addEventListener('click', (e) => { if (e.target === veil || e.target.closest('.x')) shut(); const f = e.target.closest('[data-fam]'); if (f) { shut(); go(+f.dataset.fam); } const l = e.target.closest('[data-line]'); if (l) { const [a, z] = l.dataset.line.split(',').map(Number); shut(); goRel(a, z); } });
+  veil.addEventListener('click', (e) => { if (e.target === veil || e.target.closest('.x')) shut(); const f = e.target.closest('[data-fam]'); if (f) { shut(); go(+f.dataset.fam); } const l = e.target.closest('[data-line]'); if (l) { const [a, z] = l.dataset.line.split(',').map(Number); shut(); goRel(a, z); } const w = e.target.closest('[data-w]'); if (w) { shut(); by(w.dataset.w); } });
   $('#fam').onclick = () => {
     const t = L('Families', 'משפחות');
     const ad = find('~אדם הראשון'), rb = P.findIndex((p) => p.n[0] === 'The Rebbe'), ar = P.findIndex((p) => p.n[0] === 'The Alter Rebbe');
@@ -846,29 +907,44 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   }
 
   // ---------- how two are related: the way from one to the other drawn as a tree, generation under generation
-  function relate(a, b) {
+  // (a way in words: the whole sentence, the relation alone, and each step of it)
+  function words(a, b, w) {
+    if (w.length > 3 && w.every((x) => x.k === w[0].k) && /[pc]/.test(w[0].k)) { const [o, y] = w[0].k === 'c' ? [a, b] : [b, a], t = L(`${nm(o)} to ${mid(nm(y))}, ${w.length + 1} generations`, `מ${nm(o)} עד ${nm(y)}, ${w.length + 1} דורות`); return [t, t, '']; }
+    let pv = a; const all = w.map((x) => { const t = STEP[x.k], f = P[x.i].x ? 1 : 0, r = HE ? t[1][P[pv].x ? 2 + f : f] : t[0][f]; pv = x.i; return r; }), s = brief(a, w), r = put(a, s);
+    return [HE ? `${nm(b)}: ${r}` : `${nm(b)} is ${r}`, r[0].toUpperCase() + r.slice(1), w.length > 1 && all.join() !== s.join() ? put(a, all) : ''];
+  }
+  // (which way: '' the nearest, 'blood', or the number of one on the list of them all, worked out once for each two)
+  let LIST = [null, null, []];
+  const list = (a, b) => { if (LIST[0] !== a || LIST[1] !== b) LIST = [a, b, ways(a, b)]; return LIST[2]; };
+  const by = (k) => { const [a, b] = way; history.pushState(null, '', `?p=${encodeURIComponent(keyOf(a))}&to=${encodeURIComponent(keyOf(b))}${k ? `&way=${k}` : ''}`); relate(a, b, k); };
+  function relate(a, b, k = '') {
     focus = null;
-    const w = path(a, b); let say, more = '';
+    const near = path(a, b), red = near && near.length ? blood(a, b) : []; let w = near, say, more = '';
+    if (k === 'blood') { if (red.length) w = red[0]; else k = ''; } else if (k) { const o = /^\d+$/.test(k) && near && near.length ? list(a, b)[+k] : null; if (o) w = o.w; else k = ''; }
     if (!w) say = L('No link between them is known here.', 'לא ידוע כאן קשר ביניהם.'); else if (!w.length) say = L('That’s one person.', 'זה אותו אדם.');
-    else {
-      if (w.length > 3 && w.every((x) => x.k === w[0].k) && /[pc]/.test(w[0].k)) { const [o, y] = w[0].k === 'c' ? [a, b] : [b, a]; say = L(`${nm(o)} to ${mid(nm(y))}, ${w.length + 1} generations`, `מ${nm(o)} עד ${nm(y)}, ${w.length + 1} דורות`); }
-      else {
-        let pv = a; const all = w.map((x) => { const t = STEP[x.k], f = P[x.i].x ? 1 : 0, r = HE ? t[1][P[pv].x ? 2 + f : f] : t[0][f]; pv = x.i; return r; }), s = brief(a, w);
-        say = HE ? `${nm(b)}: ${put(a, s)}` : `${nm(b)} is ${put(a, s)}`; if (w.length > 1 && all.join() !== s.join()) more = put(a, all);
-      }
-      chain(a, b, w);
-    }
-    $('#who').innerHTML = `<div class="tx"><h1>${esc(say)}</h1>${more ? `<div class="sub">${esc(more)}</div>` : ''}</div><div class="acts"><button type="button" data-rel>${ic('rel')}${L('Two others', 'שניים אחרים')}</button><button type="button" data-close>${ic('x')}${L('Close', 'סגירה')}</button></div>`;
+    else { [say, , more] = words(a, b, w); chain(a, b, w); way = [a, b, k]; }
+    const sg = (v, on, t, off) => `<button type="button" data-by="${v}" aria-pressed="${on}"${off ? ' class="off"' : ''}>${t}</button>`;
+    $('#who').innerHTML = `<div class="tx"><h1>${esc(say)}</h1>${more ? `<div class="sub">${esc(more)}</div>` : ''}</div>${w && w.length ? `<div class="seg" role="group" aria-label="${L('Which way', 'איזה קשר')}">${sg('', !k, L('Closest', 'הקרוב ביותר'))}${sg('blood', k === 'blood', L('By blood', 'קרבת דם'), !red.length)}${sg('all', !!k && k !== 'blood', L('More ways', 'עוד קשרים'))}</div>` : ''}<div class="acts"><button type="button" data-rel>${ic('rel')}${L('Two others', 'שניים אחרים')}</button><button type="button" data-close>${ic('x')}${L('Close', 'סגירה')}</button></div>`;
     said = $('#who').innerHTML; profile();
     // (a long way: from its top, at a size that reads)
     if (w && w.length) { if (fitK() < .4) { const k = stage.clientWidth < 700 ? .9 : 1; fly({ k, x: stage.clientWidth / 2 - (CH.x0 + CH.x1) / 2 * k, y: 20 - (CH.y0 + 24) * k }, 0); } else whole(0); }
+  }
+  function choose() {
+    const [a, b, k] = way, t = L(`${nm(a)} and ${mid(nm(b))}`, `${nm(a)} ו${nm(b)}`);
+    sheet(`<h2>${esc(t)}</h2><div class="wait"></div>`, esc(t));
+    // (the sheet first, and then the work of finding them)
+    requestAnimationFrame(() => setTimeout(() => {
+      const box = $('.wait', veil); if (!box) return; const all = list(a, b);
+      box.outerHTML = all.map(({ w, red }, n) => { const tag = [n ? '' : L('Closest', 'הקרוב ביותר'), red ? L('By blood', 'קרבת דם') : ''].filter(Boolean).join(', '), mids = w.slice(0, -1).map((x) => nm(x.i)).filter((x) => x && x !== '?'); return `<button type="button" class="wy" data-w="${n || ''}"${String(n || '') === k ? ' aria-current="true"' : ''}>${tag ? `<i>${tag}</i>` : ''}<b>${esc(words(a, b, w)[1])}</b>${mids.length && w.length < 40 ? `<span class="sub">${esc(mids.join(', '))}</span>` : ''}</button>`; }).join('');
+      const f = $('.wy', veil); if (f) f.focus({ preventScroll: true });
+    }, 0));
   }
   function chain(a, b, w) {
     // (brothers and sisters by way of their father, or mother)
     const st = [], long = w.length > 3 && w.every((x) => x.k === w[0].k) && /[pc]/.test(w[0].k); let prev = a;
     for (const x of w) { if (x.k === 'b') { const q = known(prev).find((z) => KIDS[z].includes(x.i)); st.push({ i: q, k: 'p' }, { i: x.i, k: 'c' }); } else st.push(x); prev = x.i; }
     for (const el of EL.values()) el.live = false;
-    used = new Map(); way = [a, b]; world.classList.remove('far', 'move');
+    used = new Map(); way = [a, b, '']; world.classList.remove('far', 'move');
     const at = [{ i: a, r: 0, x: 0 }], last = new Map([[0, 0]]); let dir = '';
     for (const s of st) {
       const q = at[at.length - 1], r = q.r + (s.k === 'p' ? -1 : s.k === 'c' ? 1 : 0); let x = q.x;
@@ -893,7 +969,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   const HOME = () => { const y = (p) => p.n[0] === 'Yechezkel Binstok'; let i = P.findIndex((p) => y(p) && p.p); if (i < 0) i = P.findIndex(y); return i >= 0 ? i : find('117640|Berel Shemtov') ?? D.t[0][0]; };
   function route() {
     const q = new URLSearchParams(location.search), i = find(q.get('p')) ?? HOME(), b = find(q.get('to'));
-    $('#q').value = ''; shut(); openAt(i, { all: q.has('all') }); if (b != null) relate(i, b);
+    $('#q').value = ''; shut(); openAt(i, { all: q.has('all') }); if (b != null) relate(i, b, q.get('way') || '');
     const at = find(q.get('at')); if (at != null && CH.cards.some((c) => c.i === at)) pick(at, '');
   }
   world.addEventListener('click', (e) => {
@@ -922,6 +998,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     else if (on('shut')) showProf(false); else if (on('prof')) showProf(true);
     else if (on('all')) { calm(); go(focus, !all); } else if (on('open')) { calm(); go(focus); }
     else if (on('way')) { up = false; focus = null; $('#who').innerHTML = said; profile(); paint(true); history.replaceState(null, '', here()); }
+    else if (on('by')) { const k = on('by').dataset.by; if (k === 'all') choose(); else if (k && on('by').classList.contains('off')) { $('#who h1').textContent = L('No link by blood between them is known here.', 'לא ידוע כאן קשר דם ביניהם.'); const m = $('#who .sub'); if (m) m.remove(); } else if (k !== way[2] || $('#who').innerHTML !== said) by(k); }
     else if (on('rel')) { const i = way ? null : focus; calm(); ask(i, null); } else if (on('close')) go(way[0]);
   };
   // (on a phone, the tree is under the profile: out of its way)
