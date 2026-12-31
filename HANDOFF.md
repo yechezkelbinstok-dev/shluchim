@@ -115,10 +115,26 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   tree? ... It would have to be done very properly", "you would basically have to do proper research, essentially ...
   you have the whole Chabadpedia"; "It's fine that anyone can read the data"; on Geni, "start working on things even
   without Geni" (no key was ever got; don't raise it unasked).
-- **The page.** web/family.html: a start page (the families with the most on shlichus; "How are two people related?")
-  and a page per person: both sides' parents, the couple, their children, brothers and sisters. English and Hebrew,
-  light and dark. `?p=<centerId|Name>` (a name as on the map), `~article title` or `#number`; `&to=` for how two are
-  related. Search takes nicknames (Avremel, Berel, Shimkeh: `CALLED` in the page). In the page list, before Politics.
+- **The page (rebuilt Dec 31, the third design).** The first (a page of cards) and the second (one box per couple, the
+  children hung in columns) were both rejected: "this looks nothing like a proper family tree. It should be like ... you
+  have the two of them next to each other with a line showing they're married, and then you could theoretically see each of
+  their sides by pressing ... somewhat similar to MyHeritage"; "it should look like a nice UI ... this is so weird and old
+  web looking"; "you can't even tell that they're his kids". So web/family.html works like MyHeritage's family view:
+  everyone has a card of his own (photo, or an outline of a man or a woman; blue and rose edges; city, years), husband and
+  wife side by side with a line and rings between them, the children's line coming down from the middle of it with a button
+  that says how many. It's open at one person: parents (and theirs) above, brothers and sisters beside, children below; his
+  own lines are in blue. Press anyone and the tree moves to him; the two little boxes over a husband or wife open that
+  side. "Descendants" shows everyone below him, each child's branch with lines of its own colour (what's past about 48
+  people starts folded). "Related to" draws the way between two people. The title opens the families with the most on
+  shlichus. It starts at Berel Shemtov. A solid bar on top, the person's bar at the bottom; nothing else floats but the
+  zoom buttons.
+- **Its links.** `?p=<centerId|Name>` (a name as on the map), `~article title` or `#number`; `&all=1` descendants; `&to=`
+  for how two are related. Search takes nicknames (Avremel, Berel, Shimkeh: `CALLED` in the page), and in Hebrew doesn't
+  mind the spelling (גרונר finds גראנער). In the map's page list, before Politics. `window.__tree` is there for tests: the
+  chart's own numbers were checked on 1,800 people's trees (no card on a card, no line through a card, every child's line
+  from his parents to him).
+- **Photos.** `f` in family.json: scripts/family/photos.json (the heads of shetachim, as the map matches them) and the
+  Rebbeim; 86 people.
 - **On the map.** A profile ends with "The whole family" (to the tree); `index.html?who=<centerId|Name>` opens a person's
   house and profile (from the tree). data/family-map.json, loaded when the map is idle, gives each listing's person,
   father and mother in the tree: brothers and sisters go by it whatever way the father's name is spelled, and a father who
@@ -133,7 +149,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   the fathers and maiden names it finds to data/fathers.json, data/maiden-names.json and the map (then run it all again);
   its BLOCK list holds the matches found wrong.
 - **State:** 11,093 people, 4,961 of the map's. Fathers now 3,340 people, maiden names 2,014. Everything from Chabadpedia
-  alone is LOW as everywhere. A person whose name Chabadpedia doesn't give is shown as "X's daughter". Born after 5765:
+  alone is LOW as everywhere. One whose name isn't known is shown as "Wife", "Daughter" and so on. Born after 5765:
   nobody. check.py: no loops, no marriages told one way, no child older than a parent.
 - **12 people (13 listings) the map showed as living have passed away** (Dec 31; found by the tree, each confirmed on a news site):
   Alevsky (Cleveland), Itkin (Pittsburgh), Yitzchok Hertz and Sufrin (London), Kalmenson (New Haven, two listings), Hadad

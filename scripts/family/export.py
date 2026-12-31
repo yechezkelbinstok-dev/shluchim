@@ -86,6 +86,9 @@ for i in order:
     r['en'],r['he']=en,he
     rec[i]=r
 out=[]; houses={}
+# (photos: a head shliach's own, as the map matches them, photos.json; the Rebbeim's)
+PHOTO=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'photos.json')))
+FACE={'The Alter Rebbe':'alter-rebbe','The Mitteler Rebbe':'mitteler-rebbe','The Tzemach Tzedek':'tzemach-tzedek','The Rebbe Maharash':'rebbe-maharash','The Rebbe Rashab':'rebbe-rashab','The Frierdiker Rebbe':'frierdiker-rebbe','The Rebbe':'the-rebbe'}
 CI=HE_['cities']
 sib=collections.defaultdict(list)
 for i in order:
@@ -105,8 +108,11 @@ for i in order:
     if s:
         o['c']=[[cid,kname(q)] for cid,q in s]
         for cid,q in s:
-            c=C[cid]; city=c.get('city') or ''; houses[cid]=[city,CI.get(city,city)]
+            c=C[cid]; city=c.get('city') or ''; city={'Roma':'Rome'}.get(city,city); houses[cid]=[city,CI.get(city,city)]
     if x.get('art'): o['a']=x['art']
+    f=next((PHOTO[k] for k in (f'{cid}|{kname(q)}' for cid,q in s or []) if k in PHOTO),None)
+    if f: o['f']=f'heads/{f}'
+    elif i in SPEC and SPEC[i][0] in FACE: o['f']=f'rebbeim/{FACE[SPEC[i][0]]}'
     out.append(o)
 # ---- the families with the most on shlichus: a couple's children, grandchildren and great-grandchildren on the map
 ON={n for n,o in enumerate(out) if o.get('c') and not o.get('d')}
@@ -137,7 +143,7 @@ print(len(out),'nameless',sum(1 for o in out if not o['n'][0]),'no English',sum(
 print('men without a family name',sum(1 for o in out if not o.get('x') and len(o['n'][1].split())<2))
 print('Latin in the Hebrew',[o['n'] for o in out if re.search('[A-Za-z]',o['n'][1])][:10],'Hebrew in the English',[o['n'] for o in out if re.search('[א-ת]',o['n'][0])][:10])
 print('city Hebrew missing',[k for k,v in houses.items() if v[0]==v[1]][:10],sum(1 for v in houses.values() if v[0]==v[1]))
-json.dump({'_about':'The families of the shluchim, from Chabadpedia (copy of 24 Dec 2026) and the map. p: each person: n name [English, Hebrew], x 1 a woman, k words in the family name [English, Hebrew] where not one, m maiden name, b and d Hebrew years of birth and passing (d 1: passed away, year not known), p [father, mother], s husband or wife, c [house on the map, name there], a the Chabadpedia article. h: the houses\' cities. t: the families with the most on shlichus [head, how many].','p':out,'h':houses,'t':top},open(R+'web/data/family.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump({'_about':'The families of the shluchim, from Chabadpedia (copy of 24 Dec 2026) and the map. p: each person: n name [English, Hebrew], x 1 a woman, k words in the family name [English, Hebrew] where not one, m maiden name, b and d Hebrew years of birth and passing (d 1: passed away, year not known), p [father, mother], s husband or wife, c [house on the map, name there], a the Chabadpedia article, f a photo in web/img. h: the houses\' cities. t: the families with the most on shlichus [head, how many].','p':out,'h':houses,'t':top},open(R+'web/data/family.json','w'),ensure_ascii=False,separators=(',',':'))
 # the map's own: each listing [person, father, mother]
 fm={}
 for i in order:

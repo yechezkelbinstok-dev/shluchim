@@ -5,159 +5,206 @@
 <meta name="robots" content="noindex, nofollow">
 <script src="lock.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The families</title>
+<title>Family tree</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try { const q = new URLSearchParams(location.search).get('lang'); if (q) localStorage.setItem('shetachim-lang', q); if ((q || localStorage.getItem('shetachim-lang')) === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } } catch (e) {}
 try { const q = new URLSearchParams(location.search).get('theme'); const t = q || localStorage.getItem('shetachim-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Heebo:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..8&family=Heebo:wght@400..8&display=swap">
 <style>
-/* The shluchim's family tree (owner, Dec 30: "do you think what we have here is enough to make a separate like Al derech a
-   like shluchim family tree? ... It would have to be done very properly"). One person at a time: the parents of both
-   sides above, the couple in the middle, their children on a branch below, brothers and sisters after. A name pressed
-   comes to the middle. Data: data/family.json (scripts/family), each tie from a Chabadpedia article or the map. */
-:root { --bg: #f4f2ee; --panel: #fff; --ink: #1d2a33; --muted: #66737c; --line: #e3e0da; --soft: #f5f3ef; --accent: #1d4f8f; --tint: #e8eef6; --branch: #cfcabf; --tile: #ebe7df; --shade: 0 1px 2px rgba(40, 35, 25, .05), 0 6px 20px rgba(40, 35, 25, .06); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #12171b; --panel: #1b2227; --ink: #e6ebee; --muted: #93a0a8; --line: #2c353b; --soft: #222a30; --accent: #8db5ee; --tint: #22303f; --branch: #3d4950; --tile: #2a343a; --shade: none; } }
-:root[data-theme="dark"] { --bg: #12171b; --panel: #1b2227; --ink: #e6ebee; --muted: #93a0a8; --line: #2c353b; --soft: #222a30; --accent: #8db5ee; --tint: #22303f; --branch: #3d4950; --tile: #2a343a; --shade: none; }
+/* The shluchim's family tree, the way MyHeritage's family view works (owner, Dec 31: "you have the two of them next to each
+   other with a line showing they're married, and then you could theoretically see each of their sides by pressing … similar
+   to MyHeritage … it should look like a nice UI"). Everyone has a card of his own. A husband and wife stand side by side
+   with a line between them; their children's line comes down from the middle of it. Press anyone and the tree opens at
+   him or her: parents above, brothers and sisters beside, children below. Data: data/family.json (scripts/family). */
+:root { --bg: #f1f3f6; --bar: #fff; --card: #fff; --ink: #18222d; --muted: #66727f; --hair: #e2e6eb; --field: #f1f3f6; --wire: #a9b4c0; --accent: #1f5fbf; --soft: #e8f0fc; --man: #56a3d9; --woman: #ec8f98; --man-bg: #e4f0f9; --man-fg: #9cc3e0; --man-hi: #c9e0f0; --woman-bg: #fcebec; --woman-fg: #eeb1b7; --woman-hi: #f8d7da; --lift: 0 1px 2px rgb(24 34 45 / .06), 0 4px 14px rgb(24 34 45 / .07); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #10161b; --bar: #182026; --card: #1b242b; --ink: #ebf0f4; --muted: #97a5b1; --hair: #2a353e; --field: #222c34; --wire: #56646f; --accent: #82b4f5; --soft: #1e3048; --man: #3f7fae; --woman: #b0646d; --man-bg: #213645; --man-fg: #4f7b9a; --man-hi: #33566f; --woman-bg: #40292d; --woman-fg: #93565e; --woman-hi: #663c43; --lift: 0 1px 2px rgb(0 0 0 / .3), 0 4px 14px rgb(0 0 0 / .25); color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #10161b; --bar: #182026; --card: #1b242b; --ink: #ebf0f4; --muted: #97a5b1; --hair: #2a353e; --field: #222c34; --wire: #56646f; --accent: #82b4f5; --soft: #1e3048; --man: #3f7fae; --woman: #b0646d; --man-bg: #213645; --man-fg: #4f7b9a; --man-hi: #33566f; --woman-bg: #40292d; --woman-fg: #93565e; --woman-hi: #663c43; --lift: 0 1px 2px rgb(0 0 0 / .3), 0 4px 14px rgb(0 0 0 / .25); color-scheme: dark; }
 * { box-sizing: border-box; }
+html, body { height: 100%; }
+:root { --t1: #4a80d4; --t2: #dd8a35; --t3: #34a07f; --t4: #a868c4; --t5: #d25a6a; --t6: #2ea2bd; --t7: #96952f; --t8: #7c70dc; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 Inter, Heebo, system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0; height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--bg); color: var(--ink); font: 15px/1.4 Inter, Heebo, system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
 html[lang="he"] body { font-family: Heebo, Inter, system-ui, sans-serif; }
-a { color: var(--accent); }
+a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: start; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }
+svg { display: block; }
+.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-header { position: sticky; top: 0; z-index: 20; background: var(--panel); border-bottom: 1px solid var(--line); }
-.bar { max-width: 760px; margin: 0 auto; padding: 10px 14px 0; display: flex; align-items: center; gap: 12px; }
-.bar h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
-.bar h1 button { font-weight: 700; }
-.bar .sp { flex: 1; }
-.bar .lk { font-size: 13.5px; color: var(--accent); padding: 4px 2px; text-decoration: none; }
-.find { max-width: 760px; margin: 0 auto; padding: 8px 14px 10px; position: relative; }
-.find input { width: 100%; font: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--ink); }
-.find input::placeholder { color: var(--muted); }
-.hits { position: absolute; inset-inline: 14px; top: calc(100% - 6px); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 34px rgba(20, 25, 30, .2); max-height: min(60vh, 440px); overflow: auto; z-index: 30; }
-.hits button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; border-top: 1px solid var(--line); }
-.hits button:first-child { border-top: 0; }
-.hits button.on, .hits button:hover { background: var(--soft); }
+/* ---------- the bar on top: back to the map, whose family this is (press: all the families), the search */
+header { background: var(--bar); border-bottom: 1px solid var(--hair); z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 16px; height: 64px; }
+.lead, .tail { display: flex; align-items: center; gap: 6px; }
+.tail { justify-content: flex-end; gap: 14px; }
+.bt { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 6px; font-weight: 550; font-size: 14.5px; color: var(--muted); white-space: nowrap; }
+.bt:hover { color: var(--ink); }
+html[dir="rtl"] .bt .i { transform: scaleX(-1); }
+#fam { text-align: center; padding: 4px 12px; border-radius: 10px; min-width: 0; }
+#fam:hover { background: var(--field); }
+#fam b { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 18px; font-weight: 680; letter-spacing: -.01em; white-space: nowrap; }
+#fam b .i { width: 16px; height: 16px; stroke-width: 2.2; color: var(--muted); }
+#fam > span { display: block; font-size: 13px; color: var(--muted); }
+#sb, #sx { display: none; width: 44px; height: 44px; place-items: center; color: var(--muted); }
+.find { position: relative; width: min(300px, 100%); }
+.find .i { position: absolute; inset-inline-start: 12px; top: 10px; color: var(--muted); pointer-events: none; }
+.find input { width: 100%; height: 40px; border: 0; border-radius: 10px; background: var(--field); color: var(--ink); font: inherit; font-size: 16px; padding: 0 12px; padding-inline-start: 40px; }
+input::placeholder { color: var(--muted); opacity: 1; }
+input[type="search"]::-webkit-search-cancel-button { display: none; }
+.hits { position: absolute; inset-inline: 0; top: calc(100% + 6px); background: var(--bar); border-radius: 14px; box-shadow: 0 0 0 1px var(--hair), 0 16px 40px rgb(10 20 30 / .22); max-height: min(60vh, 440px); overflow: auto; z-index: 30; padding: 6px; }
 .hits .none { padding: 12px; color: var(--muted); }
+.row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border-radius: 10px; }
+.row.on, .row:hover { background: var(--field); }
+.row > span:nth-child(2) { flex: 1; min-width: 0; }
+.row b { display: block; font-weight: 620; line-height: 1.25; }
+.row .sub { display: block; font-size: 13px; color: var(--muted); line-height: 1.3; }
+.row .n { font-weight: 620; font-variant-numeric: tabular-nums; color: var(--accent); }
 
-main { max-width: 760px; margin: 0 auto; padding: 14px 14px 80px; }
-.av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--tile); color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: .01em; }
-.av.on { background: var(--accent); color: var(--panel); }
-.nm { font-weight: 600; }
-.sub { color: var(--muted); font-size: 13px; }
-.pin { display: inline-flex; align-items: center; gap: 3px; color: var(--accent); font-size: 13px; }
-.pin svg { width: 12px; height: 12px; flex: none; }
-.tx { min-width: 0; flex: 1; }
-.tx > span { display: block; overflow-wrap: anywhere; }
-.tx > .pin { display: flex; }
+/* ---------- a face: his photo, or the outline of a man or a woman */
+.ph { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--man-bg); --a: var(--man-fg); --b: var(--man-hi); }
+.ph.w { background: var(--woman-bg); --a: var(--woman-fg); --b: var(--woman-hi); }
+.ph img, .ph svg { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
 /* ---------- the tree */
-.up { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.side { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
-.side .box { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-.side .lb { padding: 8px 12px 0; font-size: 12px; color: var(--muted); }
-.side .pr { display: block; width: 100%; padding: 6px 12px; }
-.side .pr:last-child { padding-bottom: 10px; }
-.side .pr .nm { font-size: 14.5px; line-height: 1.3; }
-.side .stem { height: 16px; width: 2px; background: var(--branch); margin: 0 auto; }
-.side.none .stem { visibility: hidden; }
-.side.none .box { background: none; border-style: dashed; justify-content: center; }
-.side.none .lb { padding: 14px 12px; text-align: center; }
-.pair { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shade); display: grid; grid-template-columns: 1fr 1fr; position: relative; }
-.pair.one { grid-template-columns: 1fr; }
-.half { padding: 16px 12px 14px; text-align: center; min-width: 0; position: relative; }
-.half + .half { border-inline-start: 1px solid var(--line); }
-.half .av { width: 54px; height: 54px; font-size: 18px; margin: 0 auto 8px; }
-.half h2, .half .h2 { margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere; }
-.half button.h2 { display: inline; text-align: center; }
-.half .alt { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
-.half .sub { margin-top: 4px; }
-.half .pins { margin-top: 7px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.half a.pin { text-decoration: none; padding: 2px 0; }
-.half.me { background: linear-gradient(var(--tint), transparent 72%); border-start-start-radius: 15px; }
-.half.me:last-child { border-start-start-radius: 0; border-start-end-radius: 15px; }
-.pair.one .half.me { border-radius: 15px; }
-.also { margin: 10px 2px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#stage { position: relative; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; direction: ltr; }
+#stage.drag { cursor: grabbing; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#lines { position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke: var(--wire); stroke-width: 2; }
+#lines .hot { stroke: var(--accent); stroke-width: 2.5; }
+#lines .rg circle:first-child { fill: var(--bg); stroke-width: 1.6; }
+#lines .rg circle + circle { stroke-width: 1.5; }
+.move #lines { animation: lines .5s; }
+@keyframes lines { 0%, 45% { opacity: 0; } 100% { opacity: 1; } }
+.p { position: absolute; left: 0; top: 0; width: 122px; }
+.p > .in { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 11px 7px 10px; background: var(--card); border: 2px solid var(--man); border-radius: 14px; box-shadow: var(--lift); text-align: center; transition: box-shadow .15s; }
+.p.w > .in { border-color: var(--woman); }
+.p > .in:hover { box-shadow: 0 2px 4px rgb(24 34 45 / .08), 0 8px 24px rgb(24 34 45 / .16); }
+.p .ph { width: 58px; height: 58px; margin-bottom: 8px; }
+.p b { font-size: 14.5px; line-height: 1.2; font-weight: 640; letter-spacing: -.005em; overflow-wrap: anywhere; }
+.p b.un { font-weight: 500; color: var(--muted); }
+.p small { font-size: 12.5px; line-height: 1.25; color: var(--muted); margin-top: 3px; }
+.p .at { margin-top: 5px; font-size: 12.5px; line-height: 1.2; font-weight: 550; color: var(--accent); }
+.p .at svg { display: inline-block; vertical-align: -2px; width: 10px; height: 13px; margin-inline-end: 3px; fill: currentColor; }
+.p.me > .in { background: var(--soft); border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent), var(--lift); }
+.p.me .ph { background: var(--card); }
+.p.new > .in { animation: come .45s both; }
+@keyframes come { 0%, 30% { opacity: 0; transform: scale(.9); } 100% { opacity: 1; transform: none; } }
+.move .p, .move .kids { transition: transform .45s cubic-bezier(.3, .7, .2, 1); }
+/* (over a card: the two parents who aren't shown, one press away) */
+.up { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); padding: 12px 12px 0; display: grid; justify-items: center; color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.up i { display: flex; align-items: center; height: 11px; }
+.up i::before, .up i::after { content: ""; width: 17px; height: 11px; border-radius: 3.5px; background: var(--man); }
+.up i::after { background: var(--woman); margin-inline-start: 7px; }
+.up i + span, .up::after { content: ""; width: 2px; height: 9px; background: var(--wire); }
+.up i { position: relative; }
+.up:hover i { transform: scale(1.18); }
+.up u { text-decoration: none; margin-bottom: 4px; padding: 3px 9px; border-radius: 20px; background: var(--card); color: var(--ink); box-shadow: var(--lift); }
+html[dir="rtl"] .p, html[dir="rtl"] .kids button { direction: rtl; }
+.kids { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.kids button { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px 0 11px; border-radius: 13px; background: var(--card); box-shadow: 0 0 0 1.5px var(--wire); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.kids button::before { content: ""; position: absolute; inset: -9px; }
+.kids svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.kids.open svg { transform: scaleY(-1); }
+.kids.hot button { background: var(--accent); color: var(--bar); box-shadow: none; }
+.kids button:hover { box-shadow: 0 0 0 2px var(--accent); }
+/* far out: the names alone, large enough to read */
+.far .p small, .far .p .at, .far .up, .far .p .ph { display: none; }
+.far .p > .in { justify-content: center; padding: 4px; }
+.far .p b { font-size: 25px; line-height: 1.05; letter-spacing: -.02em; overflow: hidden; overflow-wrap: normal; }
+.far .p b span { display: none; }
+.far .kids button { font-size: 20px; height: 34px; border-radius: 17px; }
+.far #lines { stroke-width: 4; }
+.zoom { position: absolute; right: 14px; bottom: 14px; display: grid; background: var(--card); border-radius: 12px; box-shadow: var(--lift); overflow: hidden; }
+html[dir="rtl"] .zoom { right: auto; left: 14px; }
+.zoom button { width: 42px; height: 42px; display: grid; place-items: center; color: var(--muted); }
+.zoom button + button { border-top: 1px solid var(--hair); }
+.zoom button:hover { background: var(--field); color: var(--ink); }
 
-/* (the branch: a trunk down from the couple, an elbow to each child) */
-.kids { position: relative; margin: 0; padding: 14px 0 0; padding-inline-start: 30px; list-style: none; }
-.kids li { position: relative; margin-bottom: 8px; }
-.kids li:last-child { margin-bottom: 0; }
-.kids li::before { content: ""; position: absolute; top: 0; height: 27px; inset-inline-start: -16px; width: 16px; border-inline-start: 2px solid var(--branch); border-bottom: 2px solid var(--branch); border-end-start-radius: 10px; }
-.kids li:first-child::before { top: -14px; height: 41px; }
-.kids li:not(:last-child)::after { content: ""; position: absolute; top: 0; bottom: -8px; inset-inline-start: -16px; width: 2px; background: var(--branch); }
-.kids li.by { margin: 6px 0; color: var(--muted); font-size: 13px; }
-.kids li.by::before { display: none; }
-.kids li.by:first-child::after { top: -20px; }
-.kids li.by::after { bottom: -14px !important; }
-.card { display: flex; align-items: center; gap: 10px; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; min-height: 54px; }
-.card:hover, .side .pr:hover, .pill:hover { background: var(--soft); }
-.card .n { flex: none; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
-h3 { margin: 24px 2px 8px; font-size: 14px; font-weight: 700; }
-h3 i { font-style: normal; font-weight: 500; color: var(--muted); margin-inline-start: 6px; }
-.pills { display: flex; flex-wrap: wrap; gap: 7px; }
-.pill { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 11px; font-size: 14px; max-width: 100%; }
-.pill .sub { display: block; }
-.pill .pin { display: flex; }
-.acts { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
-.act { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 13px; font-size: 14px; color: var(--accent); text-decoration: none; }
-.act.pri { background: var(--accent); border-color: var(--accent); color: var(--panel); font-weight: 600; }
+/* ---------- the bar below: the one the tree is open at */
+#who { background: var(--bar); border-top: 1px solid var(--hair); z-index: 4; display: flex; align-items: center; gap: 14px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); min-height: 72px; }
+#who .ph { width: 52px; height: 52px; }
+#who .tx { flex: 1; min-width: 0; }
+#who h1 { margin: 0; font-size: 18px; line-height: 1.2; font-weight: 680; letter-spacing: -.01em; }
+#who .sub { color: var(--muted); font-size: 14px; line-height: 1.35; margin-top: 2px; }
+.acts { display: flex; gap: 8px; }
+.acts > * { display: flex; align-items: center; justify-content: center; gap: 7px; height: 42px; padding: 0 15px; border-radius: 11px; background: var(--field); font-size: 14px; font-weight: 580; white-space: nowrap; }
+.acts > *:hover { background: var(--soft); }
+.acts .on { background: var(--accent); color: var(--bar); }
+.acts .i { width: 18px; height: 18px; }
 
-/* ---------- how two are related */
-.rel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shade); }
-.rel h3 { margin: 0 0 10px; font-size: 16px; }
-.two { display: grid; gap: 8px; }
-.pickp { position: relative; }
-.pickp input { width: 100%; font: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--ink); }
-.pickp .hits { inset-inline: 0; top: calc(100% + 4px); }
-.ans { margin: 14px 0 0; font-size: 17px; font-weight: 700; line-height: 1.35; }
-.chain { list-style: none; margin: 10px 0 0; padding: 0; }
-.chain .st { display: flex; align-items: center; gap: 10px; padding-block: 5px; padding-inline-start: 17px; color: var(--muted); font-size: 13px; }
-.chain .st::before { content: ""; width: 2px; height: 20px; background: var(--branch); }
-.chain .card { background: var(--soft); }
-
-.lead { margin: 4px 2px 16px; color: var(--muted); max-width: 60ch; }
-.top { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.top li + li { border-top: 1px solid var(--line); }
-.top button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; }
-.top button:hover { background: var(--soft); }
-.top .n { flex: none; min-width: 30px; text-align: end; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-.yl { unicode-bidi: isolate; }
-@media (min-width: 640px) {
-  .half { padding: 20px 18px 18px; } .half .av { width: 64px; height: 64px; font-size: 21px; } .half h2, .half .h2 { font-size: 20px; }
-  .kids { display: block; } .two { grid-template-columns: 1fr 1fr; }
+/* ---------- a sheet: the families, or how two are related */
+#veil { position: fixed; inset: 0; background: rgb(10 18 26 / .42); z-index: 40; display: grid; justify-items: center; align-items: start; padding-top: 72px; animation: veil .2s; }
+@keyframes veil { from { opacity: 0; } }
+.sheet { width: min(440px, 100vw); max-height: min(640px, calc(100dvh - 96px)); background: var(--bar); border-radius: 18px; overflow: auto; padding: 18px 12px 14px; position: relative; box-shadow: 0 24px 60px rgb(10 18 26 / .35); }
+.sheet h2 { margin: 0 10px 2px; font-size: 20px; font-weight: 680; letter-spacing: -.01em; }
+.sheet > .sub { margin: 0 10px 10px; color: var(--muted); font-size: 14px; }
+.sheet .x { position: absolute; inset-inline-end: 8px; top: 9px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
+.ask { display: grid; gap: 10px; margin: 14px 10px 6px; }
+.ask .find { width: 100%; }
+.sheet:has(.ask) { overflow: visible; }
+.fail { padding: 24px; }
+@media (max-width: 760px) {
+  header { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); height: 56px; padding: 0 6px; position: relative; }
+  #fam { padding: 2px 4px; }
+  #fam b { font-size: 17px; }
+  #fam b span { overflow: hidden; text-overflow: ellipsis; }
+  #fam > span { font-size: 12.5px; }
+  .bt { font-size: 14px; }
+  .tail { gap: 2px; }
+  #sb { display: grid; }
+  .tail .find { display: none; }
+  .seek header > * { visibility: hidden; }
+  .seek .tail .find { display: block; visibility: visible; position: absolute; inset-inline: 10px 54px; top: 8px; width: auto; }
+  .seek #sx { display: grid; visibility: visible; position: absolute; inset-inline-end: 6px; top: 6px; }
+  .seek .hits { inset-inline-end: -44px; }
+  #who { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+  #who .ph { width: 44px; height: 44px; }
+  #who h1 { font-size: 17px; }
+  .acts { width: 100%; }
+  .acts > * { flex: 1 1 0; flex-direction: column; height: 48px; padding: 0 2px; font-size: 11.5px; gap: 2px; min-width: 0; }
+  .zoom #zi, .zoom #zo { display: none; }
+  .zoom button + button { border: 0; }
+  #veil { align-items: end; padding: 0; }
+  .sheet { max-height: 82dvh; border-radius: 20px 20px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); animation: sheet .28s cubic-bezier(.2, .8, .2, 1); }
+  .sheet:has(.ask) { min-height: 70dvh; }
+  @keyframes sheet { from { transform: translateY(60%); } }
 }
-@media (prefers-reduced-motion: no-preference) { .tree { animation: in .18s ease-out; } @keyframes in { from { opacity: .4; } } }
+@media (prefers-reduced-motion: reduce) { .move .p, .move .kids { transition: none; } .move #lines, .p.new > .in, .sheet, #veil { animation: none; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="man" viewBox="0 0 64 64"><path fill="var(--a)" d="M6 66c0-12.5 10-18.5 26-18.500S58 53.5 58 66z"/><path fill="var(--b)" d="M21.5 24h21v9c0 7-4.5 12-10.5 12s-10.5-5-10.5-12z"/><path fill="var(--a)" d="M21 27.500c.6 4.7 2.6 7.3 5.6 7.2 2-.1 3.6-1.2 5.4-1.200s3.4 1.1 5.4 1.200c3 .1 5-2.5 5.6-7.2 1.6 14.5-2.6 25.5-11 25.500S19.4 42 21 27.500z"/><path fill="var(--b)" d="M29 37.800c1.8.9 4.2.9 6 0-.5 1.5-1.6 2.2-3 2.200s-2.5-.7-3-2.200z"/><path fill="var(--a)" d="M13.5 21.500c0-1.6 3.2-2.4 7.6-2.800C21.4 11.5 23 7.5 26.6 7.500c2 0 3.2.9 5.4.9s3.4-.9 5.4-.9c3.6 0 5.2 4 5.5 11.2 4.4.4 7.6 1.2 7.6 2.8 0 2.2-8 3.3-18.5 3.300s-18.5-1.1-18.5-3.300z"/></symbol>
+  <symbol id="woman" viewBox="0 0 64 64"><path fill="var(--a)" d="M6 66c0-11.5 10-17 26-17s26 5.5 26 17z"/><path fill="var(--a)" d="M32 9.500c9.5 0 14.5 6.5 14.8 15.5.2 7 .6 12 3 16.5 1 2-.6 3.6-3 4.3-4 1.2-7.3.8-9.3-.8h-11c-2 1.6-5.3 2-9.3.8-2.4-.7-4-2.3-3-4.3 2.4-4.5 2.8-9.5 3-16.500C17.5 16 22.5 9.5 32 9.500z"/><path fill="var(--b)" d="M27.5 38h9v9c0 3-2 5-4.5 5s-4.5-2-4.5-5z"/><path fill="var(--b)" d="M22.3 26.500c5-.6 10-3 12.5-7 1.6 3.3 3.7 5.3 6.9 6.200v3.500c0 7-4.2 12.3-9.7 12.300s-9.7-5.3-9.7-12.300z"/></symbol>
+</svg>
 <header>
-  <div class="bar"><h1><button id="home">The families</button></h1><span class="sp"></span><button class="lk" id="lang">עברית</button><a class="lk" id="map" href="./">Map</a></div>
-  <div class="find" id="find"><input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false"><div class="hits" hidden></div></div>
+  <div class="lead"><a class="bt" id="map" href="./"><svg class="i" viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span></span></a></div>
+  <button id="fam"><b><span></span><svg class="i" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></b><span></span></button>
+  <div class="tail"><div class="find" id="find"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div class="hits" hidden></div></div><button id="sx"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button><button id="sb"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg></button><button class="bt" id="lang"></button></div>
 </header>
-<main id="main"></main>
+<main id="stage"><div id="world"><svg id="lines" width="1" height="1" aria-hidden="true"></svg></div>
+  <div class="zoom"><button id="zi"><svg class="i" viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button><button id="zo"><svg class="i" viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button><button id="zf"><svg class="i" viewBox="0 0 20 20"><path d="M3.5 7.500v-4h4M12.5 3.500h4v4M16.5 12.500v4h-4M7.5 16.500h-4v-4"/></svg></button></div>
+</main>
+<section id="who" aria-live="polite"></section>
+<div id="veil" hidden></div>
 <script>
 (async () => {
   const HE = document.documentElement.lang === 'he';
   const L = (en, he) => (HE ? he : en);
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const main = $('#main');
-  document.title = L('The families', 'המשפחות');
-  $('#home').textContent = L('The families', 'המשפחות');
-  $('#map').textContent = L('Map', 'מפה');
-  $('#lang').textContent = L('עברית', 'English');
-  $('#q').placeholder = L('Find a person', 'חיפוש אדם');
-  $('#q').setAttribute('aria-label', L('Find a person', 'חיפוש אדם'));
+  const stage = $('#stage'), world = $('#world'), lines = $('#lines'), veil = $('#veil');
+  const word = (id, t, label) => { const el = $(id); if (label) { el.title = t; el.setAttribute('aria-label', t); } else el.textContent = t; };
+  document.title = L('Family tree', 'אילן יוחסין');
+  word('#map span', L('Map', 'מפה')); word('#lang', L('עברית', 'English'));
+  word('#sb', L('Find a person', 'חיפוש אדם'), 1); word('#sx', L('Close', 'סגירה'), 1); word('#zi', L('Closer', 'הגדלה'), 1); word('#zo', L('Further', 'הקטנה'), 1); word('#zf', L('The whole tree', 'כל האילן'), 1);
+  $('#q').placeholder = L('Find a person', 'חיפוש אדם'); $('#q').setAttribute('aria-label', L('Find a person', 'חיפוש אדם'));
   $('#lang').onclick = () => { try { localStorage.setItem('shetachim-lang', HE ? 'en' : 'he'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u); location.reload(); };
 
   let D;
-  try { D = await (await fetch('data/family.json')).json(); } catch (e) { main.innerHTML = `<p class="lead">${L('The families didn’t load. Try again.', 'המשפחות לא נטענו. נסו שוב.')}</p>`; return; }
+  try { D = await (await fetch('data/family.json')).json(); } catch (e) { stage.innerHTML = `<p class="fail">${L('The tree didn’t load. Reload the page to try again.', 'האילן לא נטען. טענו את הדף מחדש.')}</p>`; return; }
   const P = D.p, H = D.h;
   const KIDS = P.map(() => []);
   P.forEach((p, i) => { for (const q of new Set(p.p || [])) if (q >= 0) KIDS[q].push(i); });
@@ -189,7 +236,6 @@ h3 i { font-style: normal; font-weight: 500; color: var(--muted); margin-inline-
   const mid = (n) => n.replace(/^The /, 'the ');
   const le = (n) => (/^(הרבי|הרבנית|הצמח) /.test(n) ? `ל${n.slice(1)}` : `ל${n}`);
   const first = (i) => { const p = P[i], n = nm(i); if (!p.n[0] || REB.test(n)) return mid(n); const w = n.split(' '), k = p.k ? p.k[HE ? 1 : 0] : 1; return w.length > k ? w.slice(0, w.length - k).join(' ') : n; };
-  const initials = (i) => { if (!P[i].n[0]) return ''; const w = nm(i).replace(/^(The|הרבי) /, '').split(/\s+/); return [...w[0]][0] + (w.length > 1 ? (HE ? '׳' : '') + [...w[w.length - 1]][0] : ''); };
   const nee = (i) => { const m = P[i].m; return m ? L(`née ${m[0]}`, `לבית ${m[1] || m[0]}`) : ''; };
   const life = (i) => {
     const { b, d, x } = P[i];
@@ -200,12 +246,8 @@ h3 i { font-style: normal; font-weight: 500; color: var(--muted); margin-inline-
   };
   const onMap = (i) => !!P[i].c && !P[i].d;
   const cities = (i) => [...new Map((P[i].c || []).map(([id, k]) => [(H[id] || ['', ''])[HE ? 1 : 0] || '', [id, k]])).entries()].filter(([c]) => c);
-  const PIN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.6-4.3 4.6-8a4.6 4.6 0 1 0-9.2 0c0 3.7 4.6 8 4.6 8z" fill="currentColor" opacity=".22"/><path d="M8 14.5s4.6-4.3 4.6-8a4.6 4.6 0 1 0-9.2 0c0 3.7 4.6 8 4.6 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg>';
-  const pin = (i) => { const c = cities(i); return c.length ? `<span class="pin">${PIN}${esc(c.slice(0, 2).map((x) => x[0]).join(L(', ', ', ')))}</span>` : ''; };
-  const av = (i) => `<span class="av${onMap(i) ? ' on' : ''}" aria-hidden="true">${esc(initials(i))}</span>`;
   // (the wife or husband shown with someone: the one with children, or the first)
   const mate = (i) => { const s = P[i].s || []; return s.find((j) => KIDS[i].some((k) => KIDS[j].includes(k))) ?? s[0]; };
-  const mateLine = (i) => { const j = mate(i); if (j == null) return ''; const n = P[j].n[0] ? (P[j].x ? `${first(j)}${P[j].m ? ` (${nee(j)})` : ''}` : mid(nm(j))) : mid(nm(j)); return P[i].x ? L(`Married to ${n}`, `נשואה ${le(n)}`) : L(`Married to ${n}`, `נשוי ${le(n)}`); };
   const descOnMap = (i) => { let n = 0; const s = new Set(), q = [i]; while (q.length) for (const k of KIDS[q.pop()]) if (!s.has(k)) { s.add(k); q.push(k); if (onMap(k)) n++; } return n; };
   const sibs = (i) => { const [f, m] = P[i].p || [-1, -1]; const s = new Set(f >= 0 ? KIDS[f] : m >= 0 ? KIDS[m] : []); s.delete(i); return [...s]; };
   const byAge = (ks) => (ks.length && ks.every((k) => P[k].b) ? [...ks].sort((a, b) => P[a].b - P[b].b) : ks);
@@ -219,7 +261,7 @@ h3 i { font-style: normal; font-weight: 500; color: var(--muted); margin-inline-
   // ---------- search: every word typed begins a word of the name, in either language
   const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7]/g, '').replace(/['’׳״"`]/g, '').replace(/[-–/]/g, ' ');
   // (one name, many spellings: Yitzchok / Yitzchak, Menachem / Mendel stay as typed; the vowels and doubled letters don't count)
-  const bones = (w) => (/^[a-z]/.test(w) ? w.replace(/tz|ts/g, 'z').replace(/ch|kh/g, 'h').replace(/sch|sh/g, 's').replace(/ph/g, 'f').replace(/ck|c|q/g, 'k').replace(/w/g, 'v').replace(/(.)\1+/g, '$1').replace(/(?!^)[aeiouyh]/g, '') : w);
+  const bones = (w) => (/^[a-z]/.test(w) ? w.replace(/tz|ts/g, 'z').replace(/ch|kh/g, 'h').replace(/sch|sh/g, 's').replace(/ph/g, 'f').replace(/ck|c|q/g, 'k').replace(/w/g, 'v').replace(/(.)\1+/g, '$1').replace(/(?!^)[aeiouyh]/g, '') : w.replace(/[ךםןףץ]/g, (c) => 'כמנפצ'['ךםןףץ'.indexOf(c)]).replace(/וו/g, 'ב').replace(/ק/g, 'כ').replace(/ת/g, 'ט').replace(/(?!^)[אעהיו]/g, ''));
   // (what they're called, for the name in the papers: Avremel for Avrohom, Berel for Dov Ber)
   const CALLED = `avremel avremi avrumi avrohom avraham abraham;berel berl ber dovber dov;yossi yossel yosel yoske yosef joseph yoseph yossef;mendy mendi mendel;shimkeh shimke shimon;itche itchke yitzi itzik yitzchok yitzchak yitzhak itzhak isaac;zalmen zalmy zalmi zalman;shmulik shmuly shmulie shmuel;moishe moishy moshe;leibel leibl leib;hershel hershl hirshel hirsh tzvi zvi;srulik sruli srully yisroel yisrael israel;yanky yankel yankie yankele yaakov yakov yaacov jacob;motti motty mordy mottel motel mordche mordechai;shloimy shloime shloimie shlomo;laizer lazer leizer eliezer elazar;dudi duvid dovi dovid david;velvel wolf volf zev zeev;shua sheya shea yehoshua;shaya shaye yeshaya yeshayahu;pinny pini pinchas;benny binyomin binyamin;zushe zusha zusya zusia zushya;nussi nosson noson nosn natan;hendel henoch henich chanoch;eli elye eliyahu elia;shneur schneur shneor;chani chanie chany channah chana;mushky mushkie mussie mussi mushka mouchka;rochie rochi ruchie rochel rachel;rivky rivkie rivka rivkah;esty estie esther ester;dini dinie dina dinah;devory devorie devorah devora dvora;sary sari surie sarah sara;tzippy tzipora tzippora;feigie feigy feiga faiga feigel;goldie goldy golda;bassie bassy batya basya batsheva;fraidy fraidel freida frada;raizy raizel reiza;itty ittie ita etty;shternie sterna shterna;blumi blumie bluma;malky malkie malka;pessy pessie pesha pesia;yudi yehuda yudel;ברל בערל בער דובער דב;אברמל אברעמל אברהם;יוסי יוסל יאסל יוסף;מענדי מנדי מענדל מנדל;שמקה שימקע שמעון;איצ'ה איטשע יצחק;זלמי זלמן;שמוליק שמואל;לייבל לייב ליב;הערשל הירשל הירש צבי;שרוליק ישראל;יענקי יענקל יעקב;מוטי מאטל מוטל מרדכי;לייזער לייזר אליעזר אלעזר;דודי דוד;וועלוול וולוול וולף זאב;שוקי שיע יהושע;פיני פנחס;בני בנימין;זושא זוסיא;נוסי נתן נטע;חני חנה;מושקי מוסי מושקא;רחלי רוחי רחל;ריבי רבקי רבקה;אסתי אסתר;דיני דינה;שרי שרה;ציפי ציפורה;אלי אליהו`.split(';').map((g) => g.split(' ').map(plain));
   const called = new Map(); for (const g of CALLED) for (const w of g) called.set(w, [...(called.get(w) || []), ...g]);
@@ -241,14 +283,16 @@ h3 i { font-style: normal; font-weight: 500; color: var(--muted); margin-inline-
     }
     return out.sort((a, b) => b[0] - a[0]).slice(0, 30).map((x) => x[1]);
   }
-  // (what tells two of one name apart: the city, the father, whom he's married to, the years)
-  const tell = (i) => { const f = (P[i].p || [-1])[0], bits = [pin(i)]; if (f >= 0 && P[f].n[0]) bits.push(esc(L(`${P[i].x ? 'daughter' : 'son'} of ${mid(nm(f))}`, `${P[i].x ? 'בת' : 'בן'} ${nm(f)}`))); else if (mate(i) != null) bits.push(esc(mateLine(i))); const y = life(i); if (y && !P[i].c) bits.push(y); return bits.filter(Boolean).join(' · '); };
+  // (what tells two of one name apart: where, whose child, whom he's married to, the years)
+  const place = (i, n = 2) => { const c = cities(i).map((x) => x[0]); return c.length ? esc(c.slice(0, n).join(', ')) + (c.length > n ? ` +${c.length - n}` : '') : ''; };
+  const tell = (i) => { const f = (P[i].p || [-1])[0], s = mate(i), bits = [place(i)]; if (f >= 0 && P[f].n[0]) bits.push(esc(L(`${P[i].x ? 'daughter' : 'son'} of ${mid(nm(f))}`, `${P[i].x ? 'בת' : 'בן'} ${nm(f)}`))); else if (s != null) bits.push(esc(L(`married to ${mid(nm(s))}`, `${P[i].x ? 'נשואה' : 'נשוי'} ${le(nm(s))}`))); const y = life(i); if (y && !P[i].c) bits.push(y); return bits.filter(Boolean).join(', '); };
+  const face = (i) => `<span class="ph${P[i].x ? ' w' : ''}">${P[i].f ? `<img src="img/${P[i].f}.jpg" alt="" draggable="false">` : `<svg><use href="#${P[i].x ? 'woman' : 'man'}"/></svg>`}</span>`;
   function searchBox(box, pick) {
     const inp = $('input', box), list = $('.hits', box); let hits = [], on = -1;
     const draw = () => {
       if (!inp.value.trim()) { list.hidden = true; return; }
       hits = search(inp.value); on = -1; list.hidden = false;
-      list.innerHTML = hits.length ? hits.map((i, k) => `<button type="button" data-k="${k}">${av(i)}<span class="tx"><span class="nm">${esc(nm(i))}</span><span class="sub">${[P[i].m ? esc(nee(i)) : '', tell(i)].filter(Boolean).join(' · ')}</span></span></button>`).join('') : `<div class="none">${L('Nobody by that name', 'אין מי ששמו כך')}</div>`;
+      list.innerHTML = hits.length ? hits.map((i, k) => `<button type="button" class="row" data-k="${k}">${face(i)}<span><b>${esc(nm(i))}</b><span class="sub">${[P[i].m ? esc(nee(i)) : '', tell(i)].filter(Boolean).join(', ')}</span></span></button>`).join('') : `<div class="none">${L('Nobody by that name', 'אין מי ששמו כך')}</div>`;
       list.scrollTop = 0;
     };
     const take = (k) => { const i = hits[k]; if (i == null) return; list.hidden = true; inp.blur(); pick(i, inp); };
@@ -264,47 +308,6 @@ h3 i { font-style: normal; font-weight: 500; color: var(--muted); margin-inline-
     list.addEventListener('mousedown', (e) => e.preventDefault());
     list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) take(+b.dataset.k); });
     document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) list.hidden = true; });
-  }
-
-  // ---------- the tree round one person
-  const card = (i, extra = '') => {
-    const n = KIDS[i].length;
-    return `<button type="button" class="card" data-i="${i}">${av(i)}<span class="tx"><span class="nm">${esc(nm(i))}</span>${extra || mateLine(i) ? `<span class="sub">${extra || esc(mateLine(i))}</span>` : ''}${pin(i)}</span>${n ? `<span class="n">${n === 1 ? L('1 child', 'ילד אחד') : L(`${n} children`, `${n} ילדים`)}</span>` : ''}</button>`;
-  };
-  const parentsBox = (i, label) => {
-    const ps = (P[i].p || []).filter((q) => q >= 0);
-    if (!ps.length) return `<div class="side none"><div class="box"><div class="lb">${L('Parents not known here', 'ההורים לא ידועים כאן')}</div></div><div class="stem"></div></div>`;
-    return `<div class="side"><div class="box"><div class="lb">${label}</div>${ps.map((q) => `<button type="button" class="pr" data-i="${q}"><span class="nm">${esc(nm(q))}</span>${[P[q].m ? esc(nee(q)) : '', life(q)].filter(Boolean).length ? `<span class="sub" style="display:block">${[P[q].m ? esc(nee(q)) : '', life(q)].filter(Boolean).join(' · ')}</span>` : ''}${pin(q)}</button>`).join('')}</div><div class="stem"></div></div>`;
-  };
-  const half = (i, me) => {
-    const alt = P[i].n[HE ? 0 : 1], lines = [nee(i) && esc(nee(i)), life(i)].filter(Boolean);
-    return `<div class="half${me ? ' me' : ''}">${av(i)}${me ? `<h2>${esc(nm(i))}</h2>` : `<button type="button" class="h2" data-i="${i}">${esc(nm(i))}</button>`}${alt ? `<div class="alt" lang="${HE ? 'en' : 'he'}">${esc(alt)}</div>` : ''}${lines.length ? `<div class="sub">${lines.join('<br>')}</div>` : ''}${P[i].c ? `<div class="pins">${cities(i).map(([c, [id, k]]) => `<a class="pin" href="./?who=${encodeURIComponent(`${id}|${k}`)}">${PIN}${esc(c)}</a>`).join('')}</div>` : ''}</div>`;
-  };
-  function showPerson(i) {
-    const j = mate(i), man = j != null && P[i].x ? j : i, wife = j == null ? null : man === i ? j : i;
-    const ks = KIDS[i], other = (P[i].s || []).filter((s) => s !== j);
-    // (two marriages: each one's children under their mother or father)
-    const of = (s) => byAge(ks.filter((k) => KIDS[s].includes(k)));
-    let kids = '';
-    if (ks.length) {
-      const grp = other.some((s) => of(s).length) ? [j, ...other].filter((s) => s != null && of(s).length) : null;
-      const li = (k) => `<li>${card(k)}</li>`;
-      const rest = grp ? ks.filter((k) => !grp.some((s) => KIDS[s].includes(k))) : [];
-      kids = grp ? grp.map((s) => `<li class="by">${L(`With ${esc(nm(s))}`, `עם ${esc(nm(s))}`)}</li>${of(s).map(li).join('')}`).join('') + rest.map(li).join('') : byAge(ks).map(li).join('');
-      kids = `<ul class="kids" aria-label="${L('Children', 'ילדים')}">${kids}</ul>`;
-    }
-    const sb = byAge(sibs(i)), sT = sb.every(male) ? L(sb.length > 1 ? 'Brothers' : 'Brother', sb.length > 1 ? 'אחים' : 'אח') : sb.some(male) ? L('Brothers and sisters', 'אחים ואחיות') : L(sb.length > 1 ? 'Sisters' : 'Sister', sb.length > 1 ? 'אחיות' : 'אחות');
-    const nD = descOnMap(i), c0 = P[i].c && P[i].c[0];
-    main.innerHTML = `<div class="tree">
-      ${wife == null ? `<div class="up" style="grid-template-columns:1fr">${parentsBox(i, L('Parents', 'הורים'))}</div>` : `<div class="up">${parentsBox(man, L('His parents', 'הוריו'))}${parentsBox(wife, L('Her parents', 'הוריה'))}</div>`}
-      <div class="pair${wife == null ? ' one' : ''}">${half(man, man === i)}${wife == null ? '' : half(wife, wife === i)}</div>
-      ${other.length ? `<div class="also"><span class="sub">${L('Also married to', P[i].x ? 'נישאה גם ל' : 'נישא גם ל')}</span>${other.map((s) => `<button type="button" class="pill" data-i="${s}">${esc(nm(s))}</button>`).join('')}</div>` : ''}
-      ${kids}
-      ${nD > 1 ? `<p class="sub" style="margin:12px 2px 0">${L(`${nD} descendants on the map`, `${nD} מצאצאי${P[i].x ? 'ה' : 'ו'} על המפה`)}</p>` : ''}
-      ${sb.length ? `<h3>${sT}${sb.length > 1 ? `<i>${sb.length}</i>` : ''}</h3><div class="pills">${sb.map((s) => `<button type="button" class="pill" data-i="${s}">${esc(nm(s))}${pin(s)}</button>`).join('')}</div>` : ''}
-      <div class="acts"><button type="button" class="act" data-rel="${i}">${L(`How is ${esc(first(i))} related to…`, `מה הקשר של ${esc(first(i))} ל…`)}</button>${c0 ? `<a class="act" href="./?who=${encodeURIComponent(c0.join('|'))}">${L('Open on the map', 'פתיחה במפה')}</a>` : ''}${P[i].a ? `<a class="act" href="https://chabadpedia.co.il/index.php/${encodeURIComponent(P[i].a.replace(/ /g, '_'))}" target="_blank" rel="noopener">${L('Chabadpedia', 'חב״דפדיה')}</a>` : ''}</div>
-    </div>`;
-    document.title = `${nm(i)} · ${L('The families', 'המשפחות')}`;
   }
 
   // ---------- how two are related: the shortest way through parents, children, brothers and sisters, and marriages
@@ -337,51 +340,345 @@ h3 i { font-style: normal; font-weight: 500; color: var(--muted); margin-inline-
     sp: ['father-in-law', 'mother-in-law', 'חותנו', 'חותנתו', 'חמיה', 'חמותה'], cs: ['son-in-law', 'daughter-in-law', 'חתנו', 'כלתו', 'חתנה', 'כלתה'], sb: ['brother-in-law', 'sister-in-law', 'גיסו', 'גיסתו', 'גיסה', 'גיסתה'], bs: ['brother-in-law', 'sister-in-law', 'גיסו', 'גיסתו', 'גיסה', 'גיסתה'], sbs: ['brother-in-law', 'sister-in-law', 'גיסו', 'גיסתו', 'גיסה', 'גיסתה'],
     csp: ['mechutan', 'mechuteneste', 'מחותנו', 'מחותנתו', 'מחותנה', 'מחותנתה'], pbs: ['uncle', 'aunt', 'דודו', 'דודתו', 'דודה', 'דודתה'],
   };
-  function related(a, b) {
-    const way = path(a, b);
-    if (!way) return `<p class="ans">${L('No link between them is known here', 'לא ידוע כאן קשר ביניהם')}</p>`;
-    if (!way.length) return `<p class="ans">${L('That’s one person', 'זה אותו אדם')}</p>`;
-    const k = KIN[way.map((x) => x.k).join('')], w = P[b].x ? 1 : 0;
-    const word = k && (HE ? k[2 + (P[a].x ? 2 : 0) + w] : k[w]);
-    const says = word ? L(`${esc(nm(b))} is ${esc(first(a))}’s ${word}`, `${esc(nm(b))}: ${word} של ${esc(first(a))}`) : L(`${way.length} steps apart`, `${way.length} צעדים ביניהם`);
-    let prev = a;
-    return `<p class="ans">${says}</p><ul class="chain"><li>${card(a, ' ')}</li>${way.map((x) => { const s = `<li class="st">${stepWord(prev, x)}</li><li>${card(x.i, ' ')}</li>`; prev = x.i; return s; }).join('')}</ul>`;
+
+  // ---------- the tree. Everything is worked out left to right; a Hebrew page is its mirror image
+  const CW = 122, G = 34, FG = 38, GY = 96, PILL = 22, BAR = 46; // a card's width; between husband and wife; between families; between generations
+  let focus = null, side = null, top = null, all = false, way = null; // whom the tree is open at; whose parents are at the top; everyone below him?
+  const openDn = new Map(), openUp = new Map(); // what was opened or closed by hand
+  const PIN = '<svg viewBox="0 0 11 14"><path d="M5.5 0A5.3 5.3 0 0 0 .2 5.300C.2 9 5.5 14 5.5 14s5.3-5 5.3-8.700A5.3 5.3 0 0 0 5.5 0zm0 7.300a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>';
+  const known = (i) => (P[i].p || []).filter((q) => q >= 0);
+  const kidsOf = (i) => { const s = matesOf(i), own = (k) => { const x = s.findIndex((y) => KIDS[y].includes(k)); return x < 0 ? 0 : x; }; return byAge([...KIDS[i]]).map((k, n) => [own(k), n, k]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]); };
+  const matesOf = (i) => (P[i].s || []).filter((j) => P[j].n[0] || known(j).length);
+  // husband on the one side, wife on the other; one who married twice stands between the two
+  const couple = (i) => { const m = matesOf(i); return !m.length ? [i] : m.length > 1 ? [m[0], i, ...m.slice(1)] : P[i].x ? [m[0], i] : [i, m[0]]; };
+  const count = (i) => { const s = new Set(), q = [i]; while (q.length) for (const k of KIDS[q.pop()]) if (!s.has(k)) { s.add(k); q.push(k); } return s.size; };
+  const split = (i) => {
+    const p = P[i], n = p.n[HE ? 1 : 0] || p.n[HE ? 0 : 1];
+    if (!n || REB.test(n)) return n ? [n, ''] : null;
+    const w = n.split(' '), k = p.k ? p.k[HE ? 1 : 0] : 1;
+    return w.length > k ? [w.slice(0, w.length - k).join(' '), w.slice(w.length - k).join(' ')] : [n, ''];
+  };
+
+  const EL = new Map(); // the cards and the children's buttons on the page: kept from one tree to the next, so they glide to their new places
+  const keep = (key, make) => { let el = EL.get(key); if (!el) { el = make(); el.fresh = true; world.append(el); EL.set(key, el); } el.live = true; return el; };
+  let used = new Map();
+  function card(i, up, blood) {
+    const n = (used.get(i) || 0) + 1; used.set(i, n);
+    const el = keep(`p${i}_${n}`, () => document.createElement('div')), nn = split(i), at = [...new Set(cities(i).map((x) => x[0]))], y = P[i].d > 1 ? life(i) : P[i].d ? L('obm', 'ע״ה') : '';
+    const name = nn ? `<b>${esc(nn[0])}${nn[1] ? `<span> ${esc(nn[1])}</span>` : ''}</b>` : `<b class="un">${P[i].x ? (blood ? L('Daughter', 'בת') : L('Wife', 'אשתו')) : blood ? L('Son', 'בן') : L('Husband', 'בעלה')}</b>`;
+    const html = `<button type="button" class="in" data-i="${i}">${face(i)}${name}${P[i].m ? `<small>${esc(nee(i))}</small>` : ''}${y ? `<small>${y}</small>` : ''}${at.length ? `<span class="at">${PIN}${esc(at.slice(0, 2).join(', '))}${at.length > 2 ? ` +${at.length - 2}` : ''}</span>` : ''}</button>${up ? `<button type="button" class="up" data-up="${i}" title="${esc(up)}" aria-label="${esc(up)}">${i === mateOfFocus ? `<u>${esc(up)}</u>` : ''}<i></i></button>` : ''}`;
+    if (el.html !== html) { el.innerHTML = html; el.html = html; }
+    el.className = `p${P[i].x ? ' w' : ''}${i === focus && !way || way && way.includes(i) ? ' me' : ''}${el.fresh ? ' new' : ''}`; el.style.height = '';
+    return el;
   }
-  function relBox(a, b) {
-    const el = document.createElement('section'); el.className = 'rel';
-    el.innerHTML = `<h3>${L('How are two people related?', 'מה הקשר בין שניים?')}</h3><div class="two">${['a', 'b'].map((x) => `<div class="pickp" data-w="${x}"><input type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${x === 'a' ? L('One person', 'אדם אחד') : L('Another', 'אדם שני')}" aria-label="${x === 'a' ? L('One person', 'אדם אחד') : L('Another', 'אדם שני')}"><div class="hits" hidden></div></div>`).join('')}</div><div class="out" aria-live="polite"></div>`;
-    const got = { a, b }, out = $('.out', el);
-    const run = (push) => { if (got.a != null && got.b != null) { out.innerHTML = related(got.a, got.b); if (push) go(`?p=${encodeURIComponent(keyOf(got.a))}&to=${encodeURIComponent(keyOf(got.b))}`, false); } };
-    for (const box of el.querySelectorAll('.pickp')) { const w = box.dataset.w, inp = $('input', box); if (got[w] != null) inp.value = nm(got[w]); searchBox(box, (i, f) => { got[w] = i; f.value = nm(i); run(true); if (got.b == null) $('[data-w="b"] input', el).focus(); }); }
-    run(false);
+  let mateOfFocus = null;
+  function pill(key, n, x) {
+    const el = keep(`k${key}`, () => document.createElement('div'));
+    const html = `<button type="button" data-dn="${x.i}" aria-expanded="${!!x.open}">${n} ${n === 1 ? L('child', 'ילד') : L('children', 'ילדים')}<svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>`;
+    if (el.html !== html) { el.innerHTML = html; el.html = html; }
+    el.className = `kids${x.open ? ' open' : ''}${x.hot ? ' hot' : ''}`; el.style.setProperty('--wire', x.t ? `var(--t${x.t})` : '');
     return el;
   }
 
-  // ---------- the first page, and the way between pages
-  function showHome() {
-    document.title = L('The families', 'המשפחות');
-    main.innerHTML = `<p class="lead">${L('The shluchim and their families: who is whose son, brother and son-in-law. Search for anyone, or start from a family.', 'השלוחים ומשפחותיהם: מי בנו, אחיו וחתנו של מי. חפשו כל אדם, או התחילו ממשפחה.')}</p><div id="rb"></div>
-      <h3>${L('The families with the most on shlichus', 'המשפחות עם הכי הרבה שלוחים')}</h3><p class="sub" style="margin:-4px 2px 8px">${L('Children, grandchildren and great-grandchildren', 'ילדים, נכדים ונינים')}</p>
-      <ul class="top">${D.t.map(([i, n]) => { const j = mate(i); return `<li><button type="button" data-i="${i}"><span class="tx"><span class="nm">${esc(nm(i))}</span>${j != null && P[j].n[0] ? `<span class="sub">${L('and ', 'ו')}${esc(first(j))}${P[j].m ? ` (${esc(nee(j))})` : ''}</span>` : ''}</span><span class="n">${n}</span></button></li>`; }).join('')}</ul>`;
-    $('#rb').replaceWith(relBox(null, null));
+  // who's below: the children of the couple at the top, and his own children; or everyone, down to what one chart can hold
+  function grow() {
+    const seen = new Set([top]), root = { i: top, d: 0, kids: [] }, mine = new Set([side, ...matesOf(side)]);
+    let row = [root], total = 1, room = true;
+    while (row.length) {
+      const next = [];
+      if (all && total + row.reduce((n, x) => n + KIDS[x.i].length, 0) > 48 && row[0].d) room = false;
+      for (const x of row) {
+        const ks = kidsOf(x.i).filter((k) => !seen.has(k)); x.all = ks.length;
+        x.open = ks.length > 0 && (openDn.get(x.i) ?? (x.d === 0 || (all ? room : mine.has(x.i))));
+        if (x.open) for (const k of ks) { seen.add(k); const c = { i: k, d: x.d + 1, up: x, kids: [] }; x.kids.push(c); next.push(c); }
+        x.ks = ks;
+      }
+      total += next.length; row = next;
+    }
+    return root;
   }
-  function route() {
-    const q = new URLSearchParams(location.search), i = find(q.get('p')), b = find(q.get('to'));
-    $('#q').value = '';
-    if (i != null && q.has('to')) { main.innerHTML = ''; main.append(relBox(i, b)); document.title = L('How are two people related?', 'מה הקשר בין שניים?'); if (b == null) $('[data-w="b"] input').focus({ preventScroll: true }); }
-    else if (i != null) showPerson(i);
-    else showHome();
+
+  // families set side by side as close as they go, each one's outline kept; the slack is shared out evenly
+  const B = 8;
+  function outline(b) {
+    const lo = new Map(), hi = new Map();
+    const put = (y0, y1, x0, x1) => { for (let y = Math.floor(y0 / B); y <= Math.floor(y1 / B); y++) { if (!(lo.get(y) <= x0)) lo.set(y, x0); if (!(hi.get(y) >= x1)) hi.set(y, x1); } };
+    for (const u of b.items) put(u.y - 40, u.y + u.h + 10, u.x, u.x + u.w);
+    for (const p of b.pills) put(p.y - 16, p.y + 16, p.x - 52, p.x + 52);
+    for (const l of b.links) for (let k = 1; k < l.pts.length; k++) { const [a, c] = [l.pts[k - 1], l.pts[k]]; put(Math.min(a[1], c[1]) + 1, Math.max(a[1], c[1]) - 1, Math.min(a[0], c[0]), Math.max(a[0], c[0])); }
+    return { lo, hi };
   }
-  function go(url, draw = true) { history.pushState(null, '', url); if (draw) { route(); scrollTo(0, 0); } }
-  const open = (i) => go(`?p=${encodeURIComponent(keyOf(i))}`);
-  main.addEventListener('click', (e) => {
-    const r = e.target.closest('[data-rel]'); if (r) { go(`?p=${encodeURIComponent(keyOf(+r.dataset.rel))}&to=`); return; }
-    const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i);
+  const shift = (b, dx) => { for (const u of b.items) u.x += dx; for (const p of b.pills) p.x += dx; for (const l of b.links) for (const p of l.pts) p[0] += dx; b.ax += dx; return b; };
+  function abreast(bs, gap) {
+    if (bs.length < 2) return bs;
+    const o = bs.map(outline), n = bs.length;
+    const need = (i, j) => { let m = -Infinity; for (const [y, x] of o[j].lo) { const h = o[i].hi.get(y); if (h != null && h - x > m) m = h - x; } return m + gap; };
+    const N = bs.map((_, i) => bs.map((__, j) => (i < j ? need(i, j) : 0))), a = [0], z = [];
+    for (let j = 1; j < n; j++) { a[j] = -Infinity; for (let i = 0; i < j; i++) a[j] = Math.max(a[j], a[i] + N[i][j]); }
+    z[n - 1] = a[n - 1];
+    for (let i = n - 2; i >= 0; i--) { z[i] = Infinity; for (let j = i + 1; j < n; j++) z[i] = Math.min(z[i], z[j] - N[i][j]); }
+    bs.forEach((b, i) => shift(b, (a[i] + z[i]) / 2));
+    return bs;
+  }
+
+  let CH = null; // the chart as drawn: cards, buttons, lines, its box
+  const cx = (k) => k * (CW + G) + CW / 2; // the middle of the couple's k-th card
+  function draw(anchor) {
+    for (const el of EL.values()) el.live = false;
+    used = new Map(); world.classList.remove('far');
+    const root = grow(), list = [], ups = [], fam = [];
+    (function walk(x) { list.push(x); x.kids.forEach(walk); })(root);
+    const mine = list.find((x) => x.i === side) || root;
+    mateOfFocus = !all && focus === side ? couple(side).find((j) => j !== side) ?? null : null;
+    if (all) { let br = root; while (br.kids.length === 1) br = br.kids[0]; br.kids.forEach((k, n) => { (function tint(x) { x.t = 1 + (n % 8); x.kids.forEach(tint); })(k); }); }
+    mine.hot = !all;
+    // the couple at the top: their own parents above them, and further up where opened
+    const above = (i, d) => {
+      if (!(openUp.get(i) ?? (d === -1 && !all)) || !known(i).length || d < -12) return null;
+      const who = known(i), u = { i: who[0], who, b: 0, d, over: [], for: i }; ups.push(u); u.over = who.map((q) => above(q, d - 1)); return u;
+    };
+    for (const x of list) { x.who = couple(x.i); x.b = x.who.indexOf(x.i); }
+    root.over = root.who.map((i) => above(i, -1));
+    const sideOf = (i) => { const f = known(i)[0], n = split(f); return n && n[1] ? L(`${n[1]} family`, `משפחת ${n[1]}`) : L('Parents', 'ההורים'); };
+    for (const x of [...list, ...ups]) {
+      const upper = x === root || x.over;
+      x.els = x.who.map((i, k) => card(i, known(i).length && (upper ? !x.over[k] : i !== x.i) ? sideOf(i) : '', i === x.i && x !== root && !x.over));
+      x.w = x.who.length * (CW + G) - G;
+    }
+    const H = {}; for (const x of [...list, ...ups]) for (const el of x.els) H[x.d] = Math.max(H[x.d] || 0, el.offsetHeight, 130);
+    const Y = { 0: 0 }; for (let d = 1; H[d]; d++) Y[d] = Y[d - 1] + H[d - 1] + GY; for (let d = -1; H[d]; d--) Y[d] = Y[d + 1] - H[d] - GY;
+    for (const x of [...list, ...ups]) { x.h = H[x.d]; x.y = Y[x.d]; x.els.forEach((el) => { el.style.height = `${x.h}px`; }); }
+
+    // where a child's line leaves: the middle of the line between the two parents (a single one: from under the card)
+    const joint = (x, k) => { if (x.who.length < 2) return cx(0); let o = x.who.findIndex((q) => q !== x.i && KIDS[q].includes(k)); if (o < 0) o = x.who.findIndex((q) => q !== x.i); return (cx(Math.max(o, x.b)) + cx(Math.max(o, x.b) - 1)) / 2; };
+    const from = (x) => (x.who.length < 2 ? x.y + x.h : x.y + x.h / 2);
+    const unit = (x, X) => ({ x: X, y: x.y, w: x.w, h: x.h, n: x });
+    const pills = (x, X) => { const g = new Map(); for (const k of x.ks) { const j = joint(x, k); g.set(j, (g.get(j) || 0) + 1); } return [...g].map(([j, n], m) => ({ key: `${x.i}_${m}`, x: X + j, y: x.y + x.h + PILL, n, u: x, stub: !x.open })); };
+    function sub(x) {
+      if (!x.kids.length) return { items: [unit(x, 0)], links: [], pills: pills(x, 0), ax: cx(x.b) };
+      const bs = abreast(x.kids.map(sub), FG), out = { items: [], links: [], pills: [] };
+      const js = x.kids.map((k) => joint(x, k.i)), lv = [...new Set(js)].sort((a, b) => a - b), X1 = (bs[0].ax + bs[bs.length - 1].ax) / 2 - (Math.min(...js) + Math.max(...js)) / 2, own = !all && x === root ? x.kids.indexOf(mine) : -1;
+      // (at the top, straight over the one the tree is open at; else over the middle, or over the child nearest it when the middle is empty)
+      let X = own < 0 ? X1 : bs[own].ax - js[own];
+      if (own < 0) { const near = bs.map((b, n) => b.ax - js[n] - X1).sort((a, b) => Math.abs(a) - Math.abs(b))[0]; if (Math.abs(near) > 110) X += near; }
+      bs.forEach((b, n) => { out.items.push(...b.items); out.links.push(...b.links); out.pills.push(...b.pills); const j = X + js[n], y = x.y + x.h + BAR - lv.indexOf(js[n]) * 8; out.links.push({ k: x.kids[n], u: x, pts: [[j, from(x)], [j, y], [b.ax, y], [b.ax, x.kids[n].y]] }); });
+      out.items.push(unit(x, X)); out.pills.push(...pills(x, X)); out.ax = X + cx(x.b);
+      return out;
+    }
+    function over(u) {
+      const me = { items: [unit(u, 0)], links: [], pills: [], ax: u.who.length > 1 ? (cx(0) + cx(1)) / 2 : cx(0), u }, n = KIDS[u.i].length;
+      if (n > 1) me.pills.push({ key: `a${u.i}_${u.for}`, x: me.ax, y: u.y + u.h + PILL, n, u: { i: u.i, open: false }, stub: false });
+      return atop(u, me);
+    }
+    // the parents of one or both of a couple, over them
+    function atop(u, me) {
+      const bs = [], at = [], own = me.items.find((z) => z.n === u);
+      u.over.forEach((q, k) => { if (q) { bs.push(over(q)); at.push(own.x + cx(k)); } });
+      if (!bs.length) return me;
+      const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+      abreast(bs, FG); const dx = mean(at) - mean(bs.map((b) => b.ax));
+      bs.forEach((b, n) => { shift(b, dx); me.items.push(...b.items); me.links.push(...b.links); me.pills.push(...b.pills); const y = b.u.y + b.u.h + BAR; me.links.push({ a: b.u, pts: [[b.ax, from(b.u)], [b.ax, y], [at[n], y], [at[n], u.y]] }); });
+      return me;
+    }
+    const all_ = atop(root, sub(root));
+    const cards = []; for (const u of all_.items) u.n.who.forEach((i, k) => cards.push({ i, el: u.n.els[k], x: u.x + k * (CW + G), y: u.y, w: CW, h: u.h, n: u.n }));
+    const rings = []; for (const u of all_.items) for (let k = 1; k < u.n.who.length; k++) rings.push({ x: u.x + (cx(k) + cx(k - 1)) / 2, y: u.y + u.h / 2, n: u.n });
+    for (const p of all_.pills) { p.el = pill(p.key, p.n, p.u); if (p.stub) all_.links.push({ stub: p.u, pts: [[p.x, from(p.u)], [p.x, p.y]] }); }
+    settle(cards, rings, all_.pills, all_.links, anchor, root, mine);
+  }
+  function settle(cards, rings, pl, links, anchor, root, mine) {
+    if (HE) { for (const c of cards) c.x = -c.x - c.w; for (const r of [...rings, ...pl]) r.x = -r.x; for (const l of links) for (const p of l.pts) p[0] = -p[0]; }
+    // (the one pressed stays where he is, and the family settles round him)
+    if (anchor && CH) { const a = CH.cards.find((c) => c.i === anchor), b = cards.find((c) => c.i === anchor); if (a && b) { const dx = a.x - b.x, dy = a.y - b.y; for (const c of [...cards, ...rings, ...pl]) { c.x += dx; c.y += dy; } for (const l of links) for (const p of l.pts) { p[0] += dx; p[1] += dy; } } }
+    const x0 = Math.min(...cards.map((c) => c.x)), x1 = Math.max(...cards.map((c) => c.x + c.w)), y0 = Math.min(...cards.map((c) => c.y)) - 24, y1 = Math.max(...cards.map((c) => c.y + c.h), ...pl.map((p) => p.y + 14));
+    CH = { cards, rings, pills: pl, links, x0, x1, y0, y1, root, mine };
+    for (const [k, el] of EL) if (!el.live) { el.remove(); EL.delete(k); }
+    const put = (el, t) => { if (el.fresh) { el.style.transition = 'none'; el.style.transform = t; el.offsetWidth; el.style.transition = ''; el.fresh = false; } else el.style.transform = t; };
+    for (const c of cards) put(c.el, `translate(${c.x}px, ${c.y}px)`); for (const p of pl) put(p.el, `translate(${p.x}px, ${p.y}px)`);
+    // lines with round corners; his own (to his parents, his wife and his children) in colour
+    const round = (p) => { let d = `M${p[0].join(' ')}`; const q = p.filter((v, n) => !n || v[0] !== p[n - 1][0] || v[1] !== p[n - 1][1]); for (let n = 1; n < q.length; n++) { const [a, b, c] = [q[n - 1], q[n], q[n + 1]]; if (!c || (a[0] === b[0]) === (b[0] === c[0])) { d += `L${b.join(' ')}`; continue; } const la = Math.hypot(b[0] - a[0], b[1] - a[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(14, la / 2, lc / 2); d += `L${b[0] + (a[0] - b[0]) * r / la} ${b[1] + (a[1] - b[1]) * r / la}Q${b.join(' ')} ${b[0] + (c[0] - b[0]) * r / lc} ${b[1] + (c[1] - b[1]) * r / lc}`; } return d; };
+    const hot = (l) => way || mine && mine.hot && (l.k === mine || l.u === mine || l.stub === mine || l.n === mine || mine === root && l.a && mine.over.includes(l.a) && l.a.for === side), sd = (r) => `M${r.x - G / 2 - 2} ${r.y}h${G + 4}`;
+    const by = new Map(), add = (c, d) => by.set(c, (by.get(c) || '') + d), hue = (z) => { const x = z.stub || z.n || z.k && z.u.t && z.k; return x && x.t ? ` style="stroke:var(--t${x.t})"` : ''; };
+    for (const l of links) add(hot(l) ? ' class="hot"' : hue(l), round(l.pts)); for (const r of rings) add(hot(r) ? ' class="hot"' : hue(r), sd(r));
+    const ring = (r) => `<g class="rg${hot(r) ? ' hot' : ''}"${hot(r) ? '' : hue(r)}><circle cx="${r.x}" cy="${r.y}" r="10"/><circle cx="${r.x - 2.6}" cy="${r.y}" r="3.7"/><circle cx="${r.x + 2.6}" cy="${r.y}" r="3.7"/></g>`;
+    const svg = lines.cloneNode(false); svg.innerHTML = [...by].sort((a, b) => a[0].includes('hot') - b[0].includes('hot')).map(([c, d]) => `<path${c} d="${d}"/>`).join('') + rings.map(ring).join(''); svg.style.animation = ''; $('#lines').replaceWith(svg);
+    requestAnimationFrame(() => world.classList.add('move'));
+  }
+
+  // ---------- moving about: drag, pinch, wheel, and the buttons
+  const V = { x: 0, y: 0, k: 1 }; let anim = 0;
+  const fitK = () => (CH ? Math.min((stage.clientWidth - 40) / (CH.x1 - CH.x0), (stage.clientHeight - 40) / (CH.y1 - CH.y0)) : 1);
+  const KMIN = () => Math.min(.4, fitK() * .85), KMAX = 2, clampK = (k) => Math.max(KMIN(), Math.min(KMAX, k));
+  function look() {
+    const w = stage.clientWidth, h = stage.clientHeight, m = 110;
+    if (CH) { V.x = Math.max(m - CH.x1 * V.k, Math.min(w - m - CH.x0 * V.k, V.x)); V.y = Math.max(m - CH.y1 * V.k, Math.min(h - m - CH.y0 * V.k, V.y)); }
+    world.style.transform = `translate(${V.x}px, ${V.y}px) scale(${V.k})`;
+    world.classList.toggle('far', V.k < .46);
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fly(to, ms = 450) {
+    cancelAnimationFrame(anim); const a = { ...V }, t0 = performance.now();
+    if (still || !ms) { Object.assign(V, to); look(); return; }
+    // (the middle of the screen goes in a straight line, however the scale changes on the way)
+    const mx = stage.clientWidth / 2, my = stage.clientHeight / 2, wx = (v) => (mx - v.x) / v.k, wy = (v) => (my - v.y) / v.k, A = [wx(a), wy(a)], Z = [wx(to), wy(to)];
+    const step = (t) => { const p = Math.min(1, (t - t0) / ms), e = 1 - (1 - p) ** 3; V.k = a.k * (to.k / a.k) ** e; V.x = mx - (A[0] + (Z[0] - A[0]) * e) * V.k; V.y = my - (A[1] + (Z[1] - A[1]) * e) * V.k; look(); if (p < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
+  }
+  const zoomAt = (x, y, k) => { k = clampK(k); V.x = x - (x - V.x) * k / V.k; V.y = y - (y - V.y) * k / V.k; V.k = k; look(); };
+  const zoomBy = (f) => { const k = clampK(V.k * f), x = stage.clientWidth / 2, y = stage.clientHeight / 2; fly({ k, x: x - (x - V.x) * k / V.k, y: y - (y - V.y) * k / V.k }, 220); };
+  const whole = (ms) => { const k = Math.min(1, fitK()); fly({ k, x: (stage.clientWidth - (CH.x0 + CH.x1) * k) / 2, y: (stage.clientHeight - (CH.y0 + CH.y1) * k) / 2 }, ms); };
+  // the couple in the middle, their parents over them and their children under them, at a size that reads
+  function centre(ms) {
+    const w = stage.clientWidth, h = stage.clientHeight, small = w < 700, us = CH.cards.filter((c) => c.n === CH.mine), y0 = CH.cards.filter((c) => c.n === CH.root)[0].y - 26, kids = CH.cards.filter((c) => c.n.up === CH.mine), y1 = Math.max(us[0].y + us[0].h + 44, ...kids.map((c) => c.y + c.h));
+    if (all) { const k = Math.max(small ? .5 : .6, Math.min(.8, (h - 44) / (CH.y1 - CH.y0))); if (fitK() >= k) return whole(ms); return fly({ k, x: w / 2 - (us[0].x + us[us.length - 1].x + CW) / 2 * k, y: 26 - y0 * k }, ms); }
+    if (fitK() >= .8) return whole(ms);
+    const k = Math.max(small ? .76 : .8, Math.min(1, (h - 24) / (y1 - y0))), mid = (us[0].x + us[us.length - 1].x + CW) / 2, tall = (y1 - y0) * k;
+    fly({ k, x: w / 2 - mid * k, y: tall <= h - 20 ? (h - tall) / 2 - y0 * k : 12 - (small ? y0 + 26 : y0) * k }, ms);
+  }
+  const pts = new Map(); let moved = false, pin0 = null, vel = [0, 0], lastT = 0;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.zoom') || e.button) return;
+    cancelAnimationFrame(anim); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) { moved = false; vel = [0, 0]; }
+    pin0 = null;
   });
-  $('#home').onclick = () => go('family.html');
+  addEventListener('pointermove', (e) => {
+    const p = pts.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p[0], dy = e.clientY - p[1];
+    if (!moved && pts.size === 1 && Math.hypot(dx, dy) < 7) return;
+    moved = true; stage.classList.add('drag'); p[0] = e.clientX; p[1] = e.clientY;
+    if (pts.size === 1) { V.x += dx; V.y += dy; const t = performance.now(), dt = Math.max(8, t - lastT); lastT = t; vel = [vel[0] * .6 + dx / dt * .4, vel[1] * .6 + dy / dt * .4]; look(); } else {
+      const [a, b] = [...pts.values()], r = stage.getBoundingClientRect(), c = [(a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top], s = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pin0) { V.x += c[0] - pin0.c[0]; V.y += c[1] - pin0.c[1]; zoomAt(c[0], c[1], V.k * s / pin0.s); }
+      pin0 = { c, s };
+    }
+  });
+  const lift = (e) => {
+    if (!pts.delete(e.pointerId)) return;
+    pin0 = null; if (pts.size) return;
+    stage.classList.remove('drag');
+    if (moved && !still && performance.now() - lastT < 60 && Math.hypot(...vel) > .25) { let t = performance.now(); const glide = (n) => { const dt = Math.min(40, n - t); t = n; V.x += vel[0] * dt; V.y += vel[1] * dt; vel = vel.map((v) => v * .994 ** dt); look(); if (Math.hypot(...vel) > .02) anim = requestAnimationFrame(glide); }; anim = requestAnimationFrame(glide); }
+  };
+  addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
+  stage.addEventListener('wheel', (e) => { e.preventDefault(); cancelAnimationFrame(anim); const r = stage.getBoundingClientRect(); if (e.ctrlKey || !e.deltaX && Math.abs(e.deltaY) >= 50 && !e.shiftKey) zoomAt(e.clientX - r.left, e.clientY - r.top, V.k * Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 16 : 1))) * (e.ctrlKey ? .012 : .0035))); else { V.x -= e.deltaX || (e.shiftKey ? e.deltaY : 0); V.y -= e.shiftKey ? 0 : e.deltaY; look(); } }, { passive: false });
+  stage.addEventListener('scroll', () => { stage.scrollTop = stage.scrollLeft = 0; });
+  $('#zi').onclick = () => zoomBy(1.4); $('#zo').onclick = () => zoomBy(1 / 1.4); $('#zf').onclick = () => (Math.abs(V.k - Math.min(1, fitK())) < .01 && !way ? centre(450) : whole()); // (and back)
+  let sz = [0, 0]; new ResizeObserver(() => { const n = [stage.clientWidth, stage.clientHeight]; if (sz[0] && CH) { V.x += (n[0] - sz[0]) / 2; look(); } sz = n; }).observe(stage);
+
+  // ---------- opening the tree at someone: his parents at the top. One whose own parents aren't known here: beside the husband or wife whose are
+  function openAt(i, o = {}) {
+    const m = matesOf(i).find((j) => known(j).length);
+    focus = i; all = !!o.all; side = all || known(i).length || m == null ? i : m; way = null;
+    const ps = known(side); top = all ? i : ps.find((q) => !P[q].x) ?? ps[0] ?? side;
+    openDn.clear(); openUp.clear();
+    bar(); draw(o.ms ? i : null); caption(); if (!o.ms) world.classList.remove('move'); centre(o.ms ?? 0);
+  }
+  function caption() {
+    const n = split(top), t = n && n[1] ? n[1] : '', on = descOnMap(top), c = count(top);
+    $('#fam b span').textContent = t ? L(`${t} family`, `משפחת ${t}`) : L(`${mid(nm(top)).replace(/^the /, 'The ')}’s family`, `משפחת ${nm(top)}`);
+    $('#fam > span').textContent = on ? L(`${on} on shlichus`, `${on} בשליחות`) : c ? L(`${c} descendants`, `${c} צאצאים`) : '';
+    document.title = `${$('#fam b span').textContent} · ${L('Family tree', 'אילן יוחסין')}`;
+  }
+  const IC = { pin: '<path d="M10 17.500s5.5-4.9 5.5-9.300a5.5 5.5 0 0 0-11 0c0 4.4 5.5 9.3 5.5 9.300z"/><circle cx="10" cy="8.2" r="1.9"/>', tree: '<path d="M10 7v3.500M4.5 13v-2.500h11V13"/><rect x="7.5" y="2.5" width="5" height="4.5" rx="1.2"/><rect x="2" y="13" width="5" height="4.5" rx="1.2"/><rect x="13" y="13" width="5" height="4.5" rx="1.2"/>', rel: '<circle cx="5" cy="10" r="2.8"/><circle cx="15" cy="10" r="2.8"/><path d="M7.8 10h4.4"/>', book: '<path d="M10 5.500C8.5 4.3 6.3 3.8 3 3.800v11.400c3.3 0 5.5.5 7 1.7 1.5-1.2 3.7-1.7 7-1.700V3.800c-3.3 0-5.5.5-7 1.700zM10 5.500v11.4"/>', x: '<path d="M5 5l10 10M15 5 5 15"/>' };
+  const ic = (k) => `<svg class="i" viewBox="0 0 20 20">${IC[k]}</svg>`;
+  function bar() {
+    const i = focus, c0 = P[i].c && P[i].c[0], at = [...new Set(cities(i).map((x) => x[0]))], n = count(i);
+    $('#who').innerHTML = `${face(i)}<div class="tx"><h1>${esc(nm(i))}</h1><div class="sub">${[esc(nee(i)), at.length ? esc(at.join(', ')) : '', life(i)].filter(Boolean).join(' · ')}</div></div>
+      <div class="acts">${c0 ? `<a href="./?who=${encodeURIComponent(c0.join('|'))}">${ic('pin')}<span>${L('On the map', 'במפה')}</span></a>` : ''}${n > KIDS[i].length || all ? `<button type="button" data-all class="${all ? 'on' : ''}" aria-pressed="${all}">${ic('tree')}<span>${L('Descendants', 'צאצאים')}</span></button>` : ''}<button type="button" data-rel>${ic('rel')}<span>${L('Related to', 'הקשר אל')}</span></button>${P[i].a ? `<a href="https://chabadpedia.co.il/index.php/${encodeURIComponent(P[i].a.replace(/ /g, '_'))}" target="_blank" rel="noopener">${ic('book')}<span>${L('Chabadpedia', 'חב״דפדיה')}</span></a>` : ''}</div>`;
+  }
+  const go = (i, a) => { history.pushState(null, '', `?p=${encodeURIComponent(keyOf(i))}${a ? '&all=1' : ''}`); openAt(i, { all: a, ms: 450 }); };
+
+  // ---------- a sheet over the page: the families, or two people to relate
+  let back = null;
+  const X = `<button type="button" class="x" aria-label="${L('Close', 'סגירה')}">${ic('x')}</button>`;
+  const shut = () => { if (veil.hidden) return; veil.hidden = true; veil.innerHTML = ''; if (back) back.focus({ preventScroll: true }); back = null; };
+  const sheet = (html, label) => { back = document.activeElement; veil.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${label}">${X}${html}</div>`; veil.hidden = false; };
+  veil.addEventListener('click', (e) => { if (e.target === veil || e.target.closest('.x')) shut(); const f = e.target.closest('[data-fam]'); if (f) { shut(); go(+f.dataset.fam); } });
+  $('#fam').onclick = () => {
+    const t = L('Families', 'משפחות');
+    sheet(`<h2>${t}</h2><p class="sub">${L('The ones with the most on shlichus', 'הגדולות במספר השלוחים')}</p>${D.t.map(([i, n]) => { const j = matesOf(i)[0], s = split(i); return `<button type="button" class="row" data-fam="${i}">${face(i)}<span><b>${esc(s[1] || s[0])}</b><span class="sub">${esc(s[1] ? s[0] : '')}${j != null && P[j].n[0] ? L(` and ${esc(first(j))}`, ` ו${esc(first(j))}`) : ''}</span></span><span class="n">${n}</span></button>`; }).join('')}`, t);
+    $('.sheet button.row', veil).focus({ preventScroll: true });
+  };
+  function ask(a, b) {
+    const t = L('How are they related?', 'מה הקשר ביניהם?'), got = [a, b], ph = [L('One person', 'אדם אחד'), L('And another', 'ואדם שני')];
+    sheet(`<h2>${t}</h2><div class="ask">${ph.map((x) => `<div class="find"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><input type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${x}" aria-label="${x}"><div class="hits" hidden></div></div>`).join('')}</div>`, t);
+    const bs = [...veil.querySelectorAll('.find')];
+    bs.forEach((box, n) => { const inp = $('input', box); if (got[n] != null) inp.value = nm(got[n]); searchBox(box, (i, f) => { got[n] = i; f.value = nm(i); if (got[0] != null && got[1] != null) { shut(); history.pushState(null, '', `?p=${encodeURIComponent(keyOf(got[0]))}&to=${encodeURIComponent(keyOf(got[1]))}`); relate(got[0], got[1]); } else $('input', bs[1 - n]).focus(); }); });
+    $('input', bs[a == null ? 0 : 1]).focus({ preventScroll: true });
+  }
+
+  // ---------- how two are related: the way from one to the other drawn as a tree, generation under generation
+  function relate(a, b) {
+    const w = path(a, b); let say;
+    if (!w) say = L('No link between them is known here.', 'לא ידוע כאן קשר ביניהם.'); else if (!w.length) say = L('That’s one person.', 'זה אותו אדם.');
+    else {
+      const k = KIN[w.map((x) => x.k).join('')], g = P[b].x ? 1 : 0, one = k && (HE ? k[2 + (P[a].x ? 2 : 0) + g] : k[g]);
+      if (one) say = L(`${nm(b)} is ${first(a)}’s ${one}`, `${nm(b)}: ${one} של ${first(a)}`);
+      else { let pv = a; const s = w.map((x) => { const t = STEP[x.k], f = P[x.i].x ? 1 : 0, r = HE ? t[1][P[pv].x ? 2 + f : f] : t[0][f]; pv = x.i; return r; }); say = HE ? `${nm(b)}: ${s.reverse().map((t, n) => (n < s.length - 1 ? t : `${t} של ${first(a)}`)).join(' של ')}` : `${nm(b)} is ${first(a)}’s ${s.join('’s ')}`; }
+      chain(a, b, w);
+    }
+    $('#who').innerHTML = `<div class="tx"><h1>${esc(say)}</h1></div><div class="acts"><button type="button" data-rel>${ic('rel')}${L('Two others', 'שניים אחרים')}</button><button type="button" data-close>${ic('x')}${L('Close', 'סגירה')}</button></div>`;
+    if (w && w.length) whole(0);
+  }
+  function chain(a, b, w) {
+    // (brothers and sisters by way of their father, or mother)
+    const st = []; let prev = a;
+    for (const x of w) { if (x.k === 'b') { const q = known(prev).find((z) => KIDS[z].includes(x.i)); st.push({ i: q, k: 'p' }, { i: x.i, k: 'c' }); } else st.push(x); prev = x.i; }
+    for (const el of EL.values()) el.live = false;
+    used = new Map(); way = [a, b]; world.classList.remove('far', 'move');
+    const at = [{ i: a, r: 0, x: 0 }], last = new Map([[0, 0]]); let dir = '';
+    for (const s of st) {
+      const q = at[at.length - 1], r = q.r + (s.k === 'p' ? -1 : s.k === 'c' ? 1 : 0); let x = q.x;
+      if (s.k === 's') { x = q.x + CW + G; dir = ''; } else { if (dir && dir !== s.k) x += CW + 60; if (last.has(r)) x = Math.max(x, last.get(r) + CW + 60); dir = s.k; }
+      last.set(r, Math.max(last.get(r) ?? -Infinity, x)); at.push({ i: s.i, r, x, k: s.k, from: q });
+    }
+    for (const c of at) c.el = card(c.i, '');
+    const h = Math.max(130, ...at.map((c) => c.el.offsetHeight)); for (const c of at) { c.el.style.height = `${h}px`; c.y = c.r * (h + 62); c.w = CW; c.h = h; c.n = c; }
+    const links = at.filter((c) => c.k === 'p' || c.k === 'c').map((c) => { const [p, k] = c.k === 'p' ? [c, c.from] : [c.from, c], m = p.y + h + 31; return { pts: [[p.x + CW / 2, p.y + h], [p.x + CW / 2, m], [k.x + CW / 2, m], [k.x + CW / 2, k.y]] }; });
+    const rings = at.filter((c) => c.k === 's').map((c) => ({ x: c.x - G / 2, y: c.y + h / 2 }));
+    settle(at, rings, [], links, null, null, null); world.classList.remove('move');
+    $('#fam b span').textContent = L(`${first(a)} and ${first(b)}`, `${first(a)} ו${first(b)}`).replace(/^the /, 'The '); $('#fam > span').textContent = L('All the families', 'לכל המשפחות'); document.title = $('#fam b span').textContent;
+  }
+
+  // ---------- the way between pages, and what's pressed
+  const HOME = () => find('117640|Berel Shemtov') ?? D.t[0][0];
+  function route() {
+    const q = new URLSearchParams(location.search), i = find(q.get('p')) ?? HOME(), b = find(q.get('to'));
+    $('#q').value = ''; shut(); openAt(i, { all: q.has('all') }); if (b != null) relate(i, b);
+  }
+  world.addEventListener('click', (e) => {
+    if (moved) { e.preventDefault(); return; }
+    const dn = e.target.closest('[data-dn]'), u = e.target.closest('[data-up]'), c = e.target.closest('[data-i]');
+    if (dn) {
+      const i = +dn.dataset.dn, x = CH.pills.find((p) => p.el.contains(dn)).u;
+      if (!x.who) { go(i); return; }
+      openDn.set(i, !x.open); draw(i);
+      // (opened: brought into view)
+      if (!x.open) { const n = CH.cards.filter((z) => z.n.up && z.n.up.i === i), me = CH.cards.find((z) => z.i === i), k = V.k, bot = Math.max(...n.map((z) => z.y + z.h)) * k + V.y, h = stage.clientHeight; if (n.length && (bot > h - 10)) fly({ k, x: V.x, y: V.y - Math.min(bot - h + 16, me.y * k + V.y - 20) }); }
+    } else if (u) {
+      const i = +u.dataset.up, x = CH.cards.find((z) => z.el.contains(u)).n;
+      if ((x === CH.root || x.over) && !all) { openUp.set(i, true); draw(i); const n = Math.min(...CH.cards.filter((z) => z.n.for === i).map((z) => z.y)) - 26; if (n * V.k + V.y < 0) fly({ k: V.k, x: V.x, y: 12 - n * V.k }); } else go(i);
+    } else if (c && (+c.dataset.i !== focus || all || way)) go(+c.dataset.i);
+  });
+  $('#who').addEventListener('click', (e) => { if (e.target.closest('[data-all]')) go(focus, !all); else if (e.target.closest('[data-rel]')) ask(way ? null : focus, null); else if (e.target.closest('[data-close]')) go(way[0]); });
+  stage.addEventListener('dblclick', (e) => { if (e.target.closest('.p, .kids, .zoom')) return; const r = stage.getBoundingClientRect(), k = clampK(V.k * 1.7), x = e.clientX - r.left, y = e.clientY - r.top; fly({ k, x: x - (x - V.x) * k / V.k, y: y - (y - V.y) * k / V.k }, 240); });
+  world.addEventListener('focusin', (e) => { if (!e.target.matches(':focus-visible')) return; const r = e.target.getBoundingClientRect(), s = stage.getBoundingClientRect(); if (r.left < s.left || r.right > s.right || r.top < s.top || r.bottom > s.bottom) fly({ k: V.k, x: V.x + (s.left + s.width / 2 - r.left), y: V.y + (s.top + s.height / 2 - r.top) }, 200); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { shut(); return; }
+    if (!veil.hidden && e.key === 'Tab') { const f = [...veil.querySelectorAll('button, input')].filter((z) => z.offsetParent), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } return; }
+    if (e.target.matches('input') || !veil.hidden) return;
+    if (e.key === '+' || e.key === '=') zoomBy(1.4); else if (e.key === '-') zoomBy(1 / 1.4); else if (e.key === '0') whole();
+    else if (/^Arrow/.test(e.key)) { const s = 140; fly({ k: V.k, x: V.x + (e.key === 'ArrowLeft' ? s : e.key === 'ArrowRight' ? -s : 0), y: V.y + (e.key === 'ArrowUp' ? s : e.key === 'ArrowDown' ? -s : 0) }, 160); }
+  });
   addEventListener('popstate', route);
-  searchBox($('#find'), (i) => open(i));
+  searchBox($('#find'), (i, f) => { f.value = ''; seek(0); go(i); });
+  // (a phone: the search is a button, and opens over the bar)
+  const seek = (on) => { document.body.classList.toggle('seek', !!on); if (on) $('#q').focus(); };
+  $('#sb').onclick = () => seek(1); $('#sx').onclick = () => { $('#q').value = ''; $('#find .hits').hidden = true; seek(0); };
+  // (the cards' heights are the letters': the typeface first, or two seconds)
+  await Promise.race([Promise.all(['400 13px', '600 15px'].map((s) => document.fonts.load(`${s} ${HE ? 'Heebo' : 'Inter'}`, 'אבAb'))), new Promise((r) => setTimeout(r, 2000))]).catch(() => {});
   route();
+  document.documentElement.dataset.ready = '1';
+  window.__tree = { P, KIDS, openAt, relate, chart: () => CH, view: () => V, whole };
 })();
 </script>
 </body>
