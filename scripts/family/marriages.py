@@ -294,7 +294,7 @@ zy=own_('זלמן יהודה ארשינוב',0,'Zalman Yehuda Arshinov',ar,ma); 
 # (the Binstoks)
 yb=own_('יעקב דוד בינשטוק',0,'Yaakov Dovid Binstok'); sb=own_('שרה בינשטוק',1,'Sarah Binstok'); X[sb]['née']='שולניק'; X[sb]['née2']=('Scholnick','שולניק'); couple(yb,sb)
 own_('דוד ירדן בינשטוק',0,'David Yarden Binstok',yb,sb); own_('איתן שמחה בינשטוק',0,'Eiton Simcha Binstok',yb,sb); own_('ציפורה בינשטוק',1,'Tzipporah Binstok',yb,sb); own_('נחמה דינה בינשטוק',1,'Nechama Dina Binstok',yb,sb)
-eb=own_('אסתר ארשינוב',1,'Esther Arshinov',yb,sb); X[eb]['née']='בינשטוק'; X[eb]['née2']=('Binstok','בינשטוק'); couple(zy,eb)
+eb=own_('אסתר בינשטוק',1,'Esther Binstok',yb,sb); couple(zy,eb)  # (she goes by her own family name: owner, Dec 31)
 own_('יחזקאל בינשטוק',0,'Yechezkel Binstok',yb,sb,5766,q='b'); own_('ישראל בינשטוק',0,'Yisroel Binstok',yb,sb,5769,q='b')
 # (a father who's nameless, the mother having one husband, a named one: he's the father)
 for i in range(len(X)):
