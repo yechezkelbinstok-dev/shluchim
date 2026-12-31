@@ -319,6 +319,21 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
 .sheet.ed .ask { margin: 14px 0 6px; }
 .sheet.ed .ask + .hits .row { padding: 8px 0; }
 .sheet.ed .ask + .hits .do { margin-top: 12px; }
+.chips.pick { margin: 6px 0 0; }
+.chips.pick button, html[dir="rtl"] .chips.pick button { padding: 0 14px; background: var(--field); color: var(--ink); font-weight: 580; font-size: 14px; }
+.chips.pick button.on, html[dir="rtl"] .chips.pick button.on { background: var(--accent); color: var(--bar); }
+.sheet.ed section.bare { border: 0; padding: 0; margin: 10px 0 0; }
+.sheet.ed form section.bare { margin: 0; }
+.sheet.ed > .do { margin-top: 16px; }
+.thr { display: grid; gap: 10px; margin: 14px 0 0; }
+.warn { color: #c93a3f !important; font-size: 14px; margin: 0; }
+.opts { display: grid; gap: 6px; }
+.opts.two2 { grid-template-columns: 1fr 1fr; }
+.opts label, .ck2 { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 7px 12px; border-radius: 11px; background: var(--field); font-size: 14.5px; line-height: 1.25; cursor: pointer; }
+.ck2 { margin-top: 6px; }
+.opts input, .ck2 input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+.ck2 small { display: block; font-size: 12.5px; color: var(--muted); }
+.opts label:has(:checked) { background: var(--soft); }
 .steps { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 16px; font-size: 15.5px; line-height: 1.4; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 10px; align-items: start; }
 .steps li::before { content: counter(s); width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 14px; font-weight: 660; }
@@ -1178,7 +1193,9 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
     toast(ok);
     return ok;
   }
-  const change = (at, d) => ({ id: TreeEdit.id(), t: new Date().toISOString().slice(0, 16), at: wayTo(at), ...d });
+  // (each keeps who it was about, and what stood there before: for whoever goes over them later, scripts/family/edits.py)
+  const stood = (i) => { const p = P[i], o = { n: p.n }; for (const q of ['m', 'b', 'd']) if (p[q]) o[q] = p[q]; if (p.l != null) o.l = D.pl[p.l]; const k = known(i).map((q) => P[q].n[0]), s = (p.s || []).map((q) => P[q].n[0]); if (k.length) o.p = k; if (s.length) o.s = s; return o; };
+  const change = (at, d) => ({ id: TreeEdit.id(), t: new Date().toISOString().slice(0, 16), at: wayTo(at), ...d, ...(d.do === 'add' ? {} : { was: stood(at) }) });
   // (said for a moment, and taken back from there)
   const tst = $('#toast'); let tstT = 0;
   let tstAt = 0;
@@ -1207,6 +1224,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
       });
     };
     const [g, fa, hg, hf] = v0 || [];
+    f.auto = () => [...auto].filter(([b, y]) => y && e[b].value.trim() && (!v0 || e[b].value !== { g, f: fa, hg, hf }[b])).map(([b]) => b); // (filled in by the page, not by him)
     if (HE) { link('hg', 'g', 0, hg, g, true); link('hf', 'f', 1, hf, fa, true); link('m', 'hm', 1, '', '', true); } else { link('g', 'hg', 0, g, hg, false); link('f', 'hf', 1, fa, hf, false); link('m', 'hm', 1, '', '', false); }
     for (const q of ['b', 'd']) if (e[q]) e[q].addEventListener('change', () => { const y = year(e[q].value); e[q].setCustomValidity(Number.isNaN(y) ? L('A year, like 5769', 'שנה, למשל תשס״ט') : ''); if (y) e[q].value = y; });
     if (e.dx) e.dx.addEventListener('change', () => { e.d.disabled = !e.dx.checked; if (e.dx.checked) e.d.focus(); else e.d.value = ''; });
@@ -1216,6 +1234,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
     if (x) { const m = [t('m'), t('hm')]; o.m = HE ? [m[1] || spell(m[0], true, 1), m[0]] : [m[0], m[1] || (m[0] ? spell(m[0], false, 1) : '')]; if (!o.m[0] && !o.m[1]) o.m = null; }
     o.b = year(e.b.value) || null; o.d = e.dx.checked ? year(e.d.value) || 1 : null;
     if (e.l) { const l = clean_(e.l.value), z = l ? D.pl.find((y) => y[HE ? 1 : 0] === l || y[HE ? 0 : 1] === l) : null; o.l = !l ? null : z ? [z[0], z[1]] : HE ? [spell(l, true, 1), l] : [l, spell(l, false, 1)]; }
+    const by = (f.auto || (() => []))(); if (by.length) o.auto = by;
     return o;
   };
   const same_ = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
@@ -1231,7 +1250,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
     open_(`<h2>${esc(nm(i))}</h2><div class="chips">${adds.map((r) => `<button type="button" data-add="${r}">${ic('plus')}${REL[r][0]}</button>`).join('')}</div>
       <form>${nameFields(v, p.x, née)}${yearFields(p.b, p.d, p.c ? null : home(i))}<button class="do" disabled>${L('Save', 'שמירה')}</button></form>
       ${kin.length ? `<section>${kin.map(([q, w, k]) => `<div class="row">${face(q)}<span><b>${esc(named(q) ? nm(q) : w)}</b><span class="sub">${w}</span></span><button type="button" class="off" data-off="${k},${q}">${L('Unlink', 'ניתוק')}</button></div>`).join('')}</section>` : ''}
-      <section class="lk"><button type="button" data-same>${L('Same person as…', 'אותו אדם כמו…')}</button><button type="button" data-drop>${L('Remove from the tree', 'הסרה מהאילן')}</button></section>
+      <section class="lk"><button type="button" data-tie>${L('Connect to…', 'קישור אל…')}</button><button type="button" data-same>${L('Same person as…', 'אותו אדם כמו…')}</button><button type="button" data-drop>${L('Remove from the tree', 'הסרה מהאילן')}</button></section>
       <section class="st"></section>`, esc(nm(i)));
     const fm = $('form', veil), go_ = $('.do', fm); towns(); follow(fm, v); status();
     fm.addEventListener('input', () => { go_.disabled = false; });
@@ -1241,7 +1260,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
       if (p.x && !same_(o.m, p.m)) s.m = o.m || ['', '']; if (o.b !== (p.b || null)) s.b = o.b; if (o.d !== (p.d || null)) s.d = o.d;
       if ('l' in o && (o.l ? o.l[HE ? 1 : 0] : '') !== home(i)) s.l = o.l;
       if (s.m && !s.m[0]) { if (p.m) s.m = null; else delete s.m; }
-      if (!Object.keys(s).length || make([change(i, { do: 'set', set: s, label: nm(i) })], { at: i })) shut();
+      if (!Object.keys(s).length || make([change(i, { do: 'set', set: s, label: nm(i), ...(o.auto && (s.n || s.m) ? { auto: o.auto } : {}) })], { at: i })) shut();
     });
     veil.onclick = (e) => {
       const on = (k) => e.target.closest(`[data-${k}]`), a = on('add'), off = on('off');
@@ -1252,6 +1271,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
         const o = k === 's' ? change(i, { do: 'uncouple', to: wayTo(q), label: lb }) : k === 'p' ? change(i, { do: 'less', q: q === f ? 'f' : 'm', label: lb }) : change(q, { do: 'less', q: (P[q].p || []).every((z) => z < 0 || z === i || (P[i].s || []).includes(z)) ? 'fm' : p.x ? 'm' : 'f', label: lb });
         if (make([o], { at: i })) edit(i);
       } else if (on('same')) same(i);
+      else if (on('tie')) tie(i);
       else if (on('drop')) { const b = on('drop'); if (!b.classList.contains('sure')) { b.classList.add('sure'); return; } const n = [f, m, ...(p.s || []), ...KIDS[i]].find((q) => q >= 0); if (make([change(i, { do: 'drop', label: nm(i) })], { at: i, next: n })) shut(); } else more_(e);
     };
   }
@@ -1294,23 +1314,100 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
       z.preventDefault(); const o = took(fm, x), more = z.submitter && z.submitter.value === 'more';
       if (!o.n[0] && !o.n[2]) { g.focus(); return; }
       if (!o.n[0]) o.n[0] = spell(o.n[2], true, 0); if (!o.n[2]) o.n[2] = spell(o.n[0], false, 0); if (o.n[1] && !o.n[3]) o.n[3] = spell(o.n[1], false, 1); if (o.n[3] && !o.n[1]) o.n[1] = spell(o.n[3], true, 1);
-      const d = { do: 'add', rel, n: o.n, label: `${[o.n[0], o.n[1]].filter(Boolean).join(' ')}, ${HE ? t : t[0].toLowerCase() + t.slice(1)}` }; for (const q of ['m', 'b', 'd', 'l']) if (o[q]) d[q] = o[q]; Object.assign(d, by());
+      const d = { do: 'add', rel, n: o.n, label: `${[o.n[0], o.n[1]].filter(Boolean).join(' ')}, ${HE ? t : t[0].toLowerCase() + t.slice(1)}` }; for (const q of ['m', 'b', 'd', 'l', 'auto']) if (o[q]) d[q] = o[q]; Object.assign(d, by());
       done(make([...before(), change(i, d), ...(rel === 'husb' ? hers(i, o.n) : [])], o_()), more);
     });
     veil.onclick = (z) => { if (z.target.closest('[data-back]')) edit(i); };
     g.focus({ preventScroll: true });
   }
-  // two who are one
-  function same(i) {
-    const t = L('Same person as', 'אותו אדם כמו');
-    open_(`${backBt}<h2>${esc(nm(i))}</h2><p class="sub">${t}</p><div class="ask"><div class="find"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><input type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${t}" aria-label="${t}"></div></div><div class="hits" hidden></div>`, esc(nm(i)));
-    const box = $('.ask .find', veil), n = $('input', box); let two = null;
-    searchBox(box, (j) => {
-      if (j === i || !wayTo(j)) return; two = j; const l = $('.hits', veil); l.hidden = false;
-      l.innerHTML = [i, j].map((z) => `<div class="row">${face(z)}<span><b>${esc(nm(z))}</b><span class="sub">${[P[z].m ? esc(nee(z)) : '', tell(z)].filter(Boolean).join(', ')}</span></span></div>`).join('') + `<button type="button" class="do" data-join>${L('One person', 'אדם אחד')}</button>`;
-    }, $('.hits', veil));
-    n.value = nm(i); n.focus({ preventScroll: true }); n.select(); n.dispatchEvent(new Event('input'));
-    veil.onclick = (z) => { if (z.target.closest('[data-back]')) edit(i); else if (z.target.closest('[data-join]') && two != null && make([change(i, { do: 'join', to: wayTo(two), label: `${nm(i)} = ${nm(two)}` })], { at: i })) shut(); };
+  // somebody to be found on the tree, for a sheet about i
+  function seekSheet(i, t, start, got) {
+    open_(`${backBt}<h2>${esc(nm(i))}</h2><p class="sub">${t}</p><div class="ask"><div class="find"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><input type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${L('A name', 'שם')}" aria-label="${t}"></div></div><div class="hits" hidden></div>`, esc(nm(i)));
+    const box = $('.ask .find', veil), n = $('input', box); searchBox(box, (j) => { if (j !== i && wayTo(j)) got(j); }, $('.hits', veil));
+    n.value = start; n.focus({ preventScroll: true }); n.select(); n.dispatchEvent(new Event('input'));
+    veil.onclick = (z) => { if (z.target.closest('[data-back]')) edit(i); };
+  }
+  const line_ = (j, sub) => `<div class="row">${face(j)}<span><b>${esc(named(j) ? nm(j) : L('No name', 'בלי שם'))}</b><span class="sub">${sub ?? [P[j].m ? esc(nee(j)) : '', tell(j)].filter(Boolean).join(', ')}</span></span></div>`;
+  // two who are related: which of the two is what to the other. The way there may pass through somebody ("through his father"), who gets
+  // a place with no name when he isn't here yet. [the way before the last step, the last step]
+  const TIES = [['dad'], ['mom'], ['husb'], ['wife'], ['son'], ['dau'], ['bro'], ['sis'],
+    ['dad', L('Father-in-law', 'חותן'), 's'], ['mom', L('Mother-in-law', 'חותנת'), 's'], ['husb', L('Son-in-law', 'חתן'), 'dau'], ['wife', L('Daughter-in-law', 'כלה'), 'son'], ['dad', L('Grandfather', 'סבא'), 'p'], ['mom', L('Grandmother', 'סבתא'), 'p'], ['son', L('Grandson', 'נכד'), 'c'], ['dau', L('Granddaughter', 'נכדה'), 'c'],
+    ['bro', L('Uncle', 'דוד'), 'p'], ['sis', L('Aunt', 'דודה'), 'p'], ['son', L('Nephew', 'אחיין'), 'b'], ['dau', L('Niece', 'אחיינית'), 'b'], ['son', L('Cousin', 'בן דוד'), 'pb'], ['dau', L('Cousin', 'בת דודה'), 'pb'], ['husb', L('Brother-in-law, a sister’s husband', 'גיס, בעל האחות'), 'sis'], ['bro', L('Brother-in-law, a spouse’s brother', 'גיס, אחי בן הזוג'), 's'], ['wife', L('Sister-in-law, a brother’s wife', 'גיסה, אשת האח'), 'bro'], ['sis', L('Sister-in-law, a spouse’s sister', 'גיסה, אחות בן הזוג'), 's']];
+  // (the changes that make j the rel of i; nameless ones added on the way. ref: a way, or "e:ID" of one made here)
+  function tieTo(x, rel, j, lb) {
+    const out = [], w = wayTo(j), put = (at, d) => { const e = { id: TreeEdit.id(), t: new Date().toISOString().slice(0, 16), at, label: lb, ...d, ...(d.do === 'add' ? {} : at === w ? { was: stood(j) } : x.i != null ? { was: stood(x.i) } : {}) }; out.push(e); return e; };
+    const none = ['', '', '', ''], real = x.i != null, p = real ? P[x.i] : null, [f, m] = (p && p.p) || [-1, -1], sx = real ? !!p.x : x.x;
+    if (rel === 'wife' || rel === 'husb') put(x.w, { do: 'couple', to: w });
+    else if (rel === 'dad' || rel === 'mom') { const o = rel === 'dad' ? m : f, q = rel === 'dad' ? 'f' : 'm'; if (real && (rel === 'dad' ? f : m) >= 0 && named(rel === 'dad' ? f : m)) put(x.w, { do: 'less', q }); put(x.w, { do: 'of', f: rel === 'dad' ? w : o >= 0 ? wayTo(o) : null, m: rel === 'mom' ? w : o >= 0 ? wayTo(o) : null }); }
+    else if (rel === 'son' || rel === 'dau') { if (known(j).some(named)) put(w, { do: 'less', q: 'fm' }); const ms = real ? (p.s || []).filter(named) : [], o = ms.length === 1 ? wayTo(ms[0]) : null; put(w, { do: 'of', f: sx ? o : x.w, m: sx ? x.w : o }); }
+    else { // (brothers and sisters: under the parents either of the two has)
+      const q = known(j); if (real && known(x.i).some(named)) { if (q.some(named)) put(w, { do: 'less', q: 'fm' }); put(w, { do: 'of', f: f >= 0 ? wayTo(f) : null, m: m >= 0 ? wayTo(m) : null }); }
+      else if (q.length) { const [a, b] = P[j].p; put(x.w, { do: 'of', f: a >= 0 ? wayTo(a) : null, m: b >= 0 ? wayTo(b) : null }); }
+      else { const e = put(w, { do: 'add', rel: 'dad', n: none }); put(x.w, { do: 'of', f: `e:${e.id}`, m: null }); }
+    }
+    return out;
+  }
+  // (who the way can pass through: those who are here, or somebody with no name yet)
+  function through(i, by) {
+    const p = P[i], [f, m] = p.p || [-1, -1], one = (j, rel) => ({ i: j, w: wayTo(j), t: `${REL[rel][0]}, ${nm(j)}` }), fresh = (rel, t) => ({ make: [rel], t: t || REL[rel][0], x: REL[rel][1] });
+    const par = [f >= 0 && named(f) ? one(f, 'dad') : { ...fresh('dad'), old: f }, m >= 0 && named(m) ? one(m, 'mom') : { ...fresh('mom'), old: m }], kids = kidsOf(i).filter(named), sb = sibs(i).filter(named);
+    if (by === 'p') return par; if (by === 's') { const s = (p.s || []).filter(named), r = p.x ? 'husb' : 'wife'; return s.length ? s.map((j) => one(j, r)) : [fresh(r)]; }
+    if (by === 'pb') return par.flatMap((q) => (q.i != null ? [...sibs(q.i).filter(named).map((j) => ({ i: j, w: wayTo(j), t: `${REL[P[j].x ? 'sis' : 'bro'][0]} ${L('of', 'של')} ${nm(q.i)}, ${nm(j)}` })), ...['bro', 'sis'].map((r) => ({ from: q.i, make: [r], x: REL[r][1], t: L(`Another ${REL[r][0].toLowerCase()} of ${nm(q.i)}`, `${REL[r][0]} אחר של ${nm(q.i)}`) }))] : []));
+    const l = by === 'c' || by === 'son' || by === 'dau' ? kids : sb, rs = by === 'c' ? ['son', 'dau'] : by === 'b' ? ['bro', 'sis'] : [by];
+    return [...l.filter((j) => rs.some((r) => REL[r][1] === (P[j].x ? 1 : 0)) && !(/son|dau|bro|sis/.test(by) && (P[j].s || []).some(named))).map((j) => one(j, P[j].x ? rs[rs.length - 1] : rs[0])), ...rs.map((r) => fresh(r, L(`Another ${REL[r][0].toLowerCase()}`, `${REL[r][0]} אחר`)))];
+  }
+  function tie(i, j) {
+    if (j == null) { seekSheet(i, L('Connect to', 'קישור אל'), '', (z) => tie(i, z)); return; }
+    const x = P[j].x ? 1 : 0, l = TIES.filter((t) => REL[t[0]][1] === x && !((t[0] === 'husb' || t[0] === 'wife') && !t[2] && !!P[i].x === !!x)), t0 = L(`${nm(j)} is the`, `${nm(j)}: `);
+    open_(`${backBt}<h2>${esc(L(`Connect to ${mid(nm(i))}`, `קישור אל ${nm(i)}`))}</h2><section class="bare">${line_(j)}</section><div class="chips pick">${l.map((t, n) => `<button type="button" data-t="${TIES.indexOf(t)}">${esc(t[1] || REL[t[0]][0])}</button>`).join('')}</div><div class="thr"></div><button type="button" class="do" data-ok disabled>${L('Connect', 'קישור')}</button>`, esc(t0));
+    let t = null, vs = [], v = null; const ok = $('[data-ok]', veil), thr = $('.thr', veil);
+    const show = () => {
+      const had = !t ? [] : /son|dau|bro|sis/.test(t[0]) ? known(j).filter(named) : t[0] === 'dad' || t[0] === 'mom' ? known(v && v.i != null ? v.i : t[2] ? -1 : i).filter((q) => named(q) && !!P[q].x === (t[0] === 'mom')) : [];
+      const gone_ = /bro|sis/.test(t ? t[0] : '') && !(v && v.i != null ? known(v.i) : t && !t[2] ? known(i) : []).some(named) ? [] : had;
+      thr.innerHTML = (t && t[2] && vs.length > 1 ? `<div class="fl wd"><span>${L('Through', 'דרך')}</span><div class="opts">${vs.map((o, n) => `<label><input type="radio" name="v" value="${n}"${o === v ? ' checked' : ''}><span>${esc(o.t)}</span></label>`).join('')}</div></div>` : '') + (gone_.length ? `<p class="sub warn">${L('In place of', 'במקום')} ${gone_.map((q) => esc(nm(q))).join(L(' and ', ' ו'))}</p>` : '');
+      ok.disabled = !t || !!t[2] && !v;
+    };
+    veil.onclick = (z) => {
+      const b = z.target.closest('[data-t]'), r = z.target.closest('[name=v]');
+      if (z.target.closest('[data-back]')) tie(i);
+      else if (b) { t = TIES[+b.dataset.t]; veil.querySelectorAll('[data-t]').forEach((q) => q.classList.toggle('on', q === b)); vs = t[2] ? through(i, t[2]).filter((o) => o.i !== j) : []; v = vs.length === 1 ? vs[0] : null; show(); }
+      else if (r) { v = vs[+r.value]; show(); }
+      else if (z.target.closest('[data-ok]')) {
+        const nmT = (t[1] || REL[t[0]][0]), lb = HE ? `${nm(j)}, ${nmT} של ${nm(i)}` : `${nm(j)}, ${nmT.toLowerCase()} of ${mid(nm(i))}`, me = { i, w: wayTo(i), x: !!P[i].x }, pre = []; let at = me;
+        if (t[2]) {
+          if (v.i != null) at = { i: v.i, w: v.w, x: !!P[v.i].x };
+          else { // (somebody with no name, on the way)
+            const q = v.from ?? i, rel = v.make[0]; if (/bro|sis/.test(rel) && !P[q].p) pre.push(change(q, { do: 'add', rel: 'dad', n: ['', '', '', ''], label: lb }));
+            if (v.old >= 0) at = { i: v.old, w: wayTo(v.old), x: !!v.x }; else { const e = change(q, { do: 'add', rel, n: ['', '', '', ''], label: lb }); pre.push(e); at = { i: null, w: `e:${e.id}`, x: !!v.x }; }
+          }
+        }
+        if (make([...pre, ...tieTo(at, t[0], j, lb)], { at: i })) shut();
+      }
+    };
+  }
+  // two who are one: the two side by side, which of the two is right where they differ, and who else about them stands twice
+  function same(i, j) {
+    if (j == null) { seekSheet(i, L('Same person as', 'אותו אדם כמו'), nm(i), (z) => same(i, z)); return; }
+    const a = P[i], b = P[j], town_ = (z) => (P[z].l == null ? null : D.pl[P[z].l]), nx = (z) => `${nm(z)}${P[z].n[HE ? 0 : 1] ? ` ${P[z].n[HE ? 0 : 1]}` : ''}`;
+    const F = [['n', L('Name', 'שם'), nx(i), nx(j)], ['m', L('Née', 'לבית'), a.m && a.m.filter(Boolean).join(' '), b.m && b.m.filter(Boolean).join(' ')], ['b', L('Born', 'לידה'), a.b, b.b], ['d', L('Passed away', 'פטירה'), a.d > 1 ? a.d : a.d ? '?' : '', b.d > 1 ? b.d : b.d ? '?' : ''], ['l', L('Lives in', 'מקום מגורים'), a.c || b.c ? '' : home(i), home(j)]].filter(([, , x, y]) => x && y && String(x) !== String(y));
+    const first_ = (z) => bones(plain(P[z].n[0]).split(' ')[0] || ''), like = (x, y) => x !== y && !!P[x].x === !!P[y].x && (!named(x) || !named(y) || first_(x) === first_(y) || (called.get(plain(P[x].n[0]).split(' ')[0]) || []).includes(plain(P[y].n[0]).split(' ')[0]));
+    const twice = [], pairs = (A, B, w) => { const used_ = new Set(); for (const x of A) { const y = B.find((z) => !used_.has(z) && !A.includes(z) && like(x, z)); if (y != null) { used_.add(y); twice.push([x, y, w]); } } };
+    const [fa, ma] = a.p || [-1, -1], [fb, mb] = b.p || [-1, -1]; if (fa >= 0 && fb >= 0 && fa !== fb) pairs([fa], [fb], REL.dad[0]); if (ma >= 0 && mb >= 0 && ma !== mb) pairs([ma], [mb], REL.mom[0]); pairs(a.s || [], b.s || [], a.x ? REL.husb[0] : REL.wife[0]); pairs(kidsOf(i), kidsOf(j), L('Child', 'ילד'));
+    const both = (x, y) => x >= 0 && y >= 0 && x !== y && named(x) && named(y), clash = [both(fa, fb) && !twice.some((t) => t[0] === fa) && ['f', REL.dad[0], fa, fb], both(ma, mb) && !twice.some((t) => t[0] === ma) && ['m', REL.mom[0], ma, mb]].filter(Boolean);
+    const seg = (q, l, x, y) => `<div class="fl wd"><span>${l}</span><div class="opts two2"><label><input type="radio" name="${q}" value="0" checked><span>${esc(x)}</span></label><label><input type="radio" name="${q}" value="1"><span>${esc(y)}</span></label></div></div>`;
+    open_(`${backBt}<h2>${L('One person', 'אדם אחד')}</h2><form><section class="bare">${line_(i)}${line_(j)}</section>${!!a.x !== !!b.x ? `<p class="sub warn">${L('A man and a woman', 'גבר ואישה')}</p>` : ''}${F.map(([q, l, x, y]) => seg(q, l, x, y)).join('')}${clash.map(([q, l, x, y]) => seg(`p${q}`, l, nm(x), nm(y))).join('')}${twice.length ? `<div class="fl wd"><span>${L('Also one person', 'גם הם אדם אחד')}</span>${twice.map(([x, y, w], n) => `<label class="ck2"><input type="checkbox" name="t${n}" checked><span>${esc([x, y].filter(named).map(nm).join(' = ') || w)}<small>${w}</small></span></label>`).join('')}</div>` : ''}<button class="do"${!!a.x !== !!b.x ? ' disabled' : ''}>${L('Make them one', 'איחוד')}</button></form>`, esc(nm(i)));
+    const fm = $('form', veil), e = fm.elements, val = (q) => (e[q] ? +e[q].value : 0);
+    fm.addEventListener('submit', (z) => {
+      z.preventDefault(); const lb = `${nm(i)} = ${nm(j)}`, wi = wayTo(i), out = [], s = {};
+      twice.forEach(([x, y], n) => { if (e[`t${n}`].checked && named(x) + named(y)) out.push(change(x, { do: 'join', to: wayTo(y), one: 1, label: [x, y].filter(named).map(nm).join(' = ') })); });
+      for (const [q, , x, y] of clash) out.push(change(val(`p${q}`) ? i : j, { do: 'less', q, label: `${lb}, ${mid(nm(val(`p${q}`) ? x : y))}` }));
+      out.push(change(i, { do: 'join', to: wayTo(j), one: 1, label: lb }));
+      // (what was said of the one that's right, said again of the two together)
+      for (const [q] of F) { const w = val(q) ? j : i; s[q] = q === 'n' ? parts(w) : q === 'l' ? town_(w) : P[w][q]; } if (s.m && !s.n) s.n = parts(i);
+      if (Object.keys(s).length) out.push({ ...change(i, { do: 'set', set: s, label: lb }), at: wi });
+      if (make(out, { at: i })) shut();
+    });
+    veil.onclick = (z) => { if (z.target.closest('[data-back]')) same(i); };
   }
   // where the changes are kept; the list of them; and the key that writes them to the site
   const why = (e) => (e === 'key' ? L('the key is wrong, or has run out', 'המפתח שגוי, או שפג תוקפו') : e === 'rights' ? L('the key can’t write to shluchim', 'למפתח אין הרשאת כתיבה') : e);

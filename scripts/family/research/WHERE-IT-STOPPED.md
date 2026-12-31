@@ -1,5 +1,13 @@
 # Family tree: where the work stopped (Dec 31, 2026)
 
+## Editing on the tree itself: where it stands (Dec 31, last thing done)
+
+- Live: Edit on anybody (web/family.html, web/tree-edit.js): add, change, connect two who are here, make two one (which is right, who else stands twice), unlink, remove, undo. "All N descendants" opens every branch (drawFull/scene).
+- His changes go to `web/data/tree-edits.json` once his GitHub key is on his device (Edit > Save to the site); till then only on the device. Built in by teshuros.py `edits()`; export.py writes tree-ways.json and family.json's `v`, `e`.
+- Going over them: `python3 scripts/family/edits.py` (ok, fix; see its top). It hasn't been run on real changes yet.
+- Not checked: the newest changes (connect, "one person") through the full build; they passed on the page. The first editor's 12 test changes matched the build. After the next `run.sh`, compare.
+- Geni: owed to him: computer steps: geni.com/platform/developer > Applications > make an app; then request_credential for www.geni.com. Never paste the key in chat.
+
 **What the pass of Dec 31 broke is put right: `BROKEN-DEC-31.md` says what kinds of mistake it was.**
 
 ## State (Dec 31, late)

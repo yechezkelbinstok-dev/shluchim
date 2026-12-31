@@ -9,9 +9,10 @@
      of       f, m: his father and mother, both on the tree already
      couple   to: his wife, her husband, on the tree already;   uncouple  to
      less     q "f", "m" or "fm": this isn't his father, his mother
-     join     to: the two are one person
+     join     to: the two are one person (one: only these two; else whoever stands twice about them too)
      drop     taken off the tree
-     undo     what: the ID of the change taken back */
+     undo     what: the ID of the change taken back
+   and, for going over them later (scripts/family/edits.py): was, what stood there before; auto, the names the page filled in by itself */
 (function (root) {
   const REPO = 'yechezkelbinstok-dev/shluchim', FILE = 'web/data/tree-edits.json', LOCAL = 'shetachim-tree-edits', KEYK = 'shetachim-gh-key';
   const ABOUT = 'The owner\'s own changes to the family tree, made on the tree itself (web/family.html, Edit) and written here by the page; never edited by hand. What each says: web/tree-edit.js. Built into the tree by scripts/family/teshuros.py.';
@@ -19,7 +20,8 @@
   // ---------- laid over the tree. P: the people, as in family.json, changed in place; whoIs: a way -> a number; made: ID -> a number
   const words = (s) => String(s || '').trim().split(/\s+/).filter(Boolean);
   function laid(P, pl, whoIs, made) {
-    const at = (r) => (r == null ? -1 : made.has(r) ? made.get(r) : /^e:[^>]+$/.test(r) && made.has(r.slice(2)) ? made.get(r.slice(2)) : whoIs(r) ?? -1);
+    const now = (n) => { while (was.has(n)) n = was.get(n); return n; }; // (one who was joined to another since)
+    const at = (r) => now(r == null ? -1 : made.has(r) ? made.get(r) : /^e:[^>]+$/.test(r) && made.has(r.slice(2)) ? made.get(r.slice(2)) : whoIs(r) ?? -1);
     const kids = (i) => { const o = []; P.forEach((p, k) => { if (p.p && p.p.includes(i)) o.push(k); }); return o; };
     const pair = (a, b) => { for (const [x, y] of [[a, b], [b, a]]) { const s = P[x].s || []; if (!s.includes(y)) P[x].s = [...s, y]; } };
     const town = (l) => { if (!l) return undefined; const n = pl.findIndex((x) => x[0] === l[0]); if (n >= 0) return n; pl.push([l[0], l[1] || '']); return pl.length - 1; };
@@ -77,7 +79,7 @@
       const j = at(e.to); if (j < 0 || !P[j] || P[j].gone) return false;
       if (e.do === 'couple') { pair(i, j); fill(i, j); return true; }
       if (e.do === 'uncouple') { for (const [x, y] of [[i, j], [j, i]]) { P[x].s = (P[x].s || []).filter((z) => z !== y); if (!P[x].s.length) delete P[x].s; } return true; }
-      if (e.do === 'join') { join(i, j, 0); return true; }
+      if (e.do === 'join') { join(i, j, e.one ? 9 : 0); return true; }
       return false;
     }
     return { one, at, was };

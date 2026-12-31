@@ -307,7 +307,7 @@ def apply(X,up,MP,text=None,quiet=0):
                 if X[i][q] is not None and X[T.tp(X[i][q])].get('gone'): X[i][q]=None
     T.bad=bad; T.c=c; T.L=L; T.PRE=PRE; return T
 # ---- the owner's own changes, made on the page (web/data/tree-edits.json; what each says: web/tree-edit.js), as lines like the ones above
-EDITS=os.path.join(HERE,'../../web/data/tree-edits.json')
+EDITS=os.path.join(HERE,'../../web/data/tree-edits.json'); REVIEWED=os.path.join(HERE,'edits-reviewed.json')
 def edits():
     if not os.path.exists(EDITS): return []
     E=json.load(open(EDITS,encoding='utf8')).get('edits') or []; un={e.get('what') for e in E if e.get('do')=='undo'}; out=[]
@@ -322,8 +322,11 @@ def edits():
         if e.get('d'): o.append(f'd{k} +' if e['d']==1 else f"d{k} {int(e['d'])}")
         if 'l' in e: o.append(f"l! {c_(e['l'][0])}|{c_(e['l'][1])}" if e['l'] else 'l! -')
         return o
+    RV=json.load(open(REVIEWED,encoding='utf8')) if os.path.exists(REVIEWED) else {}
     for e in E:
         if e.get('do')=='undo' or e['id'] in un: continue
+        fx=(RV.get(e['id']) or {}).get('fix') or {}   # (put right when they were gone over: edits.py)
+        if fx: e={**e,'set':{**(e.get('set') or {}),**fx}} if e['do']=='set' else {**e,**fx}
         a=R(e['at']); d=e['do']; l=[]
         if d=='add':
             f=(['by '+(R(e['by']) if e['by']!='-' else '-')] if e.get('by') and e['rel'] in('son','dau') else [])+fs(e)
@@ -340,7 +343,7 @@ def edits():
         elif d=='couple': l.append(f"{a} couple {R(e['to'])}")
         elif d=='uncouple': l.append(f"{a} unwed {R(e['to'])}")
         elif d=='less': l.append(f"{a} alone" if len(e['q'])>1 else f"{a} less {e['q']}")
-        elif d=='join': l.append(f"{a} isx {R(e['to'])}")
+        elif d=='join': l.append(f"{a} {'is' if e.get('one') else 'isx'} {R(e['to'])}")
         elif d=='drop': l.append(f"{a} drop")
         out.append((e,l))
     return out
