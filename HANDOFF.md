@@ -132,9 +132,18 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Spellings by hand in spell.py and names.py (SPELL: the map's לזרוף is Chabadpedia's לזרוב). `write.py --write` adds
   the fathers and maiden names it finds to data/fathers.json, data/maiden-names.json and the map (then run it all again);
   its BLOCK list holds the matches found wrong.
-- **State:** 11,095 people, 4,964 of the map's. Fathers now 3,341 people, maiden names 2,014. Everything from Chabadpedia
+- **State:** 11,093 people, 4,961 of the map's. Fathers now 3,340 people, maiden names 2,014. Everything from Chabadpedia
   alone is LOW as everywhere. A person whose name Chabadpedia doesn't give is shown as "X's daughter". Born after 5765:
   nobody. check.py: no loops, no marriages told one way, no child older than a parent.
+- **13 people the map showed as living have passed away** (Dec 31; found by the tree, each confirmed on a news site):
+  Alevsky (Cleveland), Itkin (Pittsburgh), Yitzchok Hertz and Sufrin (London), Kalmenson (New Haven, two listings), Hadad
+  (Lod), Marton, Presman (Potsdam), Henya Federman (Virgin Islands), Chanunu (Or Yehuda), Shmuel Katz (Lincolnshire),
+  Miriam Mintz (Pasadena MD). In data/extra-centers.json `fixes`, `rename: {name: {isDeceased: true}}` with the source in
+  `why`; the web data patched the same. To look again: anyone in family-map.json whose person has `d` and whose listing
+  isn't `isDeceased`.
+- **Namesakes parted:** Odessa's Binyamin Wolf (117885, married to Chana) isn't Hanover's (323399), so the father given
+  him is off; London's Gedalia Hertz (117825) isn't Rabbi Yitzchok Hertz's father, the rosh yeshiva who passed away in
+  5738 (`NOT` in scripts/family/match.py).
 - **Two Nechama Dina Segals, not one:** Netanya's (118128) is née Fein (Chabadpedia, "יצחק צבי פיין"), Brunoy's (117831)
   née Mondshine.
 

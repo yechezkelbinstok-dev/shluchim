@@ -3563,7 +3563,8 @@
         {
           "title": "Rabbi",
           "firstName": "Eliezer",
-          "lastName": "Nisilevitch"
+          "lastName": "Nisilevitch",
+          "isDeceased": true
         }
       ],
       "url": "https://www.loubavitch.fr/etude/delegues",
@@ -5876,6 +5877,110 @@
       "lat": 39.16291,
       "lon": -84.45788,
       "why": "Chabad Young Professionals Cincinnati (Rabbi Levik Gourarie) is at 2065 Maple Avenue (owner, Dec 29: \"his Moisid is actually at 2065 Maple Avenue so update from the chabad org listing to that\"); chabad.org's point is downtown. US Census geocoder: 2065 MAPLE AVE, CINCINNATI, OH, 45212"
+    },
+    "117708": {
+      "rename": {
+        "Leibel Alevsky": {
+          "isDeceased": true
+        }
+      },
+      "why": "Leibel Alevsky passed away 3 Iyar 5786 (chabad.org/7337927); chabad.org still lists as living."
+    },
+    "119653": {
+      "rename": {
+        "Yosef Itkin": {
+          "isDeceased": true
+        }
+      },
+      "why": "Yosef Itkin passed away 7 Teves 5784 (chabad.org/6269735); chabad.org still lists as living."
+    },
+    "117825": {
+      "rename": {
+        "Yitzchok Hertz": {
+          "isDeceased": true
+        }
+      },
+      "why": "Yitzchok Hertz passed away 4 Tammuz 5786 (theyeshivaworld.com/?p=2564826; Chabadpedia, \"יצחק מאיר הרץ\" (copy of 24 Dec 2026)); chabad.org still lists as living."
+    },
+    "1461408": {
+      "rename": {
+        "Yitzchak Chaim Marton": {
+          "isDeceased": true
+        }
+      },
+      "why": "Yitzchak Chaim Marton passed away 11 Av 5783 (kikar.co.il/scoop-news/1847; Chabadpedia, \"יצחק חיים מרטון\" (copy of 24 Dec 2026)); chabad.org still lists as living."
+    },
+    "117583": {
+      "rename": {
+        "Yitzchok Kalmenson": {
+          "isDeceased": true
+        }
+      },
+      "why": "Yitzchok Kalmenson passed away 1 Tishrei 5786 (crownheights.info/chabad-news/924527); chabad.org still lists as living."
+    },
+    "120112": {
+      "rename": {
+        "Yitzchok Kalmenson": {
+          "isDeceased": true
+        }
+      },
+      "why": "Yitzchok Kalmenson passed away 1 Tishrei 5786 (crownheights.info/chabad-news/924527); chabad.org still lists as living."
+    },
+    "117824": {
+      "rename": {
+        "Yitzchok Tzvi Sufrin": {
+          "isDeceased": true
+        }
+      },
+      "why": "Yitzchok Tzvi Sufrin passed away 17 Shevat 5786 (anash.org/rabbi-yitzchak-icky-sufrin-87-ah); chabad.org still lists as living."
+    },
+    "117958": {
+      "rename": {
+        "Menashe Hadad": {
+          "isDeceased": true
+        }
+      },
+      "why": "Menashe Hadad passed away 15 Iyar 5783 (anash.org/rabbi-menashe-chadad-72-ah; Chabadpedia, \"מנשה חדד\" (copy of 24 Dec 2026)); chabad.org still lists as living."
+    },
+    "118235": {
+      "rename": {
+        "Nachum Presman": {
+          "isDeceased": true
+        }
+      },
+      "why": "Nachum Presman passed away 5 Adar II 5782 (crownheights.info/chabad-news/766319); chabad.org still lists as living."
+    },
+    "287605": {
+      "rename": {
+        "Henya Federman": {
+          "isDeceased": true
+        }
+      },
+      "why": "Henya Federman passed away 17 Shevat 5783 (chabad.org/5820507); chabad.org still lists as living."
+    },
+    "4173555": {
+      "rename": {
+        "Yechezkel Chanunu": {
+          "isDeceased": true
+        }
+      },
+      "why": "Yechezkel Chanunu passed away 20 Kislev 5783 (jdn.co.il/?p=1872468; Chabadpedia, \"יחזקאל חנונו\" (copy of 24 Dec 2026)); chabad.org still lists as living."
+    },
+    "117616": {
+      "rename": {
+        "Shmuel Katz": {
+          "isDeceased": true
+        }
+      },
+      "why": "Shmuel Katz passed away 11 Teves 5787 (jfeed.com/jewish-world/rabbi-shmuel-katz-chabad-chicago-dies); chabad.org still lists as living."
+    },
+    "6518301": {
+      "rename": {
+        "Miriam Mintz": {
+          "isDeceased": true
+        }
+      },
+      "why": "Miriam Mintz passed away 4 Av 5784 (crownheights.info/chabad-news/876570); chabad.org still lists as living."
     }
   },
   "hyd": [
