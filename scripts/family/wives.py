@@ -41,6 +41,10 @@ def find(t,husb):
         ln=t.rfind('\n',0,m.start())+1; pre=t[ln:m.start()]; k=m.group(1)
         if pre.lstrip().startswith('*') and re.sub(r'[*:;\s]|מרת|הרבנית','',pre): continue
         if OTHER.search(pre[-60:].split('.')[-1]): continue
+        # (someone else's wife: "the picture of Reb Levi Yitzchok, the Rebbe's father, came to his wife, Rebbetzin Chana" is no
+        # wife of Moshe Groner's, whose article tells it; owner, Dec 31. The Rebbetzins are nobody else's)
+        if re.match(r"[ ,]*\[\[(?:הרבנית (?:חנה|חיה מושקא|נחמה דינה|שטערנא שרה|רבקה)[\]|]|חנה שניאורסון|נחמה דינה שניאורסון|חיה מושקא שניאורסון)",t[m.end():]): continue
+        if re.search(r"אבי הרבי|אבי אדמו|\(ר' [^()]*$",pre[-60:]): continue
         s=t[m.end():m.end()+260].split('\n')[0]; raw=s; s=LK.sub(lambda z:'\x01'+(z.group(2) or z.group(1))+'\x02',s)
         w=re.findall(r'[\x01]?[^\s,.;:()\x01\x02]+[\x02]?|[,.;:()]',s); j=0; nm=[]
         while j<len(w) and (w[j].strip('\x01\x02') in SKIPW or w[j] in ',:'and not nm): j+=1

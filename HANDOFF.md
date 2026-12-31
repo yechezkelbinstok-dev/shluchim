@@ -171,6 +171,10 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   shluchim, rabbonim, mashpi'im and talmidim who has any family known (2,300 more people: Chanzin, Zeligson, Persitz,
   Wilimovsky, Kovlenov...). Not on it: those of whom no family is known at all (some 270), and families Chabadpedia doesn't
   tell of (mostly younger ones outside Eretz Yisroel). Surnames are checked against the English titles of the articles (spell.py).
+- **A wife that wasn't** (owner, Dec 31: "Why did you lie that moshe groner was married to chanah groner"): wives.py read "the
+  picture of Reb Levi Yitzchok ... came to his wife, Rebbetzin Chana" in Moshe Groner's article as his own wife. All 925 wives
+  read from running text were then read over by eye against their sentences: one more was wrong (Avrohom Meshulam Zalman Landa,
+  given his forefather's wife). Both off, and wives.py passes such sentences by. After changing it, read work/family/w.log.
 - **Chabadpedia's own family charts** (charts.py, after wives.py): 36 families drawn there with characters in a grid, read
   as parents, children and couples. They add whoever and whatever link the tree lacks, join a man who was in twice, and put
   back a generation the tree had skipped. Where an article says otherwise, the article stays (listed in work/family/c.log).
