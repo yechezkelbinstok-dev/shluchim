@@ -257,7 +257,8 @@ bx2201w of [a:אברהם טאוב>f>k:בנימין טאוב] -
 bx3957w dad Meir|Ornstein/מאיר|אורנשטיין ; l Bnei Brak =bx3957wf
 [a:שמואל מחפוץ] wife Noa|Machfutz/נועה|מחפוץ =bx3801w
 [a:שמעון אש] wife Fanya|Ash/פאנה|אש ; d 14 Iyar 5773 =bx4217w
-[a:שמשון יוניק] wife ?|Junik/?|יוניק née Sanger/סנגר =bx4344w
+[a:שמשון יוניק] wife Miriam Mindel|Junik/מרים מינדל|יוניק née Sanger/סנגר =bx4344w
+bx4344w mom Raizel|Sanger/רייזל|סנגר
 [a:שניאור זלמן שמרלינג (תל אביב)] wife Yafa|Schmerling/יפה|שמרלינג =bx3776w
 [a:שניאור זלמן שניאורסון (ירושלים)] wife Toiba Feiga|Schneerson/טויבה פיגה|שניאורסון née Wolfenson/וולפנזון =bx4339w
 bx4339w dad Avrohom|Wolfenson/אברהם|וולפנזון =bx4339wf
@@ -525,7 +526,8 @@ bo13003f dad Shlomo|Novikov/שלמה|נוביקוב =bo13003ff
 [a:מנחם מענדל נוביקוב>f] mom Tchernia|Novikov/טשערניא|נוביקוב =bo13003m
 bo13003m dad Nochum/נחום =bo13003mf
 [a:מנחם כהן (אלעד)] mom Ruthie|Cohen/רותי|כהן =bo1785m
-[a:מנחם דוד פליישמן] mom Braindel|Fleishman/בריינדל|פליישמן =bo1800m
+[a:מנחם דוד פליישמן] mom Braindel|Fleishman/בריינדל|פליישמן ; d 6 Sivan 5782 =bo1800m
+bo1800m dad Shmuel/שמואל
 [a:משה יצחק פורסט] mom Tzipora Chana|Vorst/צפורה חנה|וורסט =bo1805m
 [a:מנחם מענדל הרשקוביץ] of [a:מנחם מענדל הרשקוביץ>f] [a:יהודה אריה קורנט>k:?מרדכי הרשקוביץ]
 [a:משה זאב פיזם] of [a:יגאל פיזם] [a:יגאל פיזם>w:חנה פיזם]

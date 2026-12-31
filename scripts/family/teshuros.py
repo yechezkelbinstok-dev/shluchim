@@ -6,6 +6,7 @@
 #     "+ NAME" his wife or her husband;  "née X/י";  wife, husb, dad, mom;  ":" facts of one who's here;  name;  is (one person, stood twice);
 #   isx (the same, with husband or wife and the children of one name);  couple;  of FATHER MOTHER;  unwed;  nee;  drop;
 #   less a|b|d|m|f (his article, year, mother or father is another's);  man, woman (taken for the other);
+#   "new man NAME =label", "new woman ...": somebody nobody on the tree is tied to yet, the first of a family of its own;
 #   part CID,CID (two of one name whom the map's match took for one: his listings at these houses are another's)
 # "== KEY | what | link": where the lines under it are from.
 # python3 -s teshuros.py add FILE: a file with the tree's numbers (#3648) in place of the ways, turned into ways and put at the end of teshuros.txt.
@@ -171,7 +172,12 @@ def apply(X,up,MP,text=None,quiet=0):
         if lab: l=l[:lab.start()].rstrip()+l[lab.end():]
         m=re.match(r'(\[[^\]]+\]|\w+)\s+(\S+)\s*(.*)$',l)
         if not m: bad.append(('line?',T.src,ln)); continue
-        r,v,rest=m.groups(); i=who(r)
+        r,v,rest=m.groups()
+        if r=='new':   # ("new man NAME ; facts =label": a family nobody here is tied to yet)
+            p=[z.strip() for z in re.split(r'\s;\s?|^;\s?',rest)]; N,ne=names(p[0]); i=made(int(v=='woman'),N,ne); X[i]['free']=1; facts(i,p[1:])
+            for z in labs: L[z]=i
+            continue
+        i=who(r)
         if i is None: bad.append(('nobody',T.src,ln)); [L.setdefault(z,None) for z in labs]; continue
         p=[z.strip() for z in re.split(r'\s;\s?|^;\s?',rest)]; nm=p[0]; fs=p[1:]
         if v==':': facts(i,p)
@@ -318,6 +324,11 @@ def add(path,out=FILE,write=1,LS=None):
         m=re.match(r'(#\d+|@\d+\|\S+|\w+)\s+(\S+)\s*(.*)$',l)
         if not m: er.append(('line?',ln)); continue
         w,v,rest=m.groups(); parts=re.split(r'\s;\s?',rest,maxsplit=1); nm=parts[0]; fs=' ; '+parts[1] if len(parts)>1 else ''
+        if w=='new':
+            N,ne=names(nm)
+            if v not in('man','woman') or not re.search('[א-ת]',N[2]+N[3]) or bool(N[1])!=bool(N[3]): er.append(('new man, new woman?',ln))
+            for z in labs: LS[z]=(int(v=='woman'),(N[1],N[3])); ND.update({z:tuple(ne)} if ne else {})
+            res.append(f"new {v} {J(N[:2],N[2:])}"+(f' née {ne[0]}/{ne[1]}' if ne and len(ne)>1 else '')+fs+tail); continue
         if w[0] not in '#@' and w not in LS: er.append(('who?',ln)); continue
         if v in('son','dau','bro','sis','wife','husb','dad','mom','name'):
             a,_,b=nm.partition(' + '); N,ne=names(a); f=1 if v in('dau','sis','wife','mom') or v=='name' and sexof(w) else 0; s0=famof(w) or ('','')

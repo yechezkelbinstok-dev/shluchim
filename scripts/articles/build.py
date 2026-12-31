@@ -10,9 +10,16 @@ import mwparserfromhell as M
 from mwparserfromhell.nodes import Text,Wikilink,ExternalLink,Template,Tag,Heading,HTMLEntity,Comment,Argument
 C='/home/user/chabadpedia/'; W=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/web/'
 PACKS=128
-# (the Rebbe's own article isn't put here: its opening has him living; owner, Dec 31: "what are you a mishichist?")
+# (the Rebbe's own article is here as the others are, without what Chabadpedia, the mishichistim's side, says in it of who Moshiach is;
+# owner, Dec 31: "what are you a mishichist?")
 REBBE_ART='רבי מנחם מענדל שניאורסאהן (אדמו"ר שליט"א)'
-F=json.load(open(W+'data/family.json')); PEOPLE={p['a'] for p in F['p'] if p.get('a')}-{REBBE_ART}
+def rebbe(w):
+    for a,b,n in ((r', \[\[הרבי כמלך המשיח\|מלך המשיח\]\] \[\[שליט"א\]\]','',1),(r', ו\[\[פסק הדין שהרבי הוא מלך המשיח\|מוגדר\]\].*?והשלימה\]\]\.','.',1),(r"\nב\[\[ג' בתמוז\]\] \[\[תשנ\"ד\]\] נעלם[^\n]*",'',1),
+        (r'\n==הרבי כמלך המשיח==\n.*?(?=\n==[^=])','',1),(r'\n\*בשנת \[\[תשנ"ג\]\] החל לעודד הכרזת[^\n]*','',1),(r', והתחלת פעולתו כמלך המשיח בתיקון העולם','',1),(r'\n\*[^\n]*(?:הרבי-מלך-המשיח|"הרבי חי וקיים")[^\n]*','',2)):
+        w,k=re.subn(a,b,w,flags=re.S)
+        if k!=n: print('!! the Rebbe’s article, changed there:',k,a[:50])
+    return w
+F=json.load(open(W+'data/family.json')); PEOPLE={p['a'] for p in F['p'] if p.get('a')}
 IDX={c[2]:c[3] for c in (l.split('\t') for l in open(C+'index.tsv').read().split('\n')[1:]) if len(c)>3 and c[1]=='0'}
 RED={c[0]:c[1] for c in (l.split('\t') for l in open(C+'redirects.tsv').read().split('\n')[1:]) if len(c)>1}
 # what's linked from everywhere (a Jew, chinuch, London) is only a word here
@@ -57,7 +64,7 @@ class Conv:
         t=title.split('#')[0].strip().replace('_',' ').lstrip(':'); t=RED.get(t,t)
         if not shown.strip(): return ''
         if t in PEOPLE: return f'<a href="?a={urllib.parse.quote(t)}">{shown}</a>' if t!=s.title else shown
-        if t not in IDX or t in COMMON or t==REBBE_ART or YEAR.match(t) or re.sub('<[^>]*>','',shown).strip()=='': return shown
+        if t not in IDX or t in COMMON or YEAR.match(t) or re.sub('<[^>]*>','',shown).strip()=='': return shown
         return f'<a class="x" href="https://chabadpedia.co.il/index.php/{urllib.parse.quote(t.replace(" ","_"))}">{shown}</a>'
     def out(s,url,shown):
         if not re.match(r'(?:https?:)?//',url): return shown
@@ -284,7 +291,7 @@ def tidy(h):
     return h.strip()
 def one(t):
     unknown.clear()
-    w=open(C+IDX[t]).read(); w=re.sub(r'<!--.*?-->|</?(?:includeonly|onlyinclude)>','',w,flags=re.S); w=re.sub(r'<noinclude>.*?</noinclude>','',w,flags=re.S)
+    w=open(C+IDX[t]).read(); w=rebbe(w) if t==REBBE_ART else w; w=re.sub(r'<!--.*?-->|</?(?:includeonly|onlyinclude)>','',w,flags=re.S); w=re.sub(r'<noinclude>.*?</noinclude>','',w,flags=re.S)
     w=w.replace('{{!}}','–')
     c=Conv(t); body=c.lines(c.go(M.parse(w))); body=tidy(body)
     if any(c.notes): body+='\n<ol class="notes">'+''.join(f'<li id="n{i+1}"><a href="#r{i+1}">{i+1}</a>{tidy(n)}</li>' for i,n in enumerate(c.notes))+'</ol>'

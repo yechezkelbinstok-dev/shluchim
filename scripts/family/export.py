@@ -259,6 +259,47 @@ print('no Hebrew for',miss.most_common(30))
 nam=lambda o:o['n'][0]
 print(len(out),'nameless',sum(1 for o in out if not o['n'][0]),'no English',sum(1 for o in out if o['n'][1] and not o['n'][0]),'no Hebrew',[o['n'][0] for o in out if o['n'][0] and not o['n'][1]][:20],sum(1 for o in out if o['n'][0] and not o['n'][1]))
 print('men without a family name',sum(1 for o in out if not o.get('x') and len(o['n'][1].split())<2))
+# (one family, one spelling: a father and his son, Nemes and Nemes, aren't נמס and נעמעס. An article's own spelling stays, and in English the map's;
+# whoever has neither is spelled as his father, or as his son who has one; a wife as her husband)
+def sur_(o,z):
+    n=o.get('k',[1,1])[z]; w=o['n'][z].split(); return w[-1] if n==1 and len(w)>1 else ''
+def respell(o,z,to):
+    w=o['n'][z].split(); w[-1]=to; o['n'][z]=' '.join(w)
+KIDS_=collections.defaultdict(list); NUM_={id(o):n for n,o in enumerate(out)}; one_=collections.Counter()
+for o in out:
+    if not o.get('x') and o.get('p') and o['p'][0]>=0: KIDS_[o['p'][0]].append(o)
+def lead(o,z): return o.get('a') if z else o.get('c')
+def keeps(o,z): return o.get('a') or not z and o.get('c')
+qt_=lambda t:t.replace('״','"').replace('׳',"'").rstrip("'")
+def like_(o,q,z):   # (the other language has them as one)
+    if not z and {sur_(o,0),sur_(q,0)}&{'Neriah','Kravtchik'}: return False
+    a,b=sur_(o,1-z),sur_(q,1-z); return a and qt_(a)==qt_(b) and not o.get('r') and sur_(o,z) and sur_(q,z) and qt_(sur_(o,z))!=qt_(sur_(q,z))
+for o in out:   # (as his article's title has it: רוט, not the machine's רות; one title there is mistyped)
+    w=re.sub(r'\s*\(.*','',o.get('a') or '').split(); q=sur_(o,1)
+    if q=='דרבדמיקר': respell(o,1,'דרברמדיקר')
+    elif len(w)>1 and q and not o.get('x') and qt_(w[-1])!=qt_(q) and bon_(w[-1])==bon_(q) and w[-1]!='דרבדמיקר': respell(o,1,w[-1]); one_['title']+=1
+for n,o in enumerate(out):   # (up)
+    for z in(0,1):
+        if o.get('x') or keeps(o,z): continue
+        c=[sur_(q,z) for q in KIDS_[n] if lead(q,z) and like_(o,q,z)]
+        if c and len(set(c))==1: respell(o,z,c[0]); one_['father']+=1; o.update({} if z else {'en1':1})
+q_=[n for n,o in enumerate(out) if not o.get('x') and not(o.get('p') and o['p'][0]>=0)]
+while q_:   # (down)
+    n=q_.pop()
+    for o in KIDS_[n]:
+        for z in(0,1):
+            if not keeps(o,z) and (z or lead(out[n],0) or out[n].get('en1')) and like_(o,out[n],z): respell(o,z,sur_(out[n],z)); one_['son']+=1; o.update({} if z else {'en1':1})
+        q_.append(NUM_[id(o)])
+for o in out:
+    if o.get('x')!=1: continue
+    for z in(0,1):
+        h=[out[y] for y in o.get('s') or [] if sur_(o,1-z) and sur_(out[y],1-z)==sur_(o,1-z)]
+        if len(h)==1 and (z or not o.get('c')) and like_(o,h[0],z): respell(o,z,sur_(h[0],z)); one_['wife']+=1
+    if o.get('m') and o.get('p') and o['p'][0]>=0:
+        f=out[o['p'][0]]
+        if o['m'][0]==sur_(f,0) and sur_(f,1) and len(o['m'][1].split())==1 and qt_(o['m'][1])!=qt_(sur_(f,1)): o['m'][1]=sur_(f,1); one_['née']+=1
+for o in out: o.pop('en1',None)
+print('one family, one spelling',dict(one_))
 # (her maiden name in her father's own English spelling, where the Hebrew is one: Fischer's daughter isn't née Fisher)
 nf=0
 for o in out:
@@ -275,9 +316,9 @@ for i in order:
     s=site(i)
     for cid,q in s:
         f,m=par(i,'pf'),par(i,'pm'); fm[re.sub(r'\s+',' ',f"{cid}|{(q.get('firstName') or '')} {(q.get('lastName') or '')}").strip()]=[N[i],N[f] if f is not None else -1,N[m] if m is not None else -1]
-# (the fourth: his article on Chabadpedia, read on web/article.html, not the Rebbe's; the fifth: his photo)
+# (the fourth: his article on Chabadpedia, read on web/article.html; the fifth: his photo)
 for k,v in fm.items():
-    o=out[v[0]]; t=o.get('a') if o['n'][0]!='The Rebbe' else None
+    o=out[v[0]]; t=o.get('a')
     if t or o.get('f'): fm[k]=[*v,t or 0,*([o['f']] if o.get('f') else [])]
 # (and photos of the fathers who aren't on the map themselves)
 fm['_f']={str(v[1]):out[v[1]]['f'] for v in fm.values() if v[1]>=0 and out[v[1]].get('f') and not out[v[1]].get('c')}

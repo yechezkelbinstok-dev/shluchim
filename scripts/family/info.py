@@ -459,7 +459,7 @@ for n,p in enumerate(P):
         if k: o['k']=k; st['called']+=1
     # (his house on the map says it already: "Shliach in Calgary")
     if v: o['s']=[re.sub(r'(?:the )?Chassidic [Mm]ovement\b','Chassidus',v[0][0] or ''),*v[0][1:]]
-    if v[1:]: o['r']=v[1:9]
+    if v[1:]: o['r']=v[1:]
     if not card and v: card=town_in(v)
     if p.get('c'):
         hh=[]

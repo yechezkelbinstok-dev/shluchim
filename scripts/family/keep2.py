@@ -232,14 +232,14 @@ for r in open(CB+'index.tsv',encoding='utf8'):
 NOMAN=set("""רשימת תלמידי הקבוצה|האוכלוסיה החב"דית|השלוחים לארץ הקודש|התאומים מצרפת|Chabad on Campus|זקני אנ"ש|מאסרי חסידים ברוסיה הסובייטית|יציאת רוסיה תש"ו|ישיבת מחנה ישראל|בית דין רבני חב"ד בארץ הקודש|בית דין צדק קראון הייטס|שלשת הרועים|תומכי תמימים לודז (פולין)|חב"ד בקמפוס (ישראל)|חסידי אדמו"ר הזקן""".split('|'))
 OUT=set("""דודו פישר|איסר יהודה אונטרמן|מנחם זמבה|מאיר עמית|פרידריך וישינסקי|יעקב כ"ץ (פוליטיקאי)|יוסף בא-גד|יונתן זקס|יצחק קראוס|בן ציון דינור|שולי רנד|שמואל רשבסקי|יצחק הוטנר|יצחק כדורי|יעקב ישראל הרצוג|שמואל יזהר|האריס סידלסקי""".split('|'))
 CHAB|=set("""הבעל שם טוב|אליהו בייטלמן|אלתר אשר ריבלין|ברוך פריזנט|גרשון צבי רוזנשטיין|דוד בבינה|דוד טייבלום|דניאל סמדג'ה|חיים זאב וואלף רבינוביץ|יהושע זעליג פרסיץ (מוסקבה)|יעקב סלומון|מיכאל שניידר|נחום זוין|עודד קרבצ'יק|שניאור זלמן שניאורסון (מוויעליז, לודז')""".split('|'))
-seen={i for i in live if X[i]['mp'] or X[i].get('art') in CHAB and (blood(i) or SP[i] or X[i]['art'] not in NOMAN|OUT)}; q=list(seen)
+seen={i for i in live if X[i]['mp'] or X[i].get('free') or X[i].get('art') in CHAB and (blood(i) or SP[i] or X[i]['art'] not in NOMAN|OUT)}; q=list(seen)
 while q:
     for y in adj[q.pop()]:
         if y not in seen: seen.add(y); q.append(y)
 named=lambda i:bool(X[i].get('he') or X[i].get('en') or X[i]['mp'])
 def thin(i,K):
     # nothing hangs on him: no article, not on the map, no children, and his wife (her husband) no more than a name
-    if X[i]['mp'] or X[i].get('art') or kids[i]&K: return False
+    if X[i]['mp'] or X[i].get('art') or X[i].get('free') or kids[i]&K: return False
     return all(not X[s]['mp'] and not X[s].get('art') and not kids[s]&K and X[s]['pf'] is None for s in SP[i]&K)
 K=set(seen)
 while True:

@@ -161,10 +161,10 @@ dalfen_se sis Clara|Hutman/קלרה|הוטמן + Yossel|Hutman/יוסף|הוטמ
 hutman_y son Manuel|Hutman/מנחם|הוטמן ; by hutman_c
 tenn_ad son Yisroel|Tennenhaus/ישראל|טננהויז ; b 5710 ; d + ; by faust_chana
 tenn_ad dau Chaya Aydel|Lebovics/חיה איידל|לייבאוויטש + Yitzchok|Lebovics/יצחק|לייבאוויטש ; by faust_chana =tenn_ch,lebov_y
-lebov_y son Yossi|Lebovics/יוסף|לייבאוויטש ; by tenn_ch
+lebov_y son Yossi|Lebovics/יוסף|לייבאוויטש ; by tenn_ch =lebov_yos
 tenn_ad dau Esther|Tennenhaus/אסתר|טננהויז ; by faust_chana
 [m:117595|Goldie Tennenhaus] name Goldie|Tennenhaus/גאלדי|טננהויז née Fellig/פעליג =tenn_goldie
-tenn_goldie dad Yosef Mordechai|Fellig/יוסף מרדכי|פעליג
+tenn_goldie dad Yosef Mordechai|Fellig/יוסף מרדכי|פעליג =fellig_ym
 tenn_raphael son Shmuly|Tennenhaus/שמואל|טננהויז ; b 13 Tishrei 5741
 tenn_raphael dau Sheva|Kastel/שבע|קסטל + Yehoshua|Kastel/יהושע|קסטל =kastel_sheva,kastel_shui
 [m:117595|Mordy Feiner] name Mordechai|Feiner/מרדכי|פיינר =feiner_m
@@ -1101,7 +1101,7 @@ sh_m of [m:443207|Boruch Aron Hus] [m:443207|Menucha Rochel Hus]
 == nf13e591ec | teshura, Rapoport and Mann wedding, 11 Teves 5779 | https://chabad.info/wp-content/uploads/2018/12/24-12-2018-02-34-54-תשורה-רפפורט.pdf
 [a:שלום דובער שפירא (בן ליפמאן)>k:?שמואל מאן>w:שמואל מאן] name Avrohom Shmuel|Mann/אברהם שמואל|מן
 [a:שלום דובער שפירא (בן ליפמאן)>k:?שמואל מאן] name Chaya Tzipora|Mann/חיה ציפורה|מן
-[a:שלום דובער שפירא (בן ליפמאן)>k:?שמואל מאן>w:שמואל מאן] dad Yitzchok Aharon|Mann/יצחק אהרן|מן
+[a:שלום דובער שפירא (בן ליפמאן)>k:?שמואל מאן>w:שמואל מאן] dad Yitzchok Aharon|Mann/יצחק אהרן|מן =mann_ya
 [a:שלום דובער שפירא (בן ליפמאן)>k:?שמואל מאן>w:שמואל מאן] mom Chana|Mann/חנה|מן
 [a:שלום דובער שפירא (בן ליפמאן)>k:?שמואל מאן>w:שמואל מאן] dau Mushka|Rapoport/מושקא|רפופורט + Menachem Mendel|Rapoport/מנחם מענדל|רפופורט ; by [a:שלום דובער שפירא (בן ליפמאן)>k:?שמואל מאן] =rm_m,rm_r
 [m:213095|Dovid Rapoport] son Yosef Yitzchok|Rapoport/יוסף יצחק|רפופורט + Miriam|Rapoport/מרים|רפופורט née Newman/ניומן ; by [m:213095|Faige Rapoport] =rm_y,rm_i
@@ -1614,3 +1614,108 @@ mmr son Shimon|Rubashkin/שמעון|רובשקין
 [m:117802|Shaina Markowitz] of [a:ברוך גופין>k:אברהם גופין]
 [a:ברוך גופין>k:אברהם גופין] wife ?|Gopin/|גופין née Perlow/פרלוב =ag
 ag of [a:חיים מרדכי פרלוב>k:דוד פרלוב] [a:חיים מרדכי פרלוב>k:דוד פרלוב>w:אידא פרלוב]
+== zaklikovsky-shemtov | CrownHeights.info, 6 Tammuz 5786: teshura of the wedding of Mendel Zaklikovsky and Mussie Shemtov, with a great-granddaughter's letter on Zusia Kazatzkov, the Rebbe's uncle | https://crownheights.info/?p=951793
+[a:זוסיא קאזאצקוב] : ; b! 5630, Krasnovichi ; d! ~5704, Kushka ; l Dobrianka
+[a:זוסיא קאזאצקוב>w:ראדיא סימא] : ; b 5637 ; d 5684 ; l Dobrianka
+[a:זוסיא קאזאצקוב>k:מענדל קאזאצקוב] : ; b 5657
+[a:זוסיא קאזאצקוב>k:חיה רימא] : ; b 5659 ; l Moscow
+[a:זוסיא קאזאצקוב>k:חיה רימא] dau Tamara/תמרה ; by -
+[a:זוסיא קאזאצקוב>k:גיטא נינא] : ; b 5663 ; l Gomel
+[a:זוסיא קאזאצקוב>k:אברהם קאזאצקוב] : ; b 5665
+[a:זוסיא קאזאצקוב>k:ישראל נח] : ; b 5667 ; d 5684
+== engel-simon | CrownHeights.info: teshura of the wedding of Schneur Zalman Engel and Mira Basha Simon, 26 Tishrei 5787 | https://crownheights.info/?p=962076
+new man Yaakov Meir|Getz/יעקב מאיר|געץ =ymg
+ymg dau Chana Golda|Engel/חנה גאלדא|ענגעל + Yosef Yitzchok|Engel/יוסף יצחק|ענגעל =cgg,yye
+yye dad Yisroel Shmuel|Engel/ישראל שמואל|ענגעל =yse
+yse wife Leah|Engel/לאה|ענגעל
+yye son Schneur Zalman|Engel/שניאור זלמן|ענגעל + Mira Basha|Engel/מירא באשא|ענגעל née Simon/סיימאן
+== vogel-junik | CrownHeights.info: teshura of the wedding of Simcha Vogel and Chaya Mushka Junik, 1 Tammuz 5786 | https://crownheights.info/?p=950258
+[a:שמשון יוניק] dau Chaya Mushka|Vogel/חיה מושקא|וואגעל + Simcha|Vogel/שמחה|וואגעל =cmj,smv
+smv dad ?|Vogel/?|וואגעל =smvf
+smvf dad Bobby|Vogel/בובי|וואגעל ; l London
+[a:שמשון יוניק] dau Chaya Sarah|Junik/חיה שרה|יוניק
+== fischer-polter | CrownHeights.info: teshura of the wedding of Menachem Mendel Fischer and Sara Feiga Polter, 1 Cheshvan 5782 | https://crownheights.info/?p=747539
+[m:118208|Zalman Fischer] name Shlomo Zalman|Fischer/שלמה זלמן|פישר ; l Augusta
+[m:118208|Chani Fischer] name Chana Zisla|Fischer/חנה זיסלא|פישר
+[m:118208|Sarah Fischer] of [a:עזריאל שאנוביץ>k:רחל>w:דוד שרגא פאלטער] [a:עזריאל שאנוביץ>k:רחל]
+== mondshine-brook | CrownHeights.info: teshura of the wedding of Menachem Mendel Mondshine and Shterna Sarah Brook, 15 Teves 5778 | https://crownheights.info/?p=603219
+[m:118193|Bluma Gittel Brook] dad Moshe Levi|Rubinstein/משה לוי|רובינשטיין =mlr
+mlr wife Toiba Bracha|Rubinstein/טויבא ברכה|רובינשטיין
+[a:מנחם מענדל ברוק>w:חנה ברוק] dad Menachem Monish/מנחם מאניש
+== korf-mochkin | CrownHeights.info: teshura of the wedding of Shmuel Korf and Breina Mochkin, 1 Adar I 5782 | https://crownheights.info/?p=760091
+[a:יצחק קוסופסקי] name Yitzchok Eliyahu|Kosofsky/יצחק אליהו|קוסופסקי
+[m:117693|Dovid Aba Mochkin>k:ברינה] name Breina|Korf/בריינא|קארף
+[m:117693|Dovid Aba Mochkin] name Dovid Abba|Mochkin/דוד אבא|מאצקין
+== nemes-mishulovin | CrownHeights.info: teshura of the wedding of Menachem Mendel Nemes and Nechama Leah Mishulovin, Lag B'Omer 5786 | https://crownheights.info/?p=947026
+[m:117622|Yossie Nemes] isx [a:יצחק נמס>k:יוסף שליח בניו אורלינס]
+[m:117622|Yossie Nemes] name Yosef|Nemes/יוסף|נמס ; l Metairie
+[m:117676|Etil Nemes] isx [a:יהושע ליפש (כפר חב"ד)>k:עטיל נמס]
+[m:117676|Mendel Nemes] isx [a:יצחק נמס>k:מנחם מענדל נמס]
+[m:117622|Yossie Nemes] son Menachem Mendel|Nemes/מנחם מענדל|נמס + Nechama Leah|Nemes/נחמה לאה|נמס née Mishulovin/מישולבין =mmn,nlm
+[m:117644|Yossi Misholovin] name Yosef Yitzchok|Mishulovin/יוסף יצחק|מישולבין ; l West Bloomfield
+[m:117644|Yossi Misholovin] wife Tzipora|Mishulovin/ציפורה|מישולבין née Mann/מאן =tzm
+tzm of mann_ya
+nlm of [m:117644|Yossi Misholovin] tzm
+== kastel-silberberg | CrownHeights.info: teshura of the wedding of Nachman Yehoshua Kastel and Chana Silberberg, 21 Shevat 5784 | https://crownheights.info/?p=853718
+[a:כתריאל ברוך קסטל] name Kasriel Boruch|Kastel/כתריאל ברוך|קסטל
+[a:דובער בוימגרטן] : ; b! 25 Av 5682, Brownsville
+[a:זאב בוימגרטן] dau Yochit|Baumgarten/יאכיט|בוימגארטען
+== new-friedman | CrownHeights.info: teshura of the wedding of Yaakov Moshe New and Chaya Mushka Friedman, 22 Sivan 5786 | https://crownheights.info/?p=949001
+[m:169223|Levi Friedman] dau Chaya Mushka|New/חיה מושקא|ניו + Yaakov Moshe|New/יעקב משה|ניו =cmf,ymn
+ymn dad Avrohom|New/אברהם|ניו =avn
+ymn mom Devorah|New/דבורה|ניו née Drizin/דריזין =dvn
+avn isx [a:יהודה אריה ניו>k:אברהם ניו]
+dvn dad Sholom Dovber|Drizin/שלום דובער|דריזין =sdd
+sdd wife Shoshana|Drizin/שושנה|דריזין
+== tennenhaus-dor | CrownHeights.info: teshuros of the bar mitzvahs of Mordechai Elimelech Tennenhaus, 5781, and Yisroel Aryeh Leib Tennenhaus, 5782, and of the wedding of Mendel Goldman and Chayale Tennenhaus, 8 Elul 5784 | https://crownheights.info/?p=726383
+[m:290969|Mendy Tennenhaus] of [m:117595|Raphael Tennenhaus] [m:117595|Goldie Tennenhaus]
+[m:290969|Nechama Dina Tennenhaus] name Nechama Dina|Tennenhaus/נחמה דינה|טננהויז née Spalter/שפלטר
+[m:117797|Moshe Spalter] dau Nechama Dina/נחמה דינה =nds
+nds isx [m:290969|Nechama Dina Tennenhaus]
+[m:290969|Mendy Tennenhaus] son Mordechai Elimelech|Tennenhaus/מרדכי אלימלך|טננהויז ; b 5768
+[m:290969|Mendy Tennenhaus] son Yisroel Aryeh Leib|Tennenhaus/ישראל אריה לייב|טננהויז ; b 5769
+[m:290969|Mendy Tennenhaus] son Dovid|Tennenhaus/דוד|טננהויז
+[m:290969|Mendy Tennenhaus] dau Sarah|Tennenhaus/שרה|טננהויז
+[m:290969|Mendy Tennenhaus] dau Chana|Tennenhaus/חנה|טננהויז
+[m:290969|Mendy Tennenhaus] son Shneur|Tennenhaus/שניאור|טננהויז
+fellig_ym wife Miriam|Fellig/מרים|פעליג
+[m:117797|Bassie Spalter] dad Yosef|Goldberg/יוסף|גולדברג =ygb
+ygb wife Tzuppy|Goldberg/ציפי|גולדברג
+== lebovics-korf | CrownHeights.info: teshura of the wedding of Menachem Mendel Lebovics and Mushka Korf, 11 Teves 5782 | https://crownheights.info/?p=755342
+[m:118571|Mushka Lebovics] of [m:118571|Alter Korf] [m:118571|Chaya Korf]
+[a:גדליה קארף>k:אלתר קארף] name Alter Bentzion|Korf/אלטער בן ציון|קארף
+[a:גדליה קארף>k:אלתר קארף] isx [m:118571|Alter Korf]
+[m:118571|Chaya Korf] name Chaya Beila|Korf/חיה ביילא|קארף
+[a:גדליה קארף>w:פרידה קארף] name Perl Nesha Bracha|Korf/פערל נעשא ברכה|קארף née Winter/וינטר
+[m:118265|Yossi Lebovics] isx [a:אהרן יצחק ליברמן>k:?יוסף חיים לייבוביץ>w:יוסף חיים לייבוביץ]
+[m:118265|Chanie Lebovics] isx [a:אהרן יצחק ליברמן>k:?יוסף חיים לייבוביץ]
+[m:118265|Yossi Lebovics] name Yosef Chaim|Lebovics/יוסף חיים|לייבוביץ
+[m:118265|Yossi Lebovics] couple [m:118265|Chanie Lebovics]
+[m:118571|Menachem Mendel Lebovics] of [m:118265|Yossi Lebovics] [m:118265|Chanie Lebovics]
+lebov_yos isx [m:118265|Yossi Lebovics]
+lebov_y name Yitzchok Zev|Lebovics/יצחק זאב|לייבוביץ
+== butman-eizenbach | CrownHeights.info: teshura of the wedding of Menachem Mendel Butman and Chaya Dina Eisenbach, 9 Tammuz 5786, Brunoy | https://crownheights.info/?p=952004
+[a:ישראל ברוך בוטמן] name Yisroel Boruch|Butman/ישראל ברוך|בוטמן
+[m:117831|Shimon Eisenbach] dau Chaya Dina|Butman/חיה דינה|בוטמן + [a:ישראל ברוך בוטמן>k:מנחם מענדל בוטמן]
+== kleinberg-weisberg | CrownHeights.info: teshura of the wedding of Menachem Mendel Kleinberg and Rochel Efrat Weisberg, 1 Cheshvan 5783 | https://crownheights.info/?p=794264
+[a:מרדכי ויסברג] dad Chaim Zalman|Weissberg/חיים זלמן|ויסברג =czw
+czw wife Rivka Mindel|Weissberg/רבקה מינדל|ויסברג ; d 7 Teves 5776 =rmw
+rmw dad Moshe Dovid/משה דוד
+[a:יוסף משה ברגמן>w:חנה יהודית] : ; d 12 Adar I 5782
+[a:מנחם דוד פליישמן>f] : ; d 12 Av 5774
+[a:מנחם דוד פליישמן>f] dad Shlomo|Fleishman/שלמה|פליישמן
+[a:יהושע קליינברג] : ; d 16 Teves 5772
+[a:יהושע קליינברג>w:מרים] : ; d 11 Iyar 5777
+[a:ברוך קליינברג>w:גולדה חנה קליינברג] dad Arnold|Goldberg/ארנולד|גולדברג ; d 22 Av 5770 =arg
+arg dad Henech|Goldberg/העניך|גולדברג
+arg wife Bracha|Goldberg/ברכה|גולדברג ; d 11 Kislev 5770 =brg
+brg dad Aizik Hirsh/אייזיק הירש
+== cagen-friedman | CrownHeights.info, Sivan 5768: teshuros of the wedding of Yechiel Cagen with Bentzion Friedman of Kansas City's daughter | https://crownheights.info/?p=12606
+[m:6409781|Yechiel Cagen] isx [m:118186|Yechiel Cagen]
+[m:6409781|Ita Cagen] of [m:extra-us-overland-park-tlc|Ben Zion Friedman]
+== simpson-chazdan | CrownHeights.info, Tammuz 5768: teshura of the wedding of Shmuli Simpson, Sholom Mendel Simpson's grandson, and Goldie Chazdan of South Africa | https://crownheights.info/?p=12804
+[a:שלום מנחם מענדל סימפסון] son ?/? =ssf
+[a:דוד יצחק חסדן>k:גולדה>w:שמואל סימפסאן] of ssf
+[a:דוד יצחק חסדן>k:גולדה] name Goldie|Simpson/גולדי|סימפסון née Chasdan/חסדן
+== pinson-2 | Chabadpedia, "יהושע פינסון" (copy of 24 Dec 2026) |
+[a:יהושע פינסון] wife Leah|Pinson/לאה|פינסון ; d 17 Elul 5783

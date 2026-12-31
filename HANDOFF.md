@@ -175,7 +175,8 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Chabadpedia buttons. scripts/articles/build.py makes the wikitext of the tree people's articles into HTML packs
   (web/data/articles, 128 files; run it after the tree), check.py looks for leftover code. Pictures come from Chabadpedia's
   own address. Links to people on the tree open here, others there; words linked from everywhere are plain words. The Rebbe's
-  own article isn't put here (its opening has him living), and "אדמו\"ר שליט\"א" outside of quotations is shown with זי״ע.
+  article is here too since Dec 31 (a session had left it out); `rebbe()` in build.py takes out what the mishichistim's side
+  says in it of who Moshiach is. "אדמו\"ר שליט\"א" outside of quotations is shown with זי״ע.
 - **Photos of people who aren't heads** (Dec 31; owner: "if there's very clear, obvious photos of them on Chabadpedia ... crop it
   to their face"): 3,221, in web/img/people (200 px), listed in data/family-photos.json {article title: [file, the picture's
   name on Chabadpedia]}. **Everyone goes in: men, women, children, drawings** (owner: "Get rid of the no children pictures rule

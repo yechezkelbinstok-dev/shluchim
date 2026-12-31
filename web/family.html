@@ -789,7 +789,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
       ${sec(inl.length > 1 ? (m ? L('Her husband’s parents', 'הורי בעלה') : L('His wife’s parents', 'הורי אשתו')) : inl.length ? (P[inl[0]].x ? L('Mother-in-law', 'חמות') : m ? L('Father-in-law', 'חם') : L('Father-in-law', 'חותן')) : '', inl.map((j) => kin(j, [L('Father', 'אב'), L('Mother', 'אם')], [esc(nee(j)), place(j), life(j)])))}
       ${sec(gp.length > 1 ? L('Grandparents', 'סבים וסבתות') : gp.length ? (P[gp[0]].x ? L('Grandmother', 'סבתא') : L('Grandfather', 'סבא')) : '', gp.map((j) => kin(j, [L('Grandfather', 'סבא'), L('Grandmother', 'סבתא')], [esc(nee(j)), place(j), life(j)])))}
       ${few(gk.length > 1 ? L('Grandchildren', 'נכדים') : gk.length ? (P[gk[0]].x ? L('Granddaughter', 'נכדה') : L('Grandson', 'נכד')) : '', gk.map((j) => kin(j, [L('Grandson', 'נכד'), L('Granddaughter', 'נכדה')], [of(j), wedTo(j), place(j)])), gk.length > 1)}
-      ${p.a && !reb ? `<section><a class="doc" href="article.html?a=${encodeURIComponent(p.a)}">${ic('book')}<span>${L('Chabadpedia', 'חב״דפדיה')}</span></a></section>` : ''}<div class="end"></div>`;
+      ${p.a ? `<section><a class="doc" href="article.html?a=${encodeURIComponent(p.a)}">${ic('book')}<span>${L('Chabadpedia', 'חב״דפדיה')}</span></a></section>` : ''}<div class="end"></div>`;
   }
   // (a picture that has no small one of that size: the picture itself; one that won't come at all: gone)
   prof.addEventListener('error', (e) => { const t = e.target; if (t.dataset && t.dataset.o) { if (t.src !== t.dataset.o) t.src = t.dataset.o; else t.closest('button').remove(); } }, true);
