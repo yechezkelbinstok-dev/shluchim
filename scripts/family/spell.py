@@ -44,4 +44,4 @@ for k in TOWN: LASTX.pop(k,None)
 OFF|={'בוורשה','תרפח','תשטו'}
 NAMEFIX.update({'זלמן מעלער התגורר בליבוי תרפ"ח-תשט"ו':'זלמן מעלער','איסר טריימן בוורשה':'איסר טריימן','בוינה את איידל דובין':'איידל דובין','בוינה את איידל':'איידל'})
 # as he's known
-KNOWN={'שניאור זלמן רובאשוב (שז"ר)':'Zalman Shazar','יקותיאל יהודה רוהר':'George Rohr','שמואל רוהר':'Sami Rohr','זלמן יפה':'Zalman Jaffe','מענדי פלין':'Mendy Pellin','משה צבי נריה':'Moshe Tzvi Neriah'}
+KNOWN={'המגיד ממזריטש':'The Maggid of Mezritch','שניאור זלמן רובאשוב (שז"ר)':'Zalman Shazar','יקותיאל יהודה רוהר':'George Rohr','שמואל רוהר':'Sami Rohr','זלמן יפה':'Zalman Jaffe','מענדי פלין':'Mendy Pellin','משה צבי נריה':'Moshe Tzvi Neriah'}

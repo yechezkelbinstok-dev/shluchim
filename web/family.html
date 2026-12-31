@@ -82,6 +82,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
 .p .ph { width: 58px; height: 58px; margin-bottom: 8px; }
 .p b { font-size: 14.5px; line-height: 1.2; font-weight: 640; letter-spacing: -.005em; overflow-wrap: anywhere; }
 .p b.un { font-weight: 500; color: var(--muted); }
+.nb { white-space: nowrap; }
 .p small { font-size: 12.5px; line-height: 1.25; color: var(--muted); margin-top: 3px; }
 .p .at { margin-top: 5px; font-size: 12.5px; line-height: 1.2; font-weight: 550; color: var(--accent); }
 .p .at svg { display: inline-block; vertical-align: -2px; width: 10px; height: 13px; margin-inline-end: 3px; fill: currentColor; }
@@ -245,6 +246,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     if (d) return `${L('passed away', x ? 'נפטרה' : 'נפטר')}${d > 1 ? ` ${yr(d)}` : ''}`;
     return b ? `${L('born', x ? 'נולדה' : 'נולד')} ${yr(b)}` : '';
   };
+  const nesius = (i) => { const r = P[i].r; return r ? `${L('Nesius', 'נשיאות')} <span class="nb">${yr(r[0])}–${r[1] ? yr(r[1]) : L('today', 'היום')}</span>` : ''; };
   const onMap = (i) => !!P[i].c && !P[i].d;
   const cities = (i) => [...new Map((P[i].c || []).map(([id, k]) => [(H[id] || ['', ''])[HE ? 1 : 0] || '', [id, k]])).entries()].filter(([c]) => c);
   // (the wife or husband shown with someone: the one with children, or the first)
@@ -371,7 +373,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     const n = (used.get(i) || 0) + 1; used.set(i, n);
     const el = keep(`p${i}_${n}`, () => document.createElement('div')), nn = split(i), at = [...new Set(cities(i).map((x) => x[0]))], y = P[i].d > 1 ? life(i) : P[i].d ? L('obm', 'ע״ה') : '';
     const name = nn ? `<b>${esc(nn[0])}${nn[1] ? `<span> ${esc(nn[1])}</span>` : ''}</b>` : `<b class="un">${P[i].x ? (blood ? L('Daughter', 'בת') : L('Wife', 'אשתו')) : blood ? L('Son', 'בן') : L('Husband', 'בעלה')}</b>`;
-    const html = `<button type="button" class="in" data-i="${i}">${face(i)}${name}${P[i].m ? `<small>${esc(nee(i))}</small>` : ''}${y ? `<small>${y}</small>` : ''}${at.length ? `<span class="at">${PIN}${esc(at.slice(0, 2).join(', '))}${at.length > 2 ? ` +${at.length - 2}` : ''}</span>` : ''}</button>${up ? `<button type="button" class="up" data-up="${i}" title="${esc(up)}" aria-label="${esc(up)}">${i === mateOfFocus ? `<u>${esc(up)}</u>` : ''}<i></i></button>` : ''}`;
+    const html = `<button type="button" class="in" data-i="${i}">${face(i)}${name}${P[i].m ? `<small>${esc(nee(i))}</small>` : ''}${y ? `<small>${y}</small>` : ''}${P[i].r ? `<small>${nesius(i)}</small>` : ''}${at.length ? `<span class="at">${PIN}${esc(at.slice(0, 2).join(', '))}${at.length > 2 ? ` +${at.length - 2}` : ''}</span>` : ''}</button>${up ? `<button type="button" class="up" data-up="${i}" title="${esc(up)}" aria-label="${esc(up)}">${i === mateOfFocus ? `<u>${esc(up)}</u>` : ''}<i></i></button>` : ''}`;
     if (el.html !== html) { el.innerHTML = html; el.html = html; }
     el.className = `p${P[i].x ? ' w' : ''}${el.fresh ? ' new' : ''}`; el.style.height = '';
     return el;
@@ -599,7 +601,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   const ic = (k) => `<svg class="i" viewBox="0 0 20 20">${IC[k]}</svg>`;
   function bar() {
     const i = focus, c0 = P[i].c && P[i].c[0], at = [...new Set(cities(i).map((x) => x[0]))], n = count(i);
-    $('#who').innerHTML = `${face(i)}<div class="tx"><h1>${esc(nm(i))}</h1><div class="sub">${[esc(nee(i)), at.length ? esc(at.join(', ')) : '', life(i)].filter(Boolean).join(', ')}</div></div>
+    $('#who').innerHTML = `${face(i)}<div class="tx"><h1>${esc(nm(i))}</h1><div class="sub">${[esc(nee(i)), at.length ? esc(at.join(', ')) : '', life(i), nesius(i)].filter(Boolean).join(', ')}</div></div>
       <div class="acts">${c0 ? `<a href="./?who=${encodeURIComponent(c0.join('|'))}">${ic('pin')}<span>${L('On the map', 'במפה')}</span></a>` : ''}${way ? `<button type="button" data-way>${ic('back')}<span>${L('Back', 'חזרה')}</span></button>` : ''}${way || i !== base ? `<button type="button" data-open>${ic('fam')}<span>${L('Family', 'משפחה')}</span></button>` : n > KIDS[i].length || all ? `<button type="button" data-all class="${all ? 'on' : ''}" aria-pressed="${all}">${ic('tree')}<span>${L('Descendants', 'צאצאים')}</span></button>` : ''}<button type="button" data-rel>${ic('rel')}<span>${L('Related to', 'הקשר אל')}</span></button>${P[i].a && P[i].n[0] !== 'The Rebbe' ? `<a href="article.html?a=${encodeURIComponent(P[i].a)}">${ic('book')}<span>${L('Chabadpedia', 'חב״דפדיה')}</span></a>` : ''}</div>`;
   }
   // the address: whose tree it is, and who's picked
