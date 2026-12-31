@@ -88,6 +88,8 @@ class Tree:
         if i==j: return i
         a,b=s.X[i],s.X[j]
         if (b.get('art') and not a.get('art')) or (b['mp'] and not a['mp'] and not a.get('art')): i,j,a,b=j,i,b,a
+        hs=[z for z in (a.get('full'),a.get('he'),b.get('full'),b.get('he')) if z]   # (his whole name, when he goes by less of it: "Tzemach Menachem Mendel", of Mendel Cohen's card)
+        if hs and len(max(hs,key=lambda z:len(z.split())).split())>len((a.get('he') or '').split()): a['full']=max(hs,key=lambda z:len(z.split()))
         s.up[j]=i; a['mp']=a['mp']+[z for z in b['mp'] if z not in a['mp']]; a['sp']=a['sp']|b['sp']
         for q in set(b)-{'mp','sp','gx','gone'}:
             if a.get(q) in(None,'',[]) or q in('b','d') and a.get(q)==1 and b.get(q): a[q]=b[q] if b.get(q) is not None else a.get(q)

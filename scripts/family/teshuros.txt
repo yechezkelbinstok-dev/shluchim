@@ -377,7 +377,7 @@ df_cho of [m:118383|Nechemia Deitsch] [m:118383|Devorah Deitsch]
 [a:דוד בויטנר>w:עלקא] of [a:חיים יעקב ליפא בוימגארטען] fp_beila
 == 455fa9f0aa | Belinow–Muzikant | https://col.org.il/files/uploads/original/2025/02/67c195f04b7f7_1740740080.pdf
 [a:אברהם אשר בלינוב (ביתר)>k:שניאור בלינוב] name Schneur Zalman|Belinow/שניאור זלמן|בלינוב
-[a:אברהם אשר בלינוב (ביתר)>k:שניאור בלינוב] wife Rivka|Belinow/רבקה|בלינוב née Muzikant/מוזיקנט
+[a:אברהם אשר בלינוב (ביתר)>k:שניאור בלינוב] wife Rivka|Belinow/רבקה|בלינוב née Muzikant/מוזיקנט =bz_r0
 == 8196e2b995 | Weintraub–Lifshitz | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2025/01/02-01-2025-12-33-36-תשורה-ויינטראוב-ליפשיץ.pdf
 [a:שמואל שלמה ליפשיץ>k:?ישראל ויינטראוב] name Chana|Weintraub/חנה|ויינטראוב
 == 87862c161a | Slonim–Teichman | https://chabad.info/wp-content/uploads/2020/12/31-12-2020-18-19-16-פניני-שליחות-כהלכה.pdf
@@ -568,7 +568,7 @@ mushka_if mom Shira|Avtzon/שירה|אבצן
 [a:עזריאל זעליג וולפא (ביתר)>w:שרה] unwed [a:עזריאל זעליג וולפא (ביתר)]
 [a:שניאור זלמן קעניג (מגדל העמק)>w:?שניאור זלמן קעניג] unwed [a:שניאור זלמן קעניג (מגדל העמק)]
 [a:ברוך קפלן>w:מלכה לידר] unwed [a:ברוך קפלן]
-[a:לוי יצחק מטוסוב>w:חנה] husb Levi Yitzchok|Matusof/לוי יצחק|מטוסוב
+[a:לוי יצחק מטוסוב>w:חנה] husb Levi Yitzchok|Matusof/לוי יצחק|מטוסוב =mt_lc
 [a:עזריאל זעליג וולפא (ביתר)>w:שרה] husb Azriel Zelig|Volpo/עזריאל זעליג|וולפא
 [a:שניאור זלמן קעניג (מגדל העמק)>w:?שניאור זלמן קעניג] husb Schneur Zalman|Kenig/שניאור זלמן|קעניג
 [a:ברוך קפלן>w:מלכה לידר] husb Boruch|Kaplan/ברוך|קפלן
@@ -583,7 +583,7 @@ br_cy : ; d 9 Kislev 5780, Crown Heights
 [m:347029|Avrohom Brashevitzky] of br_cy br_rl
 br_cy son Shmuly|Brashevitzky/שמואלי|ברשביצקי ; l Crown Heights
 br_cy son Sholom|Brashevitzky/שלום|ברשביצקי ; d 10 Adar II 5760, Tzfas
-br_cy son Levi|Brashevitzky/לוי|ברשביצקי ; l Norfolk
+br_cy son Levi|Brashevitzky/לוי|ברשביצקי ; l Norfolk =br_lv
 br_cy dau Chanie|Lipkind/חני|ליפקינד + Eliezer|Lipkind/אליעזר|ליפקינד ; l Crown Heights
 br_cy son Meir|Brashevitzky/מאיר|ברשביצקי ; l Crown Heights
 br_cy son Yisrolik|Brashevitzky/ישראליק|ברשביצקי ; l Crown Heights
@@ -705,7 +705,7 @@ perlow_i : ; b 17 Teves 5683 ; d 29 Kislev 5778
 [a:מיכה שטיינמץ>k:יצחק שטיינמץ] : ; b 13 Tishrei 5727
 == c30a665708 | teshura, bar mitzvah of Yechiel Michel Holzman, 18 Teves 5773 | https://files.anash.org/uploads/2019/09/ר-שילם.pdf
 [a:יעקב צבי הולצמן>k:נח הולצמן] wife Rivka|Holzman/רבקה|הולצמן née Eisenberg/אייזנברג =hz_r
-hz_r dad Boruch|Eisenberg/ברוך|אייזנברג
+hz_r dad Boruch|Eisenberg/ברוך|אייזנברג =hz_rd
 hz_r mom Bracha|Eisenberg/ברכה|אייזנברג
 [a:יעקב צבי הולצמן>k:נח הולצמן] son Yechiel Michel|Holzman/יחיאל מיכל|הולצמן ; b 18 Teves 5760
 [a:יעקב צבי הולצמן>k:נח הולצמן] son Yitzchok Manis|Holzman/יצחק מאניס|הולצמן

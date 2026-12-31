@@ -152,6 +152,20 @@ FROM={}
 # (second husbands no article of their own tells of: Shifra Goldberg's, after the crash of 5734; Sarah Sawilowsky's, told of last)
 LASTH={'אברהם רייך','ישראל מרדכי רפן'}
 same=lambda a,b:bool(a[1] and b[1] and (cl(a[1])==cl(b[1]) or skel(cl(a[1]))&skel(cl(b[1]))) or a[0] and a[0]==b[0])
+def whole(i,r):
+    """his whole name, English and Hebrew, when he's shown by less of it: his father's article has "Tzemach Menachem Mendel", his card "Mendel" """
+    x=X[i]; h=x.get('full') or x.get('he') or ''; en,he=r['en'],r['he']; k=r.get('k') or [1,1]
+    if not h or not he or not en or i in SPEC or x.get('line') or x.get('gl') or not(x['mp'] or x.get('full')) or 0 in k: return None
+    f,l=split(h,x['f']); w=[z for z in re.sub(r'^(הרב|ר\'|רבי|הרבנית|מרת) ','',h).split() if cl(z) and cl(z) not in SKIP]; sh=he.split()[:-k[1]]; se=en.split()[:-k[0]]; sr=he.split()[-k[1]:]
+    if x['f'] and len(w)>1 and cl(w[-1]) in GIV2 and not skel(cl(w[-1]))&skel(cl(sr[-1])): g=w   # (a daughter told of by her given names alone)
+    else: g=w[:-len(l.split())] if l else w[:-1]
+    g=[z for z in g if not re.search(r'["״]|^דידן$',z)]; jn=lambda s:re.sub('[וי ]','',cl(' '.join(s)))
+    for n in(2,1):   # (the family name once more: "Shem Tov" Shemtov, "Friedman" Friedman)
+        if len(g)>n and jn(g[-n:])==jn(sr): g=g[:-n]
+    if len(g)<=len(sh) or not sh: return None
+    e=[ename(cl(z),x['f'])[0] for z in g]
+    if not all(e): return None
+    return [' '.join(e+en.split()[-k[0]:]),' '.join(g+sr)]
 for i in order:
     x=X[i]; f=first(i); r={}
     hus=[s for s in sp(i)] if x['f'] else []
@@ -189,6 +203,8 @@ for i in order:
     # (she goes by her own family name, Esther Binstok: no "née" of the same name)
     if x['f'] and x.get('own') and r.get('n') and not x.get('née') and he and cl(r['n'][1])==cl(he.split()[-1]): r.pop('n')
     r['en'],r['he']=en,he
+    q=whole(i,r)
+    if q: r['u']=q
     rec[i]=r
 out=[]; houses={}
 # (Chabadpedia often gives no year of passing: whoever was born over 115 years ago isn't shown as living. The Rebbe's years are set in fixtree.py: Chabadpedia doesn't write his passing.)
@@ -208,6 +224,7 @@ for i in order:
     if x.get('art') in KNOWN: o['n'][0]=KNOWN[x['art']]
     if x['f']: o['x']=1
     if r.get('k') not in (None,[1,1]): o['k']=r['k']
+    if r.get('u') and x.get('art') not in KNOWN: o['u']=r['u']
     if r.get('n') and not r['n'][0].startswith('of ') and not(x['pf'] is not None and X[x['pf']].get('art')=='הבעל שם טוב'): o['m']=list(r['n'])
     if x.get('b'): o['b']=x['b']
     if x.get('d'): o['d']=x['d']

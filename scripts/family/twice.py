@@ -12,6 +12,8 @@ import cross as CR, names as NMS
 R='/home/user/shluchim/'
 P=json.load(open(R+'web/data/family.json')); H=P['h']; P=P['p']; IDS=json.load(open(S+'ids.json'))
 X,up,fam,mi,SPEC=pickle.load(open(S+'tree2.pkl','rb'))
+n_=max(IDS)+1-len(X)
+if n_>0: up+=range(len(X),len(X)+n_); X+=[{} for _ in range(n_)]   # (cards.py reads the finished tree, with the people keep2.py put on)
 def tp(i):
     while up[i]!=i: i=up[i]
     return i
