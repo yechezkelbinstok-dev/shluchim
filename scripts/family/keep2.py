@@ -190,7 +190,7 @@ while True:
     if not d: break
     K-=d
 # (and every child by name, though nothing more is told of him, with his wife or her husband: "he had 13 kids", the owner of
-# a family that showed 2; not a child known to be under 18 today)
+# a family that showed 2; whatever his age)
 OLD=set(K); KIDS2=set()
 for i in K:
     if i not in SPEC and not X[i]['mp'] and not X[i].get('art') and X[i].get('he') and not X[i].get('own') and not X[i].get('gl') and not re.match('רב |רבה |רבי ',X[i]['he']):
@@ -218,7 +218,6 @@ for rnd in range(6):   # (his children, theirs, and on)
                 if X[i]['b'] and (q.get('b') and not 15<=X[i]['b']-q['b']<=70 or (q.get('d') or 0)>1 and X[i]['b']>q['d']+1): X[i]['b']=None
                 if (X[i].get('d') or 0)>1 and q.get('b') and X[i]['d']<q['b']+13: X[i]['d']=None
             if (X[i].get('d') or 0)>1 and X[i]['b'] and not 0<=X[i]['d']-X[i]['b']<=105: X[i]['b']=X[i]['d']=None
-        if (X[i].get('b') or 0)>5768 and not X[i].get('own'): continue
         s=[y for y in SP[i] if y not in K]
         for y in s:
             if not X[y]['mp'] and not X[y].get('art') and X[y].get('he') and not X[y].get('gl'): X[y]['he']=tidy(X[y]['he'])

@@ -20,7 +20,6 @@ for i,x in enumerate(p):
         for r in p[q.pop()].get('p',[]):
             if r==i: no('own forefather',nm(i)); q=[]; break
             if r>=0 and r not in s: s.add(r); q.append(r)
-    if (x.get('b') or 0)>5768: no('a child',nm(i),x['b'])
     if 'p' in x and min(x['p'])>=0 and x['p'][1] not in p[x['p'][0]].get('s',[]): no('parents not a couple',nm(i),nm(x['p'][0]),nm(x['p'][1]))
 print(len(p),dict(bad)); [print(k,v[:9]) for k,v in ex.items()]
 M.pop('_f',None)

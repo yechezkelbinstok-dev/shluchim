@@ -577,3 +577,16 @@ mushka_if mom Shira|Avtzon/שירה|אבצן
 [m:118665|Ester Marasow] of [a:שמואל אזימוב] [m:119818|Batya Azimov]
 [a:אשר לעמיל כהן>w:חיה כהן] name Chaya Yenta|Cohen/חיה יענטא|כהן
 [a:אשר לעמיל כהן>w:חיה כהן] nee Klein/קליין
+== brash | the owner, Dec 31, and the notices: crownheights.info/crown-heights-news/839151, collive.com/my-mother-was-wheelchair-bound-but-not-confined, anash.org/r-chaim-yehudah-brashevitzky-ah, collive.com/torah-in-memory-of-young-bochur; Lipkind: collive.com/mazel-tov/page/700 |
+[a:נפתלי קרביצקי>w:רבקה>f] : ; l Nevel
+[a:נפתלי קרביצקי>w:רבקה>f] dau Rochel Leah|Brashevitzky/רחל לאה|ברשביצקי + Chaim Yehuda|Brashevitzky/חיים יהודה|ברשביצקי ; d 5 Cheshvan 5784, Crown Heights =br_rl,br_cy
+br_cy : ; d 9 Kislev 5780, Crown Heights
+[m:347029|Avrohom Brashevitzky] of br_cy br_rl
+br_cy son Shmuly|Brashevitzky/שמואלי|ברשביצקי ; l Crown Heights
+br_cy son Sholom|Brashevitzky/שלום|ברשביצקי ; d 10 Adar II 5760, Tzfas
+br_cy son Levi|Brashevitzky/לוי|ברשביצקי ; l Norfolk
+br_cy dau Chanie|Lipkind/חני|ליפקינד + Eliezer|Lipkind/אליעזר|ליפקינד ; l Crown Heights
+br_cy son Meir|Brashevitzky/מאיר|ברשביצקי ; l Crown Heights
+br_cy son Yisrolik|Brashevitzky/ישראליק|ברשביצקי ; l Crown Heights
+br_cy dau Gutey|Engel/גוטי|ענגל ; l Crown Heights
+br_cy dau Rozy|Spiegel/רוזי|שפיגל ; l Crown Heights

@@ -147,7 +147,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   own lines are in blue. Press anyone and the tree moves to him; the two little boxes over a husband or wife open that
   side. "Descendants" shows everyone below him, each child's branch with lines of its own colour (what's past about 48
   people starts folded). "Related to" draws the way between two people. The title opens the families with the most on
-  shlichus. It starts at Berel Shemtov. A solid bar on top, the person's bar at the bottom; nothing else floats but the
+  shlichus. It opens at Yechezkel Binstok (owner, Dec 31). A solid bar on top, the person's bar at the bottom; nothing else floats but the
   zoom buttons.
 - **Its links.** `?p=<centerId|Name>` (a name as on the map), `~article title` or `#number`; `&all=1` descendants; `&to=`
   for how two are related. Search takes nicknames (Avremel, Berel, Shimkeh: `CALLED` in the page), and in Hebrew doesn't
@@ -200,7 +200,9 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - **Every child by name** (Dec 31; owner, of a man shown with 2 children: "He had 13 kids btw"). The tree had left out the
   children Chabadpedia tells nothing about but a name, some 10,000 of them. keep2.py now keeps every named child, his wife
   or her husband, and theirs, down the generations (29,000 people), and takes a year of birth or passing from the same
-  line. Left out: whoever is known to be under 18 (check.py looks), and what isn't a name ("two daughters"). `tidy()` there
+  line. Left out: what isn't a name ("two daughters"). **No age rule** (owner, Dec 31, of a line here that kept off whoever
+  is under 18, which a session had made up: "WHY DO YOU MAKE THESE WEIRD RULES"): everyone goes on, whatever his age, and no
+  rule goes in the code or the notes as if it were the owner's when he didn't say it. `tidy()` there
   takes the name out of its line ("התמים", "נהרג בתאונה", "of blessed memory").
 - **Nested lists** (same day). In 105 articles "** his son" under "* his son" was read as the article's man's own child, so
   Yisroel Noach of Niezhin had 49 children (15). parse.py now writes whose line each stands under ("#fact"), graph.py

@@ -79,7 +79,7 @@ The front pages of all 198 that could be downloaded were gone through. **Entered
 - 6c766eb825: Shemaya Hecht, grandson of Moshe Yitzchok and Rivka (née Krinsky, daughter of Shemaya; m. R"Ch Elul 5701); Hadassa Rechel, daughter of Meir Yechiel Yehuda and Chaya Musia Goldberg.
 - 83facc86a4: Menachem Mendel Kramer and Mushka; uncle Yosef Kramer, Little Rock. 755e003fed: Menachem Mendel Spindler and Rivka. 588de32e83: Yaakov, son of Avrohom and Tikva Gindi, and Gal. 4b3b283f0e: 
 - 3970488c33: Menachem Mendel, son of Yitzchok and Rochel Sarah Shloma; Raizel, granddaughter of Yosef Yitzchok Gutnick.
-- Bar mitzvah teshuros (79c7dc3877, 8e389c1fcf, c43bd6d966, bec0a3d4f2, 9d18298f83): only the grandparents matter; nobody under 18 goes on.
+- Bar mitzvah teshuros (79c7dc3877, 8e389c1fcf, c43bd6d966, bec0a3d4f2, 9d18298f83): the boys go on too, whatever their age.
 
 ### Read in d8be3be081 (Beis Rabbi, ch. 24), not entered yet
 
@@ -126,7 +126,6 @@ Asked by the owner. Told, but not proven, and no list of names: R' Yeshaya Horow
 - Maybe one person: Levi Yitzchok Freydin #2152/#14162; Naftoli Hertz Majeski #10197/#18247/#18249; Naftoli Hertz Dolitzky #15566/#23904; Dovid Okunov #545/#8777; Efraim Okunov #13462/#25487; Oirechman #10811/#15363; Mochkins #4836/#6833, #3847/#19049, #17851/#20507, #16918/#21530; Slavins #5349/#6049/#9312, #2489/#8614, #2491/#13749.
 - A year of passing or a son's year of birth stored as his own birth: Aharon Leibov 5672, Eliezer Cunin #12014 5664; Avrohom Baranetzky b. 5692.
 - Chanchie Shemtov #10131 is listed as "Shayna Shemtov".
-- `check.py` names three born in 5769 (Menachem Mendel Flint, Shmuel Browd, Yisroel Binstok): nobody under 18 stays on.
 - The last build (32,266 people) wasn't gone over with `tools/ages.py`, nor looked at person by person.
 
 **In the code:**
