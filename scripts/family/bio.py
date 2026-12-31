@@ -350,7 +350,7 @@ def shots(t):
         r.append([md5path(f),f,x[-1] if x else ''])
     return r
 FACES=json.load(open(R+'data/family-photos.json'))
-NOPIC=re.compile(r'לוגו|logo|סמל|חתימ|כתב יד|כתי"ק|מכתב|שער ה|כריכ|ספר(?! תורה)|מפה|מודעה|הזמנה|מצבה|מצבת|קבר|ציון|cover|headstone|grave|tomb|letter|handwrit|signature|title page|book|תעודה|פתק|צילום ה|קובץ|ציור|שטר|שלט|עיתון',re.I)
+NOPIC=re.compile(r'לוגו|logo|סמליל',re.I)
 def pics(a):
     p=HPATH.get(a); e=(B.get(a) or {}).get('en'); q=EPATH.get(e)
     h=shots(open(CH+p,encoding='utf8').read()) if p else []; en={k:c for k,f,c in shots(open(CB+q,encoding='utf8').read()) if c} if q else {}
@@ -360,13 +360,12 @@ def pics(a):
     for k,f,c in h:
         if NOPIC.search(f+c+en.get(k,'')) or k in seen: continue
         seen.add(k); z=fin_h(plain(c)); y=re.sub(r'(5[67]\d\d) \(\d{4}(?:-\d+)?\)',r'\1',fin_e(plain(en.get(k,''))))
-        if not (y or z): continue
         r.append([k,cap(y) if 3<len(y)<150 and not re.search('[א-ת]',y) else '',z if 3<len(z)<150 and not re.search(r'[{}]',z) else ''])
-    return r[:12]
+    return r
 def one(a):
     o=facts(a); y=life(a)
     if y: o['y']=y
-    g=[] if P[BY[a]].get('x') else pics(a)   # (no pictures of women on the tree)
+    g=pics(a)
     if g: o['g']=g
     return a,o
 if __name__=='__main__':

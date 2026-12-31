@@ -63,13 +63,39 @@ def fathers_(i,seen):
     if x['f'] or not l or len(l.split())!=1 or len(z[1].split())!=1 or l[0]=='מ' and l[1:2] and l not in z[1] and bon_(l)!=bon_(f): return ''
     a,b=elname(l)[0].lower(),z[0].lower()
     return 'spell' if bon_(l)==bon_(f) or difflib.SequenceMatcher(None,l,f).ratio()>=.72 or difflib.SequenceMatcher(None,a,b).ratio()>=.8 else ''
+# (a letter standing for a name on the map, "Yitzchok D. Groner": the name itself, by his own article; FULL, by where he's told of; or what the letter always is
+#  beside such a name. One nobody tells is left off: "Chaya Perman")
+FULL={'Avrohom E. Plotkin':'Avrohom Eliyahu/אברהם אליהו','Yitzchok M. Lifshitz':'Yitzchok Meir/יצחק מאיר','Aryeh M. Sufrin':'Aryeh Moshe/אריה משה','Zalman A. Kantor':'Zalman Aharon/זלמן אהרן',
+ 'Shimon H. Posner':'Shimon Hillel/שמעון הלל','Shimon S. Z. Gruzman':'Shimon Shneur Zalman/שמעון שניאור זלמן','Shalom D. Greenberg':'Shalom Dovber/שלום דובער'}
+BESIDE={('yosef','y'):'Yitzchok/יצחק',('yosef','i'):'Yitzchok/יצחק',('yoseph','y'):'Yitzchok/יצחק',('yossef','y'):'Yitzchok/יצחק',('menachem','m'):'Mendel/מענדל',('mendel','m'):'Menachem/מנחם',('zalman','s'):'Shneur/שניאור',
+ ('schneur','z'):'Zalman/זלמן',('sterna','s'):'Sarah/שרה',('chaya','m'):'Mushka/מושקא',('sholom','b'):'Ber/בער',('tzvi','h'):'Hirsh/הירש',('devorah','l'):'Leah/לאה',('yehudah','l'):'Leib/ליב'}
+def initials(i,q,en,he):
+    ew=en.split(); low=[re.sub('[^a-z]','',w.lower()) for w in ew]; ini=[bool(re.fullmatch(r'[A-Z]\.?',w)) for w in ew]
+    if not any(ini) or all(ini): return en,he
+    z=FULL.get(kname(q))
+    if z: return tuple(z.split('/'))
+    hw=he.split(); hw=hw if len(hw)==len(ew) else ['']*len(ew)
+    f=[w for w in split(X[i].get('he') or '',X[i]['f'])[0].split() if cl(w)] if X[i].get('art') else []; oe=[]; oh=[]
+    for n,w in enumerate(ew):
+        if not ini[n]: oe.append(w); oh.append(hw[n]); continue
+        # (his article's own name at that place, if it begins with that letter)
+        c=[]
+        if len(f)>=len(ew):
+            for k in (n,n+len(f)-len(ew)):
+                e=ename(cl(f[k]),X[i]['f'])[0]
+                if e and (e[0]==w[0] or (e[0],w[0]) in {('Y','I'),('I','Y'),('S','Z')}): c.append((e,f[k]))
+        near=[low[m] for m in (n-1,n+1) if 0<=m<len(ew)]; b=next((BESIDE[(x,w[0].lower())] for x in near if (x,w[0].lower()) in BESIDE),None)
+        if c: oe.append(c[0][0]); oh.append(c[0][1])
+        elif b: e,h=b.split('/'); oe.append(e); oh.append(h)
+    INI.append((kname(q),' '.join(oe),' '.join(oh))); return ' '.join(oe),' '.join(w for w in oh if w) if he else he
+INI=[]
 def first(i):
     s=site(i)
     if s:
         q=s[0][1]; a=q.get('firstNameHe') or hw1(q['firstName'],'first')
         # (a name the map has no Hebrew for: as his article has it)
         if not a and X[i].get('he'): f,l=split(X[i]['he'],X[i]['f']); a=f
-        return q['firstName'].strip(),a
+        return initials(i,q,q['firstName'].strip(),a)
     if X[i].get('gl') and i not in SPEC: return X[i]['gl'][0],X[i]['gl'][1]
     if X[i].get('first') and i not in SPEC: h=X[i]['first']; return ' '.join(ename(cl(w),1)[0] for w in h.split()),h
     h=X[i].get('he') or ''

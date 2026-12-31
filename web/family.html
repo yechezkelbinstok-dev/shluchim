@@ -395,26 +395,33 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
 
   // ---------- how two are related: the shortest way through parents, children, brothers and sisters, and marriages
   function path(a, b) {
-    if (a === b) return [];
+    if (a === b) return []; if (group(a) !== group(b)) return null;
     // (father to son, however many: that way, not by a marriage)
     const line = (lo, hi) => { const from = new Map([[lo, null]]); for (const i of from.keys()) { if (i === hi) break; for (const j of P[i].p || []) if (j >= 0 && !from.has(j)) from.set(j, i); } if (!from.has(hi)) return null; const out = []; for (let t = hi; t !== null; t = from.get(t)) out.push(t); return out; };
     const dn = line(b, a), up = dn ? null : line(a, b);
     if (dn) return dn.slice(1).map((i) => ({ i, k: 'c' })); if (up) return up.reverse().slice(1).map((i) => ({ i, k: 'p' }));
-    const from = new Map([[a, null]]); let q = [a];
-    while (q.length) {
-      const nx = [];
-      for (const i of q) {
-        const go = (j, k) => { if (j >= 0 && !from.has(j)) { from.set(j, [i, k]); nx.push(j); } };
-        for (const j of P[i].p || []) go(j, 'p');
-        for (const j of KIDS[i]) go(j, 'c');
-        for (const j of sibs(i)) go(j, 'b');
-        for (const j of P[i].s || []) go(j, 's');
-        if (from.has(b)) { const out = []; for (let t = b; from.get(t); t = from.get(t)[0]) out.unshift({ i: t, k: from.get(t)[1] }); return out; }
-      }
-      q = nx;
+    // (the way that takes the fewest words to say, not the fewest people: a second cousin before a wife's brother's wife. NEXT: what may follow within one word)
+    const N = P.length, from = new Map([[a, null]]), best = new Int16Array(N * LEG.length).fill(32767), at = [[a]]; best[a] = 0;
+    for (let c = 0; c < at.length; c++) for (const z of at[c] || []) {
+      if (best[z] !== c) continue; const i = z % N, st = (z - i) / N;
+      if (i === b) { const out = []; for (let t = z; from.get(t); t = from.get(t)[0]) out.unshift({ i: t % N, k: from.get(t)[1], cut: from.get(t)[2] }); return out; }
+      const go = (j, k) => {
+        if (j < 0) return;
+        for (const [n, cut, v0] of TURN[st][k]) { const y = n * N + j, v = c + v0; if (v < best[y]) { best[y] = v; from.set(y, [z, k, cut]); (at[v] = at[v] || []).push(y); } }
+      };
+      for (const j of P[i].p || []) go(j, 'p');
+      for (const j of KIDS[i]) go(j, 'c');
+      for (const j of sibs(i)) go(j, 'b');
+      for (const j of P[i].s || []) go(j, 's');
     }
     return null;
   }
+  // (p up, c down, b brother or sister, s husband or wife; U an uncle of any kind, N a nephew or cousin, d further down)
+  const NEXT = { '': { p: 'p', c: 'c', b: 'b', s: 's' }, p: { p: 'q', b: 'pb' }, q: { p: 'q', b: 'U' }, b: { c: 'N', s: 'bs' }, pb: { c: 'N', s: 'pbs' }, U: { c: 'N' }, N: { c: 'N' }, c: { c: 'd', s: 'cs' }, d: { c: 'd' }, s: { p: 'sp', b: 'sb' }, sb: { s: 'sbs', c: 'sbc' }, cs: { p: 'csp' }, bs: {}, pbs: {}, sp: {}, sbs: {}, sbc: {}, csp: {} };
+  const LEG = Object.keys(NEXT), TURN = LEG.map((st) => Object.fromEntries([...'pcbs'].map((k) => [k, [[NEXT[st][k], 0], [NEXT[''][k], 1]].filter(([n, cut]) => n && !(cut && !st)).map(([n, cut]) => [LEG.indexOf(n), cut, 1 + (cut || !st ? 4 : 0) + (/^(cs|sp|sb|bs|pbs|csp|sbs|sbc)$/.test(n) ? 1 : 0)])])));
+  // (who is linked to whom at all: a number for each separate family)
+  let GRP = null;
+  const group = (i) => { if (!GRP) { GRP = new Int32Array(P.length).fill(-1); for (let a = 0; a < P.length; a++) if (GRP[a] < 0) { const q = [a]; GRP[a] = a; while (q.length) { const x = q.pop(); for (const j of [...(P[x].p || []), ...KIDS[x], ...(P[x].s || [])]) if (j >= 0 && GRP[j] < 0) { GRP[j] = a; q.push(j); } } } } return GRP[i]; };
   const STEP = { p: [['father', 'mother'], ['אביו', 'אמו', 'אביה', 'אמה']], c: [['son', 'daughter'], ['בנו', 'בתו', 'בנה', 'בתה']], b: [['brother', 'sister'], ['אחיו', 'אחותו', 'אחיה', 'אחותה']], s: [['husband', 'wife'], ['בעלה', 'אשתו', 'בעלה', 'אשתו']] };
   const stepWord = (prev, x) => { const w = P[x.i].x ? 1 : 0; return HE ? STEP[x.k][1][P[prev].x ? 2 + w : w] : `${P[prev].x ? 'her' : 'his'} ${STEP[x.k][0][w]}`; };
   // (the ways that have a name of their own: [he, she] of the last one, to the first)
@@ -427,17 +434,21 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     sp: ['father-in-law', 'mother-in-law', 'חותנו', 'חותנתו', 'חמיה', 'חמותה'], cs: ['son-in-law', 'daughter-in-law', 'חתנו', 'כלתו', 'חתנה', 'כלתה'], sb: ['brother-in-law', 'sister-in-law', 'גיסו', 'גיסתו', 'גיסה', 'גיסתה'], bs: ['brother-in-law', 'sister-in-law', 'גיסו', 'גיסתו', 'גיסה', 'גיסתה'], sbs: ['brother-in-law', 'sister-in-law', 'גיסו', 'גיסתו', 'גיסה', 'גיסתה'],
     sbc: ['nephew', 'niece', 'אחיינו', 'אחייניתו', 'אחיינה', 'אחייניתה'], csp: ['mechutan', 'mechuteneste', 'מחותנו', 'מחותנתו', 'מחותנה', 'מחותנתה'], pbs: ['uncle', 'aunt', 'דודו', 'דודתו', 'דודה', 'דודתה'],
   };
-  // (a longer way, in as few words as say it: "niece's husband's brother-in-law")
-  const LAW = /^(sp|cs|sb|bs|sbs|ppb)$/;
-  function brief(a, w) {
-    const best = [[0, null]];
-    for (let n = 1; n <= w.length; n++) for (let m = Math.max(0, n - 5); m < n; m++) {
-      const k = w.slice(m, n).map((x) => x.k).join(''); if (!KIN[k]) continue;
-      const c = best[m][0] + 10 + (LAW.test(k) ? 1 : 0); if (!best[n] || c < best[n][0]) best[n] = [c, m, k];
-    }
-    const out = []; for (let n = w.length; n > 0; n = best[n][1]) { const m = best[n][1], pv = m ? w[m - 1].i : a, g = P[w[n - 1].i].x ? 1 : 0, k = KIN[best[n][2]]; out.unshift(HE ? k[2 + (P[pv].x ? 2 : 0) + g] : k[g]); }
-    return out;
+  // (any other by blood: "great-great-grandfather", "second cousin once removed". Hebrew has no "removed": the cousin's son, the father's cousin)
+  const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'], ORDH = [['', '', 'השני', 'השלישי', 'הרביעי', 'החמישי', 'השישי', 'השביעי', 'השמיני', 'התשיעי', 'העשירי'], ['', '', 'השנייה', 'השלישית', 'הרביעית', 'החמישית', 'השישית', 'השביעית', 'השמינית', 'התשיעית', 'העשירית']];
+  const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`, greats = (n) => (n < 3 ? 'great-'.repeat(n) : `${nth(n)} great-`), times = (n) => (['', 'once', 'twice'][n] || `${n} times`);
+  function kin(pv, w) {
+    const ks = w.map((x) => x.k).join(''), g = P[w[w.length - 1].i].x ? 1 : 0, k = KIN[ks], m = /^(p*)(b?)(c*)$/.exec(ks);
+    if (k) return [HE ? k[2 + (P[pv].x ? 2 : 0) + g] : k[g]];
+    const u = m[1].length, d = m[3].length, n = Math.min(u, d), cut = (x) => [...kin(pv, w.slice(0, x)), ...kin(w[x - 1].i, w.slice(x))];
+    if (!m[2]) return HE ? cut(u + d > 4 ? 3 : 2) : [`${greats(u + d - 2)}grand${(u ? ['father', 'mother'] : ['son', 'daughter'])[g]}`];
+    if (!n) return HE ? cut(u ? u - 1 : 1) : [`${greats(u + d - 1)}${(u ? ['uncle', 'aunt'] : ['nephew', 'niece'])[g]}`];
+    if (!HE) return [`${ORD[n] || nth(n)} cousin${u === d ? '' : ` ${times(Math.abs(u - d))} removed`}`];
+    return u > d ? cut(u - d) : u < d ? cut(u + 1 + u) : [`${KIN.pbc[2 + (P[pv].x ? 2 : 0) + g]} ${ORDH[g][n] || `מדרגה ${n}`}`];
   }
+  function brief(a, w) { const out = []; let pv = a, m = 0; for (let n = 1; n <= w.length; n++) if (n === w.length || w[n].cut) { out.push(...kin(pv, w.slice(m, n))); pv = w[n - 1].i; m = n; } return out; }
+  // ("Leibel's wife's first cousin", "the husband of Leibel's first cousin once removed")
+  const put = (a, s) => { if (HE) return `${[...s].reverse().join(' של ')} של ${first(a)}`; let o = `${first(a)}`, of = 0; for (const x of s) { of = of || /removed$/.test(o); o = of ? `the ${x} of ${o}` : `${o}’s ${x}`; } return o; };
 
   // ---------- the tree. Everything is worked out left to right; a Hebrew page is its mirror image
   const CW = 122, G = 34, FG = 38, GY = 96, PILL = 22, BAR = 46; // a card's width; between husband and wife; between families; between generations
@@ -839,12 +850,10 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     const w = path(a, b); let say, more = '';
     if (!w) say = L('No link between them is known here.', 'לא ידוע כאן קשר ביניהם.'); else if (!w.length) say = L('That’s one person.', 'זה אותו אדם.');
     else {
-      const k = KIN[w.map((x) => x.k).join('')], g = P[b].x ? 1 : 0, one = k && (HE ? k[2 + (P[a].x ? 2 : 0) + g] : k[g]);
-      if (!one && w.length > 3 && w.every((x) => x.k === w[0].k) && /[pc]/.test(w[0].k)) { const [o, y] = w[0].k === 'c' ? [a, b] : [b, a]; say = L(`${nm(o)} to ${mid(nm(y))}, ${w.length + 1} generations`, `מ${nm(o)} עד ${nm(y)}, ${w.length + 1} דורות`); }
-      else if (one) say = L(`${nm(b)} is ${first(a)}’s ${one}`, `${nm(b)}: ${one} של ${first(a)}`);
+      if (w.length > 3 && w.every((x) => x.k === w[0].k) && /[pc]/.test(w[0].k)) { const [o, y] = w[0].k === 'c' ? [a, b] : [b, a]; say = L(`${nm(o)} to ${mid(nm(y))}, ${w.length + 1} generations`, `מ${nm(o)} עד ${nm(y)}, ${w.length + 1} דורות`); }
       else {
-        let pv = a; const all = w.map((x) => { const t = STEP[x.k], f = P[x.i].x ? 1 : 0, r = HE ? t[1][P[pv].x ? 2 + f : f] : t[0][f]; pv = x.i; return r; }), s = brief(a, w), put = (s) => (HE ? `${[...s].reverse().join(' של ')} של ${first(a)}` : `${first(a)}’s ${s.join('’s ')}`);
-        say = HE ? `${nm(b)}: ${put(s)}` : `${nm(b)} is ${put(s)}`; if (s.length < all.length) more = put(all);
+        let pv = a; const all = w.map((x) => { const t = STEP[x.k], f = P[x.i].x ? 1 : 0, r = HE ? t[1][P[pv].x ? 2 + f : f] : t[0][f]; pv = x.i; return r; }), s = brief(a, w);
+        say = HE ? `${nm(b)}: ${put(a, s)}` : `${nm(b)} is ${put(a, s)}`; if (w.length > 1 && all.join() !== s.join()) more = put(a, all);
       }
       chain(a, b, w);
     }
