@@ -889,7 +889,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   // ---------- the way between pages, and what's pressed
   $('#fam b span').textContent = document.title = L('Family tree', 'עץ משפחה');
   // (where it opens with nobody asked for: the owner's own place on it. By his name, since numbers move from build to build)
-  const HOME = () => { const i = P.findIndex((p) => p.n[0] === 'Yechezkel Binstok'); return i >= 0 ? i : find('117640|Berel Shemtov') ?? D.t[0][0]; };
+  const HOME = () => { const y = (p) => p.n[0] === 'Yechezkel Binstok'; let i = P.findIndex((p) => y(p) && p.p); if (i < 0) i = P.findIndex(y); return i >= 0 ? i : find('117640|Berel Shemtov') ?? D.t[0][0]; };
   function route() {
     const q = new URLSearchParams(location.search), i = find(q.get('p')) ?? HOME(), b = find(q.get('to'));
     $('#q').value = ''; shut(); openAt(i, { all: q.has('all') }); if (b != null) relate(i, b);
