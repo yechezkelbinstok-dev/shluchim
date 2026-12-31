@@ -21756,7 +21756,8 @@
   {
    "person": "Levi Jacobson",
    "centers": [
-    "117798"
+    "117798",
+    "559415"
    ],
    "father": "Rabbi Sholom Jacobson",
    "fatherHe": "הרב שלום יעקובסון",
@@ -34369,6 +34370,60 @@
    "father": "Reb Zev Yosef Kaflin",
    "fatherHe": "ר׳ זאב יוסף כפלין",
    "source": "Chabadpedia, \"זאב יוסף כפלין\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Toby Bernstein",
+   "spouse": "Mendel Bernstein",
+   "centers": [
+    "118374",
+    "118781"
+   ],
+   "father": "Rabbi Zalman Yuda Deitsch",
+   "fatherHe": "הרב זלמן יודא דייטש",
+   "source": "Chabadpedia, \"זלמן יודא דייטש\" (copy of 24 Dec 2026): his daughter (the owner, 31 Dec 2026)"
+  },
+  {
+   "person": "Mendel Bernstein",
+   "spouse": "Toby Bernstein",
+   "centers": [
+    "118374",
+    "118781"
+   ],
+   "father": "Rabbi Bentzion Bernstein",
+   "fatherHe": "הרב בנציון ברנשטיין",
+   "source": "Chabadpedia, \"בנציון ברנשטיין\" (copy of 24 Dec 2026); COLlive, \"Mrs. Rochel Bernstein, 77, OBM\" (collive.com/mrs-rochel-bernstein-77-obm): their son Rabbi Mendel Bernstein, Toronto"
+  },
+  {
+   "person": "Nechama Dina Jacobson",
+   "spouse": "Levi Jacobson",
+   "centers": [
+    "559415"
+   ],
+   "father": "Rabbi Zushe Silberstein",
+   "fatherHe": "הרב זושא זילברשטיין",
+   "fatherCenter": "117802",
+   "source": "Chabadpedia, \"יואל זושא זילברשטיין\" (copy of 24 Dec 2026): his son-in-law R' Levi Jacobson, shliach in Toronto"
+  },
+  {
+   "person": "Mushkie Swued",
+   "spouse": "Yossi Swued",
+   "centers": [
+    "119816"
+   ],
+   "father": "Rabbi Mordechai Silberberg",
+   "fatherHe": "הרב מרדכי זילברברג",
+   "fatherCenter": "119816",
+   "source": "COLlive, \"New Shluchim to London, Ontario\" (collive.com/new-shluchim-to-london-ontario): they join her parents there"
+  },
+  {
+   "person": "Mrs. Spencer",
+   "spouse": "Rabbi Spencer",
+   "centers": [
+    "119816"
+   ],
+   "father": "Rabbi Yitzchok Rosler",
+   "fatherHe": "הרב יצחק רוסלר",
+   "source": "By all signs: a Rosler (the owner, 25 Dec 2026), and R' Yitzchok (Izzie) Rosler of Toronto is one of the three directors of the couple's charity, Chabad at Western (the charity's listing)"
   }
  ]
 }

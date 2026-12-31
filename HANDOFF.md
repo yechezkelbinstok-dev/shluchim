@@ -197,6 +197,13 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - **english.py -> english.json**: names the speller only guesses at, as the English Chabadpedia (private repo, en/) spells
   them in the articles nearest the person; and a hand list. Run it with NOEN=1 after keep2 when new names come in, then
   build again.
+- **Families the owner tells of** (Dec 31), at the end of marriages.py, each with its source: Binstok/Arshinov; the
+  Bernsteins of Richmond Hill, the Jacobsons of Thornhill, Mordechai Silberberg ("Rabbi Spencer" on the map, by the
+  owner; his real name on the tree), Notte Barber. `mapped(house, name on the map, ...)` takes the person the map already
+  put on the tree, or makes him: a father added to data/fathers.json brings the couple in by itself, so `own_` would make
+  a double. Inferred, not told outright: Nechamie Silberberg is Yitzchok Rosler's, Notte is Avrohom Barber's. Not found:
+  Mordechai Silberberg's parents. A twice-married woman shows her last husband's family name (export.py), whatever the
+  order they were read in.
 - **Nesius** (owner, Dec 31): the years on each Rebbe's card, and the Rebbe's "till today" (export.py NESIUS).
 - **How it's made.** `scripts/family/run.sh` (30 s; needs /home/user/chabadpedia; "fast" skips reading it again; working
   files in work/family, not committed). In order: parse (family facts from every article: infobox, family section, the

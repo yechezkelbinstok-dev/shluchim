@@ -71,7 +71,7 @@ def wife2(i,s):
         X[y]['keep']=1; USED.add(y)
         if ne: X[y]['née']=ne
         return y
-    y=next((w for w in W_ if (X[w].get('he') or '').startswith(s)),None)
+    y=min((w for w in W_ if (X[w].get('he') or '').startswith(s)),key=lambda w:len(X[w]['he']),default=None)  # (Shifra, not Shifra Sima)
     if y is None and not add: y=next((w for w in W_ if re.sub('[הא ]','',X[w].get('he') or '').startswith(re.sub('[הא ]','',s))),None)
     if y is None:
         if not add: MISS.append(('no wife',X[i].get('he'),s,[X[w].get('he') for w in W_])); return None
@@ -296,6 +296,53 @@ yb=own_('יעקב דוד בינשטוק',0,'Yaakov Dovid Binstok'); sb=own_('ש�
 own_('דוד ירדן בינשטוק',0,'David Yarden Binstok',yb,sb); own_('איתן שמחה בינשטוק',0,'Eiton Simcha Binstok',yb,sb); own_('ציפורה בינשטוק',1,'Tzipporah Binstok',yb,sb); own_('נחמה דינה בינשטוק',1,'Nechama Dina Binstok',yb,sb)
 eb=own_('אסתר בינשטוק',1,'Esther Binstok',yb,sb); couple(zy,eb)  # (she goes by her own family name: owner, Dec 31)
 own_('יחזקאל בינשטוק',0,'Yechezkel Binstok',yb,sb,5766,q='b'); own_('ישראל בינשטוק',0,'Yisroel Binstok',yb,sb,5769,q='b')
+# ---- owner, Dec 31: the Bernsteins of Richmond Hill, the Jacobsons of Thornhill, the Silberbergs of London, Ontario, Notte Barber's son
+def tie(i,cid,k):
+    """his listing on the map"""
+    m=next(n for n,q in enumerate(MP) if q['k']==k and cid in q['ls'])
+    if m not in X[i]['mp']: X[i]['mp']=X[i]['mp']+[m]
+def mapped(cid,k,he,en,f=0,dad=None,mom=None,**q):
+    """he stands at this house on the map: on the tree already, or not yet"""
+    i=at_(cid,k,f)
+    if i is None: i=own_(he,f,en,dad,mom,**q); tie(i,cid,k); return i
+    if dad is not None:
+        o=X[i]['pf']; X[i].update(pf=dad,pm=mom)
+        if o is not None and tp(o)!=tp(dad) and not X[tp(o)].get('art') and not X[tp(o)]['mp'] and len([z for z in kidsof(tp(o)) if z!=i])==0: one(dad,o)  # (the father the map names is him)
+    X[i].update(he=he,own=(en,he),**q); return i
+def childhe(i,h): return next(k for k in kidsof(i) if (X[k].get('he') or '').startswith(h))
+def husb(i): return next(tp(y) for y in X[i]['sp'])
+# (Toby Bernstein is R' Zalman Yuda Deitsch's, Mendel R' Bentzion's and Mrs. Rochel's: anash.org/mrs-rochel-bernstein-ah. Dovber: the owner;
+#  Avremel, R' Nosson Deitsch's nephew: collive.com/kinus-for-nosson-in-toronto; Yisrolik, "of Richmond Hill": collive.com/lchaim-bernstein-kaplan)
+tb=childhe(a_('זלמן יודא דייטש'),'טויבא'); bn=husb(tb); tie(tb,'118374','Toby Bernstein'); tie(bn,'118374','Mendel Bernstein')
+bz=a_('בנציון ברנשטיין'); rb=mapped('117822','Rochel Bernstein','רחל ברנשטיין','Rochel Bernstein',1,d=5782); couple(bz,rb)
+for k in kidsof(bz):
+    X[k]['pm']=rb; h=X[k].get('he') or ''
+    if h.startswith('דבורה לאה'): X[k].update(own=('Devorah Leah Vorst',h),née='ברנשטיין',née2=('Bernstein','ברנשטיין'))
+    if h.startswith('ברכה'): X[k].update(own=('Bracha Muller',h),née='ברנשטיין',née2=('Bernstein','ברנשטיין'))
+own_('אברהם ברנשטיין',0,'Avremel Bernstein',bn,tb); own_('ישראל ברנשטיין',0,'Yisrolik Bernstein',bn,tb); own_('דובער ברנשטיין',0,'Dovber Bernstein',bn,tb)
+# (Levi Jacobson's wife is a Silberstein of Montreal: his page at jrcc.org, and R' Zushe Silberstein's article, "his son-in-law R' Levi Jacobson,
+#  shliach in Toronto": they stood on the tree twice. Berel: the owner)
+lj=at_('559415','Levi Jacobson'); nj=at_('559415','Nechama Dina Jacobson',1); zs=a_('יואל זושא זילברשטיין')
+z2=next(k for k in kidsof(zs) if X[k]['f'] and any((X[tp(y)].get('he') or '').startswith("לוי ג") for y in X[k]['sp'])); h2=husb(z2); one(nj,z2); one(lj,h2)
+X[lj]['sp']={nj}; X[nj]['sp']={lj}
+own_('בערל יעקבסון',0,'Berel Jacobson',lj,nj,5766)
+# ("Rabbi Spencer" is Mordechai Silberberg. Nechamie is a Rosler (the owner): R' Yitzchok's, by all signs, the only Lubavitch Roslers in Toronto; he's one
+#  of the three directors of their Chabad House's charity. His parents and sisters: collive.com/tzvi-rosler-95-obm, collive.com/mrs-masha-rosler-83-obm.
+#  Mushkie: collive.com/new-shluchim-to-london-ontario; Avremel: collive.com/ontario-shluchim-gather-for-kinus, collive.com/lchaim-silberberg-barber-2;
+#  Leah: anash.org/chassidus-club-is-a-lifeline-for-young-shluchim; Spencer: the owner)
+rs=husb(childhe(a_('זאב שילדקרויט'),'שטערנא שרה')); rw=husb(rs)
+rt=own_('צבי יעקב רוסלר',0,'Tzvi Yaakov Rosler',d=5780); rm=own_('מאשה רוסלר',1,'Masha Rosler',d=5776); couple(rt,rm); X[rs].update(pf=rt,pm=rm)
+for he,en in(('רבקי ארונוב','Rivky Aronow'),('שולמית צירקינד','Shulamit Zirkind'),('לאה דבורה שמוקלר','Leah Devorah Schmukler'),('נחמה רפפורט','Nechama Rapaport'),('חני רימלר','Chanie Rimler')): own_(he,1,en,rt,rm,née='רוסלר',née2=('Rosler','רוסלר'))
+ms=mapped('119816','Rabbi Spencer','מרדכי זילברברג','Mordechai Silberberg'); ns=mapped('119816','Mrs. Spencer','נחמי זילברברג','Nechamie Silberberg',1,rs,rw); couple(ms,ns)
+ys=mapped('119816','Yossi Swued','יוסי סוויד','Yossi Swued'); mk=mapped('119816','Mushkie Swued','מושקי סוויד','Mushkie Swued',1,ms,ns); couple(ys,mk)
+avs=own_('אברהם זילברברג',0,'Avremel Silberberg',ms,ns); own_('לאה זילברברג',1,'Leah Silberberg',ms,ns); own_('ספנסר זילברברג',0,'Spencer Silberberg',ms,ns,5766)
+# (Notte Barber: Dovid by the owner; Mushka, "bas R' Nuti", Avremel Silberberg's wife. His grandparents are Eliyahu and Ita: collive.com/barber-family-completes-torah.
+#  Their sons were Yitzchok, Avrohom and Dovber. Yitzchok's children are all told, Notte not among them; Libby, Avrohom's wife, had a grandfather Nosson
+#  Notah, whom he'd be named for: collive.com/mrs-ella-seelfreund-96-obm)
+cb=childhe(a_('אברהם דוד וילהלם'),"חי'ה שרה"); nb=husb(cb)
+own_('דוד בארבער',0,'Dovid Barber',nb,cb); mb2=own_('מושקא זילברברג',1,'Mushka Silberberg',nb,cb); couple(avs,mb2)
+yk=a_('יצחק ברבר'); eb2=tp(X[yk]['pf']); ib=own_('איטא ברבר',1,'Ita Barber'); couple(eb2,ib); X[yk]['pm']=ib
+ab=own_('אברהם בארבער',0,'Avrohom Barber',eb2,ib); lb=own_('ליבי בארבער',1,'Libby Barber'); X[lb]['née']='זעלפריינד'; X[lb]['née2']=('Seelfreund','זעלפריינד'); couple(ab,lb); X[nb].update(pf=ab,pm=lb)
 # (a father who's nameless, the mother having one husband, a named one: he's the father)
 for i in range(len(X)):
     if up[i]!=i or X[i].get('gone') or X[i]['pf'] is None or X[i]['pm'] is None: continue

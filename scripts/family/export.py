@@ -123,6 +123,8 @@ def last(i,seen=()):
         if c and all(same(c[0],z) for z in c[1:]): FROM[i]=c[0]; return c[0]
     return '',''
 FROM={}
+# (second husbands no article of their own tells of: Shifra Goldberg's, after the crash of 5734; Sarah Sawilowsky's, told of last)
+LASTH={'אברהם רייך','ישראל מרדכי רפן'}
 same=lambda a,b:bool(a[1] and b[1] and (cl(a[1])==cl(b[1]) or skel(cl(a[1]))&skel(cl(b[1]))) or a[0] and a[0]==b[0])
 for i in order:
     x=X[i]; f=first(i); r={}
@@ -140,6 +142,8 @@ for i in order:
             if s: q=s[0][1]; hl=(q['lastName'].strip(),hw1(q['lastName'],'last'))
             elif len(hus)>=1:
                 # (whose name she's under in her own article, or the last husband's)
+                # (two husbands: the one an article tells of, or the map; not one whose family name isn't told; or LASTH's)
+                hus=sorted(hus,key=lambda h:((X[h].get('he') or '') in LASTH,any(last(h)),bool(X[h].get('art') or X[h]['mp']),X[h].get('he') or ''))
                 ls=[last(h) for h in hus]; h=x.get('he') or ''; l=split(h,1)[1]
                 pick=next((z for z in ls if l and same(z,(elname(l)[0],l))),None); hl=pick or ls[-1]
                 if any(h in SPEC for h in hus): hl=('','')
@@ -156,6 +160,8 @@ for i in order:
         en=' '.join(z for z in (f[0],l[0]) if z); he=' '.join(z for z in (f[1],l[1]) if z)
     if x.get('own'): en,he=x['own']; r['k']=[0,0] if x.get('whole') else r.get('k')
     if x['f'] and x.get('own') and x.get('née') and (x.get('née2') or not r.get('n')) and en: r['n']=tuple(x.get('née2') or (elname(cl(x['née']))[0],x['née']))
+    # (she goes by her own family name, Esther Binstok: no "née" of the same name)
+    if x['f'] and x.get('own') and r.get('n') and not x.get('née') and he and cl(r['n'][1])==cl(he.split()[-1]): r.pop('n')
     r['en'],r['he']=en,he
     rec[i]=r
 out=[]; houses={}

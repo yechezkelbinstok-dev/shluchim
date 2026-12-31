@@ -16139,6 +16139,7 @@
    "husband": "Avrohom Brashevitzky",
    "wife": "Zelda Brashevitzky",
    "nee": "Fox",
+   "neeHe": "פוקס",
    "centers": [
     "347029"
    ],
@@ -19814,6 +19815,29 @@
     "6166667"
    ],
    "source": "Chabadpedia, \"יפה קדוש\" (copy of 24 Dec 2026): his son-in-law"
+  },
+  {
+   "city": "Maple",
+   "husband": "Mendel Bernstein",
+   "wife": "Toby Bernstein",
+   "nee": "Deitsch",
+   "neeHe": "דייטש",
+   "centers": [
+    "118374",
+    "118781"
+   ],
+   "source": "Chabadpedia, \"זלמן יודא דייטש\" (copy of 24 Dec 2026): his daughter (the owner, 31 Dec 2026)"
+  },
+  {
+   "city": "Thornhill",
+   "husband": "Levi Jacobson",
+   "wife": "Nechama Dina Jacobson",
+   "nee": "Silberstein",
+   "neeHe": "זילברשטיין",
+   "centers": [
+    "559415"
+   ],
+   "source": "The JRCC's page on Rabbi Levi Jacobson (jrcc.org): \"Nechama Dina Jacobson (née Silberstein) was born in Montreal\""
   }
  ]
 }
