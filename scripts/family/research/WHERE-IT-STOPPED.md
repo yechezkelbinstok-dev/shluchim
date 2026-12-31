@@ -22,7 +22,7 @@ Read this first, then the family section of `HANDOFF.md`. The work goes on: the 
 - `#N` below, in `facts/` and in `pairs.*` is a place in the list `p` of `git show 9418d1b3:web/data/family.json`.
 - `facts/` and `tools/tw.py` are how the two files were written, with numbers for people. The tools expect the old folder (`/tmp/claude-0/s/483723518809/scratchpad`) and working copies that aren't in the repo, so they're for reference. Don't rerun `tw.py` over the two files unless that folder has been set up again.
 - `teshuros.csv` is every teshura found, by key, with its link. Texts: `curl` the PDF, `pdftotext -layout`.
-- `candidates.csv` is 245 pairs that look like one person standing twice, both told with the same town or post. **Not read yet**; many are right, cousins of one name are the danger.
+- `candidates.csv` is 245 pairs that look like one person standing twice, both told with the same town or post. All read on Dec 31 against the articles of the father and of the father-in-law: about 125 joined, the rest are cousins of one name and stay apart.
 
 ## Rules that cost the most to learn
 
@@ -35,8 +35,7 @@ Read this first, then the family section of `HANDOFF.md`. The work goes on: the 
 
 All of `teshuros.csv` that could be downloaded has been gone through, and the chabad.info ones found on Dec 31 (keys beginning `n`) too; what they tell of families is in `teshuros.txt`, under each one's key.
 
-**Left:**
-- a9cede5640 (Wilhelm) and d8be3be081 (Beis Rabbi, ch. 24; what's told there is below), 3018691e73 (Shmukler and Levin), the English ones 1d6b612dbc, 89af3431fc, cdaafffba6, 79c7dc3877.
+**Left:** the English 89af3431fc (Majeski) only in part. Everything else was read and entered.
 - 403 to curl: Sochaik–Cohen (chabad.info post 711118), Azdaba–Friedman (711403). Scans with no text: n72a3bdcfa (Gerlitzky–Popper, 12 Sivan 5781), n6486268ce, n77d0fd7f8 (Moscowitz–Gordon, 20 Kislev 5773), nc2c91e997.
 - Paltiel, "Achim Chassidim", 2 Nissan 5770: the link is in Chabadpedia's article on Dovber Paltiel.
 
@@ -54,17 +53,9 @@ All of `teshuros.csv` that could be downloaded has been gone through, and the ch
 - n786342eb8: Meizlish, "ben achar ben" from R' Moshe Meizlish of Vilna, the ninth generation; the names between aren't told.
 - Couples nobody on the tree is told to be related to (Azagui and Musik, Glass and Pasternak, Maimoni and Chelek, Kunin and Hertz, Bogler and Elituv and others) were left out; they're in the texts.
 
-### Read in d8be3be081 (Beis Rabbi, ch. 24), not entered yet
+### d8be3be081 (Beis Rabbi, ch. 24)
 
-- Shimon Posner #12348, his son ("the Harav SH"), Avrohom Posner (d. 1 Elul 5639), Mordechai Shimon, Moshe Yisroel of Dubrovna; the mother a daughter of Menachem Nochum Frumkin (d. 9 Iyar 5640), son of Moshe, son of Menachem Nochum of Shklov (father of Alexander Sender #7842, son-in-law of R' Aharon of Strashelye).
-- Tzvi Hirsh Azimov #261's second wife Elka, daughter of Yehoshua Heschel Levin, later wife of Meir Simcha Chein, d. 8 Iyar 5734: check #29673.
-- Levi Yitzchok Schneerson, father of Shmaryahu #3615 and Shneur Tzvi Hirsh #3703, is a son of Boruch Shmuel #3564; the tree has #2150 under Boruch #3501, and again as #22064. "Chaya Dabba" #25802 is Boruch Shmuel's wife there, Chaim Avrohom's on the tree.
-- "Klotzker" for Eliyahu #834 and Freida #2062 comes from their son Boruch's father-in-law, Binyomin Kletzker. Freida d. 16 Sivan 5573.
-- Sholom Shachna #3813, son of Noach Altshuler; siblings Matil (m. Yosef, son of Yissochor Ber Kobilniker) and Yehoshua; Noach's brother Yehuda, his son Nochum Azriah Aizik (d. 18 Kislev 5629), Dovber, Yeshaya Michel Chanin. Daughters of his second wife Rivka of Karlin: Devorah (m. Chaim Chaikel) and Esther Hadas.
-- Avrohom Sheines #733, son of Tzvi of Shklov; his sister m. Nochum, father of Yitzchok Nota.
-- Moshe, son of the Alter Rebbe: wife Shifra d. 7 Teves 5609; daughters Sarah Rivka (m. Nochum Yosef; sons Shneur Zalman, Chaim Tzvi, Pinchas Eliyahu) and Rochel (m. Moshe Tzvi Fundaminsky; children Shneur Zalman, Miriam m. Shlomo Segal of Teveria, Devorah m. Shneur Zalman Shmerling, Rivka Hinda m. Zalman Chaim Rivlin).
-- Yaakov Mordechai Twerg (b. 5554 Mohilev, to Chevron 5592): sons Shneur Zalman (d. 14 Kislev 5647), Shaul (b. 5583, d. erev R"Ch Cheshvan 5656), Yisroel (5588–5649), Yehuda Leib (b. 5595). Yona Zev Mendelson d. 27 Teves 5647. Chaim Avrohom d. erev R"Ch Tammuz 5608; his son Dovber m. 5569.
-- To look through: www.alter-rebbe.org, archive records of the Alter Rebbe's family (Russian).
+Entered, but for this, where it says otherwise than the tree: there Chaya Dabba is the wife of Boruch Shmuel, and Levi Yitzchok (father of Shmaryahu and Schneur Tzvi Hirsh) his son; the tree has her as Chaim Avrohom's wife, and that Levi Yitzchok under Boruch.
 
 ## Ancestry still to add
 
@@ -80,7 +71,9 @@ Asked by the owner. Told, but not proven, and no list of names: R' Yeshaya Horow
 ## Done Dec 31: kinds of mistake found, and how to look for more
 
 - One man standing twice (a son under his father; the same man under his father-in-law): 28 men joined where the name and town are the same, nobody else on the tree fits and the two fathers are of one generation. About 55 more pairs share a name and a town but somebody else could be meant: left apart.
-- One woman twice (a daughter under her father; a wife with no parents): 3 joined, about 25 likely ones left apart (Leah Wolf née Refson, Chani Drizin née Schlanger, Chaya Popack née Rimler, Devorah Hershkop née Kurant...).
+- One woman twice (a daughter under her father; a wife with no parents): 3 joined, about 25 likely ones left apart (Leah Wolf née Refson, Chani Drizin née Schlanger, Devorah Hershkop née Kurant...).
+- One child listed twice under his father, by a nickname and by his name (Heshy and Tzvi Hirsh, Itchel and Yitzchok): 8 joined.
+- Parents guessed by the family name and hometown of a l'chaim (`lchaim.py`) can be the wrong house of that name: Mushky Schwei née Gurary of Buffalo is Avremel's daughter, not Menachem's. COLlive's Mazel Tov pages (collive.com/mazel-tov/page/N/, 786 of them) name the fathers: "ben R' Shuey".
 - One woman as two wives of her husband: 11 joined. Four men who were two people of one name parted (Levi Yitzchok Matusof, Azriel Zelig Volpo, Schneur Zalman Kenig, Boruch Kaplan).
 - Wives whose fathers are named in their husbands' articles ("בת ר' ..."): about 90 entered, each read against its sentence. Where a man married twice, look which wife the sentence is about.
 - Still two wives and not settled: Yitzchok Sandroy (Sagiv Amit's daughter?), Avrohom Yitzchak Rabinowitz of Mevaseret Zion (Chana Miriam, on the map Odelia), Moshe Shmuel Oirechman (Nava Pnina, on the map Faiga), Dovid Feldman (Chaya Rivka, on the map Chana), Sholom Bruchstat, Shmuel Perlstein, Nechemia Vogel, Shabsi Alpern (Esther, on the map Yael), Yaakov Stambler.
@@ -88,15 +81,11 @@ Asked by the owner. Told, but not proven, and no list of names: R' Yeshaya Horow
 
 ## Mistakes still to fix
 
-**One person or two, not settled:** 15313/19727, 5642/26454, 5834/16183, 6191/11416, 9985/13492, 7477/22206, 10215/21707, 5213/17934, 11579/24395, 1954/11886, 7559/23656, 23935/31164, 20404/27297, 16561/28950, 6420/30151, 22526/29770, 21045/27610, 18907/2498's mother, 11644/12567, 13645/24577, 5193/15672, 5973/9145, 6693/22746, 19850/22625, 14464/23950, 15534/27339. **Two people:** the two wives named Shifra of Moshe Kazarnovsky #1698; Turnheim 3647/19198; Shlomo Galperin 3832/24863.
+**One person or two, not settled (a name, and whose son or son-in-law):** Schneur Zalman Ehrentreu of Yerushalayim (son of Elazar; son-in-law of Chaim Avrohom Belinitzky), Menachem Mendel Weiss of Crown Heights (son of Moshe Yosef; son-in-law of Dovid Junik), Sholom Dovber Chazan (son of Avrohom; son-in-law of Bentzion Stock), Sholom Burgen (son of Yehonatan; son-in-law of Gershon Tzvi Friedman), Menachem Mendel Labkowski (son of Schneur Zalman; son-in-law of Moshe Naftalin), Devorah Hershkop née Kurant and Devorah Raizel wife of Moshe Noach, Efraim Okunov (son of Mayer; son-in-law of Sholom Dovber Mochkin), Yehoshua Zelig Gopin (son of Boruch; father-in-law of Asher Pizem), Shmuel and Shmuel Reuven Shuchat (sons of Leibel; one or two). Mushka, daughter of Shachar Shaer, isn't the wife of Shneur Cohen of Rosh HaAyin.
 
 **To check:**
 - Yisroel Halperin of Herzliya #3082: his article says he had no children, Ephraim Dagan's says Leah Dagan #8161 is his daughter.
-- Mothers: #12691/#12690 Chaya Tzivia Gruzman, #26947/#27966 Mushky Schwei/Gurary, #32153/#13706 Devorah Leah Rosenblum/Mayzlesh. #1164/#10316: a father-in-law who may be the man himself.
-- #4126 Shneur Zalman Hendel stands under #2431, told as a son of #3202. Shlomo Zalman Havlin #3853's sons Moshe and Yosef Yitzchok were tied to #1515 and #2603, sons of #490. #17001 Esther Rochel Paltiel is a daughter of #2610; #15584 Dovid Feinberg a son of #2341.
 - Wives named otherwise on the map: #451 Tal, #2107 Kamenitzky, #4357 Kastel, #3639 Segal.
-- "Sons" with another family name, likely sons-in-law: #25237, #18809, #18969, #18070, #17757, #4025, #22977, #4633, #23518, #4761, #25219.
-- Maybe one person: Levi Yitzchok Freydin #2152/#14162; Naftoli Hertz Majeski #10197/#18247/#18249; Naftoli Hertz Dolitzky #15566/#23904; Dovid Okunov #545/#8777; Efraim Okunov #13462/#25487; Oirechman #10811/#15363; Mochkins #4836/#6833, #3847/#19049, #17851/#20507, #16918/#21530; Slavins #5349/#6049/#9312, #2489/#8614, #2491/#13749.
 - A year of passing or a son's year of birth stored as his own birth: Aharon Leibov 5672, Eliezer Cunin #12014 5664; Avrohom Baranetzky b. 5692.
 - Chanchie Shemtov #10131 is listed as "Shayna Shemtov".
 - The last build (32,266 people) wasn't gone over with `tools/ages.py`, nor looked at person by person.
