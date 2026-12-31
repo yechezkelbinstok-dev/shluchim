@@ -43,6 +43,8 @@ for i,men in M.MEN.items():
         e+=MOVED.get(f"{name}|{M.CN[i].get('city')}",[]); used|={f"{name}|{M.CN[i].get('city')}"}
         # (a posting he left when he came here, by its own words or by the year)
         e=[(pl,a,b) for pl,a,b in e if not(y and a and a>y)]
+        # (a year no later than the start of an earlier posting is that posting's, not when he came here)
+        if y and any(st and y<=st for pl,st,b in e): log['the year is an earlier posting\'s'].append((pid,y,src,e)); y=near=0; src=''
         # (there before the house was: 1 by his article, 2 by the record, whose town may be the next one)
         first=(1 if src=='c' else 2) if y and cy and y<cy-1 and src!='f' else 0
         if y or e: O[pid]=[y,near,first]+([[[pl,HE[pl],a,b] for pl,a,b in e]] if e else []); n[src if y else '-']+=1; n['earlier']+=bool(e); n['before the house']+=first>0
