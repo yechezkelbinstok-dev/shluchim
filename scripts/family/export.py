@@ -329,7 +329,20 @@ for o in out:
 print('maiden names spelled as the father',nf)
 print('Latin in the Hebrew',[o['n'] for o in out if re.search('[A-Za-z]',o['n'][1])][:10],'Hebrew in the English',[o['n'] for o in out if re.search('[א-ת]',o['n'][0])][:10])
 print('city Hebrew missing',[k for k,v in houses.items() if v[0]==v[1]][:10],sum(1 for v in houses.values() if v[0]==v[1]))
-json.dump({'_about':'The families of the shluchim, from Chabadpedia (copy of 24 Dec 2026) and the map. p: each person: n name [English, Hebrew], x 1 a woman, k words in the family name [English, Hebrew] where not one, m maiden name, b and d Hebrew years of birth and passing (d 1: passed away, year not known), p [father, mother], s husband or wife, c [house on the map, name there], r a Rebbe\'s nesius [from, to; 0 till today], a the Chabadpedia article, f a photo in web/img. h: the houses\' cities. t: the families with the most on shlichus [head, how many].','p':out,'h':houses,'t':top},open(R+'web/data/family.json','w'),ensure_ascii=False,separators=(',',':'))
+# ---- everybody's way, for the changes the owner makes on the page (web/tree-edit.js): his own, or [whose way it goes on from, the next step]
+WV=''; BUILT={}
+if 'WAY_' in globals():
+    wy={}
+    for j,w in sorted(WAY_.items(),key=lambda z:z[0]!=tp(z[0])): wy.setdefault(tp(j),w)
+    at_={w:N[i] for i,w in wy.items() if i in N}; W_=[]
+    for i in order:
+        w=wy.get(i,0); a,_,b=w.rpartition('>') if w else ('','',''); W_.append([at_[a],b] if a in at_ else w)
+    print('no way to',sum(1 for w in W_ if not w),[rec[i]['en'] for i in order if i not in wy][:15])
+    t_=json.dumps(W_,ensure_ascii=False,separators=(',',':')); WV=__import__('hashlib').md5(t_.encode()).hexdigest()[:8]
+    open(R+'web/data/tree-ways.json','w').write('{"v":"'+WV+'","w":'+t_+'}')
+    BUILT={k:(N[tp(j)] if j is not None and tp(j) in N else -1) for k,j in T_.edits.items()}
+    print("the owner's own changes built in",len(BUILT))
+json.dump({'_about':'The families of the shluchim, from Chabadpedia (copy of 24 Dec 2026) and the map. p: each person: n name [English, Hebrew], x 1 a woman, k words in the family name [English, Hebrew] where not one, m maiden name, b and d Hebrew years of birth and passing (d 1: passed away, year not known), p [father, mother], s husband or wife, c [house on the map, name there], r a Rebbe\'s nesius [from, to; 0 till today], a the Chabadpedia article, f a photo in web/img. h: the houses\' cities. t: the families with the most on shlichus [head, how many]. v: which tree-ways.json goes with it. e: the owner\'s own changes (tree-edits.json) built in already, and whom each added.','p':out,'h':houses,'t':top,**({'v':WV,'e':BUILT} if WV else {})},open(R+'web/data/family.json','w'),ensure_ascii=False,separators=(',',':'))
 # the map's own: each listing [person, father, mother]
 fm={}
 for i in order:

@@ -259,6 +259,76 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   #veil:has(.ask) { align-items: start; }
   .sheet:has(.ask) { width: 100%; max-height: none; height: var(--vv, 100dvh); border-radius: 0; animation: none; padding-bottom: 0; }
 }
+/* ---------- changing the tree */
+.sheet.ed { padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); overflow: hidden auto; overscroll-behavior: contain; }
+.sheet.ed h2 { margin: 0 40px 0 0; text-wrap: balance; }
+html[dir="rtl"] .sheet.ed h2 { margin: 0 0 0 40px; }
+.sheet.ed .bk { float: inline-start; width: 36px; height: 36px; margin: -5px 0 0; margin-inline-start: -10px; display: grid; place-items: center; color: var(--muted); }
+html[dir="rtl"] .sheet.ed .bk .i { transform: scaleX(-1); }
+.sheet.ed > .sub { margin: 4px 0 0; clear: both; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.chips button { display: flex; align-items: center; gap: 5px; height: 40px; padding: 0 14px 0 10px; border-radius: 20px; background: var(--soft); color: var(--accent); font-size: 14.5px; font-weight: 600; }
+html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
+.chips .i { width: 17px; height: 17px; stroke-width: 2.2; }
+.sheet form { margin: 18px 0 0; display: grid; gap: 12px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; align-items: end; }
+.fl { display: block; min-width: 0; }
+.fl.wd { grid-column: 1 / -1; }
+.fl > span, .ck { display: block; margin: 0 2px 4px; font-size: 13px; line-height: 1.35; color: var(--muted); font-weight: 550; }
+.fl > input { display: block; width: 100%; height: 44px; border: 1.5px solid transparent; border-radius: 11px; background: var(--field); color: var(--ink); font: inherit; font-size: 16px; padding: 0 12px; }
+.fl > input:focus { outline: none; border-color: var(--accent); background: var(--bar); }
+.fl > input:disabled { opacity: .5; }
+.fl > input::placeholder { opacity: .55; }
+.fl > input::-webkit-calendar-picker-indicator { display: none !important; }
+.ck { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.ck input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+.do { display: flex; align-items: center; justify-content: center; width: 100%; height: 46px; padding: 0 16px; border-radius: 12px; background: var(--accent); color: var(--bar); font-size: 15.5px; font-weight: 640; text-align: center; }
+.do:disabled { opacity: .4; cursor: default; }
+.do.alt { background: var(--soft); color: var(--accent); }
+.dos { display: flex; gap: 10px; }
+.dos .do { width: auto; flex: 1 1 0; white-space: nowrap; }
+.dos .alt { flex: 1.7 1 0; }
+.sheet.ed section { margin: 18px 0 0; padding: 12px 0 0; border-top: 1px solid var(--hair); }
+.sheet.ed section .row { padding: 7px 0; }
+.sheet.ed section .row > span[hidden] + span { flex: 1; min-width: 0; }
+.sheet.ed div.row:hover { background: none; }
+.sheet.ed .row .ph { width: 40px; height: 40px; }
+.off { flex: none; height: 34px; padding: 0 12px; border-radius: 9px; color: var(--muted); font-size: 13.5px; font-weight: 580; }
+.off:hover { background: var(--field); color: var(--ink); }
+.off.sure, .lk .sure { background: #c93a3f; color: #fff; }
+.lk { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.lk button, .st button { min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 14.5px; font-weight: 580; color: var(--accent); }
+.lk button { margin-inline-start: -12px; margin-inline-end: 12px; }
+.lk [data-drop]:not(.sure) { color: #c93a3f; }
+:root[data-theme="dark"] .lk [data-drop]:not(.sure) { color: #f08a8d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lk [data-drop]:not(.sure) { color: #f08a8d; } }
+.st { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; font-size: 14px; color: var(--muted); }
+.st span { margin-inline-end: 8px; }
+.st button { padding: 0 8px; font-size: 14px; }
+.sheet.ed .hits.on { position: static; max-height: none; box-shadow: none; padding: 0; background: none; }
+.hits.on h3 { margin: 2px 2px 2px; font-size: 13px; font-weight: 550; color: var(--muted); }
+.hits.on .row { padding: 7px 8px; margin: 0 -8px; width: calc(100% + 16px); }
+.seg label { flex: 1 1 0; }
+.seg label input { position: absolute; opacity: 0; }
+.seg label span { display: grid; place-items: center; height: 36px; padding: 0 10px; border-radius: 9px; font-size: 14px; font-weight: 580; color: var(--muted); cursor: pointer; }
+.seg label input:checked + span { background: var(--bar); color: var(--ink); box-shadow: 0 1px 3px rgb(10 18 26 / .16); }
+.seg label input:focus-visible + span { outline: 2.5px solid var(--accent); }
+.sheet.ed .ask { margin: 14px 0 6px; }
+.sheet.ed .ask + .hits .row { padding: 8px 0; }
+.sheet.ed .ask + .hits .do { margin-top: 12px; }
+.steps { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 16px; font-size: 15.5px; line-height: 1.4; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 10px; align-items: start; }
+.steps li::before { content: counter(s); width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 14px; font-weight: 660; }
+.steps li > a.do { grid-column: 2; }
+.steps li > form { margin: 0; }
+#toast { position: fixed; z-index: 70; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 24px); height: 46px; padding: 0 18px; border-radius: 13px; background: #1c2731; color: #fff; font-size: 14.5px; font-weight: 550; white-space: nowrap; box-shadow: 0 10px 30px rgb(10 18 26 / .35); animation: veil .2s; }
+#veil:not([hidden]) ~ #toast { bottom: auto; top: calc(12px + env(safe-area-inset-top)); }
+#toast button { color: #9cc4fb; font-weight: 640; min-height: 44px; }
+@media (max-width: 760px) {
+  .sheet.ed { max-height: 92dvh; }
+  .sheet.ed:has(.ask) { padding: 18px 18px 0; }
+  body > #veil[hidden] ~ #toast { bottom: calc(164px + env(safe-area-inset-bottom)); }
+}
 @keyframes sheet { from { transform: translateY(60%); } }
 @media (prefers-reduced-motion: reduce) { .move .p, .move .kids { transition: none; } .move #lines, .p.new > .in, .sheet, #veil, #prof, #dim { animation: none; } }
 </style>
@@ -281,6 +351,8 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
 <aside id="prof" tabindex="-1"></aside>
 <div id="veil" hidden></div>
 <div id="pic" role="dialog" aria-modal="true" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script src="tree-edit.js"></script>
 <script>
 (async () => {
   const HE = document.documentElement.lang === 'he';
@@ -295,11 +367,20 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   $('#q').placeholder = L('Find a person', 'חיפוש אדם'); $('#q').setAttribute('aria-label', L('Find a person', 'חיפוש אדם'));
   $('#lang').onclick = () => { try { localStorage.setItem('shetachim-lang', HE ? 'en' : 'he'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u); location.reload(); };
 
-  let D;
-  try { D = await (await fetch('data/family.json')).json(); } catch (e) { stage.innerHTML = `<p class="fail">${L('The tree didn’t load. Reload the page to try again.', 'האילן לא נטען. טענו את הדף מחדש.')}</p>`; return; }
-  const P = D.p, H = D.h;
-  const KIDS = P.map(() => []);
-  P.forEach((p, i) => { for (const q of new Set(p.p || [])) if (q >= 0) KIDS[q].push(i); });
+  let D, EJ;
+  const grab = async (f, o) => (await fetch(`data/${f}.json`, o)).json();
+  try { [D, EJ] = await Promise.all([grab('family'), grab('tree-edits', { cache: 'no-store' }).catch(() => null)]); } catch (e) { stage.innerHTML = `<p class="fail">${L('The tree didn’t load. Reload the page to try again.', 'האילן לא נטען. טענו את הדף מחדש.')}</p>`; return; }
+  // ---------- the owner's own changes (tree-edit.js), laid over the tree as it was built
+  const ED = TreeEdit.store(() => edTell()); ED.load(EJ, D.e);
+  let WAYS = null, edTell = () => {}, LEFT = TreeEdit.left(ED.list, D.e);
+  const loadWays = async () => { if (WAYS) return true; let j = await grab('tree-ways'); if (j.v !== D.v) j = await grab('tree-ways', { cache: 'reload' }); if (j.v !== D.v) return false; WAYS = TreeEdit.ways(j); return true; };
+  if (LEFT.length && !(await loadWays().catch(() => false))) { try { D = await grab('family', { cache: 'reload' }); LEFT = TreeEdit.left(ED.list, D.e); await loadWays(); } catch (e) { /* the tree as it was built */ } }
+  const P = D.p, H = D.h, NAME0 = P.map((p) => p.n[0]);
+  const MADE = new Map(Object.entries(D.e || {}).filter((x) => x[1] >= 0)), LAY = TreeEdit.laid(P, D.pl, (r) => (WAYS ? WAYS.by.get(r) : undefined), MADE);
+  const MISSED = new Set(LEFT.filter((e) => !WAYS || !LAY.one(e)).map((e) => e.id));
+  const KIDS = [];
+  const rekid = () => { KIDS.length = 0; P.forEach(() => KIDS.push([])); P.forEach((p, i) => { for (const q of new Set(p.p || [])) if (q >= 0) KIDS[q].push(i); }); };
+  rekid();
 
   // ---------- names and years
   const CHABAD_YEARS = { 672: 'תער״ב', 698: 'תרח״צ', 744: 'תשד״מ', 751: 'תנש״א' };
@@ -350,9 +431,10 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   const byAge = (ks) => (ks.length && ks.every((k) => P[k].b) ? [...ks].sort((a, b) => P[a].b - P[b].b) : ks);
 
   // ---------- one person's address: as listed on the map, or by the article; so a link holds when the file is redone
-  const keyOf = (i) => (P[i].c ? P[i].c[0].join('|') : P[i].n[0] === 'The Rebbe' ? 'The Rebbe' : P[i].a && BY.get(`~${P[i].a}`) === i ? `~${P[i].a}` : `#${i}`);
-  const BY = new Map();
-  P.forEach((p, i) => { for (const c of p.c || []) BY.set(c.join('|'), i); if (p.a && !BY.has(`~${p.a}`)) BY.set(`~${p.a}`, i); if (p.n[0] === 'The Rebbe') BY.set('The Rebbe', i); });
+  const keyOf = (i) => (P[i].c ? P[i].c[0].join('|') : P[i].n[0] === 'The Rebbe' ? 'The Rebbe' : P[i].a && BY.get(`~${P[i].a}`) === i ? `~${P[i].a}` : IDOF.has(i) ? `e:${IDOF.get(i)}` : `#${i}`);
+  const BY = new Map(), IDOF = new Map();
+  const rekey = () => { BY.clear(); IDOF.clear(); P.forEach((p, i) => { for (const c of p.c || []) BY.set(c.join('|'), i); if (p.a && !BY.has(`~${p.a}`)) BY.set(`~${p.a}`, i); if (p.n[0] === 'The Rebbe') BY.set('The Rebbe', i); }); for (const [k, i] of MADE) { BY.set(`e:${k}`, i); if (!IDOF.has(i)) IDOF.set(i, k); } };
+  rekey();
   const find = (k) => (k == null ? null : BY.has(k) ? BY.get(k) : /^#\d+$/.test(k) && P[+k.slice(1)] ? +k.slice(1) : null);
 
   // ---------- search: every word typed begins a word of the name, in either language
@@ -362,8 +444,10 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   // (what they're called, for the name in the papers: Avremel for Avrohom, Berel for Dov Ber)
   const CALLED = `avremel avremi avrumi avrohom avraham abraham;berel berl ber dovber dov;yossi yossel yosel yoske yosef joseph yoseph yossef;mendy mendi mendel;shimkeh shimke shimon;itche itchke yitzi itzik yitzchok yitzchak yitzhak itzhak isaac;zalmen zalmy zalmi zalman;shmulik shmuly shmulie shmuel;moishe moishy moshe;leibel leibl leib;hershel hershl hirshel hirsh tzvi zvi;srulik sruli srully yisroel yisrael israel;yanky yankel yankie yankele yaakov yakov yaacov jacob;motti motty mordy mottel motel mordche mordechai;shloimy shloime shloimie shlomo;laizer lazer leizer eliezer elazar;dudi duvid dovi dovid david;velvel wolf volf zev zeev;shua sheya shea yehoshua;shaya shaye yeshaya yeshayahu;pinny pini pinchas;benny binyomin binyamin;zushe zusha zusya zusia zushya;nussi nosson noson nosn natan;hendel henoch henich chanoch;eli elye eliyahu elia;shneur schneur shneor;chani chanie chany channah chana;mushky mushkie mussie mussi mushka mouchka;rochie rochi ruchie rochel rachel;rivky rivkie rivka rivkah;esty estie esther ester;dini dinie dina dinah;devory devorie devorah devora dvora;sary sari surie sarah sara;tzippy tzipora tzippora;feigie feigy feiga faiga feigel;goldie goldy golda;bassie bassy batya basya batsheva;fraidy fraidel freida frada;raizy raizel reiza;itty ittie ita etty;shternie sterna shterna;blumi blumie bluma;malky malkie malka;pessy pessie pesha pesia;yudi yehuda yudel;ברל בערל בער דובער דב;אברמל אברעמל אברהם;יוסי יוסל יאסל יוסף;מענדי מנדי מענדל מנדל;שמקה שימקע שמעון;איצ'ה איטשע יצחק;זלמי זלמן;שמוליק שמואל;לייבל לייב ליב;הערשל הירשל הירש צבי;שרוליק ישראל;יענקי יענקל יעקב;מוטי מאטל מוטל מרדכי;לייזער לייזר אליעזר אלעזר;דודי דוד;וועלוול וולוול וולף זאב;שוקי שיע יהושע;פיני פנחס;בני בנימין;זושא זוסיא;נוסי נתן נטע;חני חנה;מושקי מוסי מושקא;רחלי רוחי רחל;ריבי רבקי רבקה;אסתי אסתר;דיני דינה;שרי שרה;ציפי ציפורה;אלי אליהו`.split(';').map((g) => g.split(' ').map(plain));
   const called = new Map(); for (const g of CALLED) for (const w of g) called.set(w, [...(called.get(w) || []), ...g]);
-  const HAY = P.map((p) => { const w = plain([...p.n, ...(p.u || []), p.n[0] === 'The Rebbe' ? 'הרבי' : '', ...(p.m || []), ...(p.c || []).map((c) => c[1])].join(' ')).split(/\s+/).filter(Boolean); return { w, b: w.map(bones) }; });
-  const WT = P.map((p, i) => (p.c ? 6 : 0) + (p.a ? 3 : 0) + Math.min(5, KIDS[i].length / 2));
+  const hayOf = (p) => { const w = plain([...p.n, ...(p.u || []), p.n[0] === 'The Rebbe' ? 'הרבי' : '', ...(p.m || []), ...(p.c || []).map((c) => c[1])].join(' ')).split(/\s+/).filter(Boolean); return { w, b: w.map(bones), k: [p.n, p.m, p.c] }; };
+  const HAY = P.map(hayOf), WT = [];
+  const rehay = () => { P.forEach((p, i) => { const h = HAY[i]; if (!h || h.k[0] !== p.n || h.k[1] !== p.m || h.k[2] !== p.c) HAY[i] = hayOf(p); WT[i] = (p.c ? 6 : 0) + (p.a ? 3 : 0) + Math.min(5, KIDS[i].length / 2); }); };
+  rehay();
   function search(q) {
     const t = plain(q).split(/\s+/).filter(Boolean);
     if (!t.length) return [];
@@ -761,9 +845,9 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     for (let w = u; w; w = w.below) openDn.set(w.for, true);
     top = u.i; openUp.clear(); draw(base);
   }
-  const IC = { pin: '<path d="M10 17.500s5.5-4.9 5.5-9.300a5.5 5.5 0 0 0-11 0c0 4.4 5.5 9.3 5.5 9.300z"/><circle cx="10" cy="8.2" r="1.9"/>', fam: '<circle cx="6" cy="5.8" r="2.6"/><circle cx="14" cy="5.8" r="2.6"/><path d="M8.6 5.800h2.800M10 5.800v5.7"/><circle cx="10" cy="14.2" r="2.6"/>', back: '<path d="M12.5 4.5 7 10l5.5 5.5"/>', tree: '<path d="M10 7v3.500M4.5 13v-2.500h11V13"/><rect x="7.5" y="2.5" width="5" height="4.5" rx="1.2"/><rect x="2" y="13" width="5" height="4.5" rx="1.2"/><rect x="13" y="13" width="5" height="4.5" rx="1.2"/>', rel: '<circle cx="5" cy="10" r="2.8"/><circle cx="15" cy="10" r="2.8"/><path d="M7.8 10h4.4"/>', book: '<path d="M10 5.500C8.5 4.3 6.3 3.8 3 3.800v11.400c3.3 0 5.5.5 7 1.7 1.5-1.2 3.7-1.7 7-1.700V3.800c-3.3 0-5.5.5-7 1.700zM10 5.500v11.4"/>', x: '<path d="M5 5l10 10M15 5 5 15"/>', man: '<circle cx="10" cy="6.4" r="3.3"/><path d="M3.8 17c0-3.6 2.6-5.4 6.2-5.4s6.2 1.8 6.2 5.4"/>' };
+  const IC = { pin: '<path d="M10 17.500s5.5-4.9 5.5-9.300a5.5 5.5 0 0 0-11 0c0 4.4 5.5 9.3 5.5 9.300z"/><circle cx="10" cy="8.2" r="1.9"/>', fam: '<circle cx="6" cy="5.8" r="2.6"/><circle cx="14" cy="5.8" r="2.6"/><path d="M8.6 5.800h2.800M10 5.800v5.7"/><circle cx="10" cy="14.2" r="2.6"/>', back: '<path d="M12.5 4.5 7 10l5.5 5.5"/>', tree: '<path d="M10 7v3.500M4.5 13v-2.500h11V13"/><rect x="7.5" y="2.5" width="5" height="4.5" rx="1.2"/><rect x="2" y="13" width="5" height="4.5" rx="1.2"/><rect x="13" y="13" width="5" height="4.5" rx="1.2"/>', rel: '<circle cx="5" cy="10" r="2.8"/><circle cx="15" cy="10" r="2.8"/><path d="M7.8 10h4.4"/>', book: '<path d="M10 5.500C8.5 4.3 6.3 3.8 3 3.800v11.400c3.3 0 5.5.5 7 1.7 1.5-1.2 3.7-1.7 7-1.700V3.800c-3.3 0-5.5.5-7 1.700zM10 5.500v11.4"/>', x: '<path d="M5 5l10 10M15 5 5 15"/>', pen: '<path d="M13.6 3.6a1.9 1.9 0 0 1 2.7 2.700L7 15.600l-3.6.9.9-3.600z"/><path d="M11.9 5.300l2.7 2.7"/>', plus: '<path d="M10 4.500v11M4.5 10h11"/>', man: '<circle cx="10" cy="6.4" r="3.3"/><path d="M3.8 17c0-3.6 2.6-5.4 6.2-5.4s6.2 1.8 6.2 5.4"/>' };
   const ic = (k) => `<svg class="i" viewBox="0 0 20 20">${IC[k]}</svg>`;
-  const acts = (i) => `${way ? `<button type="button" data-way>${ic('back')}<span>${L('Back', 'חזרה')}</span></button>` : ''}${way || i !== base ? `<button type="button" data-open>${ic('fam')}<span>${L('Family', 'משפחה')}</span></button>` : count(i) > KIDS[i].length || all ? `<button type="button" data-all class="${all ? 'on' : ''}" aria-pressed="${all}">${ic('tree')}<span>${L('Descendants', 'צאצאים')}</span></button>` : ''}<button type="button" data-rel>${ic('rel')}<span>${L('Related to', 'הקשר אל')}</span></button>`;
+  const acts = (i) => `${way ? `<button type="button" data-way>${ic('back')}<span>${L('Back', 'חזרה')}</span></button>` : ''}${way || i !== base ? `<button type="button" data-open>${ic('fam')}<span>${L('Family', 'משפחה')}</span></button>` : count(i) > KIDS[i].length || all ? `<button type="button" data-all class="${all ? 'on' : ''}" aria-pressed="${all}">${ic('tree')}<span>${L('Descendants', 'צאצאים')}</span></button>` : ''}<button type="button" data-rel>${ic('rel')}<span>${L('Related to', 'הקשר אל')}</span></button>${way || P[i].r ? '' : `<button type="button" data-edit>${ic('pen')}<span>${L('Edit', 'עריכה')}</span></button>`}`;
   function bar() {
     const i = focus;
     $('#who').innerHTML = `<button type="button" class="tx" data-prof>${face(i)}<span><b class="nm">${esc(nm(i))}</b><span class="sub">${[esc(nee(i)), place(i), life(i), nesius(i)].filter(Boolean).join(', ')}</span></span>${ic('back')}</button>
@@ -776,7 +860,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   let PICS = [];
   let up = false, away = false; // on a phone: open; beside the tree: closed by hand
   const pack = (n) => { if (!PACK.has(n)) PACK.set(n, fetch(`data/people/${n}.json`).then((r) => r.json()).catch(() => { PACK.delete(n); return {}; }).then((j) => { if (PACK.has(n)) PACK.set(n, j); return j; })); return PACK.get(n); };
-  const his = (j, i) => (j[i] && j[i].n === P[i].n[0] ? j[i] : {});
+  const his = (j, i) => (j[i] && j[i].n === (NAME0[i] ?? P[i].n[0]) ? j[i] : {});
   function profile() {
     const i = focus, on = i != null && (wide.matches ? !away : up);
     document.body.classList.toggle('prof', on);
@@ -790,18 +874,18 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     const top = `<button type="button" class="x" data-shut aria-label="${L('Close', 'סגירה')}">${ic('x')}</button>
       <div class="hd">${face(i)}<div><h1>${esc(nm(i))}</h1>${other && other !== nm(i) ? `<div class="sub"><bdi>${esc(other)}</bdi></div>` : ''}${p.m ? `<div class="sub">${esc(nee(i))}</div>` : ''}</div></div>`;
     if (!o) { prof.innerHTML = `${top}<div class="acts">${acts(i)}</div>`; return; }
-    const rows = [], add = (t, v, li) => { v = v.filter(Boolean); if (v.length) rows.push(`<dt>${t}</dt><dd${li ? ' class="li"' : ''}>${v.map((x) => `<span>${x}</span>`).join('')}</dd>`); };
+    const own = p.ed || {}, rows = [], add = (t, v, li) => { v = v.filter(Boolean); if (v.length) rows.push(`<dt>${t}</dt><dd${li ? ' class="li"' : ''}>${v.map((x) => `<span>${x}</span>`).join('')}</dd>`); };
     const when = (z, y) => [z && z.d ? esc(one(z.d)) : y > 1 ? yr(y) : '', z && z.g && one(z.g) !== one(z.d) ? `<span class="no"><bdi>${esc(one(z.g))}</bdi></span>` : '', z && z.p ? esc(any(z.p)) : ''];
     const towns = new Set((p.c || []).map(([id]) => (H[id] || [])[0])), out = (o.w || []).filter((x) => !towns.has(x[0].split(',')[0]) && !(o.l || []).some((y) => y[0] === x[0]));
     const ev_ = (re) => (o.e || []).some((x) => re.test(x[2])); // (told in the years below: not twice)
     if (p.u) add(L('Full name', 'שם מלא'), [esc(one(p.u))]);
     add(L('Known as', 'כינוי'), [esc(one(o.k))]);
     if (p.r) add(L('Nesius', 'נשיאות'), [`${yr(p.r[0])}–${p.r[1] ? yr(p.r[1]) : ''}`]);
-    if (!reb) { add(L('Born', 'לידה'), when(o.b, p.b)); add(L('Passed away', 'פטירה'), when(o.d, p.d)); if (o.u) add(L('Buried', 'קבורה'), [esc(any(o.u))]); }
+    if (!reb) { add(L('Born', 'לידה'), when(own.b ? { p: (o.b || {}).p } : o.b, p.b)); add(L('Passed away', 'פטירה'), when(own.d ? { p: p.d ? (o.d || {}).p : null } : o.d, p.d)); if (o.u) add(L('Buried', 'קבורה'), [esc(any(o.u))]); }
     // (whoever's on the tree is a press away; one name to a line)
     const who = (l) => (l || []).map((t) => (typeof t === 'number' ? `<button type="button" data-go="${t}">${esc(nm(t))}</button>` : esc(one(t)))), v = o.v || {}, m = p.x ? 1 : 0;
     add(L('From', 'במקור מ'), o.f && !(o.b && o.b.p) ? [esc(any(o.f))] : []);
-    add(L('Home', 'מגורים'), (o.l || []).map((x) => esc(any(x))));
+    add(L('Home', 'מגורים'), own.l ? [esc(home(i))] : (o.l || []).map((x) => esc(any(x))));
     add(L('Active in', 'מקום פעילות'), out.map((x) => esc(any(x))));
     // (his main one, said under his name, is the first of them)
     const main = o.s && o.s[0] && (o.r || /^Head shl/.test(o.s[0])) && !/^(the [^’]+’s )?(first |second |third |fourth |fifth |sixth |eldest |oldest |youngest |only |middle )?(great-|grand)*(son|daughter|brother|sister|father|mother|uncle|aunt|one of|wife|nephew|niece|relative|cousin|descendant|talmid|chassid)\b/i.test(o.s[0]) ? [o.s] : [];
@@ -889,8 +973,8 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   // ---------- a sheet over the page: the families, or two people to relate
   let back = null;
   const X = `<button type="button" class="x" aria-label="${L('Close', 'סגירה')}">${ic('x')}</button>`;
-  const shut = () => { if (veil.hidden) return; veil.hidden = true; veil.innerHTML = ''; if (back) back.focus({ preventScroll: true }); back = null; };
-  const sheet = (html, label) => { back = document.activeElement; veil.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${label}">${X}${html}</div>`; veil.hidden = false; };
+  const shut = () => { if (veil.hidden) return; veil.hidden = true; veil.innerHTML = ''; veil.onclick = null; if (back) back.focus({ preventScroll: true }); back = null; };
+  const sheet = (html, label) => { back = document.activeElement; veil.onclick = null; veil.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${label}">${X}${html}</div>`; veil.hidden = false; };
   veil.addEventListener('click', (e) => { if (e.target === veil || e.target.closest('.x')) shut(); const f = e.target.closest('[data-fam]'); if (f) { shut(); go(+f.dataset.fam); } const l = e.target.closest('[data-line]'); if (l) { const [a, z] = l.dataset.line.split(',').map(Number); shut(); goRel(a, z); } const w = e.target.closest('[data-w]'); if (w) { shut(); by(w.dataset.w); } });
   $('#fam').onclick = () => {
     const t = L('Families', 'משפחות');
@@ -960,6 +1044,196 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     settle(at, rings, [], links, null, null, null); world.classList.remove('move');
   }
 
+  // ---------- changing the tree, on the tree (owner, Dec 31: "I want ability to edit easily myself like on MyHeritage"): Edit on anybody opens
+  // his own sheet: a relative to add (somebody new, or somebody who stands here already), his names and years, whom he's tied to, and the rest.
+  // Shown at once; kept on this device, and with a key written to the site for everybody (tree-edit.js)
+  const REL = { dad: [L('Father', 'אב'), 0], mom: [L('Mother', 'אם'), 1], wife: [L('Wife', 'אישה'), 1], husb: [L('Husband', 'בעל'), 0], son: [L('Son', 'בן'), 0], dau: [L('Daughter', 'בת'), 1], bro: [L('Brother', 'אח'), 0], sis: [L('Sister', 'אחות'), 1] };
+  let SP = null; const spell = (t, he, fam) => (SP || (SP = TreeEdit.speller(P)))(t, he, fam);
+  const named = (i) => !!(P[i].n[0] || P[i].n[1]);
+  const parts = (i) => { const p = P[i], k = p.k || [1, 1], o = []; for (const z of [0, 1]) { const w = (p.n[z] || '').split(' ').filter(Boolean), n = REB.test(p.n[0]) ? 0 : w.length > k[z] ? k[z] : w.length > 1 ? Math.min(1, k[z]) : 0; o.push(w.slice(0, w.length - n).join(' '), n ? w.slice(-n).join(' ') : ''); } return o; }; // [given, family, given in Hebrew, family in Hebrew]
+  const wayTo = (i) => (IDOF.has(i) && !(D.e && IDOF.get(i) in D.e) ? `e:${IDOF.get(i)}` : WAYS.of(i) || null);
+  const ofWhom = (rel, i) => (HE ? `${REL[rel][0]} של ${nm(i)}` : `${REL[rel][0]} of ${mid(nm(i))}`);
+  const clean_ = (t) => t.replace(/[|/;=+[\]<>"]/g, '').replace(/\s+/g, ' ').trim();
+  // (a year: 5769; 2009 is put as 5769; or in letters, תשס״ט)
+  function year(t) {
+    t = t.trim(); if (!t) return null;
+    if (/[א-ת]/.test(t)) { const V_ = { א: 1, ב: 2, ג: 3, ד: 4, ה: 5, ו: 6, ז: 7, ח: 8, ט: 9, י: 10, כ: 20, ל: 30, מ: 40, נ: 50, ס: 60, ע: 70, פ: 80, צ: 90, ק: 100, ר: 200, ש: 300, ת: 400, ך: 20, ם: 40, ן: 50, ף: 80, ץ: 90 }; const m = /^([אבגדה])['׳]?(?=ת)/.exec(t), n = [...(m ? t.slice(m[0].length) : t)].reduce((a, c) => a + (V_[c] || 0), 0); return n ? n + (m ? V_[m[1]] * 1000 : 5000) : NaN; }
+    const n = +t; return !Number.isInteger(n) || n < 1 || n > 6000 ? NaN : n >= 1500 && n <= 2200 ? n + 3760 : n;
+  }
+  const refresh = () => { rekid(); rekey(); rehay(); GRP = null; LIST = [null, null, []]; };
+  // the changes themselves: laid over at once, drawn, kept, and sent
+  function make(list, o = {}) {
+    const ok = list.filter((e) => LAY.one(e)); if (!ok.length) return null;
+    refresh(); const w = LAY.was; const to = (i) => { while (w.has(i)) i = w.get(i); return i; };
+    ED.add(ok);
+    let i = to(o.at ?? focus ?? base); if (!P[i] || P[i].gone) i = o.next != null ? to(o.next) : HOME();
+    const b = to(base), same = !way && P[b] && !P[b].gone;
+    if (o.go || !same) { history.replaceState(mark(), '', `?p=${encodeURIComponent(keyOf(o.go ? i : same ? b : i))}`); openAt(o.go || !same ? i : b, { ms: 450 }); }
+    else {
+      base = b; if (o.open != null) openDn.set(o.open, true);
+      if (side != null) { const was = side; side = to(side); if (P[side].gone) side = b; top = to(top); if (P[top].gone || was !== side) top = side; }
+      if (i === b || !CH.cards.some((c) => to(c.i) === i)) openAt(b, { all, ms: 450 }); else { const h = V.k; focus = i; bar(); draw(i); if (!CH.cards.some((c) => c.i === i)) openAt(i, { ms: 450 }); V.k = h; look(); }
+      history.replaceState(mark(), '', here());
+    }
+    toast(ok);
+    return ok;
+  }
+  const change = (at, d) => ({ id: TreeEdit.id(), t: new Date().toISOString().slice(0, 16), at: wayTo(at), ...d });
+  // (said for a moment, and taken back from there)
+  const tst = $('#toast'); let tstT = 0;
+  let tstAt = 0;
+  function toast(ok) { tstAt = performance.now(); clearTimeout(tstT); tst.innerHTML = `<span>${ED.key() ? L('Saved', 'נשמר') : L('Saved on this device', 'נשמר במכשיר הזה')}</span><button type="button" data-undo="${ok.map((e) => e.id).join()}">${L('Undo', 'ביטול')}</button>`; tst.hidden = false; tstT = setTimeout(() => { tst.hidden = true; }, 6000); }
+  // (taken back: the tree is laid out afresh from what was built)
+  async function undo(ids) { for (const id of ids) { const e = ED.list.find((z) => z.id === id); if (e && ED.waiting.some((z) => z.id === id)) ED.forget(id); else await ED.add([{ id: TreeEdit.id(), t: new Date().toISOString().slice(0, 16), do: 'undo', what: id, label: `${L('Undone', 'בוטל')}: ${(e || {}).label || ''}` }]); } location.reload(); }
+  tst.addEventListener('click', (e) => { const b = e.target.closest('[data-undo]'); if (b) undo(b.dataset.undo.split(',')); });
+
+  const inp = (n, l, v, o = '') => `<label class="fl"><span${/dir="rtl"/.test(o) ? ' dir="rtl"' : /dir="ltr"/.test(o) ? ' dir="ltr"' : ''}>${l}</span><input name="${n}" value="${esc(v ?? '')}" autocomplete="off" autocorrect="off" spellcheck="false" ${o}></label>`;
+  const heb = 'dir="rtl" lang="he"', lat = 'dir="ltr" lang="en" autocapitalize="words"';
+  // (names in the page's own language first, and in the other as they're written, filled in by itself until it's typed over)
+  function nameFields(v, x, née) {
+    const A = ['g', 'f', 'hg', 'hf'], F = [L('First name', 'שם פרטי'), L('Family name', 'שם משפחה')], O = HE ? ['First name', 'Family name'] : ['שם פרטי', 'שם משפחה'], a = HE ? 2 : 0, b = HE ? 0 : 2, at = [lat, lat, heb, heb];
+    return `<div class="two">${inp(A[a], F[0], v[a], at[a])}${inp(A[a + 1], F[1], v[a + 1], at[a + 1])}${inp(A[b], O[0], v[b], at[b])}${inp(A[b + 1], O[1], v[b + 1], at[b + 1])}${x ? `${inp('m', L('Née', 'לבית'), née[HE ? 1 : 0], HE ? heb : lat)}${inp('hm', L('לבית', 'Née'), née[HE ? 0 : 1], HE ? lat : heb)}` : ''}</div>`;
+  }
+  const yearFields = (b, d, l) => `<div class="two">${inp('b', L('Born', 'נולד'), b || '', 'inputmode="numeric" placeholder="5769"')}<div class="fl"><label class="ck"><input type="checkbox" name="dx"${d ? ' checked' : ''}><span>${L('Passed away', 'נפטר')}</span></label><input name="d" value="${d > 1 ? d : ''}" inputmode="numeric" autocomplete="off" aria-label="${L('Year of passing', 'שנת הפטירה')}"${d ? '' : ' disabled'}></div>${l == null ? '' : `<label class="fl wd"><span>${L('Lives in', 'מקום מגורים')}</span><input name="l" list="towns" value="${esc(l)}" autocomplete="off"></label>`}</div>`;
+  function follow(f, v0) {
+    const e = f.elements, auto = new Map(), W = (t) => t.trim().split(/\s+/).filter(Boolean);
+    const link = (a, b, fam, a0, b0, he) => {
+      if (!e[a]) return; auto.set(b, !e[b].value.trim() || !!e[b].dataset.auto);
+      e[b].addEventListener('input', () => auto.set(b, !e[b].value.trim()));
+      e[a].addEventListener('input', () => {
+        if (!auto.get(b) && !(a0 && b0 && e[b].value === b0)) return; auto.set(b, true);
+        const x = W(a0 || ''), y = W(b0 || ''), old = x.length === y.length ? new Map(x.map((w, n) => [w, y[n]])) : new Map();
+        e[b].value = W(e[a].value).map((w) => old.get(w) || spell(clean_(w), he, fam)).filter(Boolean).join(' ');
+      });
+    };
+    const [g, fa, hg, hf] = v0 || [];
+    if (HE) { link('hg', 'g', 0, hg, g, true); link('hf', 'f', 1, hf, fa, true); link('m', 'hm', 1, '', '', true); } else { link('g', 'hg', 0, g, hg, false); link('f', 'hf', 1, fa, hf, false); link('m', 'hm', 1, '', '', false); }
+    for (const q of ['b', 'd']) if (e[q]) e[q].addEventListener('change', () => { const y = year(e[q].value); e[q].setCustomValidity(Number.isNaN(y) ? L('A year, like 5769', 'שנה, למשל תשס״ט') : ''); if (y) e[q].value = y; });
+    if (e.dx) e.dx.addEventListener('change', () => { e.d.disabled = !e.dx.checked; if (e.dx.checked) e.d.focus(); else e.d.value = ''; });
+  }
+  const took = (f, x) => {
+    const e = f.elements, t = (n) => (e[n] ? clean_(e[n].value) : ''), o = { n: ['g', 'f', 'hg', 'hf'].map(t) };
+    if (x) { const m = [t('m'), t('hm')]; o.m = HE ? [m[1] || spell(m[0], true, 1), m[0]] : [m[0], m[1] || (m[0] ? spell(m[0], false, 1) : '')]; if (!o.m[0] && !o.m[1]) o.m = null; }
+    o.b = year(e.b.value) || null; o.d = e.dx.checked ? year(e.d.value) || 1 : null;
+    if (e.l) { const l = clean_(e.l.value), z = l ? D.pl.find((y) => y[HE ? 1 : 0] === l || y[HE ? 0 : 1] === l) : null; o.l = !l ? null : z ? [z[0], z[1]] : HE ? [spell(l, true, 1), l] : [l, spell(l, false, 1)]; }
+    return o;
+  };
+  const same_ = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const backBt = `<button type="button" class="bk" data-back aria-label="${L('Back', 'חזרה')}">${ic('back')}</button>`;
+  const open_ = (html, label) => { const b = back; if (performance.now() - tstAt > 500) tst.hidden = true; sheet(html, label); if (b && !document.contains(back)) back = b; $('.sheet', veil).classList.add('ed'); };
+
+  async function edit(i) {
+    if (!(await loadWays().catch(() => false))) { location.reload(); return; }
+    if (!wayTo(i)) return;
+    const p = P[i], v = parts(i), [f, m] = p.p || [-1, -1], has = (q) => q >= 0 && named(q), née = p.m || ['', ''];
+    const adds = [has(f) ? '' : 'dad', has(m) ? '' : 'mom', p.x ? 'husb' : 'wife', 'son', 'dau', 'bro', 'sis'].filter(Boolean);
+    const kin = [f, m].filter((q) => q >= 0).map((q) => [q, q === f ? REL.dad[0] : REL.mom[0], 'p']).concat((p.s || []).map((q) => [q, P[q].x ? L('Wife', 'אשתו') : L('Husband', 'בעלה'), 's']), kidsOf(i).map((q) => [q, P[q].x ? REL.dau[0] : REL.son[0], 'c']));
+    open_(`<h2>${esc(nm(i))}</h2><div class="chips">${adds.map((r) => `<button type="button" data-add="${r}">${ic('plus')}${REL[r][0]}</button>`).join('')}</div>
+      <form>${nameFields(v, p.x, née)}${yearFields(p.b, p.d, p.c ? null : home(i))}<button class="do" disabled>${L('Save', 'שמירה')}</button></form>
+      ${kin.length ? `<section>${kin.map(([q, w, k]) => `<div class="row">${face(q)}<span><b>${esc(named(q) ? nm(q) : w)}</b><span class="sub">${w}</span></span><button type="button" class="off" data-off="${k},${q}">${L('Unlink', 'ניתוק')}</button></div>`).join('')}</section>` : ''}
+      <section class="lk"><button type="button" data-same>${L('Same person as…', 'אותו אדם כמו…')}</button><button type="button" data-drop>${L('Remove from the tree', 'הסרה מהאילן')}</button></section>
+      <section class="st"></section>`, esc(nm(i)));
+    const fm = $('form', veil), go_ = $('.do', fm); towns(); follow(fm, v); status();
+    fm.addEventListener('input', () => { go_.disabled = false; });
+    fm.addEventListener('submit', (e) => {
+      e.preventDefault(); const o = took(fm, p.x), s = {};
+      if (o.n.join('') && !same_(o.n, v)) s.n = o.n;
+      if (p.x && !same_(o.m, p.m)) s.m = o.m || ['', '']; if (o.b !== (p.b || null)) s.b = o.b; if (o.d !== (p.d || null)) s.d = o.d;
+      if ('l' in o && (o.l ? o.l[HE ? 1 : 0] : '') !== home(i)) s.l = o.l;
+      if (s.m && !s.m[0]) { if (p.m) s.m = null; else delete s.m; }
+      if (!Object.keys(s).length || make([change(i, { do: 'set', set: s, label: nm(i) })], { at: i })) shut();
+    });
+    veil.onclick = (e) => {
+      const on = (k) => e.target.closest(`[data-${k}]`), a = on('add'), off = on('off');
+      if (a) addTo(i, a.dataset.add);
+      else if (off) {
+        if (!off.classList.contains('sure')) { veil.querySelectorAll('.sure').forEach((z) => z.classList.remove('sure')); off.classList.add('sure'); return; }
+        const [k, q_] = off.dataset.off.split(','), q = +q_, lb = `${nm(i)}, ${mid(nm(q))}`;
+        const o = k === 's' ? change(i, { do: 'uncouple', to: wayTo(q), label: lb }) : k === 'p' ? change(i, { do: 'less', q: q === f ? 'f' : 'm', label: lb }) : change(q, { do: 'less', q: (P[q].p || []).every((z) => z < 0 || z === i || (P[i].s || []).includes(z)) ? 'fm' : p.x ? 'm' : 'f', label: lb });
+        if (make([o], { at: i })) edit(i);
+      } else if (on('same')) same(i);
+      else if (on('drop')) { const b = on('drop'); if (!b.classList.contains('sure')) { b.classList.add('sure'); return; } const n = [f, m, ...(p.s || []), ...KIDS[i]].find((q) => q >= 0); if (make([change(i, { do: 'drop', label: nm(i) })], { at: i, next: n })) shut(); } else more_(e);
+    };
+  }
+  // (the towns known here, to pick from)
+  const towns = () => { if ($('#towns')) return; const d = document.createElement('datalist'); d.id = 'towns'; d.innerHTML = [...new Set(D.pl.map((x) => x[HE ? 1 : 0]).filter(Boolean))].map((x) => `<option value="${esc(x)}">`).join(''); document.body.append(d); };
+  // a relative: somebody new, or somebody who stands on the tree already (found as the name is typed)
+  function addTo(i, rel) {
+    const p = P[i], x = REL[rel][1], v = parts(i), [f, m] = p.p || [-1, -1], ms = (p.s || []).filter(named), up_ = f >= 0 && named(f) ? f : -1;
+    const fam = rel === 'wife' || rel === 'mom' ? (rel === 'mom' && up_ >= 0 ? parts(up_) : v) : rel === 'husb' ? ['', '', '', ''] : rel === 'bro' || rel === 'sis' || rel === 'dad' ? (p.x ? (up_ >= 0 ? parts(up_) : p.m ? ['', p.m[0], '', p.m[1]] : v) : v) : p.x ? (p.s && p.s.length ? parts(p.s[0]) : ['', '', '', '']) : v;
+    const t = ofWhom(rel, i), many = /son|dau|bro|sis/.test(rel);
+    open_(`${backBt}<h2>${esc(t)}</h2><form>${nameFields(['', fam[1], '', fam[3]], x, ['', ''])}<div class="hits on" hidden></div>${yearFields('', 0, '')}
+      ${/son|dau/.test(rel) && ms.length > 1 ? `<div class="fl wd"><span>${P[ms[0]].x ? REL.mom[0] : REL.dad[0]}</span><div class="seg">${ms.map((j, n) => `<label><input type="radio" name="by" value="${j}"${n ? '' : ' checked'}><span>${esc(first(j))}</span></label>`).join('')}</div></div>` : ''}
+      <div class="dos"><button class="do">${L('Save', 'שמירה')}</button>${many ? `<button class="do alt" value="more">${L('Save and add another', 'שמירה והוספת עוד')}</button>` : ''}</div></form>`, esc(t));
+    const fm = $('form', veil), e = fm.elements, list = $('.hits', fm); towns();
+    e[HE ? 'f' : 'hf'].dataset.auto = '1'; follow(fm);
+    const near = [], g = e[HE ? 'hg' : 'g'], fa = e[HE ? 'hf' : 'f'];
+    // (whom he could be: not himself, nor one of his own, nor one whose father is somebody else)
+    const fits = (j) => j !== i && !!P[j].x === !!x && !P[j].gone && wayTo(j) && !P[j].r && !KIDS[i].includes(j) && !(p.p || []).includes(j) && !(p.s || []).includes(j) && !(many && known(j).some((q) => named(q) && (rel === 'son' || rel === 'dau' ? q !== i && !(p.s || []).includes(q) : !(p.p || []).includes(q))));
+    const seek_ = () => {
+      near.length = 0; if (g.value.trim().length > 1) near.push(...search(`${g.value} ${fa.value}`).filter(fits).slice(0, 4));
+      list.hidden = !near.length; list.innerHTML = near.length ? `<h3>${L('On the tree already', 'כבר על האילן')}</h3>${near.map((j) => `<button type="button" class="row" data-j="${j}">${face(j)}<span><b>${esc(nm(j))}</b><span class="sub">${[P[j].m ? esc(nee(j)) : '', tell(j)].filter(Boolean).join(', ')}</span></span></button>`).join('')}` : '';
+    };
+    fm.addEventListener('input', (z) => { if (z.target === g || z.target === fa) seek_(); });
+    // (a brother or sister hangs on a father; one who has none here gets one with no name)
+    const before = () => (many && /bro|sis/.test(rel) && !p.p ? [change(i, { do: 'add', rel: 'dad', n: ['', '', '', ''], label: ofWhom('dad', i) })] : []);
+    const by = () => { const r = fm.querySelector('[name=by]:checked'); return r ? { by: wayTo(+r.value) } : {}; };
+    // (she takes his name, and hers becomes the one she was born with)
+    const hers = (w, h) => { const a = parts(w), b = h; return P[w].x && !P[w].m && !P[w].c && a[1] && b[1] && a[1] !== b[1] && f >= 0 && a[1] === parts(f)[1] ? [change(w, { do: 'set', set: { n: [a[0], b[1], a[2], b[3]], m: [a[1], a[3]] }, label: nm(w) })] : []; };
+    const done = (ok, more) => { if (!ok) return; if (more) addTo(i, rel); else shut(); };
+    const o_ = () => ({ at: i, open: /son|dau/.test(rel) ? i : null, go: /dad|mom|bro|sis/.test(rel) && i !== base });
+    list.addEventListener('click', (z) => {
+      const b = z.target.closest('[data-j]'); if (!b) return; const j = +b.dataset.j, w = wayTo(j), lb = `${nm(j)}, ${HE ? t : t[0].toLowerCase() + t.slice(1)}`; let c;
+      if (rel === 'wife' || rel === 'husb') c = [change(i, { do: 'couple', to: w, label: lb }), ...(rel === 'husb' ? hers(i, parts(j)) : [])];
+      else if (rel === 'dad' || rel === 'mom') { const o = rel === 'dad' ? m : f; c = [change(i, { do: 'of', f: rel === 'dad' ? w : o >= 0 ? wayTo(o) : null, m: rel === 'mom' ? w : o >= 0 ? wayTo(o) : null, label: lb })]; }
+      else if (rel === 'son' || rel === 'dau') { const o = by().by || (ms.length === 1 ? wayTo(ms[0]) : null), me = wayTo(i); c = [change(j, { do: 'of', f: p.x ? o : me, m: p.x ? me : o, label: lb })]; }
+      else { const b4 = before(); if (b4.length) c = [...b4, change(j, { do: 'of', f: `e:${b4[0].id}`, m: null, label: lb })]; else c = [change(j, { do: 'of', f: f >= 0 ? wayTo(f) : null, m: m >= 0 ? wayTo(m) : null, label: lb })]; }
+      done(make(c, o_()));
+    });
+    fm.addEventListener('submit', (z) => {
+      z.preventDefault(); const o = took(fm, x), more = z.submitter && z.submitter.value === 'more';
+      if (!o.n[0] && !o.n[2]) { g.focus(); return; }
+      if (!o.n[0]) o.n[0] = spell(o.n[2], true, 0); if (!o.n[2]) o.n[2] = spell(o.n[0], false, 0); if (o.n[1] && !o.n[3]) o.n[3] = spell(o.n[1], false, 1); if (o.n[3] && !o.n[1]) o.n[1] = spell(o.n[3], true, 1);
+      const d = { do: 'add', rel, n: o.n, label: `${[o.n[0], o.n[1]].filter(Boolean).join(' ')}, ${HE ? t : t[0].toLowerCase() + t.slice(1)}` }; for (const q of ['m', 'b', 'd', 'l']) if (o[q]) d[q] = o[q]; Object.assign(d, by());
+      done(make([...before(), change(i, d), ...(rel === 'husb' ? hers(i, o.n) : [])], o_()), more);
+    });
+    veil.onclick = (z) => { if (z.target.closest('[data-back]')) edit(i); };
+    g.focus({ preventScroll: true });
+  }
+  // two who are one
+  function same(i) {
+    const t = L('Same person as', 'אותו אדם כמו');
+    open_(`${backBt}<h2>${esc(nm(i))}</h2><p class="sub">${t}</p><div class="ask"><div class="find"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><input type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${t}" aria-label="${t}"></div></div><div class="hits" hidden></div>`, esc(nm(i)));
+    const box = $('.ask .find', veil), n = $('input', box); let two = null;
+    searchBox(box, (j) => {
+      if (j === i || !wayTo(j)) return; two = j; const l = $('.hits', veil); l.hidden = false;
+      l.innerHTML = [i, j].map((z) => `<div class="row">${face(z)}<span><b>${esc(nm(z))}</b><span class="sub">${[P[z].m ? esc(nee(z)) : '', tell(z)].filter(Boolean).join(', ')}</span></span></div>`).join('') + `<button type="button" class="do" data-join>${L('One person', 'אדם אחד')}</button>`;
+    }, $('.hits', veil));
+    n.value = nm(i); n.focus({ preventScroll: true }); n.select(); n.dispatchEvent(new Event('input'));
+    veil.onclick = (z) => { if (z.target.closest('[data-back]')) edit(i); else if (z.target.closest('[data-join]') && two != null && make([change(i, { do: 'join', to: wayTo(two), label: `${nm(i)} = ${nm(two)}` })], { at: i })) shut(); };
+  }
+  // where the changes are kept; the list of them; and the key that writes them to the site
+  const why = (e) => (e === 'key' ? L('the key is wrong, or has run out', 'המפתח שגוי, או שפג תוקפו') : e === 'rights' ? L('the key can’t write to shluchim', 'למפתח אין הרשאת כתיבה') : e);
+  function status() {
+    const el = $('.sheet .st', veil); if (!el) return; const n = ED.waiting.length, k = ED.key(), any_ = ED.list.length;
+    const t = ED.state === 'saving' ? L('Saving…', 'שומר…') : ED.state === 'error' ? `${L('Not saved to the site', 'לא נשמר באתר')}: ${esc(why(ED.error))}` : n ? L(`${n} change${n === 1 ? '' : 's'} on this device only`, n === 1 ? 'שינוי אחד במכשיר הזה בלבד' : `${n} שינויים במכשיר הזה בלבד`) : any_ ? L('All changes saved to the site', 'הכול שמור באתר') : '';
+    el.innerHTML = `${t ? `<span>${t}</span>` : ''}${!k || ED.state === 'error' ? `<button type="button" data-key>${k ? L('Change the key', 'החלפת המפתח') : L('Save to the site', 'שמירה באתר')}</button>` : ''}${any_ ? `<button type="button" data-hist>${L('My changes', 'השינויים שלי')}</button>` : ''}`; el.hidden = !el.innerHTML;
+  }
+  edTell = status;
+  const more_ = (e) => { if (e.target.closest('[data-key]')) keySheet(); else if (e.target.closest('[data-hist]')) hist(); };
+  function keySheet() {
+    const t = L('Save to the site', 'שמירה באתר'), u = 'https://github.com/settings/personal-access-tokens/new?name=Shluchim+site&description=Saves+changes+made+on+the+site&target_name=yechezkelbinstok-dev&expires_in=366&contents=write', w = focus;
+    open_(`${backBt}<h2>${t}</h2><ol class="steps"><li><a class="do" href="${u}" target="_blank" rel="noopener">${L('Open GitHub', 'פתיחת GitHub')}</a></li><li><span>Repository access: Only select repositories, <b>shluchim</b></span></li><li><span>${L('Generate token, and copy it', 'Generate token, והעתקה')}</span></li><li><form>${inp('k', L('Paste it here', 'הדבקה כאן'), '', 'type="password" dir="ltr"')}<button class="do">${L('Save', 'שמירה')}</button></form></li></ol><section class="st"></section>`, t);
+    const f = $('form', veil); f.addEventListener('submit', async (e) => { e.preventDefault(); const k = f.elements.k.value.trim(); if (!k) return; ED.setKey(k); await ED.sync(); if (ED.state !== 'error') { shut(); toast([]); tst.innerHTML = `<span>${L('Saved to the site', 'נשמר באתר')}</span>`; } else { const s = $('.st', veil); if (s) s.textContent = `${L('Not saved to the site', 'לא נשמר באתר')}: ${why(ED.error)}`; } });
+    veil.onclick = (z) => { if (z.target.closest('[data-back]') && w != null) edit(w); };
+  }
+  function hist() {
+    const t = L('My changes', 'השינויים שלי'), w = focus, un = new Set(ED.list.filter((e) => e.do === 'undo').map((e) => e.what)), KIND = { add: L('Added', 'נוסף'), set: L('Changed', 'שונה'), of: L('Added', 'נוסף'), couple: L('Added', 'נוסף'), uncouple: L('Unlinked', 'נותק'), less: L('Unlinked', 'נותק'), join: L('Joined', 'אוחד'), drop: L('Removed', 'הוסר') };
+    const l = ED.list.filter((e) => e.do !== 'undo' && !un.has(e.id)).reverse();
+    open_(`${backBt}<h2>${t}</h2><section>${l.map((e) => `<div class="row"><span hidden></span><span><b>${esc(e.label || '')}</b><span class="sub">${KIND[e.do] || ''}${MISSED.has(e.id) ? `, ${L('no longer fits the tree', 'אינו מתאים עוד לאילן')}` : ''}</span></span>${D.e && e.id in D.e ? '' : `<button type="button" class="off" data-un="${e.id}">${L('Undo', 'ביטול')}</button>`}</div>`).join('')}</section>`, t);
+    veil.onclick = (z) => { const b = z.target.closest('[data-un]'); if (b) undo([b.dataset.un]); else if (z.target.closest('[data-back]') && w != null) edit(w); };
+  }
+
   // ---------- the height left above a phone's keyboard
   if (window.visualViewport) { const vv = window.visualViewport, fit = () => document.documentElement.style.setProperty('--vv', `${Math.round(vv.height)}px`); vv.addEventListener('resize', fit); fit(); }
 
@@ -995,7 +1269,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     if (more) { more.previousElementSibling.hidden = false; more.remove(); return; }
     if (pc) { shot(+pc.dataset.pic); return; }
     if (g) { const i = +g.dataset.go; if (CH.cards.some((c) => c.i === i)) pick(i, 'pushState'); else go(i); if (wide.matches) return; prof.focus({ preventScroll: true }); }
-    else if (on('shut')) showProf(false); else if (on('prof')) showProf(true);
+    else if (on('edit')) { const i = focus; calm(); edit(i); } else if (on('shut')) showProf(false); else if (on('prof')) showProf(true);
     else if (on('all')) { calm(); go(focus, !all); } else if (on('open')) { calm(); go(focus); }
     else if (on('way')) { up = false; focus = null; $('#who').innerHTML = said; profile(); paint(true); history.replaceState(null, '', here()); }
     else if (on('by')) { const k = on('by').dataset.by; if (k === 'all') choose(); else if (k && on('by').classList.contains('off')) { $('#who h1').textContent = L('No link by blood between them is known here.', 'לא ידוע כאן קשר דם ביניהם.'); const m = $('#who .sub'); if (m) m.remove(); } else if (k !== way[2] || $('#who').innerHTML !== said) by(k); }
@@ -1009,7 +1283,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   addEventListener('keydown', (e) => {
     if (!pic.hidden) { if (e.key === 'Escape') unshot(); else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') shot(shown + (e.key === 'ArrowRight' ? 1 : -1) * (HE ? -1 : 1)); else if (e.key === 'Tab') { const f = [...pic.querySelectorAll('button')], n = f.indexOf(document.activeElement); e.preventDefault(); f[(n + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); } return; }
     if (e.key === 'Escape') { if (veil.hidden && up) showProf(false); shut(); return; }
-    if (!veil.hidden && e.key === 'Tab') { const f = [...veil.querySelectorAll('button, input')].filter((z) => z.offsetParent), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } return; }
+    if (!veil.hidden && e.key === 'Tab') { const f = [...veil.querySelectorAll('button, input')].filter((z) => z.offsetParent && !z.disabled), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } return; }
     if (e.target.matches('input') || !veil.hidden) return;
     if (e.key === '+' || e.key === '=') zoomBy(1.4); else if (e.key === '-') zoomBy(1 / 1.4); else if (e.key === '0') whole();
     else if (/^Arrow/.test(e.key)) { const s = 140; fly({ k: V.k, x: V.x + (e.key === 'ArrowLeft' ? s : e.key === 'ArrowRight' ? -s : 0), y: V.y + (e.key === 'ArrowUp' ? s : e.key === 'ArrowDown' ? -s : 0) }, 160); }
@@ -1029,7 +1303,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   up = !wide.matches && !!(history.state && history.state.prof);
   route();
   document.documentElement.dataset.ready = '1';
-  window.__tree = { P, KIDS, openAt, relate, chart: () => CH, view: () => V, whole };
+  window.__tree = { P, KIDS, ED, find, openAt, relate, chart: () => CH, view: () => V, whole };
 })();
 </script>
 </body>

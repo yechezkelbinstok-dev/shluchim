@@ -2571,6 +2571,6 @@ mt_h dad Shalom|Matuf/שלום|מעטוף
 [a:שניאור צבי הירש שניאורסון (צאצא אדמו"ר הזקן)>k:שושנה] name Shoshana|Yuval/שושנה|יובל
 [a:שניאור צבי הירש שניאורסון (צאצא אדמו"ר הזקן)>k:שושנה>w:צבי יובל] name Tzvi|Yuval/צבי|יובל
 == owner-zirkind | The owner, Dec 31: the children of Yisroel Zirkind, son of Simcha, given names alone |
-[a:שמחה צירקינד>k:ישראל צירקינד] son Mutz|-/מוץ|-
-[a:שמחה צירקינד>k:ישראל צירקינד] son Yutz|-/יוץ|-
-[a:שמחה צירקינד>k:ישראל צירקינד] son Zatz|-/זאץ|-
+[a:שמחה צירקינד>k:ישראל צירקינד] son Mutz/מוץ
+[a:שמחה צירקינד>k:ישראל צירקינד] son Yutz/יוץ
+[a:שמחה צירקינד>k:ישראל צירקינד] son Zatz/זאץ

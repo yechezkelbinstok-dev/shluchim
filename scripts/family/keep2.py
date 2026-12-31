@@ -77,6 +77,7 @@ if not os.environ.get('NOSAME') and not os.environ.get('NOLCH'):
         # (photos of those with no article of their own: family-photos.json has them by the way to them, as here)
         FC_={k:(TS_.Tree(X,up,MP).res(k),v[0]) for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../data/family-photos.json'))).items() if k[0]=='['}
         T_=TS_.apply(X,up,MP); json.dump({str(tp(i)):v for i,v in T_.facts.items() if v},open(S+'tsh.json','w'),ensure_ascii=False); NEWL+=[i for i in T_.new if tp(i)==i]
+        WAY_=T_.ways()   # (each one's way to him, for the changes the owner makes on the page: export.py)
         for k,(i,v) in FC_.items():
             if i is None: i=T_.res(k)
             if i is None: print('PHOTO OF NOBODY',k)
@@ -300,7 +301,7 @@ for rnd in range(6):   # (his children, theirs, and on)
     K|=KIDS2
     OLD=set(K)
     if len(K)==n0: break
-for _ in(0,1): K|={i for i in map(tp,NEWL) if adj[i]&K}
+for _ in(0,1): K|={i for i in map(tp,NEWL) if i in adj and adj[i]&K}
 # (a nameless one stays only as the link: a child's mother isn't needed, a husband's wife who has a father here is)
 while True:
     d=set()

@@ -377,7 +377,10 @@ def teshura(o,v,p):
         t=SY.buried(v['u'])
         if t: o['u']=t
         else: TBAD['u '+v['u']]+=1
-    if v.get('l') and 'l' not in o and 'w' not in o:
+    if v.get('L'):   # (the owner's own word, from the page: before anybody's, and a town not known here as he wrote it; "-": none)
+        o.pop('w',None); o.pop('l',None)
+        if v['l']!='-': e_,_,h_=v['l'].partition('|'); o['l']=[tplace(e_.strip()) or [e_.strip(),h_.strip()]]
+    elif v.get('l') and 'l' not in o and 'w' not in o:
         l=[t for t in (tplace(z.strip()) for z in v['l'].split('/')) if t]
         if l: o['l']=l
 for n,p in enumerate(P):
@@ -450,7 +453,8 @@ for n,p in enumerate(P):
     if n in TSH and not reb:
         teshura(o,TSH[n],p); st['teshuros']+=1
         if TSH[n].get('s') and not v: v=[TSH[n]['s'].split('/')]
-        if not card and o.get('l'): card=o['l'][-1]
+        if TSH[n].get('L'): card=o['l'][-1] if o.get('l') else None
+        elif not card and o.get('l'): card=o['l'][-1]
     hd=headline([z for z in HEADS.get(n,[]) if z[1] not in DISP],p.get('d'))
     if hd: v=[hd]+[z for z in v if not re.match(r"(?:Formerly )?(?:[Hh]ead |[Cc]hief )?[Ss]hliach(?: (?:in|of|to) .*)?$",z[0]) and z[0]]; st['heads']+=1; v=v[:1]+[[(lambda y:y[:1].upper()+y[1:])(re.sub(r'^[Hh]ead shliach (?:and|,) ?','',e)),re.sub(r'^(?:השליח הראשי|שליח ראשי) ו','',h)] for e,h in v[1:]]; v=[z for i,z in enumerate(v) if z not in v[:i]]
     else: v=[z for z in ([re.sub(r'^((?:Chief rabbi|Rav) and )?[Hh]ead shliach (?:of|in) (?!the .* kehillah)|^Head shliach$',lambda m:'Shliach' if m[0]=='Head shliach' else (m[1] or '')+('shliach in ' if m[1] else 'Shliach in '),e),h.replace('השליח הראשי','שליח')] for e,h in v) if z[0] or z[1]]

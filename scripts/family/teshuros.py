@@ -15,7 +15,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); FILE=os.path.join(HERE,'teshuro
 n_=lambda s:re.sub(r'\s+',' ',re.sub(r"[\"'׳״’‎]",'',(s or '').replace('-',' '))).strip()
 class Tree:
     def __init__(s,X,up,MP):
-        s.X,s.up,s.MP=X,up,MP; s.art={}; s.at={}; s.kd=collections.defaultdict(set); s.log=[]; s.facts={}; s.new=[]; s.parted=[]; s.src=''
+        s.X,s.up,s.MP=X,up,MP; s.art={}; s.at={}; s.kd=collections.defaultdict(set); s.log=[]; s.facts={}; s.new=[]; s.parted=[]; s.src=''; s.ed={}
         for i in range(len(X)):
             if s.tp(i)!=i or X[i].get('gone'): continue
             if X[i].get('art'): s.art[X[i]['art']]=i
@@ -45,7 +45,7 @@ class Tree:
         return c if num is None else c[num:num+1]
     def res(s,r):
         """[a:...>k:...] -> his number, or None"""
-        p=r.strip('[]').split('>'); a=p[0]; i=s.art.get(a[2:]) if a[:2]=='a:' else s.at.get(a[2:]) if a[:2]=='m:' else None
+        p=r.strip('[]').split('>'); a=p[0]; i=s.art.get(a[2:]) if a[:2]=='a:' else s.at.get(a[2:]) if a[:2]=='m:' else s.ed.get(a[2:]) if a[:2]=='e:' else None
         if i is None: return None
         i=s.tp(i)
         for t in p[1:]:
@@ -60,6 +60,29 @@ class Tree:
             for c in s.MP[m]['ls']:
                 k=f"{c}|{s.MP[m]['k']}"
                 if s.at.get(k) is not None and s.tp(s.at[k])==i: return 'm:'+k
+        return s.eds_().get(i)
+    def eds_(s):   # (whoever the owner added on the page: by the ID of that change)
+        if getattr(s,'_e',None) is None or s._e[0]!=len(s.ed): s._e=(len(s.ed),{s.tp(i):'e:'+k for k,i in s.ed.items()})
+        return s._e[1]
+    def ways(s):
+        """everybody's way (web/data/tree-ways.json, for the page's own changes): {number: way} from the nearest one with an article, a listing, or an ID"""
+        W={}; q=collections.deque()
+        for i in range(len(s.X)):
+            if s.tp(i)!=i or s.X[i].get('gone'): continue
+            a=s.anchor(i)
+            if a and s.res('['+a+']')==i: W[i]=a; q.append((i,0))
+        while q:
+            j,n=q.popleft()
+            if n>14: continue
+            nx=[('k:'+s.tag(k),k) for k in s.kids(j)]+[('w:'+s.tag(y),y) for y in s.sps(j)]+[(t,s.par(j,'p'+t)) for t in 'fm']
+            for t,y in nx:
+                if y is None or y in W or s.X[y].get('gone') or re.search(r'[>\[\]]',t): continue
+                c=s.step(j,t)
+                if len(c)!=1:
+                    if y not in c: continue
+                    t+=f'#{c.index(y)}'
+                W[y]=W[j]+'>'+t; q.append((y,n+1))
+        return W
     def ref(s,i):
         i=s.tp(i); q=[(i,())]; seen={i}
         while q:
@@ -135,7 +158,7 @@ def names(t):
 def apply(X,up,MP,text=None,quiet=0):
     T=Tree(X,up,MP); L={}; bad=[]; c=collections.Counter()
     t_=text if text is not None else '\n'.join(open(f,encoding='utf8').read() for f in FILES if os.path.exists(f))
-    PRE={r:T.res(r) for r in set(re.findall(r'\[[am]:[^\]]+\]',t_))}   # (each way as the tree stood before any of this)
+    PRE={r:T.res(r) for r in set(re.findall(r'\[[ame]:[^\]]+\]',t_))}   # (each way as the tree stood before any of this)
     def who(r):
         if r in L: return T.tp(L[r]) if L[r] is not None else None
         if r[0]!='[': return None
@@ -164,11 +187,15 @@ def apply(X,up,MP,text=None,quiet=0):
                 if re.search('[A-Za-z]',dt): e['d']=dt.replace('~','')
                 if pl: e['p']=pl
                 if e: o[k]=e
-            elif k in('u','l','s','w'): o[k]=v
+            elif k in('u','l','s','w'):
+                o[k]=v
+                if force: o[k.upper()]=1
             else: bad.append(('fact?',T.src,f))
-    for ln in t_.split('\n'):
+    ED=edits() if text is None else []; EL=[z for e,ls in ED for z in [f'== edit {e["id"]}']+ls]; T.edits={}
+    for ln in t_.split('\n')+(['==EDITS']+EL if EL else []):
         l=ln.strip()
         if not l or l[:2]=='//': continue
+        if l=='==EDITS': PRE.update({r:T.res(r) for z in EL for r in re.findall(r'\[[ame]:[^\]]+\]',z)}); continue   # (their ways are those of the tree as it stood when they were made: with all the above)
         if l[:2]=='==': T.src=l[2:].split('|')[0].strip(); continue
         lab=LAB.search(l); labs=lab[1].split(',') if lab else []
         if lab: l=l[:lab.start()].rstrip()+l[lab.end():]
@@ -269,12 +296,54 @@ def apply(X,up,MP,text=None,quiet=0):
                 if T.par(k,a)==i and T.par(k,b) is None: X[k][a]=None; X[k][b]=i
         else: bad.append(('verb?',T.src,ln))
         for z in labs: L.setdefault(z,i)
+        if T.src[:5]=='edit ': T.ed.update({z[1:]:L[z] for z in labs if z[:1]=='e' and L[z] is not None})
+    no={b[1][5:] for b in bad if str(b[1])[:5]=='edit '}
+    for e,ls in ED:
+        if e['id'] not in no: T.edits[e['id']]=T.ed.get(e['id'])   # (built in: the page doesn't lay these over it again)
     for i in range(len(X)):
         if up[i]==i: X[i]['sp']={T.tp(y) for y in X[i]['sp'] if not X[T.tp(y)].get('gone')}-{i}
         if up[i]==i:
             for q in('pf','pm'):
                 if X[i][q] is not None and X[T.tp(X[i][q])].get('gone'): X[i][q]=None
     T.bad=bad; T.c=c; T.L=L; T.PRE=PRE; return T
+# ---- the owner's own changes, made on the page (web/data/tree-edits.json; what each says: web/tree-edit.js), as lines like the ones above
+EDITS=os.path.join(HERE,'../../web/data/tree-edits.json')
+def edits():
+    if not os.path.exists(EDITS): return []
+    E=json.load(open(EDITS,encoding='utf8')).get('edits') or []; un={e.get('what') for e in E if e.get('do')=='undo'}; out=[]
+    c_=lambda t:re.sub(r'\s+',' ',re.sub(r'[|/;=+\[\]]|née','',str(t or ''))).strip()
+    def nm(n,m=None):
+        g,f,hg,hf=[c_(z) for z in (list(n or [])+['']*4)[:4]]
+        return ('?' if not (g or hg or f or hf) else f'{g}|{f}/{hg}|{hf}' if f or hf else f'{g}/{hg}')+(f' née {c_(m[0])}/{c_(m[1])}' if m and m[0] else '')
+    R=lambda r:f'[{r}]'
+    def fs(e,k=''):
+        o=[]
+        if e.get('b'): o.append(f"b{k} {int(e['b'])}")
+        if e.get('d'): o.append(f'd{k} +' if e['d']==1 else f"d{k} {int(e['d'])}")
+        if 'l' in e: o.append(f"l! {c_(e['l'][0])}|{c_(e['l'][1])}" if e['l'] else 'l! -')
+        return o
+    for e in E:
+        if e.get('do')=='undo' or e['id'] in un: continue
+        a=R(e['at']); d=e['do']; l=[]
+        if d=='add':
+            f=(['by '+(R(e['by']) if e['by']!='-' else '-')] if e.get('by') and e['rel'] in('son','dau') else [])+fs(e)
+            l.append(' ; '.join([f"{a} {e['rel']} {nm(e.get('n'),e.get('m'))}"]+f)+f" =e{e['id']}")
+        elif d=='set':
+            s=e.get('set') or {}
+            if 'x' in s: l.append(f"{a} {'woman' if s['x'] else 'man'}")
+            if s.get('n'): l.append(f"{a} name {nm(s['n'],s.get('m'))}")
+            elif s.get('m'): l.append(f"{a} nee {c_(s['m'][0])}/{c_(s['m'][1])}")
+            z=[q for q in 'bd' if q in s and not s[q]]
+            if z: l.append(f"{a} less {' '.join(z)}")
+            if fs(s,'!'): l.append(f"{a} : "+' ; '.join(fs(s,'!')))
+        elif d=='of': l.append(f"{a} of {R(e['f']) if e.get('f') else '-'} {R(e['m']) if e.get('m') else '-'}")
+        elif d=='couple': l.append(f"{a} couple {R(e['to'])}")
+        elif d=='uncouple': l.append(f"{a} unwed {R(e['to'])}")
+        elif d=='less': l.append(f"{a} alone" if len(e['q'])>1 else f"{a} less {e['q']}")
+        elif d=='join': l.append(f"{a} isx {R(e['to'])}")
+        elif d=='drop': l.append(f"{a} drop")
+        out.append((e,l))
+    return out
 def nam(X,i,N,ne):
     eg,es,hg,hs=N if N[0]!='?' else ('','','',''); x=X[i]; x['he']=' '.join(z for z in(hg,hs) if z); x['own']=(' '.join(z for z in(eg,es) if z),x['he']); x['keep']=1
     if not x['he']: x.pop('own')
