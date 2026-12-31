@@ -88,15 +88,6 @@
    "source": "Chabadpedia, \"ברוך חדד\" (copy of 24 Dec 2026)"
   },
   {
-   "person": "Chaim Moshe Mordechai Shaikevitz",
-   "centers": [
-    "6656076"
-   ],
-   "father": "Rabbi Berel Shaikevitz",
-   "fatherHe": "הרב בערל שייקביץ",
-   "source": "Chabadpedia, \"חיים משה מרדכי שייקביץ\" (copy of 24 Dec 2026)"
-  },
-  {
    "person": "Shmuel Kaminezki",
    "centers": [
     "117953",
@@ -122,9 +113,10 @@
    "centers": [
     "117953"
    ],
-   "father": "Reb Moshe Zalman Kaminezki",
-   "fatherHe": "ר׳ משה זלמן קמינצקי",
-   "source": "Chabadpedia, \"ראובן קמינצקי\" (copy of 24 Dec 2026)"
+   "father": "Rabbi Shmuel Kaminezki",
+   "fatherHe": "הרב שמואל קמינצקי",
+   "fatherCenter": "117953",
+   "source": "Chabadpedia, \"שמואל קמינצקי\" (copy of 24 Dec 2026): his son"
   },
   {
    "person": "Dovid Mondshine",
@@ -231,16 +223,9 @@
    ],
    "father": "Rabbi Yosef Yitzchak Pevzner",
    "fatherHe": "הרב יוסף יצחק פבזנר",
+   "fatherPlace": "Crown Heights",
+   "fatherPlaceHe": "קראון הייטס",
    "source": "Chabadpedia, \"יצחק צאפ\" (copy of 24 Dec 2026)"
-  },
-  {
-   "person": "Chaim Shaul Brook",
-   "centers": [
-    "117980"
-   ],
-   "father": "Reb Yisroel Ben Tzion Brook",
-   "fatherHe": "ר׳ ישראל בן ציון ברוק",
-   "source": "Chabadpedia, \"חיים שאול ברוק\" (copy of 24 Dec 2026)"
   },
   {
    "person": "Avraham Wolff",
@@ -334,15 +319,6 @@
    "source": "Chabadpedia, \"זלמן טוביה אבלסקי\" (copy of 24 Dec 2026)"
   },
   {
-   "person": "Moshe Levertov",
-   "centers": [
-    "119653"
-   ],
-   "father": "Rabbi Dovber Levertov",
-   "fatherHe": "הרב דובער לברטוב",
-   "source": "Chabadpedia, \"משה לברטוב\" (copy of 24 Dec 2026)"
-  },
-  {
    "person": "Yehoshua Binyomin Goldman",
    "centers": [
     "117760"
@@ -374,9 +350,9 @@
    "centers": [
     "118148"
    ],
-   "father": "Rabbi Shneur Zalman Butman",
-   "fatherHe": "הרב שניאור זלמן בוטמן",
-   "source": "Chabadpedia, \"שמואל מנחם מענדל בוטמן\" (copy of 24 Dec 2026)"
+   "father": "Rabbi Yosef Yitzchak Butman",
+   "fatherHe": "הרב יוסף יצחק בוטמן",
+   "source": "Chabadpedia, \"שמואל בוטמן (קריית גת)\" (copy of 24 Dec 2026)"
   },
   {
    "person": "Elyashiv Kaploun",
@@ -1269,15 +1245,6 @@
    "source": "Chabadpedia, \"צבי פרלמן\" (copy of 24 Dec 2026)"
   },
   {
-   "person": "Pinchus Levitin",
-   "centers": [
-    "117714"
-   ],
-   "father": "Reb Moshe Shlomo Levitin",
-   "fatherHe": "ר׳ משה שלמה לויטין",
-   "source": "Chabadpedia, \"פנחס לויטין\" (copy of 24 Dec 2026)"
-  },
-  {
    "person": "Sholom Ber Levitin",
    "centers": [
     "117737",
@@ -1372,15 +1339,6 @@
    "fatherHe": "הרב יצחק בלינוב",
    "fatherCenter": "637844",
    "source": "Chabadpedia, \"ירחמיאל בלינוב (ברזיל)\" (copy of 24 Dec 2026)"
-  },
-  {
-   "person": "Mendel Raskin",
-   "centers": [
-    "117799"
-   ],
-   "father": "Rabbi Yaakov Yosef Raskin",
-   "fatherHe": "הרב יעקב יוסף רסקין",
-   "source": "Chabadpedia, \"מנחם מענדל רסקין (כפר חב\"ד)\" (copy of 24 Dec 2026)"
   },
   {
    "person": "Yitzchok Wineberg",
@@ -2113,15 +2071,6 @@
    "source": "Chabadpedia, \"ברוך לבנוני\" (copy of 24 Dec 2026)"
   },
   {
-   "person": "Arye Leib Kramer",
-   "centers": [
-    "118070"
-   ],
-   "father": "Reb Yitzchak Michal Kramer",
-   "fatherHe": "ר׳ יצחק מיכל קרמר",
-   "source": "Chabadpedia, \"אריה לייב קרמר\" (copy of 24 Dec 2026)"
-  },
-  {
    "person": "Sholom Dovber Lasker",
    "centers": [
     "118073"
@@ -2184,15 +2133,6 @@
    "father": "Rabbi Dovid Chaviv",
    "fatherHe": "הרב דוד חביב",
    "source": "Chabadpedia, \"יצחק חביב\" (copy of 24 Dec 2026)"
-  },
-  {
-   "person": "Yisroel Lipsker",
-   "centers": [
-    "118090"
-   ],
-   "father": "Reb Aryeh Zev Lipsker",
-   "fatherHe": "ר׳ אריה זאב ליפסקר",
-   "source": "Chabadpedia, \"ישראל רפאל ליפסקר\" (copy of 24 Dec 2026)"
   },
   {
    "person": "Aryeh Weg",
@@ -2476,15 +2416,6 @@
    "source": "Chabadpedia, \"לוי פלדמן\" (copy of 24 Dec 2026)"
   },
   {
-   "person": "Chaim Moshe Alperovitz",
-   "centers": [
-    "118156"
-   ],
-   "father": "Reb Ozer Alperovitz",
-   "fatherHe": "ר׳ עוזר אלפרוביץ",
-   "source": "Chabadpedia, \"חיים משה אלפרוביץ'\" (copy of 24 Dec 2026)"
-  },
-  {
    "person": "Michael Reinitz",
    "centers": [
     "118158"
@@ -2723,16 +2654,6 @@
    "father": "Reb Dovid Golan",
    "fatherHe": "ר׳ דוד גולן",
    "source": "Chabadpedia, \"מנחם מענדל זקלס\" (copy of 24 Dec 2026)"
-  },
-  {
-   "person": "Shterna Deitsch",
-   "spouse": "Mendy Deitsch",
-   "centers": [
-    "118252"
-   ],
-   "father": "Rabbi Sholom Mendel Kalmenson",
-   "fatherHe": "הרב שלום מענדל קלמנסון",
-   "source": "Chabadpedia, \"מנחם מענדל מרדכי דייטש\" (copy of 24 Dec 2026)"
   },
   {
    "person": "Tamir Kastiel",
@@ -3342,15 +3263,6 @@
    "source": "Chabadpedia, \"נחמיה סגל\" (copy of 24 Dec 2026)"
   },
   {
-   "person": "Avrohom Susskind",
-   "centers": [
-    "393834"
-   ],
-   "father": "Yitzchak Meir Susskind",
-   "fatherHe": "יצחק מאיר זיסקינד",
-   "source": "Chabadpedia, \"אברהם זושא זיסקינד\" (copy of 24 Dec 2026)"
-  },
-  {
    "person": "Eliezer Gurary",
    "centers": [
     "419504"
@@ -3485,9 +3397,9 @@
    "centers": [
     "829488"
    ],
-   "father": "Rabbi Dovid Alexander Zushe Kenig",
-   "fatherHe": "הרב דוד אלכסנדר זושא קעניג",
-   "source": "Chabadpedia, \"אלעזר קעניג\" (copy of 24 Dec 2026)"
+   "father": "Reb Shmuel Yaakov Kenig",
+   "fatherHe": "ר׳ שמואל יעקב קעניג",
+   "source": "Chabadpedia, \"אלעזר מרדכי קעניג (מודיעין עילית)\" (copy of 24 Dec 2026)"
   },
   {
    "person": "Hilel Raskin",
@@ -3847,6 +3759,8 @@
    ],
    "father": "Reb Yosef Yitzchak Gurary",
    "fatherHe": "ר׳ יוסף יצחק גוראריה",
+   "fatherPlace": "Postville, Iowa",
+   "fatherPlaceHe": "פוסטוויל, איווה",
    "source": "Chabadpedia, \"בן ציון בלומינג\" (copy of 24 Dec 2026)"
   },
   {

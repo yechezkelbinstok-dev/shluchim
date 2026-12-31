@@ -4688,7 +4688,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const L = P.ls.find((x) => x.p.father);
       const fn = L && bareName(L.p.father);
       if (!fn || fn.split(/\s+/).length < 3) continue;
-      const k = `${fn.toLowerCase()}|${heBare(L.p.fatherHe)}`;
+      const k = `${fn.toLowerCase()}|${heBare(L.p.fatherHe)}|${L.p.fatherPlace || ''}`;
       if (!byFatherName.has(k)) byFatherName.set(k, []);
       byFatherName.get(k).push(P);
       P.fatherKey = k;
@@ -4752,7 +4752,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // (one not on the map: the name as given, and the house given as the parents', where there is one)
   const pfTextRow = (name, sub = '', houseId = '') => {
     const c = houseId && centerAnywhere(houseId);
-    const w = bareName(name).split(/\s+/);
+    const w = heBare(bareName(name)).split(/\s+/);
     return `<div class="pf-row off"><span class="pf-av" style="--t:var(--tile)">${esc(initials(w[0], w.length > 1 ? w[w.length - 1] : ''))}</span><span class="pf-txt"><b>${esc(name)}</b>${sub ? `<span class="pf-s">${sub}</span>` : ''}${c ? houseBtn({ c, id: String(c.id) }) : ''}</span></div>`;
   };
   const spouseLine = (P) => {
@@ -4767,13 +4767,20 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const S = P.spouse, w = S && mainL(S).p;
     return pfRow(P, w ? `${HE ? 'ו' : 'and '}${esc(firstOf(w))}${esc(neeOf(w))}` : '');
   };
-  const fatherTextOf = (P) => { const L = P.ls.find((x) => x.p.father); return L ? { name: HE ? L.p.fatherHe || L.p.father : L.p.father, at: L.p.parentsAt } : null; };
+  const fatherTextOf = (P) => { const L = P.ls.find((x) => x.p.father); return L ? { name: HE ? L.p.fatherHe || L.p.father : L.p.father, at: L.p.parentsAt, place: (HE ? L.p.fatherPlaceHe : L.p.fatherPlace) || '' } : null; };
   // the parents: on the map, as a couple (the mother's own row where it's she who's listed); or the father's name
   const parentsHTML = (P) => {
     if (P.father) return P.father.male ? coupleRow(P.father) : pfRow(P.father);
     const f = fatherTextOf(P);
-    return f ? pfTextRow(f.name, '', f.at) : '';
+    return f ? pfTextRow(f.name, esc(f.place), f.at) : '';
   };
+  // (whom that section shows: both of them, or the father or the mother only)
+  const parentsShown = (P) => { const F = P.father; return F ? (F.spouse ? 'both' : F.male ? 'father' : 'mother') : fatherTextOf(P) ? 'father' : ''; };
+  const parentsTitle = (P) => (HE ? { both: 'הורים', father: 'אב', mother: 'אם' } : { both: 'Parents', father: 'Father', mother: 'Mother' })[parentsShown(P)] || '';
+  // (owner, Dec 30: "its parents in law but also if there's just let's say a father in law it should just be father in law
+  // unless it's both ... same with parents if it's just a mother or father just say on the title for it just one of them")
+  const inLawsTitle = (S) => (HE ? (S.male ? { both: 'חם וחמות', father: 'חם', mother: 'חמות' } : { both: 'חותן וחותנת', father: 'חותן', mother: 'חותנת' })
+    : { both: 'Parents-in-law', father: 'Father-in-law', mother: 'Mother-in-law' })[parentsShown(S)] || '';
   const sortKids = (ks) => [...ks.filter((k) => k.male), ...ks.filter((k) => !k.male)];
   const sec = (title, body, n = 0) => (body ? `<section class="pf-sec"><h3>${title}${n ? `<span class="n">${n}</span>` : ''}</h3>${body}</section>` : '');
   function profileHTML(L0) {
@@ -4808,8 +4815,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const pol = POL ? profilePol(P, heads) : '';
     return `${head}<div class="pf-body">
       ${sec(S ? (S.male ? (HE ? 'בעלה' : 'Husband') : HE ? 'אשתו' : 'Wife') : '', spouse)}
-      ${sec(HE ? 'הורים' : 'Parents', parentsHTML(P))}
-      ${sec(S ? (S.male ? (HE ? 'הורי בעלה' : 'Husband’s parents') : HE ? 'הורי אשתו' : 'Wife’s parents') : '', inLaws)}
+      ${sec(parentsTitle(P), parentsHTML(P))}
+      ${sec(S ? inLawsTitle(S) : '', inLaws)}
       ${sec(HE ? 'ילדים' : 'Children', kidRows, kids.length)}
       ${nGrand ? `<details class="pf-sec pf-more"><summary><h3>${HE ? 'נכדים' : 'Grandchildren'}<span class="n">${nGrand}</span></h3></summary>${grandHTML}</details>` : ''}
       ${sec(sibTitle, sibs.map((x) => pfRow(x, spouseLine(x))).join(''), sibs.length)}

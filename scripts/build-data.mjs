@@ -1610,6 +1610,8 @@ async function main() {
   // there"): from Chabadpedia and from the L'Chaim posts' hometowns. Put on the person at the centers named, unless
   // maiden-names.json gave a father already; parentsAt, his house, where he's on the map. Runs after the marriages, as
   // a record's spouse is the husband the wife is marked with, or the wife marked with him.
+  // fatherPlace: where he lived, only where two fathers have the same name (Rabbi Yosef Yitzchak Pevzner of Paris and of
+  // Crown Heights), so their children aren't taken for brothers and sisters.
   const fathersFile = at('data', 'fathers.json');
   const applyFathers = () => {
     if (!fs.existsSync(fathersFile)) return;
@@ -1622,7 +1624,7 @@ async function main() {
         const i = c.personnel.findIndex((p) => key(p) === f.person);
         if (i < 0) { console.warn(`fathers: ${f.person} isn't at center ${id}`); continue; }
         if (c.personnel[i].father) continue;
-        c.personnel = c.personnel.map((p, j) => (j === i ? { ...p, father: f.father, ...(f.fatherHe ? { fatherHe: f.fatherHe } : {}), ...(f.fatherCenter ? { parentsAt: f.fatherCenter } : {}) } : p));
+        c.personnel = c.personnel.map((p, j) => (j === i ? { ...p, father: f.father, ...(f.fatherHe ? { fatherHe: f.fatherHe } : {}), ...(f.fatherPlace ? { fatherPlace: f.fatherPlace, fatherPlaceHe: f.fatherPlaceHe } : {}), ...(f.fatherCenter ? { parentsAt: f.fatherCenter } : {}) } : p));
         n++;
       }
     }
