@@ -253,7 +253,6 @@
    ],
    "father": "Rabbi Menachem Mendel Wolf",
    "fatherHe": "הרב מנחם מענדל וולף",
-   "fatherCenter": "1706679",
    "source": "Chabadpedia, \"בנימין וולף\" (copy of 24 Dec 2026)"
   },
   {
@@ -412,15 +411,6 @@
    "source": "Chabadpedia, \"פנחס ברוך סטזגובסקי\" (copy of 24 Dec 2026)"
   },
   {
-   "person": "Yitzchak Cohen",
-   "centers": [
-    "119334"
-   ],
-   "father": "Reb Meir Cohen",
-   "fatherHe": "ר׳ מאיר כהן",
-   "source": "Chabadpedia, \"יצחק כהן\" (copy of 24 Dec 2026)"
-  },
-  {
    "person": "Shlomo Berkowitz",
    "centers": [
     "118155"
@@ -569,7 +559,7 @@
    ],
    "father": "Rabbi Shimon Ash",
    "fatherHe": "הרב שמעון אש",
-   "fatherCenter": "1681679",
+   "fatherCenter": "4936727",
    "source": "Chabadpedia, \"דניאל אש\" (copy of 24 Dec 2026)"
   },
   {
@@ -1016,9 +1006,10 @@
     "118031",
     "1706679"
    ],
-   "father": "Rabbi Ephraim Wolf",
-   "fatherHe": "הרב אפרים וולף",
-   "source": "Chabadpedia, \"מנחם מענדל וולף\" (copy of 24 Dec 2026)"
+   "father": "Rabbi Noson Wolf",
+   "fatherHe": "הרב נתן וולף",
+   "fatherCenter": "119332",
+   "source": "Chabadpedia, \"מנחם מענדל וולף (אשקלון)\" (copy of 24 Dec 2026)"
   },
   {
    "person": "Yaakov Moyal",
@@ -1300,6 +1291,8 @@
    ],
    "father": "Rabbi Menachem Mendel Feldman",
    "fatherHe": "הרב מנחם מענדל פלדמן",
+   "fatherPlace": "Baltimore",
+   "fatherPlaceHe": "בולטימור",
    "source": "Chabadpedia, \"פנחס פלדמן\" (copy of 24 Dec 2026)"
   },
   {
@@ -3220,7 +3213,6 @@
    ],
    "father": "Rabbi Menachem Mendel Wolff",
    "fatherHe": "הרב מנחם מענדל וולף",
-   "fatherCenter": "1706679",
    "source": "Chabadpedia, \"בנימין וולף\" (copy of 24 Dec 2026)"
   },
   {
@@ -3395,8 +3387,8 @@
    "centers": [
     "829488"
    ],
-   "father": "Reb Shmuel Yaakov Kenig",
-   "fatherHe": "ר׳ שמואל יעקב קעניג",
+   "father": "Rabbi Yaakov Kenig",
+   "fatherHe": "הרב יעקב קעניג",
    "source": "Chabadpedia, \"אלעזר מרדכי קעניג (מודיעין עילית)\" (copy of 24 Dec 2026)"
   },
   {
@@ -10194,16 +10186,6 @@
    "source": "Chabadpedia, \"אברהם דונין\" (copy of 24 Dec 2026)"
   },
   {
-   "person": "Dovid Feldman",
-   "spouse": "Rivkah Feldman",
-   "centers": [
-    "117885"
-   ],
-   "father": "Reb Moshe Feldman",
-   "fatherHe": "ר׳ משה פלדמן",
-   "source": "Chabadpedia, \"משה פלדמן\" (copy of 24 Dec 2026)"
-  },
-  {
    "person": "Shneor Zalman Feldman",
    "spouse": "Rivka Matil Feldman",
    "centers": [
@@ -12843,7 +12825,8 @@
    ],
    "father": "Rabbi Michoel Mishulovin",
    "fatherHe": "הרב מיכאל מישולבין",
-   "fatherCenter": "118309",
+   "fatherPlace": "Nachlas Har Chabad",
+   "fatherPlaceHe": "נחלת הר חב״ד",
    "source": "Chabadpedia, \"מיכאל מישולבין\" (copy of 24 Dec 2026)"
   },
   {
@@ -14969,7 +14952,7 @@
    ],
    "father": "Rabbi Yosef Yitzchok Mishulovin",
    "fatherHe": "הרב יוסף יצחק מישולובין",
-   "fatherCenter": "6294855",
+   "fatherCenter": "347109",
    "source": "Chabadpedia, \"יוסף יצחק מישולובין\" (copy of 24 Dec 2026)"
   },
   {
@@ -22483,9 +22466,8 @@
    "centers": [
     "117831"
    ],
-   "father": "Rabbi Shlomo Segal",
+   "father": "Rabbi Shlomo Yehuda Segal",
    "fatherHe": "הרב שלמה יהודה סגל",
-   "fatherCenter": "118883",
    "source": "Chabadpedia, \"שלמה יהודה סגל (קראון הייטס)\" (copy of 24 Dec 2026)"
   },
   {
@@ -29130,6 +29112,8 @@
    ],
    "father": "Rabbi Avrohom Boruch Pevzner",
    "fatherHe": "הרב אברהם ברוך פבזנר",
+   "fatherPlace": "Kharkov",
+   "fatherPlaceHe": "חרקוב",
    "source": "Chabadpedia, \"אברהם ברוך פבזנר\" (copy of 24 Dec 2026): his son"
   },
   {
@@ -30269,16 +30253,6 @@
    "source": "Chabadpedia, \"ישראל שם טוב\" (copy of 24 Dec 2026): his daughter"
   },
   {
-   "person": "Yisrael Kapeluschnik",
-   "spouse": "Chaya Mushka Kapeluschnik",
-   "centers": [
-    "118219"
-   ],
-   "father": "Reb Shimon Kapeluschnik",
-   "fatherHe": "ר׳ שמעון קאַפּעלושניק",
-   "source": "Chabadpedia, \"ישראל יהודה קפלושניק\" (copy of 24 Dec 2026)"
-  },
-  {
    "person": "Miryam Segal",
    "spouse": "Shlomo Segal",
    "centers": [
@@ -31137,16 +31111,6 @@
    "fatherHe": "הרב יוסף יצחק גופין",
    "fatherCenter": "117585",
    "source": "Chabadpedia, \"יוסף יצחק גופין (קונטיקט)\" (copy of 24 Dec 2026): his daughter"
-  },
-  {
-   "person": "Chanah Deitsch",
-   "spouse": "Sholom Deitsch",
-   "centers": [
-    "150725"
-   ],
-   "father": "Reb Yaakov Noach Kranz",
-   "fatherHe": "ר׳ יעקב נח קראנץ",
-   "source": "Chabadpedia, \"יעקב נח קראנץ\" (copy of 24 Dec 2026): his daughter"
   },
   {
    "person": "Sashie Friedman",
@@ -32900,15 +32864,6 @@
    "source": "Chabadpedia, \"מאיר גרינברג\" (copy of 24 Dec 2026): his son"
   },
   {
-   "person": "Yehoshua Greenberg",
-   "centers": [
-    "extra-us-williamsville-jdc"
-   ],
-   "father": "Reb Meir Greenberg",
-   "fatherHe": "ר׳ מאיר גרינברג",
-   "source": "Chabadpedia, \"מאיר גרינברג\" (copy of 24 Dec 2026): his son"
-  },
-  {
    "person": "Daniel Shahino",
    "centers": [
     "extra-us-lauderhill-770-moshiach"
@@ -32986,6 +32941,400 @@
    "father": "Rabbi Shimon Rosenberg",
    "fatherHe": "הרב שמעון רוזנברג",
    "source": "Chabadpedia, \"גבריאל נח ורבקה הולצברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Eliyahu Wilhelm",
+   "spouse": "Sheindi Wilhelm",
+   "centers": [
+    "119634"
+   ],
+   "father": "Rabbi Menachem Ben Tzion Wilhelm",
+   "fatherHe": "הרב מנחם בן ציון וילהלם",
+   "source": "Chabadpedia, \"מנחם בן ציון וילהלם\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Sheindi Wilhelm",
+   "spouse": "Eliyahu Wilhelm",
+   "centers": [
+    "119634"
+   ],
+   "father": "Rabbi Tuvia Blau",
+   "fatherHe": "הרב טוביה בלוי",
+   "source": "Chabadpedia, \"אליהו וילהלם\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Shaul Brook",
+   "spouse": "Rachel Brook",
+   "centers": [
+    "117980"
+   ],
+   "father": "Reb Avrohom Abba Brook",
+   "fatherHe": "ר׳ אברהם אבא ברוק",
+   "source": "Chabadpedia, \"אברהם אבא ברוק\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Yisroel Shimon Kalmenson",
+   "spouse": "Chanie Kalmenson",
+   "centers": [
+    "118193"
+   ],
+   "father": "Reb Yekusiel Dovber Kalmenson",
+   "fatherHe": "ר׳ יקותיאל דובער קלמנסון",
+   "source": "Chabadpedia, \"יקותיאל דובער קלמנסון\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Chanie Kalmenson",
+   "spouse": "Yisroel Shimon Kalmenson",
+   "centers": [
+    "118193"
+   ],
+   "father": "Rabbi Avrohom Yitzchok Sasonkin",
+   "fatherHe": "הרב אברהם יצחק ששונקין",
+   "source": "Chabadpedia, \"ישראל שמעון קלמנסון (חבר ועד הנחות בלה\"ק)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nechama Dina Zilbershtrom",
+   "spouse": "Yisroel Zilbershtrom",
+   "centers": [
+    "118193"
+   ],
+   "father": "Rabbi Mordechai Stern",
+   "fatherHe": "הרב מרדכי שטרן",
+   "source": "Chabadpedia, \"מרדכי שטרן\" (copy of 24 Dec 2026): his daughter"
+  },
+  {
+   "person": "Yosef Y. Wolff",
+   "spouse": "Chaya Wolff",
+   "centers": [
+    "117987"
+   ],
+   "father": "Reb Sholom Dovber Wolff",
+   "fatherHe": "ר׳ שלום דובער וולף",
+   "source": "Chabadpedia, \"שלום דובער וולף\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Rachel Brook",
+   "spouse": "Chaim Shaul Brook",
+   "centers": [
+    "117980"
+   ],
+   "father": "Reb Moshe Aharon Peterburgsky",
+   "fatherHe": "ר׳ משה אהרן פטרבורסקי",
+   "source": "Chabadpedia, \"משה אהרן פטרבורסקי\" (copy of 24 Dec 2026): his son-in-law"
+  },
+  {
+   "person": "Shaina Basha Lesches",
+   "spouse": "Shmuel Lesches",
+   "centers": [
+    "4443863"
+   ],
+   "father": "Rabbi Shmuel Brook",
+   "fatherHe": "הרב שמואל ברוק",
+   "source": "Chabadpedia, \"שמואל ברוק\" (copy of 24 Dec 2026): his daughter"
+  },
+  {
+   "person": "Chaya Wilhelm",
+   "spouse": "Binyomin Wilhelm",
+   "centers": [
+    "590142"
+   ],
+   "father": "Rabbi Yaakov Reitzes",
+   "fatherHe": "הרב יעקב רייצס",
+   "fatherCenter": "118076",
+   "source": "Chabadpedia, \"יעקב רייצס\" (copy of 24 Dec 2026): his son-in-law"
+  },
+  {
+   "person": "Chaim S. Steinmetz",
+   "spouse": "Sara Steinmetz",
+   "centers": [
+    "117602",
+    "119142"
+   ],
+   "father": "Rabbi Michi Steinmetz",
+   "fatherHe": "הרב מיכה שטיינמץ",
+   "source": "Chabadpedia, \"מיכה שטיינמץ\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Sara Steinmetz",
+   "spouse": "Chaim S. Steinmetz",
+   "centers": [
+    "117602"
+   ],
+   "father": "Reb Tzvi Hirsh Shifrin",
+   "fatherHe": "ר׳ צבי הירש שיפרין",
+   "source": "Chabadpedia, \"צבי הירש שיפרין\" (copy of 24 Dec 2026): his son-in-law"
+  },
+  {
+   "person": "Dovid Edelman",
+   "centers": [
+    "117628"
+   ],
+   "father": "Reb Yechezkel Meir Edelman",
+   "fatherHe": "ר׳ יחזקאל מאיר איידלמן",
+   "source": "Chabadpedia, \"דוד איידלמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Malka Dubov",
+   "spouse": "Dovid Dubov",
+   "centers": [
+    "117658"
+   ],
+   "father": "Reb Menachem Nochum Sternberg",
+   "fatherHe": "ר׳ מנחם נחום שטרנברג",
+   "source": "Chabadpedia, \"דוד דובוב (ניו ג'רזי)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mushka Avtzon",
+   "spouse": "Shmuel Avtzon",
+   "centers": [
+    "117675"
+   ],
+   "father": "Reb Yosef Yitzchok Munitz",
+   "fatherHe": "ר׳ יוסף יצחק מוניץ",
+   "source": "Chabadpedia, \"שמואל אבצן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Doron Aizenman",
+   "spouse": "Leah Aizenman",
+   "centers": [
+    "117725"
+   ],
+   "father": "Reb Shmuel Moshe Aizenman",
+   "fatherHe": "ר׳ שמואל משה אייזנמן",
+   "source": "Chabadpedia, \"דורון חיים אייזנמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Leah Aizenman",
+   "spouse": "Doron Aizenman",
+   "centers": [
+    "117725"
+   ],
+   "father": "Reb Dovid Biderman",
+   "fatherHe": "ר׳ דוד בידרמן",
+   "source": "Chabadpedia, \"דורון חיים אייזנמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Kaminetsky",
+   "spouse": "Menachem Mendel Kaminetsky",
+   "centers": [
+    "117777"
+   ],
+   "father": "Reb Meir Rivkin",
+   "fatherHe": "ר׳ מאיר ראבקין",
+   "source": "Chabadpedia, \"מאיר ראבקין\" (copy of 24 Dec 2026): his daughter"
+  },
+  {
+   "person": "Leah Raskin",
+   "spouse": "Mendel Raskin",
+   "centers": [
+    "117778"
+   ],
+   "father": "Rabbi Sholom Mendel Kalmenson",
+   "fatherHe": "הרב שלום מענדל קלמנסון",
+   "source": "Chabadpedia, \"שלום מענדל קלמנסון\" (copy of 24 Dec 2026): his daughter"
+  },
+  {
+   "person": "Leah Laufer",
+   "spouse": "Mordechai Laufer",
+   "centers": [
+    "118028"
+   ],
+   "father": "Rabbi Tuvia Blau",
+   "fatherHe": "הרב טוביה בלוי",
+   "source": "Chabadpedia, \"מרדכי מנשה לאופר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nochum Cohen",
+   "spouse": "Chani Cohen",
+   "centers": [
+    "118050"
+   ],
+   "father": "Rabbi Sholom Ber Cohen",
+   "fatherHe": "הרב שלום בער כהן",
+   "source": "Chabadpedia, \"שלום בער כהן\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Chani Cohen",
+   "spouse": "Nochum Cohen",
+   "centers": [
+    "118050"
+   ],
+   "father": "Rabbi Yosef Y. Bekerman",
+   "fatherHe": "הרב יוסף יצחק בקרמן",
+   "fatherCenter": "118050",
+   "source": "Chabadpedia, \"יוסף יצחק בקרמן\" (copy of 24 Dec 2026): his son-in-law"
+  },
+  {
+   "person": "Sarah Leah Wilhelm",
+   "spouse": "Shneor Wilhelm",
+   "centers": [
+    "118054"
+   ],
+   "father": "Rabbi Dovid Yoel Weinfeld",
+   "fatherHe": "הרב דוד יואל ויינפלד",
+   "source": "Chabadpedia, \"דוד יואל ויינפלד\" (copy of 24 Dec 2026): his daughter"
+  },
+  {
+   "person": "Menachem Mendel Gabay",
+   "spouse": "Batel Pnina Gabay",
+   "centers": [
+    "118158"
+   ],
+   "father": "Rabbi Sasson Aviv Gabay",
+   "fatherHe": "הרב ששון אביב גבאי",
+   "source": "Chabadpedia, \"ששון אביב גבאי\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Nechama Kurts",
+   "spouse": "Dovid Kurts",
+   "centers": [
+    "118164"
+   ],
+   "father": "Rabbi Levi Bistritzky",
+   "fatherHe": "הרב לוי ביסטריצקי",
+   "source": "Chabadpedia, \"לוי ביסטריצקי\" (copy of 24 Dec 2026): his daughter"
+  },
+  {
+   "person": "Rivka Ziv",
+   "spouse": "Or Ziv",
+   "centers": [
+    "118257"
+   ],
+   "father": "Reb Hertzel Borochov",
+   "fatherHe": "ר׳ הרצל בורוכוב",
+   "source": "Chabadpedia, \"אור זיו\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rochel Chitrik",
+   "spouse": "Yosef Chitrik",
+   "centers": [
+    "118470"
+   ],
+   "father": "Rabbi Dovid Moshe Lieberman",
+   "fatherHe": "הרב דוד משה ליברמן",
+   "source": "Chabadpedia, \"יוסף יצחק חיטריק\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yehuda Stern",
+   "spouse": "Estee Stern",
+   "centers": [
+    "119584"
+   ],
+   "father": "Reb Yeshaya Stern",
+   "fatherHe": "ר׳ ישעיה שטרן",
+   "source": "Chabadpedia, \"יהודה שטרן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Estee Stern",
+   "spouse": "Yehuda Stern",
+   "centers": [
+    "119584"
+   ],
+   "father": "Reb Avrohom Vigler",
+   "fatherHe": "ר׳ אברהם ויגלר",
+   "source": "Chabadpedia, \"יהודה שטרן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rochi Shemtov",
+   "spouse": "Noteh Shemtov",
+   "centers": [
+    "120264"
+   ],
+   "father": "Reb Aharon Kuzin",
+   "fatherHe": "ר׳ אהרן קוזין",
+   "source": "Chabadpedia, \"אהרן קוזין\" (copy of 24 Dec 2026): his daughter"
+  },
+  {
+   "person": "Devorah Leah Dagan",
+   "spouse": "Ephraim Dagan",
+   "centers": [
+    "444446"
+   ],
+   "father": "Rabbi Yisroel Halperin",
+   "fatherHe": "הרב ישראל הלפרין",
+   "source": "Chabadpedia, \"אפרים דגן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Binyomin Wilhelm",
+   "spouse": "Chaya Wilhelm",
+   "centers": [
+    "590142"
+   ],
+   "father": "Reb Boruch Wilhelm",
+   "fatherHe": "ר׳ ברוך וילהלם",
+   "source": "Chabadpedia, \"ברוך וילהלם (נחלת הר חב\"ד)\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Hadassah Kirschenbaum",
+   "spouse": "Menachem Kirschenbaum",
+   "centers": [
+    "792964"
+   ],
+   "father": "Reb Nochum Yitzchok Kaplan",
+   "fatherHe": "ר׳ נחום יצחק קפלן",
+   "source": "Chabadpedia, \"נחום יצחק קפלן\" (copy of 24 Dec 2026): his daughter"
+  },
+  {
+   "person": "Schneour-Zalman Lubecki",
+   "spouse": "Sarah Lubecki",
+   "centers": [
+    "815604"
+   ],
+   "father": "Rabbi Menachem M. Lubecki",
+   "fatherHe": "הרב מנחם מענדל זושא לובצקי",
+   "fatherCenter": "117845",
+   "source": "Chabadpedia, \"מנחם מענדל זושא לובצקי\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Lea Raskin",
+   "spouse": "Hilel Raskin",
+   "centers": [
+    "836703"
+   ],
+   "father": "Rabbi Eliezer Shemtov",
+   "fatherHe": "הרב אליעזר שם טוב",
+   "fatherCenter": "117878",
+   "source": "Chabadpedia, \"אליעזר שם טוב\" (copy of 24 Dec 2026): his son-in-law"
+  },
+  {
+   "person": "Shmuel Gurewicz",
+   "spouse": "Chava Gurewicz",
+   "centers": [
+    "1223445"
+   ],
+   "father": "Rabbi Nochum Zalman Gurewicz",
+   "fatherHe": "הרב נחום זלמן גורביץ",
+   "source": "Chabadpedia, \"נחום זלמן גורביץ\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Yosef Yitzchok Mishulovin",
+   "spouse": "Doonie Mishulovin",
+   "centers": [
+    "6294855"
+   ],
+   "father": "Rabbi Dovid Mishulovin",
+   "fatherHe": "הרב דוד דב מישולובין",
+   "fatherCenter": "117560",
+   "source": "Chabadpedia, \"דוד דב מישולובין\" (copy of 24 Dec 2026): his son"
+  },
+  {
+   "person": "Doonie Mishulovin",
+   "spouse": "Yosef Yitzchok Mishulovin",
+   "centers": [
+    "6294855"
+   ],
+   "father": "Rabbi Chaim Serebryanski",
+   "fatherHe": "הרב חיים סרברנסקי",
+   "source": "Chabadpedia, \"חיים סרברנסקי\" (copy of 24 Dec 2026): his daughter"
+  },
+  {
+   "person": "Shlomo Segal",
+   "centers": [
+    "118883"
+   ],
+   "father": "Rabbi Binyomin Zev Segal",
+   "fatherHe": "הרב בנימין זאב סגל",
+   "source": "Chabadpedia, \"בנימין זאב סגל\" (copy of 24 Dec 2026): his son"
   }
  ]
 }

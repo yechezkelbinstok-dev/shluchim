@@ -4647,10 +4647,15 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // (one person: a name's listings joined where nothing says they're two)
     const fa = (L) => bareName(L.p.father).toLowerCase();
     const spouseForms = (L) => (L.spouse ? firstForms(L.spouse.p.firstName) : []);
+    const neeOf = (L) => { const w = L.male ? L.spouse : L; return w && w.p.nee ? (w.p.neeHe || w.p.nee).replace(/[\s׳'"״-]/g, '') : ''; };
     const same = (a, b) => {
       if (a.id === b.id) return true;
-      if (fa(a) && fa(b)) return fa(a) === fa(b);
       const sa = spouseForms(a), sb = spouseForms(b);
+      // (two fathers of one name, two wives: Mendel and Rena Gordon of Woodland Hills, Mendel and Shternie Gordon of Fort Myers)
+      if (fa(a) && fa(b)) return fa(a) === fa(b) && !(a.p.parentsAt && b.p.parentsAt && a.p.parentsAt !== b.p.parentsAt && sa.length && sb.length && !sa.some((w) => sb.includes(w)));
+      // (one first name, two maiden names: Levi and Sorah Shemtov née Feldman of Riverdale aren't Levi and Sara Shemtov née Levertov of Eldorado)
+      const na = neeOf(a), nb = neeOf(b);
+      if (na && nb && na !== nb) return false;
       if (sa.length && sb.length) return sa.some((w) => sb.includes(w));
       return kmBetween(a, b) <= 60;
     };
