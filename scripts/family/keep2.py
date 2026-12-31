@@ -74,7 +74,13 @@ import teshuros as TS_
 if not os.environ.get('NOSAME') and not os.environ.get('NOLCH'):
     pickle.dump((X,up,MP),open(S+'tsh.pkl','wb'))
     if not os.environ.get('NOTSH'):
+        # (photos of those with no article of their own: family-photos.json has them by the way to them, as here)
+        FC_={k:(TS_.Tree(X,up,MP).res(k),v[0]) for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../data/family-photos.json'))).items() if k[0]=='['}
         T_=TS_.apply(X,up,MP); json.dump({str(tp(i)):v for i,v in T_.facts.items() if v},open(S+'tsh.json','w'),ensure_ascii=False); NEWL+=[i for i in T_.new if tp(i)==i]
+        for k,(i,v) in FC_.items():
+            if i is None: i=T_.res(k)
+            if i is None: print('PHOTO OF NOBODY',k)
+            else: X[tp(i)]['face']=v
         if __name__=='__main__':
             print('teshuros',dict(T_.c))
             for b_ in T_.bad: print('   !!',*b_,sep=' | ')

@@ -165,7 +165,7 @@ lebov_y son Yossi|Lebovics/יוסף|לייבאוויטש ; by tenn_ch =lebov_yos
 tenn_ad dau Esther|Tennenhaus/אסתר|טננהויז ; by faust_chana
 [m:117595|Goldie Tennenhaus] name Goldie|Tennenhaus/גאלדי|טננהויז née Fellig/פעליג =tenn_goldie
 tenn_goldie dad Yosef Mordechai|Fellig/יוסף מרדכי|פעליג =fellig_ym
-tenn_raphael son Shmuly|Tennenhaus/שמואל|טננהויז ; b 13 Tishrei 5741
+tenn_raphael son Shmuly|Tennenhaus/שמואל|טננהויז ; b 13 Tishrei 5741 =tenn_sh
 tenn_raphael dau Sheva|Kastel/שבע|קסטל + Yehoshua|Kastel/יהושע|קסטל =kastel_sheva,kastel_shui
 [m:117595|Mordy Feiner] name Mordechai|Feiner/מרדכי|פיינר =feiner_m
 [m:5215397|Itty Feiner] name Itty|Feiner/איטי|פיינר née Tennenhaus/טננהויז =feiner_itty
@@ -248,7 +248,7 @@ perlow_d son Avrohom|Perlow/אברהם|פרלוב
 polter_cm dad Tzvi|Polter/צבי|פולטר
 polter_cm mom Goldie|Polter/גאלדי|פולטר
 == a4f15716f3 | Piekarski–Samuels, 7 Teves 5785: Nissan Mindel, Avrohom Sender Nemtzov, Sholom Ber Schapiro | https://files.anash.org/uploads/2025/01/TeshurahPiekarskiEnglish.pdf
-[a:שלום דובער שפירא (בן ליפמאן)>k:נחמה] dau Devorah Leah|Piekarski/דבורה לאה|פיקרסקי + Chaim|Piekarski/חיים|פיקרסקי ; by [a:שלום דובער שפירא (בן ליפמאן)>k:נחמה>w:שמואל סעמיועלס]
+[a:שלום דובער שפירא (בן ליפמאן)>k:נחמה] dau Devorah Leah|Piekarski/דבורה לאה|פיקרסקי + Chaim|Piekarski/חיים|פיקרסקי ; by [a:שלום דובער שפירא (בן ליפמאן)>k:נחמה>w:שמואל סעמיועלס] =pk_d,pk_c
 [a:אברהם סנדר נמצוב>w:שיינא שרה נמצוב] nee Mindel/מינדל
 == 278894fa47 | Rodal–Amar, 20 Cheshvan 5783: the Rodal, Weinbaum, Rader and Baumgarten families | https://files.anash.org/uploads/2022/11/%D7%AA%D7%A9%D7%95%D7%A8%D7%94-%D7%A8%D7%90%D7%93%D7%90%D7%9C-%D7%A2%D7%9E%D7%90%D7%A8.pdf
 [m:118355|Sara Rodal] part 118355 =rodal_sd
@@ -726,7 +726,6 @@ hz_r mom Bracha|Eisenberg/ברכה|אייזנברג
 [a:דוד אוקינוב>w:בתיה רבקה] : ; l Nevel
 [a:מאיר אוקינוב] : ; b 5707, Tashkent
 [a:צבי הירש אוקינוב] : ; b 5708, Kharkov
-[a:דוד אוקינוב>k:איטא>w:יוסף יצחק אלטיין] is [a:מרדכי דוב אלטיין>k:יוסף יצחק אלטיין]
 == 863bfdcd6a | teshura, Kastel and Silberberg wedding, 21 Shevat 5784 | https://media.col.org.il/files/uploads/original/2024/02/65bf3919c8b23_1707030809.pdf
 [a:כתריאל ברוך קסטל>k:שניאור זלמן קסטל] wife Shoshana Freidel|Kastel/שושנה פריידל|קסטל
 [a:כתריאל ברוך קסטל>k:שניאור זלמן קסטל] son Nachman Yehoshua|Kastel/נחמן יהושע|קסטל =ks_n
@@ -888,7 +887,7 @@ by_y son Schneur Zalman|Blau/שניאור זלמן|בלוי + Chaya Mushka|Blau/
 == c717d0ebe6 | teshura, Nemirovsky and Reitzes wedding, 14 Elul 5781 | https://files.anash.org/uploads/2021/08/Namirovski-Reizes-Teshura.pdf
 [a:מנחם מענדל רייצעס (קראון הייטס)>k:שיינדל>w:יוסף מנחם מענדל נמירובסקי] of [a:פנחס קארף>k:?שמואל אבא נמירובסקי>w:שמואל אבא נמירובסקי] [a:פנחס קארף>k:?שמואל אבא נמירובסקי]
 == a81ee4ee1a | teshura, Cohen and Blank wedding, 18 Menachem Av 5782 | https://chabad.info/wp-content/uploads/2022/08/17-08-2022-15-20-48-תשורה-שלומי-כהן-מערכת-אוצורת-להגהה-לפני-דפוס.pdf
-[a:אהרן כהן (כפר חב"ד)>k:אריה לייב כהן] son Shlomo|Cohen/שלמה|כהן + Menucha Rochel|Cohen/מנוחה רחל|כהן née Blank/בלנק
+[a:אהרן כהן (כפר חב"ד)>k:אריה לייב כהן] son Shlomo|Cohen/שלמה|כהן + Menucha Rochel|Cohen/מנוחה רחל|כהן née Blank/בלנק =coh_sl,coh_mr
 == 6123f68bb9 | teshura, Antian and Schmerling wedding, Adar II 5776 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2016/04/11-04-2016-12-04-12-%D7%AA%D7%A9%D7%95%D7%A8%D7%94-%D7%90%D7%A0%D7%98%D7%99%D7%90%D7%9F-%D7%A9%D7%9E%D7%A2%D7%A8%D7%9C%D7%99%D7%A0%D7%92.pdf
 [a:רחמים אנטיאן] : ; b 3 Tammuz 5715, Tel Aviv
 == 3970488c33 | teshura, Shloma and Krinsky wedding, 1 Iyar 5781 | https://col.org.il/files/uploads/original/2021/04/60795026ad08c_1618563110.pdf
@@ -1183,9 +1182,9 @@ st_m mom Leah|Teichtal/לאה|טייכטל
 [a:נחום וולוסוב>k:ציפורה>w:אברהם סימפסון] dau Golda Freida|Matzkin/גאלדא פריידא|מאצקין + Levi|Matzkin/לוי|מאצקין ; by [a:נחום וולוסוב>k:ציפורה] =mz_g,mz_l
 mz_l dad Dovid Abba Notte|Matzkin/דוד אבא נטע|מאצקין =mz_d
 mz_l mom Chana|Matzkin/חנה|מאצקין née Kasowsky/קאסאווסקי =mz_c
-mz_d dad Sholom Dovber|Matzkin/שלום דובער|מאצקין
+mz_d dad Sholom Dovber|Matzkin/שלום דובער|מאצקין =mz_dd
 mz_d mom Sima|Matzkin/סימא|מאצקין
-mz_c dad Yitzchok Eliyahu|Kasowsky/יצחק אליהו|קאסאווסקי
+mz_c dad Yitzchok Eliyahu|Kasowsky/יצחק אליהו|קאסאווסקי =mz_cd
 mz_c mom Raiza|Kasowsky/רייזא|קאסאווסקי
 == nff032ae0e | teshura, Shaikevitz and Segal wedding | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2023/10/25-10-2023-19-01-36-תשורה-שייקביץ-.pdf
 [a:חיים משה מרדכי שייקביץ>k:שלום שייקביץ] wife Chaya Mushka|Shaikevitz/חיה מושקא|שייקביץ née Segal/סגל
@@ -1719,3 +1718,122 @@ brg dad Aizik Hirsh/אייזיק הירש
 [a:דוד יצחק חסדן>k:גולדה] name Goldie|Simpson/גולדי|סימפסון née Chasdan/חסדן
 == pinson-2 | Chabadpedia, "יהושע פינסון" (copy of 24 Dec 2026) |
 [a:יהושע פינסון] wife Leah|Pinson/לאה|פינסון ; d 17 Elul 5783
+== 04aa84c209 | teshura of the wedding of Mordechai Dov Wilschanski and Yita Chaya Rendler, 8 Teves 5778 | https://chabad.info/wp-content/uploads/2017/12/29-12-2017-17-23-59-Wil.pdf
+[a:שלום מנחם מענדל סימפסון>k:?חיים אליהו ווילשאנסקי] name Feiga|Wilschanski/פייגא|וילשאנסקי
+[a:רפאל וילשאנסקי>k:חיים אליהו ווילשאנסקי] son Mordechai Dov|Wilschanski/מרדכי דוב|וילשאנסקי =wmd
+wmd wife Yita Chaya|Wilschanski/יטה חיה|וילשאנסקי née Rendler/רענדלער =wyc
+wyc dad Shmuel Yosef|Rendler/שמואל יוסף|רענדלער =rsy
+rsy wife Rochel|Rendler/רחל|רענדלער
+== 0e10cf2646 | teshura of the wedding of Eliezer Oberlander and Chaya Mushka Itzinger, 10 Cheshvan 5784 | https://col.org.il/files/uploads/original/2023/10/653e0c35a4007_1698565173.pdf
+[a:ברוך אוברלנדר>k:לייזער אוברלנדר>w:מוסי] of [m:3943442|Getsel Itzinger] [m:3943442|Bassie Itzinger]
+== 5368d6de03 | teshura of the wedding of Chaim Eliyahu Piekarski and Devorah Leah Samuels, 7 Teves 5785 | https://files.anash.org/uploads/2025/01/Piekarski-7-Teves-5785-Hebrew.pdf
+pk_c name Chaim Eliyahu|Piekarski/חיים אליהו|פיקרסקי
+pk_c dad ?|Piekarski/?|פיקרסקי =pkb
+pkb wife ?|Piekarski/?|פיקרסקי née Svid/סוויד =pkw
+pkw dad Chaim|Svid/חיים|סוויד
+[a:אברהם סנדר נמצוב] dau ?|Samuels/?|סעמיועלס =nzd
+nzd husb Yaakov Zalman Chaim|Samuels/יעקב זלמן חיים|סעמיועלס =yzs
+[a:שלום דובער שפירא (בן ליפמאן)>k:נחמה>w:שמואל סעמיועלס] of yzs nzd
+== 73b9a03d87 | teshura of the bar mitzvah of Dovber Zaklas of Elad, 3 Kislev 5781 | https://col.org.il/files/uploads/original/2020/12/5fd34a14d9898_1607682580.pdf
+[a:חיים יהושע זקלס] son Dovber|Zaklas/דובער|זקלס ; b 5768
+== 83facc86a4 | teshura of the wedding of Menachem Mendel Kramer and Mushka Neuman, 12 Tammuz 5785 | https://files.anash.org/uploads/2025/07/Teshura-Kramer.pdf
+[m:117902|Yosef Kramer] of [a:אריה לייב קרמר>k:יצחק מיכל קרמר] [a:חיים מרדכי אייזיק חדקוב>k:חיה רבקה קרמר]
+[a:אריה לייב קרמר>k:יצחק מיכל קרמר] son ?|Kramer/?|קרעמער =kfa
+kfa son Menachem Mendel|Kramer/מנחם מענדל|קרעמער =kmm
+kmm wife Mushka|Kramer/מושקא|קרעמער née Neuman/נוימן
+kfa son Aryeh Leib|Kramer/ארי' ליב|קרעמער
+kfa son Chaim Mordechai Isaac|Kramer/חיים מרדכי אייזיק|קרעמער
+== 9d18298f83 | teshura of the bar mitzvah of Yosef Yitzchok Gansburg, 12 Tammuz 5780 | https://col.org.il/files/uploads/original/2020/07/5f045fb34351c_1594122163.pdf
+[a:דוד לייב אופן>k:נחמה דינה>w:ישראל גנזבורג] dad Avrohom Shlomo|Gansburg/אברהם שלמה|גנזבורג
+[a:דוד לייב אופן>k:נחמה דינה>w:ישראל גנזבורג] son Yosef Yitzchok|Gansburg/יוסף יצחק|גנזבורג ; b 5767
+== n22151b45b | teshura of the bar mitzvah of Binyomin Eliyahu Gorodetsky, 26 Cheshvan 5776 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2020/01/29-01-2020-16-56-23-חלק-א.pdf
+[m:5607696|Yossef Y. Gorodetsky] son Binyomin Eliyahu|Gorodetsky/בנימין אליהו|גורודצקי ; b 5763
+== n28ebf4cff | teshura of the wedding of Oshri Bogler and Chaya Mushka Elituv, 7 Adar II 5771 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/archive/files/update-519.pdf
+[a:שאול משה אליטוב>k:?אושרי בוגלר>w:אושרי בוגלר] name Oshri|Bogler/אושרי|בוגלר
+[a:שאול משה אליטוב>k:?אושרי בוגלר] name Chaya Mushka|Bogler/חיה מושקא|בוגלר ; b 5750
+== n3f33492a6 | teshura of the bar mitzvah of Aryeh Leib Pevzner, 21 Iyar 5771, Paris | https://media.chabad.info/chabadinfoheb/wp-content/uploads/archive/files/62273_he_1.pdf
+[m:117848|Arie Pevzner] name Aryeh Leib|Pevzner/ארי' לייב|פבזנר ; b 5758
+== n4c5d08692 | teshura of the wedding of Shmuel Yisroel and Shira Suchayek, 23 Sivan 5783, Tzfas | https://chabad.info/wp-content/uploads/2023/06/16-06-2023-09-06-52-__תניא-תשורה-לחתונת-שירה.pdf
+[a:בנימין סוחייק>f] dau Shira|Suchayek/שירה|סוחייק =shs
+shs husb Shmuel Yisroel/שמואל ישראל
+== n5bd2b17fe | teshura of the bar mitzvah of Sholom Dovber Maman, 4 Cheshvan 5772 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/archive/files/64803_he_1.pdf
+[a:שלמה חנניה ממן>k:שלום דובער ממן] : ; b 5759
+== n5c039485b | teshura of the wedding of Schneur Zalman Segal and Rivka Kalifa, 12 Sivan 5784 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2024/06/19-06-2024-11-36-32-תשורה-סגל-קאליפא.pdf
+[a:ירמיהו קאליפא>k:?שניאור זלמן הלוי סגל] name Rivka|Segal/רבקה|סגל née Kalifa/קאליפא
+[a:ירמיהו קאליפא>k:?שניאור זלמן הלוי סגל>w:שניאור זלמן הלוי סגל] dad Dovid|Segal/דוד|סגל
+== n63ed4484f | teshura of the wedding of Yosef Yitzchok Assouline and Naomi Sagiv, 25 Sivan 5783 | https://chabad.info/wp-content/uploads/2023/06/14-06-2023-21-48-56-תשובות-ומענות-ממלך-המשיח-תנשא.pdf
+new man Yosef Yitzchok|Assouline/יוסף יצחק|אסולין =yya
+yya wife Naomi|Assouline/נעמי|אסולין née Sagiv/שגיב =yyn
+yyn dad ?|Sagiv/?|שגיב =yyd
+yyd mom Chana|Sagiv/חנה|שגיב
+== n79f289627 | teshura of the wedding of Menachem Mendel Heilprin, 22 Av 5783 | https://chabad.info/wp-content/uploads/2024/02/22-02-2024-08-18-58-תשורה-15.pdf
+[a:שמואל אלעזר היילפרין>k:משה צבי היילפרין] son Menachem Mendel|Heilprin/מנחם מענדל|היילפרין =mmh
+mmh wife Devorah Leah|Heilprin/דבורה לאה|היילפרין
+== n7aae856c4 | teshura of the wedding of Eliezer Shlomo Maimoni and Chana Chelek, 25 Cheshvan 5784 | https://chabad.info/wp-content/uploads/2023/11/19-11-2023-22-38-19-עימוד-התשורה.pdf
+new man Eliezer Shlomo|Maimoni/אליעזר שלמה|מימוני =esm
+esm wife Chana|Maimoni/חנה|מימוני née Chelek/חלק
+== n800b88e88 | teshura of the wedding of Yosef Yitzchok Gansburg and Sarah Rochel Hertzel, 25 Adar I 5784 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2024/03/10-03-2024-00-40-25-תשורת-גאנזבורג-הרצל-כה-אדר-א-תשפד.pdf
+[a:שניאור זלמן הרצל] son Yaakov Yisroel|Hertzel/יעקב ישראל|הרצל ; b 5770
+== n8adb62297 | teshura of the wedding of Levi Yitzchok Orenstein and Miriam Rabinowitz, 5 Kislev 5785 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2024/12/16-12-2024-21-02-55-קונטרס-עבודת-הבירורים-1.pdf
+[a:אברהם מאיר רבינוביץ>k:?לוי יצחק אורנשטיין>w:לוי יצחק אורנשטיין] isx [a:משה אורנשטיין>k:לוי יצחק אורנשטיין]
+[a:אברהם מאיר רבינוביץ>k:?לוי יצחק אורנשטיין] name Miriam|Orenstein/מרים|אורנשטיין née Rabinowitz/רבינוביץ
+== n9d6af3538 | teshura of the wedding of Shlomo Cohen and Menucha Rochel Blank, 18 Av 5782 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2022/08/17-08-2022-15-20-48-תשורה-שלומי-כהן-מערכת-אוצורת-להגהה-לפני-דפוס.pdf
+coh_mr mom ?|Blank/?|בלאנק née Lev/לב =blw
+blw dad Avrohom Leib|Lev/אברהם לייב|לב
+== na00289d2f | teshura of the wedding of Schneur Zalman Farkash, 3 Tammuz 5784 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2024/07/21-07-2024-11-30-03-0c6f3524-9158-4405-937f-627b2fdc93b9.pdf
+new man Avrohom Shmuel|Farkash/אברהם שמואל|פרקש =asf
+asf wife Dorot|Farkash/דורות|פרקש
+asf son Schneur Zalman|Farkash/שניאור זלמן|פרקש =asz
+asz wife Devorah Leah|Farkash/דבורה לאה|פרקש
+asf son Yisroel|Farkash/ישראל|פרקש
+== na2768acd7 | teshura of the wedding of Aharon Kuperman and Yehudis Cohen, 28 Nissan 5780 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2020/04/23-04-2020-12-28-32-חתנים-ונערים.pdf
+new man Aharon|Kuperman/אהרן|קופרמן =akp
+akp wife Yehudis|Kuperman/יהודית|קופרמן née Cohen/כהן
+== nd81179409 | teshura of the wedding of Mordechai Shmuel Axelrod and a daughter of the Goldberg family, 15 Elul 5784 | https://chabad.info/wp-content/uploads/2024/09/19-09-2024-10-07-21-מענדל-חאניעס-עם-כריכה-1.pdf
+gb_f dau ?|Axelrod/?|אקסלרוד née Goldberg/גולדברג =gxa
+gxa husb Mordechai Shmuel|Axelrod/מרדכי שמואל|אקסלרוד
+gb_f son Simcha Bunim|Goldberg/שמחה בונם|גולדברג
+gb_f son Yosef|Goldberg/יוסף|גולדברג
+gb_f son Sholom|Goldberg/שלום|גולדברג
+== nd91b8753a | teshura of the wedding of Zelig Mordechai Zeitkin and Rivka Pizem, 13 Av 5782 | https://chabad.info/wp-content/uploads/2022/08/18-08-2022-10-50-16-002.pdf
+[a:יוסף אברהם פיזם>k:?זעליג מרדכי צייטקין] name Rivka|Zeitkin/רבקה|צייטקין née Pizem/פיזם
+[a:יוסף אברהם פיזם>k:?זעליג מרדכי צייטקין>w:זעליג מרדכי צייטקין] dad Boruch|Zeitkin/ברוך|צייטקין =bzt
+bzt wife Leah|Zeitkin/לאה|צייטקין
+== nda9af2b0e | teshura of the bar mitzvah of Dovid Ben Tzion Baron, 8 Av 5778 | https://chabad.info/wp-content/uploads/2018/07/20-07-2018-03-41-15-תשורה-בר-מצוה-ברוין.pdf
+new man Dovid Ben Tzion|Baron/דוד בן ציון|ברון ; b 5765
+== ndb4246f69 | teshura of the wedding of Yehuda Lipsh and Mushka Malka Dekel, 12 Tammuz 5781 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2021/06/28-06-2021-11-52-41-תשורה-ליפש-להפצה-copy.pdf
+[a:נועם דקל>k:?יהודה ליפש] name Mushka Malka|Lipsh/מושקא מלכה|ליפש née Dekel/דקל
+== ned6505a2c | teshura of the wedding of Yisroel Dov Ber Tirnover and Miriam Lipsh, 10 Kislev 5785 | https://chabad.info/wp-content/uploads/2025/01/14-01-2025-11-56-24-סימני-תורה-1.pdf
+new man Yisroel Dov Ber|Tirnover/ישראל דב בער|טירנואר =idt
+idt wife Miriam|Tirnover/מרים|טירנואר née Lipsh/ליפש =mrl
+mrl bro Menachem Mendel|Lipsh/מנחם מענדל|ליפש
+== nf78c2fda5 | teshura of the wedding of Eliyahu Azagui and Chaya Mushka Musik, 6 Adar I 5784 | https://media.chabad.info/chabadinfoheb/wp-content/uploads/2024/02/27-02-2024-18-51-25-תשורה-עזאגווי-מוסיק.-ו-אדר-תשפד.pdf
+new man Eliyahu Shlomo Tzedek Yaakov Refoel|Azagui/אליהו שלמה צדק יעקב רפאל|עזאגווי =eaz
+eaz dad Moshe|Azagui/משה|עזאגווי =maz
+maz wife Leah|Azagui/לאה|עזאגווי
+eaz wife Chaya Mushka|Azagui/חיה מושקא|עזאגווי née Musik/מוסיק =cma
+cma dad Gilad|Musik/גלעד|מוסיק =gmk
+gmk wife Sarah Sharon|Musik/שרה שרון|מוסיק
+== nf9da9e2b5 | teshura of the wedding of Shmuel Korf and Breina Matzkin, 1 Adar I 5782 | https://chabad.info/wp-content/uploads/2022/02/06-02-2022-09-45-12-תשורה-קארף-מאצקין.pdf
+[m:117693|Dovid Aba Mochkin>k:ברינה>w:שמואלי קארף] name Shmuel|Korf/שמואל|קארף
+mz_l isx [m:6699193|Laivy Mochkin]
+mz_d isx [m:117693|Dovid Aba Mochkin]
+mz_cd isx [a:יצחק קוסופסקי]
+mz_dd dad Peretz|Mochkin/פרץ|מאצקין
+== 8942a36169 | teshura of the wedding of Isaac Gershon Mintz and Feiga Rivka Tiefenbrunn, 19 Adar 5781 | https://files.anash.org/uploads/2021/03/%D7%94%D7%A0%D7%A9%D7%99%D7%90.pdf
+[a:אפרים שמואל מינץ>k:אייזיק גרשון מינץ] wife Feiga Rivka|Mintz/פייגא רבקה|מינץ née Tiefenbrunn/טיפנברון
+== 9648c29861 | teshura of the wedding of Chaim Yisroel Efraim Fishel Henig and Genesya Shifra Bistritzky, 20 Adar 5781 | https://chabad.info/wp-content/uploads/2021/03/05-03-2021-13-50-33-תשורה-לשיתוף.pdf
+[a:שניאור זלמן הניג>k:פישי הניג] name Chaim Yisroel Efraim Fishel|Henig/חיים ישראל אפרים פישל|הניג
+[a:שניאור זלמן הניג>k:פישי הניג] wife Genesya Shifra|Henig/גנעסיא שפרה|הניג née Bistritzky/ביסטריצקי =gsh
+gsh of [a:מרדכי ביסטריצקי] [a:מרדכי ביסטריצקי>w:ביילא]
+== c2a57427fd | teshura of the wedding of Azriel Feigin and Chaya Mushka Gurary, 10 Tammuz 5780 | https://col.org.il/files/uploads/original/2020/07/5f00d71835460_1593890584.pdf
+[a:יצחק מאיר גוראריה] son ?|Gurary/?|גוראריה =gsx
+gsx dau Chaya Mushka|Feigin/חיה מושקא|פייגין née Gurary/גוראריה =cmf
+[a:ראובן פייגין>k:עזריאל פייגין] couple cmf
+== f4259e3301 | teshura of the wedding of Daniel Dovid Naki and Shaina Bracha Vortzov, 19 Adar 5780 | https://col.org.il/files/uploads/original/2020/03/5e6fdc83d7226_1584389251.pdf
+[a:יוסף יעקב נקי>k:דניאל דוד נקי] wife Shaina Bracha|Naki/שיינא ברכה|נקי née Vortzov/וורצוב
+== 385036b67c | teshura of the wedding of Yitzchok Meir Maidantzik and Chana Pesia, 12 Elul 5778 | https://chabad.info/wp-content/uploads/2018/08/23-08-2018-21-59-35-תשורה-איצה-מיידנציק-לאינפו.pdf
+[a:ישראל מיידנצ'יק>k:יצחק מאיר מיידנציק] wife Chana Pesia|Maidantzik/חנה פעסיא|מיידנצ'יק
+== sandroy | Chabadpedia, "יצחק סנדרוי" and "שגיב עמית" (copy of 24 Dec 2026) |
+[a:יצחק סנדרוי>w:?יצחק סנדרוי] less f
+[a:יצחק סנדרוי>w:?יצחק סנדרוי] is [a:יצחק סנדרוי>w:רבקה]

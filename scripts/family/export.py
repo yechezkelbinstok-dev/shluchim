@@ -226,6 +226,7 @@ for i in order:
     if f: o['f']=f'heads/{f}'
     elif i in SPEC and SPEC[i][0] in FACE: o['f']=f'rebbeim/{FACE[SPEC[i][0]]}'
     elif x.get('art') in FACES: o['f']=f"people/{FACES[x['art']][0]}"   # his own picture on Chabadpedia, cropped to the face
+    elif x.get('face'): o['f']='people/'+x['face']   # (from the article of one of his family)
     if o['n'][0] in NESIUS:
         o['r']=list(NESIUS[o['n'][0]])
         if not o.get('d'): o['d']=NESIUS[o['n'][0]][1]

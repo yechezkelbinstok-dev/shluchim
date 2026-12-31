@@ -914,3 +914,14 @@ Lantzut=Łańcut|לאנצוט
 Grodzisk|גרודז׳יסק
 Dovrat|דברת
 Berezin|בערעזין
+Beshenkovitz=Beshankovichy|בעשענקאוויטש
+Fischach|פישאך
+Potchep=Pochep|פאטשעפ
+Slobodka|סלאבאדקא
+Andijan|אנדיז׳אן
+Westerbork|וסטרבורק
+Sobibor|סוביבור
+Lampertheim|למפרטהיים
+Kolin|קולין
+Hanau|האנאו
+Moshav Achiezer=Achiezer|מושב אחיעזר

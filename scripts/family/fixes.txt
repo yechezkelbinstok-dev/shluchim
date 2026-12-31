@@ -1565,3 +1565,20 @@ bo384m : ; d 27 Tishrei 5785
 == notik-3 | COLlive's mazal tov posts, August 2026: Tzemach Dovid Notik (Montreal) ben Moishe and Chaya Mushka Balulu bas Gershom | https://collive.com/mazel-tov/
 [m:1617611|Moishe Notik] son Tzemach Dovid|Notik/צמח דוד|נוטיק + Chaya Mushka|Notik/חיה מושקא|נוטיק née Balulu/בלולו =tdn,tdw
 tdw dad Gershom|Balulu/גרשום|בלולו
+== same-9 | the same person twice (Chabadpedia) |
+[a:שטערנא שרה שניאורסון (אשת אדמו"ר הרש"ב)] isx [a:יוסף יצחק שניאורסון (אוורוטש)>k:שטערנא שרה שניאורסון]
+[a:רחמים בנין] isx [m:118209|Ramy Banin]
+[a:יעקב ישראל וגנר] isx [a:עקיבא וגנר>f>k:יעקב ישראל וגנר]
+[a:רחל בולטון] isx [a:טוביה בולטון>w:רחל בולטון]
+[a:אברהם דוד טננהויז] isx tenn_ad
+[a:רפאל סלומון] isx [m:118119|Refoel Salomon]
+[m:118266|Pinchas Vishedski] isx [m:118694|Pinchas Vishedski]
+[m:4669173|Shmulik Tewel>f] isx [a:מנחם יעקב רייניץ>k:מלכה>w:שניאור זלמן טעוול>f]
+[m:117595|Raphael Tennenhaus>k:שמולי טננהויז] isx tenn_sh
+== altein | the owner, Dec 31; Chabadpedia, "מרדכי דוב אלטיין", "ישראל מאיר אלטיין", "דוד אוקינוב" (copy of 24 Dec 2026): two first cousins, both Yosef Yitzchok Altein. Ita Okunov's husband is Reb Yisroel Meir's; Reb Mordechai Dov's passed away a bochur |
+[a:דוד אוקינוב>k:איטא>w:יוסף יצחק אלטיין] is [a:ישראל מאיר אלטיין>k:יוסי אלטיין]
+[a:דוד אוקינוב>k:איטא>w:יוסף יצחק אלטיין] name Yosef Yitzchok|Altein/יוסף יצחק|אלטיין
+[a:מרדכי דוב אלטיין>k:יוסף יצחק אלטיין] : ; d 23 Nissan 5760
+== binstok | the owner's own family: his listing on the map and he on the tree are one |
+[a:ישראל בער מוועליז'>k:ציפה שרה רובין>k:?>k:יורי יבריסון>k:מאשה ארשינוב>k:זלמן יהודה ארשינוב>w:אסתר בינשטוק>f>k:יחזקאל בינשטוק] is [m:extra-us-cincinnati-yeshiva-gedolah|Yechezkel Binstok]
+[a:ישראל בער מוועליז'>k:ציפה שרה רובין>k:?>k:יורי יבריסון>k:מאשה ארשינוב>k:זלמן יהודה ארשינוב>w:אסתר בינשטוק>f>k:יחזקאל בינשטוק] name Yechezkel|Binstok/יחזקאל|בינשטוק
