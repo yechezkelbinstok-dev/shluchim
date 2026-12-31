@@ -6,13 +6,10 @@
 import sys,re,json,pickle,collections,math
 sys.argv=['x']
 from twice import P,H,IDS,X,G,PL,KID,SZ,age,nm,R,S,HE,q_,ONE,TOT
-from own import key
 E=json.load(open(R+'data/lchaims.json'))
 HJ=json.load(open(R+'web/data/he.json'))
 # ---- names
-NK={'mendy':'mendel','mendi':'mendel','mush':'mushka','mussie':'mushka','mussi':'mushka','mushky':'mushka','mushkie':'mushka','mushki':'mushka','moussia':'mushka','musya':'mushka','musia':'mushka','moussie':'mushka','chayale':'chaya','chayala':'chaya'}
-def k1(w):
-    w=re.sub(r"[^a-z]",'',w.lower()); return key(NK.get(w,w))
+from told import nick as k1
 DROP={'halevi','hacohen','hakohen',''}
 def gk(s): return frozenset(z for z in(k1(w) for w in re.split(r'[\s\-]+',s) if w.lower() not in DROP and len(re.sub('[^A-Za-z]','',w))>1) if z)
 vow=lambda w:re.sub(r'(.)\1+',r'\1',re.sub(r"[^a-z]",'',w.lower()))
@@ -131,6 +128,18 @@ def fathers(e,z):
     return o
 def kid_of(p,g,f):
     return [k for k in KID[p] if bool(P[k].get('x'))==bool(f) and any(ok(g,v) for v in GV[k])]
+def already(p,e,z):
+    """the couple stands there among the family's children, under a longer name: one of that sex, married into the other's family"""
+    o='k' if z=='g' else 'g'
+    for k in KID[p]:
+        if bool(P[k].get('x'))!=(z=='k'): continue
+        for w in P[k].get('s',[]):
+            q=par(w,0); fs=([P[w]['m'][0]] if P[w].get('m') else [])+(FA[q][:1] if q>=0 else []) if z=='g' else FA[w][:1]
+            if any(sur(e[o][1],f) for f in fs):
+                a,b=gk(e[z][0]),gk(e[o][0]); x=any(a&t for t in GV[k]); y=any(b&t for t in GV[w])
+                if x and y or x and not GV[w] or y and any({t[:1] for t in a}&{t[:1] for t in g} for g in GV[k]) or x and not any(b and t for t in GV[w]): return k,w
+                if x or y: return k,w
+    return None
 def who(e,z,hide=None):
     """the tree's person for one side of the couple: (person, how) or (None, why not)"""
     f=1 if z=='k' else 0; o='g' if f else 'k'; g=gk(e[z][0]); y=ypost(e); c=[]
@@ -147,22 +156,118 @@ def who(e,z,hide=None):
         if len(k)==1 and k[0] in [q[1] for q in c]: return k[0],'person'
         return None,'a child by that name, married to another'
     return None,'no' if not c else 'not sure'
+# ---- the Hebrew of a name as the posts spell it: as the tree and the map have it
+from en import translit
+import unicodedata
+HG=[collections.defaultdict(collections.Counter),collections.defaultdict(collections.Counter)]; HS=collections.defaultdict(collections.Counter)
+lo=lambda w:re.sub(r"[^a-z\-]",'',unicodedata.normalize('NFD',w.lower().replace("'",'')))
+for x in P:
+    e,h=x['n']; k=x.get('k',[1,1]); a,b=e.split(),h.split()
+    if not e or not h: continue
+    if len(a)-k[0]==len(b)-k[1]>0:
+        for u,v in zip(a[:len(a)-k[0]],b[:len(b)-k[1]]): HG[1 if x.get('x') else 0][lo(u)][v]+=1
+    if k[0] and k[1] and len(a)>k[0]: HS[lo(' '.join(a[-k[0]:]).replace(' ','-'))][' '.join(b[-k[1]:])]+=1
+    if x.get('m'): HS[lo(x['m'][0].replace(' ','-'))][x['m'][1]]+=1
+for u,v in HJ['first'].items():
+    if ' ' not in u: 
+        for f in(0,1): HG[f][lo(u)][v]+=3
+for u,v in HJ['last'].items(): HS[lo(u.replace(' ','-'))][v]+=5
+HAND={}
+miss=collections.Counter()
+def hgiv(s,f):
+    o=[]
+    for w in re.split(r'[\s\-]+',s):
+        if not lo(w): continue
+        c=HG[f].get(lo(w)) or HG[1-f].get(lo(w))
+        if lo(w) in HAND1: o.append(HAND1[lo(w)])
+        elif c: o.append(c.most_common(1)[0][0])
+        else: miss['1 '+w]+=1; return ''
+    return ' '.join(o)
+def hsur(s):
+    k=lo(s.strip().replace(' ','-'))
+    if k in HAND2: return HAND2[k]
+    if k in HS: return HS[k].most_common(1)[0][0]
+    c=[(difflib.SequenceMatcher(None,k,z).ratio(),sum(n.values()),z) for z,n in HS.items() if sk(z)==sk(k)]
+    if c and max(c)[0]>=.7: return HS[max(c)[2]].most_common(1)[0][0]
+    if '-' in k:
+        q=[hsur(z) for z in s.replace('-',' ').split()]
+        if all(q): return ' '.join(q)
+    miss['2 '+s]+=1; return ''
+HAND1={}; HAND2={}
+try: HAND1,HAND2=json.load(open(R+'data/lchaims-he.json'))
+except FileNotFoundError: pass
+from twice import against
 if __name__=='__main__':
-    # how right the rules are: on the couples the tree has already by name
-    t=collections.Counter(); wr=[]
-    for e in E:
-        y=ypost(e); 
-        for z,f in(('g',0),('k',1)):
-            o='k' if z=='g' else 'g'
+    st=collections.Counter(); OPS=[]; USED={}; LOG=[]; NEWK={}
+    show=lambda e:f"{e['d']} {e['g'][0]} {e['g'][1]} ({e['g'][2]}) + {e['k'][0]} {e['k'][1]} ({e['k'][2]})"
+    d=lambda i:f"{nm(i)}{' née '+P[i]['m'][0] if P[i].get('m') else ''} < {nm(par(i,0)) if par(i,0)>=0 else '.'}"
+    blankw=lambda i:[w for w in P[i].get('s',[]) if not GV[w]]
+    mom=lambda F:(P[F]['s'][0] if len(P[F].get('s',[]))==1 else -1)
+    res=[]
+    # (one couple's l'chaim and wedding both: the wedding)
+    def twice_(a,b): return abs(int(a['d'][:4])*12+int(a['d'][5:7])-int(b['d'][:4])*12-int(b['d'][5:7]))<=14 and all(ok(gk(a[z][0]),gk(b[z][0])) and sur(a[z][1],b[z][1]) for z in 'gk')
+    BYK=collections.defaultdict(list)
+    for e in E: BYK[sk(e['g'][1].split('-')[-1]),sk(e['k'][1].split('-')[-1])].append(e)
+    SKIP_={id(min(a,b,key=lambda z:(bool(z['w']),len(twn(z['g'][2]))+len(twn(z['k'][2])),z['d']))) for v in BYK.values() for x,a in enumerate(v) for b in v[x+1:] if twice_(a,b)}
+    for n,e in enumerate(E):
+        if id(e) in SKIP_: st['the same couple posted twice']+=1; continue
+        y=ypost(e); done=False
+        # both on the tree as a couple already, or he (she) with a nameless one of that family
+        for z,o,f in(('g','k',0),('k','g',1)):
             for i in cand(gk(e[z][0]),e[z][1],f,y):
                 r,w=wifeok(i,gk(e[o][0]),e[o][1],1-f)
-                if r!='yes': continue
-                j,h=who(e,z,i); 
-                if h=='person': t['person '+('right' if j==i else 'wrong')]+=1; j!=i and wr.append((e,z,i,j,h))
-                elif h=='family':
-                    p=par(i,0)
-                    t['family '+('father not told' if p<0 else 'right' if p==j else 'wrong')]+=1; p>=0 and p!=j and wr.append((e,z,p,j,h))
-                else: t[h]+=1
-                break
-    print(t); show=lambda e:f"{e['d']} {e['g'][0]} {e['g'][1]} ({e['g'][2]}) + {e['k'][0]} {e['k'][1]} ({e['k'][2]})"
-    for e,z,i,j,h in wr[:40]: print(show(e),z,h,'| tree',i,nm(i),'<',nm(par(i,0)),'| rule',j,nm(j),'<',nm(par(j,0)))
+                if r in('yes','blank'): res.append((r,n,z,i,w)); done=True; break
+            if done: break
+        if done: continue
+        a,ha=who(e,'g'); b,hb=who(e,'k')
+        for z,x,h in(('g',a,ha),('k',b,hb)):
+            v=already(x,e,z) if h=='family' else None
+            if v: st['there already, by the family']+=1; LOG.append(('THERE',show(e),d(v[0]),'+',d(v[1]))); res.append(('yes',n,z,v[0],v[1])); done=True; break
+        if done: continue
+        if a is None and b is None: st['neither on the tree']+=1; continue
+        res.append(('pair',n,(a,ha),(b,hb)))
+    # (one man in two couples: not sure which)
+    cnt=collections.Counter()
+    for r in res:
+        if r[0]=='pair': cnt.update(x for x,h in r[2:] if h=='person')
+        else: cnt.update(r[3:5])
+    I=lambda i:IDS[i]
+    def new(e,z,**k):
+        g=re.sub(r'\s+',' ',e[z][0]); return dict(f=1 if z=='k' else 0,g=[g,hgiv(g,1 if z=='k' else 0)],s=[e[z][1],hsur(e[z][1])],**k)
+    for r in res:
+        n=r[1]; e=E[n]; w8={'d':e['d'],'w':1 if e['w'] else 0,'u':e['u']}
+        if r[0]!='pair':
+            _,_,z,i,w=r; o='k' if z=='g' else 'g'
+            if cnt[i]>1 or cnt[w]>1: st['twice in the posts']+=1; LOG.append(('TWICE',show(e),d(i))); continue
+            op=dict(k='couple',a=I(i),b=I(w),**w8)
+            if r[0]=='blank': op['name']=[e[o][0],hgiv(e[o][0],1 if o=='k' else 0)]; st['named']+=1; LOG.append(('NAME',show(e),d(i),'=',d(w)))
+            else: st['there already']+=1
+            for x,q in((i,z),(w,o)):
+                # (and he, or she, again by the parents: one person)
+                j,h=who(e,q,x)
+                if h=='person' and j!=x and j not in(i,w) and cnt[j]==0:
+                    ag=against(x,j)
+                    if ag or [v for v in P[j].get('s',[]) if GV[v]]: LOG.append(('DOUBLE, LEFT',show(e),d(x),'|',d(j),ag)); st['double, left']+=1
+                    else: OPS.append(dict(k='join',a=I(x),b=I(j))); st['double joined']+=1; LOG.append(('DOUBLE',show(e),d(x),'|',d(j)))
+                elif h=='family' and par(x,0)<0 and j!=x and not (P[x].get('b') and P[j].get('b') and P[x]['b']-P[j]['b']<16): OPS.append(dict(k='dad',a=I(x),pf=I(j),pm=I(mom(j)) if mom(j)>=0 else None)); st['father found']+=1; LOG.append(('FATHER',show(e),d(x),'<',d(j)))
+            OPS.append(op); continue
+        (a,ha),(b,hb)=r[2:]
+        if ha=='person' and cnt[a]>1 or hb=='person' and cnt[b]>1: st['twice in the posts']+=1; LOG.append(('TWICE',show(e),a and d(a),b and d(b))); continue
+        op=dict(k='pair',**w8)
+        for side,z,x,h in(('a','g',a,ha),('b','k',b,hb)):
+            if h=='person':
+                op[side]=I(x); bl=blankw(x)
+                if bl: op['bl_'+side]=I(bl[0])
+            else:
+                q=new(e,z)
+                if h=='family':
+                    key_=(x,z,tuple(sorted(gk(e[z][0]))))
+                    if any(k[0]==x and k[1]==z and ok(frozenset(k[2]),gk(e[z][0])) for k in NEWK): op=None; st['the same child twice']+=1; LOG.append(('CHILD TWICE',show(e))); break
+                    NEWK[key_]=n; q['pf']=I(x); q['pm']=I(mom(x)) if mom(x)>=0 else None
+                op[side]=q
+        if not op: continue
+        hs=tuple('person' if h=='person' else 'family' if h=='family' else '-' for h in(ha,hb)); st[f'{hs[0]} + {hs[1]}']+=1
+        LOG.append((f'{hs[0].upper()} + {hs[1].upper()}',show(e),d(a) if a is not None else '','=',d(b) if b is not None else '')); OPS.append(op)
+    json.dump(OPS,open(S+'lch.json','w'),ensure_ascii=False)
+    print('OPS',len(OPS),dict(st)); print('NO HEBREW',len(miss),' '.join(f'{k}:{v}' for k,v in miss.most_common(900)))
+    for l in LOG: print(*l,sep=' | ')

@@ -17,6 +17,46 @@ if os.path.exists(SAME) and not os.environ.get('NOSAME'):
             if a.get(q) in(None,'',[]) or q in('b','d') and a.get(q)==1 and b.get(q): a[q]=b[q] if b.get(q) is not None else a.get(q)
     for i in range(len(X)):
         if up[i]==i: X[i]['sp']={tp(y) for y in X[i]['sp']}-{i}
+# (the l'chaim and wedding posts: lchaim.py's list, made of the tree without them)
+LCH=S+'lch.json'; NEWL=[]
+if os.path.exists(LCH) and not os.environ.get('NOSAME') and not os.environ.get('NOLCH'):
+    def one_(i,j):
+        i,j=tp(i),tp(j)
+        if i==j: return i
+        a,b=X[i],X[j]; up[j]=i; a['mp']=a['mp']+[z for z in b['mp'] if z not in a['mp']]; a['sp']=a['sp']|b['sp']
+        for q in set(b)-{'mp','sp','gx','gone'}:
+            if a.get(q) in(None,'',[]) or q in('b','d') and a.get(q)==1 and b.get(q): a[q]=b[q] if b.get(q) is not None else a.get(q)
+        return i
+    def man_(q,i=None):
+        # (gl: the given names as the post has them; née2: her family's name as it's spelled there)
+        if i is None: X.append({'pf':None,'pm':None,'sp':set(),'f':q['f'],'mp':[],'art':None,'b':None,'d':None,'desc':''}); up.append(len(up)); i=len(up)-1
+        x=X[i]; x['gl']=q['g']; x['first']=x['he']=q['g'][1] or q['g'][0]; NEWL.append(i)
+        if q['f']:
+            if x['pf'] is None: x['née']=q['s'][1] or q['s'][0]; x['née2']=q['s']
+        elif not(x['pf'] is not None and q.get('pf') is None): x['sur']=q['s']; x['he']+=' '+(q['s'][1] or q['s'][0])
+        for z in('pf','pm'):
+            if q.get(z) is not None and x[z] is None: x[z]=tp(q[z])
+        return i
+    for o in json.load(open(LCH)):
+        if o['k']=='join': one_(o['a'],o['b']); continue
+        if o['k']=='dad':
+            a=tp(o['a'])
+            if X[a]['pf'] is None: X[a]['pf']=tp(o['pf']); X[a]['pm']=tp(o['pm']) if o.get('pm') is not None else None
+            continue
+        if o['k']=='couple':
+            a,b=tp(o['a']),tp(o['b'])
+            if o.get('name') and not X[b].get('he') and not X[b]['mp']: x=X[b]; x['gl']=o['name']; x['first']=x['he']=o['name'][1] or o['name'][0]; NEWL.append(b)
+        else:
+            a,b=o['a'],o['b']; ia=tp(a) if isinstance(a,int) else None; ib=tp(b) if isinstance(b,int) else None
+            la=tp(o['bl_a']) if 'bl_a' in o else None; lb=tp(o['bl_b']) if 'bl_b' in o else None   # (his nameless wife, her nameless husband)
+            if ia is None: ia=man_(a,lb)
+            elif lb is not None: ia=one_(ia,lb)
+            if ib is None: ib=man_(b,la)
+            elif la is not None: ib=one_(ib,la)
+            a,b=ia,ib; X[a]['sp']=set(X[a]['sp'])|{b}; X[b]['sp']=set(X[b]['sp'])|{a}
+        for z in(a,b): X[z]['wed']=[o['d'],o['w'],o['u']]
+    for i in range(len(X)):
+        if up[i]==i: X[i]['sp']={tp(y) for y in X[i]['sp']}-{i}
 FST={cl(h) for h in HF.values()}|{cl(w) for w in FIX}
 ONES=[a for a,b in json.load(open(S+'ones.json'))]
 FEMX=(set(ONES)-{w for w in ONES if w in xL})|set(FIRSTX)
@@ -118,7 +158,7 @@ while True:
 # a family that showed 2; not a child known to be under 18 today)
 OLD=set(K); KIDS2=set()
 for i in K:
-    if i not in SPEC and not X[i]['mp'] and not X[i].get('art') and X[i].get('he') and not X[i].get('own') and not re.match('רב |רבה |רבי ',X[i]['he']):
+    if i not in SPEC and not X[i]['mp'] and not X[i].get('art') and X[i].get('he') and not X[i].get('own') and not X[i].get('gl') and not re.match('רב |רבה |רבי ',X[i]['he']):
         h=tidy(X[i]['he'])
         if h!=X[i]['he'] and h and cl(h.split()[-1]) in FST and not X[i]['f']:
             c=collections.Counter(cl(X[z]['he']).split()[-1] for z in live if X[z]['pf'] is not None and tp(X[z]['pf'])==i and X[z].get('art') and not X[z]['f'] and len(X[z]['he'].split())>1)
@@ -130,12 +170,14 @@ for rnd in range(6):   # (his children, theirs, and on)
     def child(i): return any(X[i][k] is not None and tp(X[i][k]) in OLD for k in('pf','pm'))
     for i in live:
         if i in K or not child(i): continue
-        if not X[i]['mp'] and not X[i].get('art') and X[i].get('he'): X[i]['he']=tidy(X[i]['he'])
+        if not X[i]['mp'] and not X[i].get('art') and X[i].get('he') and not X[i].get('gl'): X[i]['he']=tidy(X[i]['he'])
         ds=X[i].get('desc') or ''; ds=' '.join(ds) if isinstance(ds,list) else ds
         ds=re.split(r'(?:ילדי(?:ו|ה|הם)|בני(?:ו|ה|הם)|בנותי(?:ו|ה|הם)|להם בנים|לו ילדים)\s*[:,]',ds)[0]   # (not his children's years)
         if not X[i].get('b') and not X[i].get('art') and not X[i]['mp']:
             X[i]['b']=YB(ds,'(?:נולדה?|יליד[הת]?)')
-            if not X[i].get('d'): X[i]['d']=YB(ds,'(?:נפטרה?|נהרגה?|נרצחה?)')
+            # (a woman's own: "his daughter Rivka - passed away 5779, wife of ... - passed away 5776")
+            if not X[i].get('d'):
+                w3='נפטרה|נהרגה|נרצחה'; X[i]['d']=(YB(ds,'(?:'+w3+')') if re.search(w3,ds) else YB(ds,'(?:נפטר|נהרג|נרצח)(?!ה)') if not X[i]['f'] else None)
             # (a year in that line that's somebody else's)
             for q in(X[tp(X[i][z])] for z in('pf','pm') if X[i][z] is not None):
                 if X[i]['b'] and (q.get('b') and not 15<=X[i]['b']-q['b']<=70 or (q.get('d') or 0)>1 and X[i]['b']>q['d']+1): X[i]['b']=None
@@ -144,17 +186,18 @@ for rnd in range(6):   # (his children, theirs, and on)
         if (X[i].get('b') or 0)>5768 and not X[i].get('own'): continue
         s=[y for y in SP[i] if y not in K]
         for y in s:
-            if not X[y]['mp'] and not X[y].get('art') and X[y].get('he'): X[y]['he']=tidy(X[y]['he'])
+            if not X[y]['mp'] and not X[y].get('art') and X[y].get('he') and not X[y].get('gl'): X[y]['he']=tidy(X[y]['he'])
         s=[y for y in s if X[y].get('he') or X[y]['mp']]
         if X[i].get('he') or X[i]['mp'] or X[i].get('own') or any(X[y].get('he') and len(X[y]['he'].split())>1 or X[y]['mp'] or X[y].get('art') for y in SP[i]): KIDS2.add(i); KIDS2|=set(s)
     K|=KIDS2
     OLD=set(K)
     if len(K)==n0: break
+for _ in(0,1): K|={i for i in map(tp,NEWL) if adj[i]&K}
 # (a nameless one stays only as the link: a child's mother isn't needed, a husband's wife who has a father here is)
 while True:
     d=set()
     for i in K:
-        if named(i): continue
+        if named(i) or X[i].get('keep') and kids[i]&K: continue
         if X[i]['f'] and X[i]['pf'] is not None and SP[i]&K: continue
         if not X[i]['f'] and kids[i]&K and SP[i]&K and all(X[s]['pf'] is not None for s in SP[i]&K): continue
         d.add(i)

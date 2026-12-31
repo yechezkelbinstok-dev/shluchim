@@ -67,3 +67,5 @@ TOWN.update(P("מקרלין=Karlin|מסטולין=Stolin|מדזיקוב=Dzikov")
 LASTX.update(P("דיקשטיין=Dickstein|אלדשטיין=Aldstein|בורנשטין=Bornstein|דינרשטיין=Dinerstein|בורשטין=Burstein|פליקשטיין=Flikstein|מלכוויץ=Malchovitz|קורצטג=Kurztag|פרלקוורט=Perlkvart|לנכנר=Lanchner|גולדשטיין=Goldstein"))
 FIRSTX.update(P("צרנה=Tcherna|גמר=Gemar"))
 NAMEFIX.update({'ללביילא חמובנה רובשקין':'ביילא רובשקין','אברהם טבע בנהר':'אברהם','מרדכי מזלובין':"מרדכי מז'לובין"})
+
+FIRSTX.update(P('איריס=Iris|אידא=Ida|איידעלע=Eidele|יעטא=Yetta|אוריאלה=Uriela'))

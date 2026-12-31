@@ -150,6 +150,34 @@ NOT=[('מנחם כהן','אסתר'),('ישראל הכט','רחל'),('ישראל 
 # (his name, a wife's or child's: all the men who fit are one)
 YES=[('Yosef Lerman|Yossi Lerman','Esther'),('Shmuel Horowitz','Bracha'),('Menachem Mendel Feldman','Freida'),('Shmuel Vaisfiche','Sara'),('Berel Raskin|Sholom Dovber Raskin','Esther'),('Yosef Yitzchok Levin|Yossef Lewin','Bracha'),
  ('Yosef Yitzchok Lipsker|Yossi Lipsker','(Leah Tziv|Layah)'),('Sholom Dovber Levitin|Yitzchok Dovber Levitin|Berel Levitin','(Feiga|Fayge)'),('Menachem Mendel Gurary|Mendel Gurary','Esther')]
+APART={('משה קזרנובסקי',)}
+# (his wife twice, by hand: the names spelled too far apart)
+HERS=[('חיים קפלן','רבקה','שרה'),('זוסיא קאזאצקוב','ראדיא','ראדזיא'),('מרדכי מאיר בריסקי','אטל','עטיל'),('מרדכי מענדל קדנר','פריידא','שרה'),('יוסף מינקוביץ','פעסי','פיסי')]
+# (one father's child under two names, read by hand)
+SIBS={tuple(sorted(z.split('|'))) for z in """חיה עמינא שושנה ניומן|אמינה ניומן
+ניסן מור יוסף|ישראל ניסן מור יוסף
+מרדכי בעגון|מוטי בגון
+שלמה זלמן ברקוביץ'|שלמה ברקוביץ
+מלכה דובוב|מלכה מאנגעל
+גיטל קורניצר|גיטל שפיצר
+דבורה ריינא הומינר|דבורה ריינא הבלין
+אברהם מאיר פישר|מאיר פישר
+שמואל ליטווין|שמולי ליטווין
+אברהם צויבל|אבי צוויבל
+שלום דובער ויספיש|שלום דובער וייספיש
+יהודה ליב סלונים|יהודה סלונים
+הירשי מינקוביץ|הירש מינקוביץ
+אבי רפופורט|אברהם רפופורט
+נחמה דינה גולדשטיין|דיני אנטון
+ברוך נפתלי וילהלם|נפתלי וילהלם
+שלום מרגי|שלום דובער מרגי
+רחל שימענוביץ|רחל סימונוביץ
+משוקא מינקוביץ|מושקא מינקוביץ
+דובער אייזנמן|דובי אייזנמן
+אסתר דבוסקין|אסתר טייטלבוים
+שלום לאופר|שלום דובער לאופר
+חיים לייב פושניץ|לייבל פושניץ""".split('\n')}
+a_=lambda i:W[i].b
 no=lambda i,w:any(P[i]['n'][1]==a and (P[w]['n'][1] or ' ').startswith(b) for a,b in NOT)
 nm=lambda i:(P[i]['n'][0] or '?') if i>=0 else '.'
 def lam(i,j,pl):
@@ -206,8 +234,41 @@ if __name__=='__main__':
         # (who might be either of two who aren't one: neither)
         if any(z!=j and T(z)!=T(j) and not good(z,j,1) for z in amb[i]) or any(z!=i and T(z)!=T(i) and not good(z,i,1) for z in amb[j]): left.append((round(l,3),'either of two',k,nm(i),nm(j),t)); continue
         done.append((round(l,4),k,nm(i),nm(j),t,i,j)); join(i,j,k)
+    # one father's two children by one name (one of them the map's or the posts'), or by names that agree and married into one family; and by hand
+    from told import nick
+    g3=lambda i:frozenset(z for z in(nick(w) for w in P[i]['n'][0].split()[:-(P[i].get('k',[1,1])[0] or 1)] or P[i]['n'][0].split()) if z)
+    def fams(i):
+        o=set()
+        for w in {T(v) for v in P[i].get('s',[])}:
+            q=W[w].p[0]
+            if not P[i].get('x'): o|={P[w]['m'][1]} if P[w].get('m') else {P[q]['n'][1].split()[-1]} if q>=0 and P[q]['n'][1] else set()
+            elif P[w]['n'][1]: o.add(P[w]['n'][1].split()[-1])
+        return o
+    def near(a,b): return any(NMS.skel(x)&NMS.skel(y) for x in a for y in b)
+    for f in range(len(P)):
+        if T(f)!=f or P[f].get('x') or IDS[f] in SPEC: continue
+        ks=sorted(kd(f))
+        for a in range(len(ks)):
+            for b in range(a+1,len(ks)):
+                u,v=T(ks[a]),T(ks[b]); q=tuple(sorted((P[u]['n'][1],P[v]['n'][1])))
+                if u==v or bool(P[u].get('x'))!=bool(P[v].get('x')) or not W[u].g or not W[v].g or (P[f]['n'][1],) in APART: continue
+                if W[u].a and W[v].a or a_(u) and a_(v) and abs(a_(u)-a_(v))>1 or W[u].p[1]>=0 and W[v].p[1]>=0 and T(W[u].p[1])!=T(W[v].p[1]) and dif(W[u].p[1],W[v].p[1]): continue
+                x,y=fams(u),fams(v); one=P[u]['n'][1]==P[v]['n'][1]; hand=q in SIBS
+                if hand or one and not(x and y and not near(x,y)) or x and y and near(x,y) and (ok(g3(u),g3(v)) or ok(G[u][1],G[v][1])): join(u,v,'one child twice')
+                elif ok(g3(u),g3(v)) and (one or not(x and y)): left.append((0,'one father',nm(f),nm(u),nm(v),u,v))
+    # one man's wife (one woman's husband) told of twice: "his wife Chana Etka" in his article, "and Chana" in his son's
+    key2=lambda w:re.sub('[אהיוע]','',re.sub('[ז]','ס',w))
+    for i in range(len(P)):
+        s=sorted({T(w) for w in P[i].get('s',[])})
+        for a in range(len(s)):
+            for b in range(a+1,len(s)):
+                u,v=T(s[a]),T(s[b])
+                if u==v or IDS[u] in SPEC or IDS[v] in SPEC or W[u].a and W[v].a or X[IDS[i]].get('line') or not W[u].g or not W[v].g: continue
+                x,y=P[u]['n'][1].split()[:-1] or P[u]['n'][1].split(),P[v]['n'][1].split()[:-1] or P[v]['n'][1].split(); m=lambda z:nz(P[z]['m'][1]) if P[z].get('m') else ''
+                if m(u) and m(v) and m(u)!=m(v) and not any(P[i]['n'][1]==h for h,_,_ in HERS) or (P[i]['n'][1],) in APART: continue
+                if any(P[i]['n'][1]==h and (x[0].startswith(p) and y[0].startswith(q) or x[0].startswith(q) and y[0].startswith(p)) for h,p,q in HERS) or ok(frozenset(x),frozenset(y)) or not dif(u,v) or m(u) and m(u)==m(v) and set(map(key2,x))&set(map(key2,y)): join(u,v,'one wife twice')
     json.dump(OUT,open(S+'same.json','w'))
     print('chance of one wrong among them, summed:',round(sum(z[0] for z in done),2)); print(len(OUT),{k:len(v) for k,v in WHY.items()},collections.Counter(z[1] for z in left))
     for z in done: print('JOINED',*z)
-    for k in('his parent','their child'): [print(k.upper(),nm(i),P[i]['n'][1],'|',nm(j),P[j]['n'][1]) for i,j in WHY.get(k,[])]
+    for k in('his parent','their child','one child twice','one wife twice'): [print(k.upper(),nm(i),P[i]['n'][1],'|',nm(j),P[j]['n'][1]) for i,j in WHY.get(k,[])]
     for z in left: print('LEFT',*z)

@@ -490,7 +490,9 @@ for k in kidsof(a_('יצחק פרץ ליפשיץ')):
 da=next(i for i in range(len(X)) if up[i]==i and (X[i].get('he') or '')=='דוד אלטיין'); own_('שלמה אלטיין',0,'Shlomo Altein',da,tp(next(iter(X[da]['sp']))),5768,q='b')
 # (Shraga Feivel Browd's son Levi, and his son Shmuel)
 fb=next(i for i in range(len(X)) if up[i]==i and (X[i].get('he') or '')=='שרגא פייוול בראוד'); fm=tp(next(iter(X[fb]['sp']))); X[fb]['sur']=('Browd','בראוד')
-lb=own_('לוי בראוד',0,'Levi Browd',fb,fm); own_('שמואל בראוד',0,'Shmuel Browd',lb,None,5769,q='b')
+lb=own_('לוי בראוד',0,'Levi Browd',fb,fm); 
+yj=next(i for i in range(len(X)) if up[i]==i and (X[i].get('he') or '')=='יוסף יצחק יוניק'); bj=own_('בת שבע בראוד',1,'Batsheva Browd',yj,next((tp(y) for y in X[yj]['sp']),None)); X[bj]['née']='יוניק'; couple(lb,bj)
+own_('שמואל בראוד',0,'Shmuel Browd',lb,bj,5769,q='b')
 # (Yosef Yitzchok Levin of Palo Alto, Sholom Dovber Popack's son-in-law, is Dovber's son)
 d=[k for k in kidsof(a_('שלום דובער פופאק')) if (X[k].get('he') or '').startswith('דינה')]; m=[i for i in range(len(X)) if up[i]==i and any('117564' in MP[z]['ls'] and MP[z]['k']=='Yosef Levin' for z in X[i]['mp'])] if 'MP' in globals() else []
 print('Levin of Palo Alto',d,m)
@@ -499,6 +501,7 @@ if d and m:
     for y in h: one(m[0],y)
     for y in w: one(d[0],y)
     X[m[0]]['sp']={d[0]}; X[d[0]]['sp']={m[0]}; X[m[0]]['pf']=own_('דובער לוין',0,'Dovber Levin')
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'marriages.py')).read())
 pickle.dump((X,up,fam,mi,SPEC),open(S+'tree2.pkl','wb'))
 if __name__=='__main__':
     print(dict(stat))

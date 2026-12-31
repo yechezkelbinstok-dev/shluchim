@@ -54,6 +54,7 @@ def first(i):
         # (a name the map has no Hebrew for: as his article has it)
         if not a and X[i].get('he'): f,l=split(X[i]['he'],X[i]['f']); a=f
         return q['firstName'].strip(),a
+    if X[i].get('gl') and i not in SPEC: return X[i]['gl'][0],X[i]['gl'][1]
     if X[i].get('first') and i not in SPEC: h=X[i]['first']; return ' '.join(ename(cl(w),1)[0] for w in h.split()),h
     h=X[i].get('he') or ''
     if not h: return '',''
@@ -117,7 +118,7 @@ for i in order:
     else:
         if x['f']:
             own=last(i); hl=('','')
-            if x.get('née') and par(i,'pf') is None and not s: own=(elname(cl(x['née']))[0],x['née'])
+            if x.get('née') and par(i,'pf') is None and not s: own=tuple(x.get('née2') or (elname(cl(x['née']))[0],x['née']))
             if s: q=s[0][1]; hl=(q['lastName'].strip(),hw1(q['lastName'],'last'))
             elif len(hus)>=1:
                 # (whose name she's under in her own article, or the last husband's)

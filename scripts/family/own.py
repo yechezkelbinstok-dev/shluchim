@@ -37,15 +37,7 @@ def join(i,j):
         u,v=sorted(s,key=lambda y:(not X[y].get('art'),not X[y]['mp'],not X[y].get('he')))
         if not (X[u].get('art') and X[v].get('art')) and not (X[u]['mp'] and X[v]['mp']) and (alike(u,v) or not toks(u) or not toks(v)) and (X[u]['pf'] is None or X[v]['pf'] is None or tp(X[u]['pf'])==tp(X[v]['pf'])): join(u,v)
     return i
-# ---- one name, told two ways: Yudi for Yehuda, Mayer for מאיר
-GR={}
-for g in re.search(r'const CALLED = `(.*?)`',open(W0+'web/family.html').read() if (W0:='/home/user/shluchim/') else '',re.S)[1].split(';'):
-    w=g.split(); [GR.setdefault(z,w[0]) for z in w]
-GR.update({z:'freida' for z in 'freida freidy fraida fraidy fraidi freidi frida frieda freyda fradi'.split()})
-for z in 'nechemia nochum yechiel yoel yechezkel chana chaya chava hinda shmaryahu shimon'.split(): GR[z]=z
-GR.update(nachum='nochum',mayer='meir',meyer='meir',meir='meir',schneor='shneur',shneor='shneur',schneur='shneur',shneur='shneur',shaul='shaul',shauli='shaul')
-bones=lambda w:re.sub(r'(?!^)[aeiouyhw]','',re.sub(r'(.)\1+',r'\1',re.sub('tz|ts','z',w).replace('sch','s').replace('sh','s').replace('ch','h').replace('kh','h').replace('ph','f').replace('ck','k')))
-def key(w): w=re.sub(r"[^a-z]",'',w.lower()); return GR.get(w) or (bones(w) if len(w)>1 else '')
+from told import GR,bones,key   # (one name, told two ways)
 import functools
 @functools.lru_cache(None)
 def he1(w): e=eword(w); return e or translit(w)
