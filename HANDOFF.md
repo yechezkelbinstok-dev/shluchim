@@ -166,6 +166,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   name on Chabadpedia]}. Only a picture on his own article, named for him, with one clear grown man's face in it; each was
   looked at. No women, boys, drawings or blurred ones. export.py puts them on the tree (f) and in family-map.json (fifth in
   each listing, and _f for fathers who aren't on the map), which the map's profiles use.
+- **All of Chabad, not only the map's families** (Dec 31; owner: "do you feel confident saying that this essentially has all
+  major chabad on it"): keep2.py also starts from every person with an article under Chabadpedia's lists of Chassidim,
+  shluchim, rabbonim, mashpi'im and talmidim who has any family known (2,300 more people: Chanzin, Zeligson, Persitz,
+  Wilimovsky, Kovlenov...). Not on it: those of whom no family is known at all (some 270), and families Chabadpedia doesn't
+  tell of (mostly younger ones outside Eretz Yisroel). Surnames are checked against the English titles of the articles (spell.py).
 - **Chabadpedia's own family charts** (charts.py, after wives.py): 36 families drawn there with characters in a grid, read
   as parents, children and couples. They add whoever and whatever link the tree lacks, join a man who was in twice, and put
   back a generation the tree had skipped. Where an article says otherwise, the article stays (listed in work/family/c.log).

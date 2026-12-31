@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>sheet</title>
+<style>body{margin:0;background:#fff}#g{display:grid;grid-template-columns:repeat(5,400px);width:2000px}#g div{width:400px;height:400px;overflow:hidden;background:#fff}img{width:400px;height:400px;object-fit:contain;object-position:0 0;display:block}</style><div id="g"></div>
+<script>
+const q=new URLSearchParams(location.search),c=+(q.get('c')||100),n=+(q.get('n')||0),B='https://chabadpedia.co.il/images/';
+fetch('list.json').then(r=>r.json()).then(L=>{for(const u of L.slice(n*c,n*c+c)){const d=document.createElement('div'),i=new Image(),f=u.split('/').pop();
+i.onerror=()=>{i.onerror=()=>{d.textContent='x'};i.src=B+u};i.src=B+'thumb/'+u+'/640px-'+f+(/\.webp$/i.test(f)?'.png':'');d.append(i);document.getElementById('g').append(d)}});
+</script>

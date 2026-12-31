@@ -106,6 +106,7 @@ sib=collections.defaultdict(list)
 for i in order:
     x=X[i]; r=rec[i]; s=site(i)
     o={'n':[r['en'],r['he']]}
+    if x.get('art') in KNOWN: o['n'][0]=KNOWN[x['art']]
     if x['f']: o['x']=1
     if r.get('k') not in (None,[1,1]): o['k']=r['k']
     if r.get('n') and not r['n'][0].startswith('of '): o['m']=list(r['n'])

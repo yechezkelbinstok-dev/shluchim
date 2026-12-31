@@ -46,7 +46,15 @@ for i in live:
 SP={i:{tp(y) for y in X[i]['sp']} for i in live}
 blood=lambda i:bool(kids[i]) or X[i]['pf'] is not None or X[i]['pm'] is not None
 adj={i:set(kids[i])|{tp(X[i][k]) for k in('pf','pm') if X[i][k] is not None}|SP[i] for i in live}
-seen={i for i in live if X[i]['mp'] and blood(i)}; q=list(seen)
+# (the owner, Dec 31: "all major chabad": a Gezhe tree, so also the Chassidim whom nothing joins to anybody on the map:
+# everyone with an article under one of Chabadpedia's lists of Chassidim, shluchim, rabbonim, mashpi'im or talmidim)
+import re as _r
+LIST=_r.compile(r'^(חסידים (?:ב|מ)תקופת|חסידים ש|חסידי חב"ד|שלוחים|בוגרי (?:תומכי|ישיבת|תורת)|משפיעים|רבני (?:חב"ד|קהילות חב"ד)|מנהלי מוסדות חב"ד|עסקנים חב"דיים|סופרים חב"דיים|גבירים חב"דיים|ראשי ישיבות חב"ד|אישים בכפר חב"ד|אישים בקראון הייטס|אישים בנחלת הר חב"ד|אישים הטמונים בחלקת חב"ד)')
+CB='/home/user/chabadpedia/'; CHAB=set()
+for r in open(CB+'index.tsv',encoding='utf8'):
+    r=r.rstrip('\n').split('\t')
+    if r[1]=='0' and any(LIST.match(c.strip()) for c in _r.findall(r'\[\[(?:קטגוריה|Category):([^\]|]+)',open(CB+r[3],encoding='utf8').read())): CHAB.add(r[2])
+seen={i for i in live if X[i]['mp'] and blood(i) or X[i].get('art') in CHAB and (blood(i) or SP[i])}; q=list(seen)
 while q:
     for y in adj[q.pop()]:
         if y not in seen: seen.add(y); q.append(y)

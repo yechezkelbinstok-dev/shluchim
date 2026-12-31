@@ -71,6 +71,7 @@ def charts():
             out.append((os.path.basename(f)[:-5],[(n,boxes[n][2]) for n in sorted(up|side)],[(n,boxes[n][2]) for n in sorted(dn)],len(side)==2 and not up,':' in G))
     return out
 
+MIDDLE={'אהרן נחמן פרידמן':'יעקב פרידמן','מרדכי חפץ':'שניאור זלמן חפץ','ברוך אליהו שניאורסון':'מנחם מענדל שניאורסון','מרדכי אהרון פייגלין':None}
 if __name__=='__main__':
     # into the tree (after wives.py): whoever and whatever link it doesn't have yet. What the articles say stays; where a
     # chart says otherwise it's only listed.
@@ -259,6 +260,11 @@ if __name__=='__main__':
         if len(B)==n0: break
     for k,p in(('דן תומרקין','אליהו תומרקין'),):
         if k in A and p in A: X[tp(A[k])]['pf']=tp(A[p])
+    # (each from his own article: the father, whom it names, between him and the grandfather the tree had for a father)
+    for k,m in MIDDLE.items():
+        if k in A and X[tp(A[k])]['pf'] is not None:
+            k=tp(A[k]); g=tp(X[k]['pf']); X[k]['pf']=None
+            if m: n=new(m,0); X[n]['pf']=g; X[k]['pf']=n
     pickle.dump((X,up,fam,mi,SPEC),open(S+'tree2.pkl','wb'))
     print(dict(st))
     for l in sorted({str(l) for l in log}): print(l)
