@@ -311,6 +311,13 @@ while True:
         d.add(i)
     if not d: break
     K-=d
+# (his whole name, as his article opens with it: the title often leaves out a middle name, "Simcha Zirkind" for Simcha Yerachmiel; owner, Dec 31)
+# (not in the two passes before the last, whose names twice.py and lchaim.py match by)
+import fullname as FN_
+for i in K if not os.environ.get('NOSAME') and not os.environ.get('NOLCH') else ():
+    if not X[i].get('art') or i in SPEC or X[i].get('line'): continue
+    _r=FN_.full(X[i]['art'])
+    if _r and len(_r[0])+len(_r[1])>len((X[i].get('full') or '').split()): X[i]['full']=' '.join(_r[0]+_r[1]); X[i]['mid']=_r[2]
 if __name__=='__main__':
     print(len(seen),len(K),'map',sum(1 for i in K if X[i]['mp']),'nameless',sum(1 for i in K if not named(i)))
     ex={}; c=collections.Counter(); cf=collections.Counter()

@@ -155,7 +155,7 @@ same=lambda a,b:bool(a[1] and b[1] and (cl(a[1])==cl(b[1]) or skel(cl(a[1]))&ske
 def whole(i,r):
     """his whole name, English and Hebrew, when he's shown by less of it: his father's article has "Tzemach Menachem Mendel", his card "Mendel" """
     x=X[i]; h=x.get('full') or x.get('he') or ''; en,he=r['en'],r['he']; k=r.get('k') or [1,1]
-    if not h or not he or not en or i in SPEC or x.get('line') or x.get('gl') or not(x['mp'] or x.get('full')) or 0 in k: return None
+    if not h or not he or not en or i in SPEC or x.get('line') or x.get('gl') and not x.get('mid') or not(x['mp'] or x.get('full')) or 0 in k: return None
     f,l=split(h,x['f']); w=[z for z in re.sub(r'^(הרב|ר\'|רבי|הרבנית|מרת) ','',h).split() if cl(z) and cl(z) not in SKIP]; sh=he.split()[:-k[1]]; se=en.split()[:-k[0]]; sr=he.split()[-k[1]:]
     if x['f'] and len(w)>1 and cl(w[-1]) in GIV2 and not skel(cl(w[-1]))&skel(cl(sr[-1])): g=w   # (a daughter told of by her given names alone)
     else: g=w[:-len(l.split())] if l else w[:-1]
@@ -204,7 +204,9 @@ for i in order:
     if x['f'] and x.get('own') and r.get('n') and not x.get('née') and he and cl(r['n'][1])==cl(he.split()[-1]): r.pop('n')
     r['en'],r['he']=en,he
     q=whole(i,r)
-    if q: r['u']=q
+    # (a middle name goes on the card; on the map he stands as he's listed there, and one who goes by a later name, Mendel for Menachem Mendel, by that: the whole name is on the profile)
+    if q and x.get('mid') and not x['mp'] and not x.get('own') and x.get('art') not in KNOWN: r['en'],r['he']=q
+    elif q: r['u']=q
     rec[i]=r
 out=[]; houses={}
 # (Chabadpedia often gives no year of passing: whoever was born over 115 years ago isn't shown as living. The Rebbe's years are set in fixtree.py: Chabadpedia doesn't write his passing.)
