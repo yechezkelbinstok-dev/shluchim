@@ -335,7 +335,7 @@ rt=own_('צבי יעקב רוסלר',0,'Tzvi Yaakov Rosler',d=5780); rm=own_('מ
 for he,en in(('רבקי ארונוב','Rivky Aronow'),('שולמית צירקינד','Shulamit Zirkind'),('לאה דבורה שמוקלר','Leah Devorah Schmukler'),('נחמה רפפורט','Nechama Rapaport'),('חני רימלר','Chanie Rimler')): own_(he,1,en,rt,rm,née='רוסלר',née2=('Rosler','רוסלר'))
 ms=mapped('119816','Rabbi Spencer','מרדכי זילברברג','Mordechai Silberberg'); ns=mapped('119816','Mrs. Spencer','נחמי זילברברג','Nechamie Silberberg',1,rs,rw); couple(ms,ns)
 ys=mapped('119816','Yossi Swued','יוסי סוויד','Yossi Swued'); mk=mapped('119816','Mushkie Swued','מושקי סוויד','Mushkie Swued',1,ms,ns); couple(ys,mk)
-avs=own_('אברהם זילברברג',0,'Avremel Silberberg',ms,ns); own_('לאה זילברברג',1,'Leah Silberberg',ms,ns); own_('ספנסר זילברברג',0,'Spencer Silberberg',ms,ns,5766)
+avs=own_('אברהם זילברברג',0,'Avremel Silberberg',ms,ns); own_('לאה זילברברג',1,'Leah Silberberg',ms,ns); own_('ספנסר',0,'Spencer',ms,ns,5766,whole=1)  # (just Spencer: owner, Dec 31)
 # (Notte Barber: Dovid by the owner; Mushka, "bas R' Nuti", Avremel Silberberg's wife. His grandparents are Eliyahu and Ita: collive.com/barber-family-completes-torah.
 #  Their sons were Yitzchok, Avrohom and Dovber. Yitzchok's children are all told, Notte not among them; Libby, Avrohom's wife, had a grandfather Nosson
 #  Notah, whom he'd be named for: collive.com/mrs-ella-seelfreund-96-obm)
