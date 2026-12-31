@@ -365,3 +365,10 @@ df_shmuel of [a:משה זלמן פייגלין] [a:משה זלמן פייגלי�
 df_cho of [m:118383|Nechemia Deitsch] [m:118383|Devorah Deitsch]
 [m:118383|Nechemia Deitsch] name Nechemia Moshe/נחמיה משה
 [m:118383|Devorah Deitsch] isx [a:מיכאל סלאווין>k:דבורה דייטש]
+== own | the owner's additions, Dec 31 (Hershy and Chanie, née Levin, of Postville: collive.com/?s=hershy+hertzel) |
+[a:משה חיים לוין>k:חנה ראדא>w:צבי הירש הרצל פוסטוויל] son Yehuda Ephraim|Hertzel/יהודה אפרים|הרצל =ow_ye
+[a:משה חיים לוין>k:חנה ראדא>w:צבי הירש הרצל פוסטוויל] : ; l Postville, Iowa
+[a:חיים צבי גרונר] son Mordechai|Groner/מרדכי|גרונר =ow_mg
+[a:חיים צבי גרונר] son Yochanan|Groner/יוחנן|גרונר =ow_yg
+[m:347029|Avrohom Brashevitzky] couple [m:347029|Zelda Brashevitzky]
+[m:347029|Avrohom Brashevitzky] son Zalman|Brashevitzky/זלמן|ברשביצקי =ow_zb
