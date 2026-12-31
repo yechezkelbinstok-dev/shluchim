@@ -216,6 +216,7 @@ bx580w dad Tzvi Meir|Panet/צבי מאיר|פאנעט ; s Rebbe of Dej/האדמ�
 [a:חנוך מידובניק] wife Einat|Miodownik/עינת|מידובניק =bx4587w
 [a:טובי והבה] wife Tzipora|Vehava/ציפורה|והבה =bx2084w
 [a:יהודה בוטרשווילי] wife Bas Sheva|Botrashvili/בת שבע|בוטרשווילי née Chein/חן =bx2646w
+bx2646w of [a:מאיר שמחה חן] [a:מאיר שמחה חן>w:רבקה דינה]
 [a:יהודה רובין] wife Arlene|Rubin/ארלין|רובין =bx3113w
 [a:יהושע אלישביץ] wife Bat Chen|Elishevitz/בת חן|אלישביץ née Naziri/נזירי =bx3187w
 [a:יהושע אריה דאשיף] wife Ariela|Dashif/אריאלה|דאשיף =bx2420w
@@ -569,6 +570,7 @@ bo2297m dad Dovid Getshe|Socharevitch/דוד געטשע|סוכארעוויטש =
 [a:נחום רבינוביץ' (כפר ביל"ו)] mom Miriam Shoshana|Rabinowitz/מרים שושנה|רבינוביץ =bo2307m
 [a:נחום רבינוביץ' (כפר ביל"ו)>f] dad Hillel|Rabinowitz/הלל|רבינוביץ =bo15428f
 [a:נחום זלמן גורביץ] mom Mina|Gurevitch/מינה|גורביץ née Chaikin/חייקין =bo2337m
+bo2337m : ; d 8 Adar 5717
 bo2337m dad Nochum Zalman|Chaikin/נחום זלמן|חייקין =bo2337mf
 bo2337m mom Raizel|Chaikin/רייזל|חייקין =bo2337mm
 [a:יששכר דב גורביץ'] of [a:נחום זלמן גורביץ>f] bo2337m

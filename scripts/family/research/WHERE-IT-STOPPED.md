@@ -1,6 +1,6 @@
 # Family tree: where the work stopped (Dec 31, 2026)
 
-Read this first, then the family section of `HANDOFF.md`. The owner stopped the work here to save credits; it isn't finished.
+Read this first, then the family section of `HANDOFF.md`. The work goes on: the owner wants everything here done, without holding back to save credits.
 
 ## What the owner asked for, and where each stands
 
@@ -8,7 +8,7 @@ Read this first, then the family section of `HANDOFF.md`. The owner stopped the 
 |---|---|
 | Proper profiles, not just name and years | Done |
 | Berel Mochkin and every head shliach linked | Done |
-| Teshuros dug through properly, for the tree | **Not finished: 15 entered in full, about 35 good ones still to read** |
+| Teshuros dug through properly, for the tree | About 230 gone through and entered (three batches, Dec 31); the few left are under Teshuros |
 | Mistakes in the tree: people doubled, couples not joined, wrong years | **Mostly done; list below** |
 | Ancestry covered better (the Shpoler Zeide was only an example) | Partly: `einikel.txt` has whom 80 families are told to come from. The profile's "Descends from" shows only those reached by an unbroken line on the tree; the rest is in the data (`zx` in web/data/people) and not shown (owner: "kinda dumb if there's no actual continuous link") |
 | Owner's additions (Hertzel, Groner, Okunov, Brashevitzky) | Done |
@@ -33,53 +33,26 @@ Read this first, then the family section of `HANDOFF.md`. The owner stopped the 
 
 ## Teshuros
 
-The front pages of all 198 that could be downloaded were gone through. **Entered in full (15):** Pewzner and Feldman–Mondshine; Sudakevitch–Raskin; Klein, Lipskier, Denburg–Levy; Tennenhaus, The Atvotzkers; Gurkov–Gutnick, Levy–Fischer, the Jewish Standard on Mendy Gurkov; Eidelman, Edelman–Polter, Piekarski–Samuels, Rodal–Amar; the Klimovitch one (98452331fb); Deitsch–Feiglin.
+All of `teshuros.csv` that could be downloaded has been gone through, and the chabad.info ones found on Dec 31 (keys beginning `n`) too; what they tell of families is in `teshuros.txt`, under each one's key.
 
-**Next, to read in full, best first:** 727788b1be, a0d6b5209d, ec005df763, 171d840587, a9cede5640, 330b0e9af6, 2b39d34595, a6528666ad, cef1696d44, aa1270c9f8, 6b262fc99c, 4a9a848775, f94972d998, 06aa74af15, a81ee4ee1a, c8621dcb73, 8196e2b995, 55ef5e66b4, 2860a4f6cf, fb8fe61ebb, 863bfdcd6a, 5341a3fb42, 455fa9f0aa, c30a665708, f9bf0e095b, 50b4f4f700, bec0a3d4f2, 25d64bee1d, 6123f68bb9, 0b6c3982c3, 1d6b612dbc, cdaafffba6, 83facc86a4, 89af3431fc, 02a3807397, f99b582d13. Not in the csv:
-- Vishetzky–Raskin 5783: https://col.org.il/files/uploads/original/2023/08/64eb515760546_1693143383.pdf
-- Axelrod–Goldberg, Elul 5784 (likely the same as 171d840587): https://col.org.il/files/uploads/original/2024/09/66ec87e0174ad_1726777312.pdf
-- Pevzner–Belinov, Teves 5782: on chabadpedia.co.il, `תשורה_פבזנר_בלינוב.pdf`
-- Paltiel, "Achim Chassidim", 2 Nissan 5770: the link is in Chabadpedia's article on Dovber Paltiel
+**Left:**
+- a9cede5640 (Wilhelm) and d8be3be081 (Beis Rabbi, ch. 24; what's told there is below), 3018691e73 (Shmukler and Levin), the English ones 1d6b612dbc, 89af3431fc, cdaafffba6, 79c7dc3877.
+- 403 to curl: Sochaik–Cohen (chabad.info post 711118), Azdaba–Friedman (711403). Scans with no text: n72a3bdcfa (Gerlitzky–Popper, 12 Sivan 5781), n6486268ce, n77d0fd7f8 (Moscowitz–Gordon, 20 Kislev 5773), nc2c91e997.
+- Paltiel, "Achim Chassidim", 2 Nissan 5770: the link is in Chabadpedia's article on Dovber Paltiel.
 
 **Nothing on family in:** 1603738e11, 159428b422, 2c67235e7c, 5a3839729a, 35180e5b2a, c0aca172f1, eceb5afa35, eccb61b11a, 0fbd05811f, 5020087d88, 5bb17ad70e, 3cd0c9dc8e, ca7467c460, f9b40e803c, 89a6e941bd, 0da3c216f8, 327aa9ae46, 2382255b6f, 750e07d3d0, 9440de7629, c1c090eaa6. d38ac2da76 = d8be3be081; 5368d6de03 = Piekarski, entered.
 
-### Couples told on the front pages, not entered yet
+### Not settled, so not on the tree
 
-- cef1696d44: Sholom Dovber Wolf and Chaya Mushka; grandparents Efraim Wolf and Pesia née Paris (her mother Beila Paris, Petach Tikva).
-- a6528666ad: Chaskind; chosson son of Shlomo and Leah, grandson of Sholom and Marisha Chaskind and of Chanoch Henoch and Chana Rapoport (brother Avrohom, London); kallah granddaughter of Schneur Zalman Butman and Avrohom Yeshayahu Sverdlov.
-- c8621dcb73: Chanan Labkovsky, his mother a daughter of Sholom Dovber Gurary (son of Moshe Gurary, son-in-law of Yirmiya Aloy); Eidel Dina, granddaughter of Elimelech Zweibel. (Sara Labkowski née Belinow #11927.)
-- ec005df763: Yosef Yitzchok Wenkert (grandmother Leah); Elka, granddaughter of Menachem Mendel Wolf.
-- 863bfdcd6a: Nachman Yehoshua, grandson of Kasriel Kastel (#4357), whose grandfather was Yosef Dov; Chana Silberberg, first cousin of Menachem Mendel Baumgarten.
-- 727788b1be: Moshe Aharon Goldschmid (#31737) and Chaya Mushka née Chein (#31738); his grandmother Esther, daughter of Moshe Sofer-Schreiber of Bnei Brak (Chasam Sofer); great-grandfather Nochum Goldschmid, m. 5697 Chaya Devorah, daughter of Yechiel Tzvi (Hirshel) and Toiba Gurary; uncle Zushe Wolf; her grandparents Yosef Yitzchok and Esther Hadassah Matusof of Toulouse.
-- c717d0ebe6: Yosef Menachem Mendel Namirovsky, grandson of Pinchas Korf; Shaindel Reizes.
-- a0d6b5209d: Sholom Dovber Wolf and Rivka Matil HaCohen; his grandparents Wolf and Havlin, great-grandfather Efraim Wolf; hers Sholom Dovber and Nechama HaCohen, and Yosef and Luba Hertzel (#15602, #30550), great-grandfather Avrohom Hersh Cohen.
-- d842e66165: Schneur Zalman Elfenbein and Chana; father Yisroel Yehuda (b. 18 Tammuz 5731), brother Yechiel. 3cd029f093: Dovid Elfenbein and Chana Leah Margaliyot.
-- 7e8dc7a34e, 0d1a1f7e7d: Moshe Yaakov Zilber and Rivka; Aharon Yitzchok and Chaya Mushka; father Avrohom Chaim #747; grandfather Eliezer (son of Moshe Yaakov, grandson of Avrohom Chaim Naeh), d. 19 Adar 5770; grandmother Rochel Miriam, daughter of Pinchas Hamburger, d. 19 Nissan 5774; other grandfather Aharon Yitzchok Leichter, d. 19 Menachem Av 5754.
-- 171d840587: life of Menachem Mendel Morozov (son of Chonye); chosson's great-grandfather Moshe Axelrod; kallah's grandfather Daniel Goldberg, Morozov's son-in-law, and Gershon Mendel Garelik of Milan.
-- eab7658f6f: Maman, father Shlomo Chananya; Menachem Zev Greenglass.
-- 3018691e73: Menachem Mendel Shmukler and Shaina Bracha; grandfather Yitzchok Dov Ushpal.
-- a9cede5640: Meir Shlomo Wilhelm and Chasya Yocheved; Chaim Dovid Wilhelm grandfather on both sides; Moshe Aharon and Nachman Wilhelm, Azriel Zelig Slonim, Shmuel Elazar Heilprin.
-- 5e1bd5c981: Tzvi Hirsh, son of Shmaryahu Aharon Lerner; Chaya Mushka Kaplun; her uncle Elishav, brother Mendy.
-- 1778859501: Mordechai Shlomo, son of Aharon Avrohom Sirota; grandfather Chaim Dovber Zaltzman, great-grandfather Avrohom Zaltzman; Freida Menucha of Colorado.
-- 981f7b46a3: Schneur Zalman, son of Moshe Dickstein, and Shterna Sarah. d414a54bab: a grandson of Chaim Ashkenazi of Tel Aviv.
-- fb8fe61ebb: Ceitlin; father Yosef Yitzchok (b. Montreal), mother a daughter of Rafael Wilschansky, great-grandfather Aharon Eliezer, whose sister Sasha m. Yechezkel Feigin; kallah's grandmother Mrs. Nemes.
-- 330b0e9af6: Menachem Mendel Halperin and Devorah Leah; Shmuel Elazar Heilprin; Yeshaya Hertzel, rav of Nof HaGalil (#2823); Avrohom Michoel Halperin; Yehuda Zundel Hager of Savran.
-- ee1ba0e8b6: Schneur Zalman Lubetzky and Sarah.
-- 4a9a848775: Menachem Mendel Chein and Chaya Mushka Greenberg (#26957, #26958); great-grandfather Shlomo Matusof, grandfather Yosef Yitzchok Matusof; her grandfather Shlomo Galperin, uncle Chaim Greenberg.
-- f94972d998: Shmuel Korf and Braina Matzkin; his great-grandfathers Yitzchok Eliyahu Kosofsky and Mordechai Dov Altein (daughter Chana Rivka is his grandmother); hers Peretz Mochkin.
-- 0b6c3982c3: Sholom Dov Ber, son of Arik and Galit Malkieli; Chaya Mushka, granddaughter of Menashe Chadad (#1461).
-- 55ef5e66b4: Menachem Mendel Weintraub, grandson of Avrohom Abba and Yocheved Brook (son of Yisroel and Rivka, son of Chaim Shaul); Malka Esther, whose grandmother Rivka is a daughter of Yehuda Shmotkin.
-- 06aa74af15: Menachem Mendel Mundshein, grandson of Yehoshua Mundshein and of Yosef Yitzchok (son of Meir) and Nechama (daughter of Dovber Junik) Itkin; Chaya Mushka, granddaughter of Yerachmiel Binyomin Klein.
-- 385036b67c: Greenberg–Segal; grandfather Yitzchok Meir Greenberg; Chana Pesya, wife of Yishbam Segal.
-- 8c14cdee22: Schneur Zalman Goldberg and Devorah Leah Shaina Moshkovitz (#13681, #13680); his grandfather Daniel Dov Goldberg.
-- a81ee4ee1a: Shlomo, son of Aryeh Leib, son of Aharon, son of Mordechai Yehuda Aryeh Leib Cohen; Menucha Rochel Blank, whose grandmother Chaya is a granddaughter of Avrohom Leib Lev (b. about 5621 Kovno, wife Pesya Leah, Yekaterinoslav).
-- a96dd491eb: Schneur Zecharyahu and Chana Bass; Yechiel Zecharyahu; mother's father Dovid Cohen (b. 20 Adar I 5706 Yerushalayim); her father Yair Bass of Kiryat Gat, grandfather Efraim Bass #1135.
-- 8c2b552bfe: Elazar Ehrentreu and Chaya Mushka; grandfathers Elazar Ehrentreu and Yitzchok Yehuda Kubitshek.
-- f9038714f2: Yisroel Bloy, grandson of Tuvia; Chana, granddaughter of Elimelech Shachar of Rechovot and Meir Friman.
-- 6c766eb825: Shemaya Hecht, grandson of Moshe Yitzchok and Rivka (née Krinsky, daughter of Shemaya; m. R"Ch Elul 5701); Hadassa Rechel, daughter of Meir Yechiel Yehuda and Chaya Musia Goldberg.
-- 83facc86a4: Menachem Mendel Kramer and Mushka; uncle Yosef Kramer, Little Rock. 755e003fed: Menachem Mendel Spindler and Rivka. 588de32e83: Yaakov, son of Avrohom and Tikva Gindi, and Gal. 4b3b283f0e: 
-- 3970488c33: Menachem Mendel, son of Yitzchok and Rochel Sarah Shloma; Raizel, granddaughter of Yosef Yitzchok Gutnick.
-- Bar mitzvah teshuros (79c7dc3877, 8e389c1fcf, c43bd6d966, bec0a3d4f2, 9d18298f83): the boys go on too, whatever their age.
+- 171d840587: chosson Mordechai Shmuel Axelrod, kallah Chana Rivka Goldberg, a granddaughter of Daniel Dov Goldberg, her brother Simcha Bunim: whose children.
+- 330b0e9af6: chosson Menachem Mendel Halperin, a son of Yitzchok Meir or of Moshe Tzvi Heilprin.
+- 385036b67c (Greenberg and Segal), 83facc86a4 (Kramer), 02a3807397 (Kesselman), ee1ba0e8b6 (Lubecki): the parents aren't told.
+- bec0a3d4f2: father of Moshe Aharon Baitch, b. 1 Rosh Hashana 5772. a81ee4ee1a: Menucha Rochel Blank's line to Avrohom Leib Lev.
+- Parents of Rivka Matil Wolf née Cohen and of Levi Telsner's wife; Zajac's wife Esther Miriam; two fathers told for Leah Gutnick; the mother née Zwiebel in Labkowski and Ester.
+- Shmukler (#2594 of build 9418d1b3): wife Tcherna, d. 1 Cheshvan 5767, or Frumet Nechama. Kubitshek's children: Keila Rus Chedva's or Menucha's.
+- n829d2420f: chosson Sholom Dovber Liberow is a grandson of Chaim Shmuel Menachem Mendel Liberow; which son is his father isn't told.
+- n786342eb8: Meizlish, "ben achar ben" from R' Moshe Meizlish of Vilna, the ninth generation; the names between aren't told.
+- Couples nobody on the tree is told to be related to (Azagui and Musik, Glass and Pasternak, Maimoni and Chelek, Kunin and Hertz, Bogler and Elituv and others) were left out; they're in the texts.
 
 ### Read in d8be3be081 (Beis Rabbi, ch. 24), not entered yet
 
