@@ -136,6 +136,22 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   every option in a Settings card (a bottom sheet on a phone), map pictures in web/img/ui/. The owner, after seeing it:
   "I don't like how you made the new header it feels like a floaty thing on the side". Stopped there by him. Next idea
   (not started): a solid bar along the whole top edge. Nothing links to new.html; index.html is untouched by it.
+- **Fathers: check that the article is his, not a namesake's.** The first pass (Dec 29) matched on a town's name anywhere
+  in the article ("Kingston Avenue" for Kingston, PA) and gave 13 living men the father of someone else with the name; it
+  also took "born to Rabbi Y, son of Rabbi X" for X (the Lewins of France). Fixed Dec 30-31. What counts as evidence: his
+  wife's first name or maiden name, or his city named as his shlichus in his own article or in the line naming him in
+  his father's; never the name alone, and with a common name (4 or more of it in Chabadpedia) never a big city alone.
+  `fatherPlace` (data/fathers.json, two of them) tells apart two fathers of one name (Rabbi Yosef Yitzchak Pevzner of Paris and of
+  Crown Heights), so their children aren't shown as brothers and sisters.
+- **Family facts from all of Chabadpedia (Dec 31).** Every family section and every "born to" / "married the daughter of"
+  line (29,000 facts, 5,700 articles) joined into one graph, by article links and by a line's own family, then matched to
+  the map with the evidence above: 1,985 men on the map. It agreed with 1,812 fathers already here and differed on 12,
+  which were all our mistakes or a nickname. Added 629 fathers and 276 maiden names. Left out: 153 men of a common name
+  with only a town to go by.
+- **Profiles say who's there.** Owner, Dec 30: "What the hell is his wife should be married to"; "if there's just let's
+  say a father in law it should just be father in law"; "definitely brothers, though. Like, that's like basics, like
+  Berel and Avremel". So: "Married to", Father / Mother / Parents and Father-in-law / Mother-in-law / Parents-in-law by
+  who's known (Hebrew the same), brothers and sisters by the same father (matched without the title, הרב or ר׳).
 - **A dot with a Chabad house on it is always blue, whatever schools are there with it.** Owner, Dec 30: "chinuch
   moisdois that have a primary center on them should not be purple if there's a primary center it's blue even if there's
   also chinuch moisdois". scripts/build-chinuch.py: purple only where there's chinuch and no Chabad house (the same types
