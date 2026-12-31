@@ -1,22 +1,20 @@
-import sys, os, json, numpy as np; sys.path.insert(0, os.getcwd()); import film, landways
-film.at.Atlas = lambda a: None; film.FRONTS = {}; film.co.PUSH = []
-c, part, A, B = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]); F = film.Film(c); J = json.load(open(f'names_plan/part{part}.json')); o = J['clips'][c]['from']; T = {t[0]: np.array(t[1:3], float) for t in F.T}; mv = landways.moving(F)
-def px(p, f): t = F.cam[f, 3]; d = (np.asarray(p) - F.ck[f]) * F.sc[f]; return np.round([960 + np.cos(t) * d[0] - np.sin(t) * d[1], 540 + np.sin(t) * d[0] + np.cos(t) * d[1]]).astype(int).tolist()
-v = np.hypot(*np.diff(F.ck, axis=0).T) * F.sc[:-1] * 60; z = np.diff(np.log(F.sc)) * 6000
-print(c, A, B, 'pan max %.0f' % v[A:B].max(), 'zoom max %.0f' % np.abs(z[A:B]).max(), 'change a frame: pan %.1f zoom %.2f' % (np.abs(np.diff(v[A:B])).max(), np.abs(np.diff(z[A:B])).max()), 'zoom turns', int((np.diff(np.sign(np.where(np.abs(z[A:B]) < .3, 0, z[A:B]))) != 0).sum()))
-for w in ('towns', 'lands'):
-    for n, q in J[w].items():
-        for s in q['on']:
-            for f, k in ((s[0] - o, 'comes'), (s[1] - o, 'goes')):
-                if A <= f < B:
-                    p = px(q.get('at') or T[n], f) if w == 'towns' else px(mv[int(n)][f], f) if int(n) in mv else None
-                    if p and -80 < p[0] < 2000 and -40 < p[1] < 1120: print('   ', k, q.get('name', n).replace('\n', ' '), f, p, 'zoom %.0f pan %.0f' % (z[f], v[f]))
-# a country's name that jumps to another place while it is in the picture
-for i, W in mv.items():
-    n = J['lands'].get(str(i)); 
-    if not n: continue
-    d = np.nonzero(np.hypot(*np.diff(W[A:B], axis=0).T) * F.sc[A:B - 1] > .3)[0] + A
-    for f in d:
-        if any(s[0] - o <= f < s[1] - o for s in n['on']):
-            a, b = px(W[f], f), px(W[f + 1], f + 1)
-            if any(-60 < p[0] < 1980 and -20 < p[1] < 1100 for p in (a, b)): print('    moves', n['name'].replace('\n', ' '), f, a, b)
+# captions, rides and standing views of a clip in one list: python3 ev.py CLIP FROM TO
+import sys,os,re,numpy as np; sys.path.insert(0,os.getcwd()); import film
+film.at.Atlas=lambda a:None; film.FRONTS={}; film.co.PUSH=[]; c,A,B=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); s=film.Film(c); B=min(B,len(s.dist)-1); E=[]; T=[(t[0],np.array(t[1:3],float)) for t in s.T]
+near=lambda p:min((np.hypot(*(q-p)),n) for n,q in T)[1]
+mv=np.r_[0,np.abs(np.diff(s.dist))]>.004; f=A
+while f<B:
+    g=f
+    while g<B and mv[g]==mv[f]: g+=1
+    if mv[f] and g-f>4:
+        l=next((l for l in s.C['legs'] if l['d0']-.6<=s.dist[f] and s.dist[g-1]<=l['d1']+.6),{}); E.append((f,f'RIDE to {g} {near(s.at_d(s.dist[f-1])[0])} -> {near(s.at_d(s.dist[g-1])[0])} {abs(s.dist[g-1]-s.dist[f]):.0f}km d0={s.dist[f-1]:.1f}'))
+    f=g
+sc=s.sc; m=np.r_[0,np.abs(np.diff(np.log(sc)))*3000+np.hypot(*np.diff(s.ck,axis=0).T)*sc[1:]]>.05; f=A
+while f<B:
+    g=f
+    while g<B and m[g]==m[f]: g+=1
+    if not m[f] and g-f>12: v=s.view(f); n,q=min(T,key=lambda t:np.hypot(*(v(np.atleast_2d(t[1]))[0]-(960,500)))); X=v(np.atleast_2d(q))[0]; E.append((f,f'  VIEW to {g} sc {sc[f]:.2f} {n} at {X[0]:.0f},{X[1]:.0f}'))
+    f=g
+for q in s.C['captions']:
+    if A<=q['f0']<B: E.append((int(q['f0']),f'"{q["text"][:125]}" to {int(q["f1"])} {str(np.datetime64(int(s.date[int(q["f0"])]),"ms"))[:10]}'))
+for f,t in sorted(E): print(f,t)

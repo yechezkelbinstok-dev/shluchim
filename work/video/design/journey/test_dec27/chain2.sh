@@ -1,7 +1,3 @@
-S=/tmp/claude-0/s/744041121381/scratchpad; cd $S/ex; M="05000 05500 06000 06500 07000 07500 08000 08500 09000 09500 10000"
-rm -f $S/mapz/alter_rebbe.0{5000,9000,9500}.mp4 $S/mapz/alter_rebbe.10000.mp4 $S/ex_out2/pieces/alter_rebbe.05000.mp4
-python3 modal_map.py map $S/ex $S/mapz alter_rebbe:5400-10170 > $S/w/mm2.log 2>&1; grep "MODALDONE\|FAILED" $S/w/mm2.log
-for f in $M; do [ -f $S/mapz/alter_rebbe.$f.mp4 ] || { echo "MISSING $f"; exit 1; }; done; echo MAPS
-python3 modal_map.py top $S/ex $S/mapz $S/ex_out2 alter_rebbe:5400-10170 > $S/w/mt2.log 2>&1; grep "MODALDONE\|FAILED" $S/w/mt2.log
-cd $S/ex_out2; for f in $M; do echo "file '$S/ex_out2/pieces/alter_rebbe.$f.mp4'"; done > s2.txt
-ffmpeg -nostdin -v error -y -f concat -safe 0 -i s2.txt -vf "trim=start_frame=400:end_frame=5160,setpts=PTS-STARTPTS,fps=60" -frames:v 4760 -c:v libx264 -preset faster -crf 15 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart ${OUT:-Part1_clip2_v1.mp4} && echo JOINED
+S=/tmp/claude-0/s/744041121381/scratchpad; cd $S/ex; D="drop=Dubrovna,Kopust,Klimovitch,Bychov,Yanovitch,Velizh,Rudnia,Disna,Dokshitz,Smorgon,Novardok,Keidan,Birzh,Vilkomir,Sapozhok,Krasne,Piena,Livni,Surazh,Tiktin,Starodub,Zhlobin,Kalish,Krakow,Horodishtch,Lutzk,Zamoshtch,Lublin"
+bash $S/w/part.sh 1 rashab 0 2560 ra1 ma "$D" "none" "must=Nikolaev" "force=Nikolaev:1/6/7" > $S/w/p/log_ra1 2>&1
+bash $S/w/part.sh 1 rashab 2560 10333 ra2 ra1 "$D,Liadi" "none" "show=Rostov,Lubavitch" "must=Orel,Nikolaev,Rostov,Lubavitch,Vitebsk" "force=Lubavitch:7" > $S/w/p/log_ra2 2>&1

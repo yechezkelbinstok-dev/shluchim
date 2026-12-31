@@ -1,4 +1,4 @@
-import cv2,glob,sys,numpy as np
-S='/tmp/claude-0/s/744041121381/scratchpad/w/'; L=sorted(glob.glob(S+'st/'+(sys.argv[2] if len(sys.argv)>2 else '*.jpg'))); n=int(sys.argv[1]) if len(sys.argv)>1 else 3; q=[cv2.resize(cv2.imread(p),(2400//n,1350//n),interpolation=3) for p in L]
-while len(q)%n: q.append(q[-1]*0)
-print([p[-9:-4] for p in L]); cv2.imwrite(S+'a.jpg',np.vstack([np.hstack(q[i:i+n]) for i in range(0,len(q),n)]),[1,90])
+import cv2,numpy as np,sys
+F=sys.argv[2:]; I=[cv2.resize(cv2.imread(f),(960,540),interpolation=cv2.INTER_AREA) for f in F]
+if len(I)%2: I.append(np.zeros_like(I[0]))
+cv2.imwrite(sys.argv[1],np.vstack([np.hstack(I[k:k+2]) for k in range(0,len(I),2)]),[1,88])

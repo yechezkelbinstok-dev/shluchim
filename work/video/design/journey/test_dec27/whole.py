@@ -30,7 +30,7 @@ for t in sorted({r[0] for f in F for r in s.regions(f)}):
             if r: X,Y=s.view(f)(np.atleast_2d(np.array(r[1],float)))[0]; h=r[2]*.36; b[k]=(X+r[4][j][0]-5,Y-h-3,X+r[4][j][1]+5,Y+h+3)
         o=lambda a,c: (a[...,0]<c[...,2])&(a[...,2]>c[...,0])&(a[...,1]<c[...,3])&(a[...,3]>c[...,1]); vis=o(b,np.array([0,0,W,H])); cut=vis&~((b[:,0]>8)&(b[:,2]<W-8)&(b[:,1]>6)&(b[:,3]<H-6))&~mov
         bad={'cut at rest':cut,'caption at rest':(o(b[:,None],N).any(1)|o(b[:,None],DT).any(1))&vis&~mov,**{k:o(b,L)&vis for k,L in LAND}}; print('    REGION',t,wd,'seen',int(F[vis].min()) if vis.any() else None,{k:[int(F[g].min()),int(F[g].max()),int(g.sum())] for k,g in bad.items() if g.any()}); REG.append((t,b))
-LAND+=REG; RG={id(b) for _,b in REG}
+LAND+=REG; RG={id(b) for _,b in REG}; RG0=set(RG)
 hit=lambda a,b: (a[...,0]<b[...,2])&(a[...,2]>b[...,0])&(a[...,1]<b[...,3])&(a[...,3]>b[...,1])
 WAY=[]; hd=np.zeros((n,2))
 for i,f in enumerate(F):
@@ -57,7 +57,7 @@ for nm,q in J['towns'].items():
                 if u.sum()*ST>150: r=r or (t_+' too long',F[a+np.flatnonzero(u)[0]])
                 pen+=u.sum()*ST/60*(.25 if t_=='caption' else .5)
             for t_,L in LAND:
-                h=(hit(bx,L[a:b])|(id(L) in RG and hit(np.concatenate([p-3,p+3],1),L[a:b])))&vis
+                L=L+np.array([16,10,-16,-10]) if id(L) in RG and q.get('must') else L; h=(hit(bx,L[a:b])|(id(L) in RG and hit(np.concatenate([p-3,p+3],1),L[a:b])))&vis
                 if h.any(): r=r or (t_,F[a+np.flatnonzero(h)[0]])
             nd=16; hits=0
             for i in range(a,b):
@@ -68,11 +68,12 @@ for nm,q in J['towns'].items():
                     k=(w[:,0]>x0-3)&(w[:,0]<x1+3)&(w[:,1]>y0-1)&(w[:,1]<y1+2)&(np.hypot(w[:,0]-X,w[:,1]-Y)>nd)
                     if k.any(): r=('his line',F[i]); break
                 h=hd[i]
-                if x0-7<h[0]<x1+7 and y0-7<h[1]<y1+7 and np.hypot(h[0]-X,h[1]-Y)>(30 if q.get('stop') else 15): hits+=1; r=('his dot',F[i]) if hits>2 or q.get('stop') else None
+                mg=1 if q.get('must') else 7
+                if x0-mg<h[0]<x1+mg and y0-mg<h[1]<y1+mg and np.hypot(h[0]-X,h[1]-Y)>(30 if q.get('stop') else 15): hits+=1; r=('his dot',F[i]) if hits>2 or q.get('stop') else None
             if r and nm in J.get('show',[]): print('    ',nm,sd,int(F[a]),r[0],int(r[1]))
             if r: why.setdefault(nm,[]).append((int(F[a]),int(F[b-1]),sd,r[0],int(r[1]))); continue
             IT.append(dict(n=nm,a=a,b=b,s=sd,bx=bx,dt=dt,vis=vis,v=wt*(vis.sum()*ST/60)**.5-pen*wt*.5+(.25*wt if q.get('like')==sd else 0),must=not q.get('opt') and (q.get('must') or bool(fx))))
-SH=J.get('show',[]); V=len(IT); print('places',V,round(time.time()-t0,1),flush=True); rows=[]
+GX,GY=J.get('gap',(8,3)); SH=J.get('show',[]); V=len(IT); print('places',V,round(time.time()-t0,1),flush=True); rows=[]
 for i in range(V):
     p=IT[i]
     for j in range(i):
@@ -83,9 +84,17 @@ for i in range(V):
         if a>=b: continue
         x=slice(a-p['a'],b-p['a']); y=slice(a-q['a'],b-q['a']); vv=p['vis'][x]&q['vis'][y]
         if not vv.any(): continue
-        P,Q=p['bx'][x],q['bx'][y]; g=np.array([-8,-3,8,3]) if sorted((p['n'],q['n'])) not in J.get('near',[]) else np.array([-4,7,4,-7])                     # (two names that may stand close, one right under the other)
+        P,Q=p['bx'][x],q['bx'][y]; g=np.array([-GX,-GY,GX,GY]) if sorted((p['n'],q['n'])) not in J.get('near',[]) else np.array([-4,7,4,-7])                     # (two names that may stand close, one right under the other)
         if ((hit(P+g,Q)|hit(P+g*.8,q['dt'][y])|hit(Q+g*.8,p['dt'][x]))&vv).any(): rows.append((i,j)); k=np.flatnonzero((hit(P+g,Q)|hit(P+g*.8,q['dt'][y])|hit(Q+g*.8,p['dt'][x]))&vv)[0]; p['must'] and q['must'] and (p['n'] in SH or q['n'] in SH) and print('    ',p['n'],p['s'],'x',q['n'],q['s'],'@',int(F[a+k]))
 R=np.array(rows); C=[LinearConstraint(csr_matrix((np.ones(2*len(R)),(np.repeat(np.arange(len(R)),2),R.ravel())),shape=(len(R),V)),-np.inf,1)]
+CAP=J.get('cap')                                        # how many towns a still view holds: 22 far out, fewer the closer it is (notes 318, 326)
+i0=0
+while CAP is not None and i0<n:
+    i1=i0
+    while i1<n and mov[i1]==mov[i0]: i1+=1
+    if not mov[i0] and i1-i0>4:
+        k=(i0+i1)//2; z=float(sc[k]); m=(22 if z<1.3 else 18 if z<2.1 else 15 if z<3.1 else 11 if z<5 else 7)+CAP; row=np.array([float(p['a']<=k<p['b'] and p['vis'][k-p['a']]) for p in IT]); mu=len({p['n'] for p,x in zip(IT,row) if x and p['must']}); C.append(LinearConstraint(csr_matrix(row[None]),-np.inf,max(m,mu)))
+    i0=i1
 gr={}; [gr.setdefault((p['n'],p['a']),[]).append(i) for i,p in enumerate(IT)]
 cost=np.array([-p['v']-(60 if p['must'] else 0) for p in IT]); r=milp(cost,constraints=C,integrality=np.ones(V),bounds=Bounds(0,1),options={'time_limit':45,'mip_rel_gap':.002}); print(r.message[:60],len(R),round(time.time()-t0,1))
 on=[p for p,x in zip(IT,r.x) if x>.5]; out={}

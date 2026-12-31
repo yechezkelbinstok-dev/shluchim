@@ -1,0 +1,3 @@
+# clip 4: countries, towns, names plan; all in one
+S=/tmp/claude-0/s/744041121381/scratchpad; cd $S/ex; bash $S/w/st4.sh | grep "of 14530" | cut -c1-140; python3 $S/w/mk4.py >/dev/null; timeout 100 python3 $S/w/whole.py alter_rebbe 14526 18006 $S/w/w4.json $S/w/o4.json 2>&1 | grep -v "Font\|^push\|names pl\|{}$" | cut -c1-170 > $S/w/l4; sed -n '/towns$/,$p;/REGION/p;/Liadi/p' $S/w/l4 | awk '!x[$0]++'
+timeout 60 python3 $S/w/frames.py alter_rebbe 0 14526 18006 $S/w/w4.json 2>&1 | grep -i "error"; timeout 60 python3 $S/w/putw.py 1 0 14526 18006 $S/w/w4.json $S/w/o4.json east alter_rebbe 2>&1 | grep -v "Font\|^push\|names pl" | tail -2 | cut -c1-300
