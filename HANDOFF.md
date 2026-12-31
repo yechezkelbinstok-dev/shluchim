@@ -179,7 +179,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - **Photos of people who aren't heads** (Dec 31; owner: "if there's very clear, obvious photos of them on Chabadpedia ... crop it
   to their face"): 2,159, in web/img/people (200 px), listed in data/family-photos.json {article title: [file, the picture's
   name on Chabadpedia]}. Only a picture on his own article, named for him, with one clear grown man's face in it; each was
-  looked at. No women, boys, drawings or blurred ones. export.py puts them on the tree (f) and in family-map.json (fifth in
+  looked at. Women too (leaving them out was never the owner's rule; he was furious, Dec 31); no drawings or blurred ones. export.py puts them on the tree (f) and in family-map.json (fifth in
   each listing, and _f for fathers who aren't on the map), which the map's profiles use.
 - **All of Chabad, not only the map's families** (Dec 31; owner: "do you feel confident saying that this essentially has all
   major chabad on it"): keep2.py also starts from every person with an article under Chabadpedia's lists of Chassidim,
