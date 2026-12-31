@@ -75,14 +75,25 @@ for fc in D['facts']:
     if fc[1]=='fat': own.setdefault(fc[0],(fc[2],fc[3]))
 def lastok(a,b):
     a,b=split(a)[1],split(b)[1]; return not a or not b or bool(skel(a)&skel(b)) or base(cl(a).split()[-1]) in N or base(cl(b).split()[-1]) in N
-for fc in D['facts']:
-    t,k,n,a,s,desc=fc[:6]; sa=fc[6] if len(fc)>6 else None
-    T=anode(t); fem=N_[T]['f']; tsur=split(N_[T]['he'])[1]
-    if a==t: continue
+FN={}   # who each line of a list is (the lines under it are his)
+def root(t):
+    while t[0]=='#': t=D['facts'][int(t[1:])][0]
+    return t
+for ix,fc in enumerate(D['facts']):
+    t,k,n,a,s,desc=fc[:6]; sa=fc[6] if len(fc)>6 else None; M=None
+    if t[0]=='#':
+        if int(t[1:]) not in FN: continue
+        T=top(FN[int(t[1:])]); t=root(t); h=sorted({top(x) for x in sp.get(T,())})
+        if N_[T]['f'] and len(h)==1: M,T=T,h[0]
+        elif not N_[T]['f'] and len(h)==1: M=h[0]
+        ta=N_[T]['art']
+    else: T=anode(t); ta=t
+    fem=N_[T]['f']; tsur=split(N_[T]['he'])[1]
+    if a and a in(t,ta): continue
     if not cl(n): n=''
     if not n and not s and not sa: continue
     # (a man's own article says who his father is: another family's list that calls him a son is told of a grandson)
-    if k=='son' and a and a in own and own[a][1]!=t and not fem and not lastok(n,N_[T]['he']): swrong.append((t,n,own[a][0])); continue
+    if k=='son' and a and a in own and own[a][1]!=ta and not fem and not lastok(n,N_[T]['he']): swrong.append((t,n,own[a][0])); continue
     if k in('son','dau'):
         # (a son named without his last name, "בנו, משה - לוד": his father's)
         c=tnode(n,a,1 if k=='dau' else 0,desc,t)
@@ -93,12 +104,14 @@ for fc in D['facts']:
         c=top(c); d=pm if fem else pf
         if c in d and top(d[c])!=T: merge(d[c],T,'father of '+N_[c]['he'])
         else: d[c]=T
+        if M is not None and c not in pm and top(M)!=c: pm[c]=M
+        FN[ix]=c
         if s or sa:
             if k=='dau': h=tnode(s,sa,0,desc,t); sp[c].add(h); sp[h].add(c)
             else: N_[c].setdefault('fil',[]).append((s,sa))
         kids[T].add(c); N_[top(c)].setdefault('fw',[]).append((t,k))
     elif k=='sil':
-        h=tnode(n,a,0,desc,t); c=new(he='',f=1,src={t}); (pm if fem else pf)[c]=T; sp[c].add(h); sp[h].add(c); N_[c]['fw']=[(t,'sil')]
+        h=tnode(n,a,0,desc,t); c=new(he='',f=1,src={t}); (pm if fem else pf)[c]=T; sp[c].add(h); sp[h].add(c); N_[c]['fw']=[(t,'sil')]; FN[ix]=h
     elif k=='fat':
         N_[T].setdefault('fw',[]).append((t,'fat'))
         F=tnode(n,a,0,'',t)
@@ -109,7 +122,7 @@ for fc in D['facts']:
     elif k=='fil':
         F=tnode(n,a,0,'',t); w=new(he=s or '',f=1-fem,src={t},fw=[(t,'fil')]); pf[w]=F; sp[w].add(T); sp[T].add(w)
     elif k in('bro','sis'):
-        b=tnode(n,a,1 if k=='sis' else 0,desc,t)
+        b=tnode(n,a,1 if k=='sis' else 0,desc,t); FN[ix]=b
         if k=='bro' and n and not a and tsur and not fem:
             w=cl(n).split()
             if len(w)==1 or base(w[-1]) in N: N_[b]['he']=n+' '+tsur; N_[b]['addsur']=1

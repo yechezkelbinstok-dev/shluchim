@@ -183,6 +183,21 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   "Chabad Worldwide" (/760) and "CHABAD ADMORS" (/32). A Geni download covers only the people one added oneself, and its pages
   have a bot check, so the way in is a key from the owner's own account. Living people are mostly hidden there: it would help
   with the older generations.
+- **Every child by name** (Dec 31; owner, of a man shown with 2 children: "He had 13 kids btw"). The tree had left out the
+  children Chabadpedia tells nothing about but a name, some 10,000 of them. keep2.py now keeps every named child, his wife
+  or her husband, and theirs, down the generations (29,000 people), and takes a year of birth or passing from the same
+  line. Left out: whoever is known to be under 18 (check.py looks), and what isn't a name ("two daughters"). `tidy()` there
+  takes the name out of its line ("התמים", "נהרג בתאונה", "of blessed memory").
+- **Nested lists** (same day). In 105 articles "** his son" under "* his son" was read as the article's man's own child, so
+  Yisroel Noach of Niezhin had 49 children (15). parse.py now writes whose line each stands under ("#fact"), graph.py
+  follows it, with the wife or husband as the other parent.
+- **own.py** (after charts, before keep2): one child told of under two names (his father's article, the map) made one, some
+  390, with the pairs that are two people listed in `NOT`; and what the owner told of his friends: Bentzion Okunov, his wife
+  Nechama Dina, Gershon Zirkind's daughter, and their son, under the name the owner chose for him (leave it as it is).
+- **english.py -> english.json**: names the speller only guesses at, as the English Chabadpedia (private repo, en/) spells
+  them in the articles nearest the person; and a hand list. Run it with NOEN=1 after keep2 when new names come in, then
+  build again.
+- **Nesius** (owner, Dec 31): the years on each Rebbe's card, and the Rebbe's "till today" (export.py NESIUS).
 - **How it's made.** `scripts/family/run.sh` (30 s; needs /home/user/chabadpedia; "fast" skips reading it again; working
   files in work/family, not committed). In order: parse (family facts from every article: infobox, family section, the
   prose), graph, match (a listing to its article: name, wife, father, city), apply, tree (persons joined), fixtree (the

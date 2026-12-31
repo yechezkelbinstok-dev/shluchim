@@ -9,6 +9,9 @@ def tp(i):
 FST={cl(h) for h in HF.values()}|{cl(w) for w in FIX}
 ONES=[a for a,b in json.load(open(S+'ones.json'))]
 FEMX=(set(ONES)-{w for w in ONES if w in xL})|set(FIRSTX)
+EN=__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'english.json')
+if __import__('os').path.exists(EN) and not __import__('os').environ.get('NOEN'):
+    _e=json.load(open(EN)); [LASTX.setdefault(a,b) for a,b in _e['last'].items()]; [FIRSTX.setdefault(a,b) for a,b in _e['first'].items()]
 def split(n,f=0):
     w=cl(n).split()
     if len(w)<2: return cl(n),''
@@ -38,7 +41,38 @@ for i,x in enumerate(X):
     h=re.sub(r'\s+',' ',x['he'].replace("'''",' ')).strip(); x['he']=NF.get(cl(h),h); w=x['he'].split()
     while w and cl(w[-1]) in OFF: w.pop()
     h=' '.join(w); h=NF.get(cl(h),h); x['he']=re.sub(r"^חי'? ",'חיה ',h) if x['f'] else h
+# (the children known by name alone: the name out of the line it stood in)
+TITL=set("התמים הנערה הגברת החזן השליחה השליח הגב גב השופט פרופ הצלם הגאון החייל המוהל הצייר החסידי הדיין השמש השגריר דר הפרופסור פרופסור הצדקנית מרת המשגיח הרב ר רבי שוב הת הבכורה הבכור החסיד המשפיע הצדיק הנסתר הרבנית מר יבלחטא יבלחט הסופר המחנך המחנכת העסקן התאום השחקן העיתונאי עיתונאי הקרדיולוג המשבק ומחנך האדמור למחצה הכתב".split())
+HEAD=re.compile(r'^(?:עורך הדין|חוקר התלמוד|איש התקשורת|לוחם האצ"ל|המרא דאתרא|הדיין|החייל בצבאות ה\'|בתו|בנו|בכורו|בכורתו|וכלתו|וחתנו|בעל המנגן|משורר הרוסי|בזוו"ש|מזוו"ש)\s+')
+CUT=re.compile(r'\s+(?:(?:נהרג|נישא|גביר|הרב|משפחת|חורגו|נשא|נרצח|נפטר|התחתנ|ילידת?|זכתה|זכה|מחסידות|מחברי|שליח|שליחים|שלוח|בזיוו?ג|מזיוו?ג|בזוו|בזוו"ר|בתומכי|המכהנ?|המשמש|שנולדה?|שהספיקה|שנשאה?|שנשוי|בתאונת|בשואה|בצבאות|להתחתן|יקום|שיחי|מבוגרי|סבו|לומד|רעיית?|רעייתו|אשת|אשתו|בעלה|וחתנו|ובעלה|ומחנך|ומרצה|ר"מ|י"ג|ע"י|ע"ה|ז"ל|ה\'|הי"ד|מהעיר|אחות|אביו של|בת הרב|בן הרב|ב"ר|בי\'|בה\')[א-ת"\']*(?=\s|$).*|[-–].*)$|[(,/].*$|-(?:שליח|לוד|מיאמי|ירושלים).*$')
+BAD=re.compile(r'^(?:\?|יחידו|התינוקת?|נוסף|נוספת|אחת|אחד|שלא|ממלא|חינוך|בית|שמו|תינוקת?|ואחיותיו|בנותיו|בנות|בנים|בניו|ילד|ילדה|ילדים|בן|בת|מאביו|מאמו|מזיווג|מזווג|ליפט|חסיד|לא|עוד|כל|המשגיח|רבי|מ|ראשון|שני|הוא|היא|צעירה?|סבו|חמיו|התחתנ[הו]|נישא[הו]?|נשאה?|תכננה|לפי|בעל|ומחנך|יקום|חורגו|משפחת)(?:\s|$)')
+ENDW=set("השנייה השני שני שלישי ראשון זל עה סידני ברזיל מיאמי מונסי קליפורניה מלבורן טורונטו מונטריאול פלורידה בפלורידה ברוסטוב בשואה במדיסון פוסטוויל לונדון ירושלים בעלה עוד תוך המשמש ומחנך ומרצה רוחני עולם".split())
+def tidy(h):
+    h=re.sub(r"'''|[<>?]",' ',h).replace('׳',"'").replace('״','"'); h=re.sub(r'^מ"מ(?=\s)','מנחם מענדל',h); h=re.sub(r'\s+ב"ר\s+\S+(?=\s+\S)','',h)
+    h=re.sub(r'\s+(?:שו"ב|מאנ"ש|האדמו"ר|רופא|פעיל|ששרד|ילדים|מנחלת|אף|ברימ"ט|טבי|בתר[א-ת"]+)(?=\s|$).*$','',h)
+    if re.match(r'^[מב]?זוו"[שר]\s+\S+$',h): return ''
+    h=re.sub(r'\s+',' ',h).strip(" .,:;-")
+    while True:
+        g=HEAD.sub('',h); w=g.split()
+        while len(w)>1 and cl(w[0]) in TITL: w.pop(0)
+        g=' '.join(w)
+        if g==h: break
+        h=g
+    h=CUT.sub('',h).strip(" .,:;-"); w=h.split()
+    while len(w)>1 and cl(w[-1]) in ENDW: w.pop()
+    # (a family name of two words, twice: "שם טוב שם טוב")
+    for k in(1,2):
+        if len(w)>2*k and w[-k:]==w[-2*k:-k]: w=w[:-k]
+    # (husband and wife in one line: "שמואל פישר מושקא פישר")
+    if len(w)>3 and w[-1] in w[1:-2]: w=w[:w.index(w[-1])+1]
+    h=' '.join(w); return '' if BAD.match(h) or not cl(h) else h
 live=[i for i in range(len(X)) if up[i]==i and not X[i].get('gone')]
+# (a wife whose family name stood where her own should have: "Zirkind Zirkind")
+for i in live:
+    h=cl(X[i].get('he') or '')
+    if X[i]['f'] and h and len(h.split())==1 and not X[i]['mp'] and i not in SPEC:
+        q=[tp(y) for y in X[i]['sp']]+[tp(X[i][k]) for k in('pf','pm') if X[i][k] is not None]
+        if any(len(cl(X[z].get('he') or '').split())>1 and skel(cl(X[z]['he']).split()[-1])&skel(h) for z in q) and h not in FST: X[i]['he']=''
 kids=collections.defaultdict(set)
 for i in live:
     for k in('pf','pm'):
@@ -68,6 +102,41 @@ while True:
     d={i for i in K if thin(i,K)}
     if not d: break
     K-=d
+# (and every child by name, though nothing more is told of him, with his wife or her husband: "he had 13 kids", the owner of
+# a family that showed 2; not a child known to be under 18 today)
+OLD=set(K); KIDS2=set()
+for i in K:
+    if i not in SPEC and not X[i]['mp'] and not X[i].get('art') and X[i].get('he') and not X[i].get('own') and not re.match('רב |רבה |רבי ',X[i]['he']):
+        h=tidy(X[i]['he'])
+        if h!=X[i]['he'] and h and cl(h.split()[-1]) in FST and not X[i]['f']:
+            c=collections.Counter(cl(X[z]['he']).split()[-1] for z in live if X[z]['pf'] is not None and tp(X[z]['pf'])==i and X[z].get('art') and not X[z]['f'] and len(X[z]['he'].split())>1)
+            if c: h+=' '+c.most_common(1)[0][0]
+        if h and cl(h)!=cl(X[i]['he']) and len(h.split())>1: print('TIDY',X[i]['he'],'=>',h); X[i]['he']=h
+YB=lambda s,v:next((y for m in re.finditer(v+r'[^.;()]{0,45}?(ת[א-ת]{0,2}"[א-ת])(?![א-ת])',s) for y in [5000+sum({'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100,'ר':200,'ש':300,'ת':400}.get(c,0) for c in m[1])] if 5450<=y<=5790 and y!=5600),None)
+for rnd in range(6):   # (his children, theirs, and on)
+    n0=len(K)
+    def child(i): return any(X[i][k] is not None and tp(X[i][k]) in OLD for k in('pf','pm'))
+    for i in live:
+        if i in K or not child(i): continue
+        if not X[i]['mp'] and not X[i].get('art') and X[i].get('he'): X[i]['he']=tidy(X[i]['he'])
+        ds=X[i].get('desc') or ''; ds=' '.join(ds) if isinstance(ds,list) else ds
+        if not X[i].get('b') and not X[i].get('art') and not X[i]['mp']:
+            X[i]['b']=YB(ds,'(?:נולדה?|יליד[הת]?)')
+            if not X[i].get('d'): X[i]['d']=YB(ds,'(?:נפטרה?|נהרגה?|נרצחה?)')
+            # (a year in that line that's somebody else's)
+            for q in(X[tp(X[i][z])] for z in('pf','pm') if X[i][z] is not None):
+                if X[i]['b'] and (q.get('b') and not 15<=X[i]['b']-q['b']<=70 or (q.get('d') or 0)>1 and X[i]['b']>q['d']+1): X[i]['b']=None
+                if (X[i].get('d') or 0)>1 and q.get('b') and X[i]['d']<q['b']+13: X[i]['d']=None
+            if (X[i].get('d') or 0)>1 and X[i]['b'] and not 0<=X[i]['d']-X[i]['b']<=105: X[i]['b']=X[i]['d']=None
+        if (X[i].get('b') or 0)>5768 and not X[i].get('own'): continue
+        s=[y for y in SP[i] if y not in K]
+        for y in s:
+            if not X[y]['mp'] and not X[y].get('art') and X[y].get('he'): X[y]['he']=tidy(X[y]['he'])
+        s=[y for y in s if X[y].get('he') or X[y]['mp']]
+        if X[i].get('he') or X[i]['mp'] or X[i].get('own') or any(X[y].get('he') and len(X[y]['he'].split())>1 or X[y]['mp'] or X[y].get('art') for y in SP[i]): KIDS2.add(i); KIDS2|=set(s)
+    K|=KIDS2
+    OLD=set(K)
+    if len(K)==n0: break
 # (a nameless one stays only as the link: a child's mother isn't needed, a husband's wife who has a father here is)
 while True:
     d=set()

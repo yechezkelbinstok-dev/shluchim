@@ -143,10 +143,14 @@ for t,p in idx.items():
         w=wname(m.group(1)); n,a,rest=name(m.group(2))
         if n and (a or 1<=len(n.split())<=6): facts.append([t,'fil',n if a else tidy(n),a,w if '|' not in w else tidy(re.sub(r'.*\]\]\s*(?:לרעייתו|עם|את)?\s*','',w)),'married'])
     for b in secs:
-        cur=None
+        cur=None; st=[]   # st: the line each deeper line stands under ("** his son" is the son of the "*" above it, not of the article's man)
         for l in b.split('\n'):
             l=l.strip()
             if not l: continue
+            dep=len(re.match(r'\**',l).group(0))
+            if not dep: st=[]
+            while st and st[-1][0]>=dep: st.pop()
+            up=st[-1][1] if st else None; upl=st[-1][2] if st else ''
             h=re.sub(r"[;'=:*]",'',l).strip()
             if l[0] in ";='" or (l.endswith(':') and not l.startswith('*')):
                 hh=re.sub(r'\(.*?\)','',h).strip(); k=next((k for k,rx in SUBH if re.search(rx,hh)),None)
@@ -158,26 +162,36 @@ for t,p in idx.items():
             for k,rx in RELX:
                 m=rx.match(l)
                 if m: kind=k; l2=l[m.end():]; break
+            if dep: st.append([dep,'x',l])
+            if up=='x': continue
             if not kind:
                 if not bullet or not cur or cur=='gch': continue
+                if up is not None and not re.search(r'(?:ילדי|ילדיו|ילדיה|ילדיהם|בניו|בניהם|בנותיו|בנותיהם|בנותיה|בניה)[^.]{0,40}[:.]?$',upl): continue
                 l2=l; kind=cur
                 if kind in('chi','sib'):
                     fem=bool(FEMT.match(l) or HUS.search(l)); kind={'chi':'dau' if fem else 'son','sib':'sis' if fem else 'bro'}[kind]
                 elif kind=='sil' and (FEMT.match(l) or HUS.search(l)): kind='dau'
             if kind in('gch','oth') : continue
+            who=t if up is None else '#%d'%up
+            if up is not None and kind in('bro','sis','gis'):
+                if facts[up][1] not in('bro','sis'): continue
+                who=t
             sp='';spa=None
             l2=re.sub(r'^\s*(?:הבכור|הבכורה|הצעיר|הצעירה|היחיד|היחידה|הגדול|הגדולה|הקטן|מזיווג (?:ראשון|שני)|השני|השנייה|הראשון|הראשונה)\b','',l2)
             if kind in('dau','sis','wif'):
                 h=HUS.search(l2)
                 if h and kind!='wif':
-                    sp,spa,_r=name(h.group(1)); n,a,rest=name(l2[:h.start()]); rest=_r+' '+rest
+                    sp,spa,_r=name(re.sub(r"^\s*(?:בן[- ]דוד[הו]|בן אחיה|בן אחותה|קרובה|קרוב משפחתה),?\s+",'',h.group(1))); n,a,rest=name(l2[:h.start()]); rest=_r+' '+rest
                 else: n,a,rest=name(l2)
             else:
                 n,a,rest=name(l2); h=SONOF.search(rest)
                 if h and kind in('son','bro'): sp,spa,_=name(h.group(1))
-            if (not n and not sp) or len(n.split())>7: continue
+            if (not n and not sp) or len(n.split())>7:
+                if dep and not n and not sp: st[-1][1]=up   # ("his children:", and they below it)
+                continue
             desc=LINK.sub(lambda x:x.group(2) or x.group(1),rest)[:160].strip(' -,.')
-            facts.append([t,kind,n if a else tidy(n),a,sp if spa else tidy(sp),desc,spa])
+            facts.append([who,kind,n if a else tidy(n),a,sp if spa else tidy(sp),desc,spa])
+            if dep: st[-1][1]=len(facts)-1
         isP=isP or bool(b.strip() and cur)
     if isP: people[t]=P
 json.dump({'people':people,'facts':facts},open(__import__('os').environ.get('FAM','/home/user/shluchim/work/family')+'/facts.json','w'),ensure_ascii=False)

@@ -91,6 +91,7 @@ for i in order:
         else: l=last(i)
         r['k']=[len(l[0].split()) if f[0] else 0,len(l[1].split()) if f[1] else 0]
         en=' '.join(z for z in (f[0],l[0]) if z); he=' '.join(z for z in (f[1],l[1]) if z)
+    if x.get('own'): en,he=x['own']; r['k']=[0,0] if x.get('whole') else r.get('k')
     r['en'],r['he']=en,he
     rec[i]=r
 out=[]; houses={}
