@@ -5,6 +5,8 @@
 # pairs:  brothers whose wives, or sisters whose husbands, look like one person ("Yossele and Miryam Brayna", "Yosef Yitzchok and Miriam Bryna")
 # nee:    a wife whose maiden name isn't her father's (she was given another couple's parents)
 # posts:  the l'chaims that name both fathers, against the parents on the tree: the share that's wrong is the nearest thing to a measure
+# marriages: a man and his mother's or father's sister, a sister, a descendant, his brother's or son's wife, or two sisters: one of them is joined to
+#         the wrong people (two sisters can be, one after the other had passed away: read it)
 # Most of what "kids" and "pairs" print is two people (Aharon and Aryeh, two brothers who each married a Chaya): read the father's article before joining.
 import json,re,sys,os,collections,difflib
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../'); P=json.load(open(R+'web/data/family.json'))['p']
@@ -90,6 +92,26 @@ def posts():
                     if W and T and not W&T and not any(a[:3]==b[:3] for a in W for b in T): r.append(f'{x} father: {who}, on the tree {f(q)}')
                 if r and (i,w) not in seen: seen.add((i,w)); bad+=1; print('POST',e['d'],*g,'+',*k,'|',f(i),'+',f(w),'|','; '.join(r))
     print('POSTS',n,'couples compared,',bad,'to read')
+def marriages():
+    par=lambda i:[x for x in P[i].get('p') or [] if x>=0]; K=collections.defaultdict(set); W=collections.defaultdict(set)
+    for i,p in enumerate(P):
+        q=par(i); W[i]|=set(p.get('s') or [])
+        for x in q: K[x].add(i)
+        if len(q)==2: W[q[0]].add(q[1]); W[q[1]].add(q[0])
+    sib=lambda i:{k for x in par(i) for k in K[x]}-{i}; n=0
+    def far(i,go):
+        o,c=set(),[i]
+        for _ in range(4): c=[y for x in c for y in go(x)]; o|=set(c)
+        return o
+    for i,p in enumerate(P):
+        if p.get('x'): continue
+        ups,dn=far(i,par),far(i,lambda x:K[x]); au={s for x in par(i) for s in sib(x)}; of=lambda w,l:any(w in W[s] for s in l if not P[s].get('x')); r=[]
+        for w in sorted(W[i]):
+            t='his forebear' if w in ups else 'his descendant' if w in dn else 'his sister' if w in sib(i) else 'his aunt' if w in au else "his brother's wife" if of(w,sib(i)) else "his uncle's wife" if of(w,au) else "his son's wife" if of(w,dn) else "his father's wife" if of(w,ups) else ''
+            if t: r.append(f'{f(w)}: {t}')
+            r+=[f'{f(w)} and {f(o)}: two sisters' for o in W[i] if o>w and o in sib(w)]
+        for t in r: n+=1; print('MARRIAGE',f(i),'|',t)
+    print('MARRIAGES',n,'to read')
 if __name__=='__main__':
-    D=dict(kids=kids,pairs=pairs,nee=maiden,posts=posts)
+    D=dict(kids=kids,pairs=pairs,nee=maiden,posts=posts,marriages=marriages)
     for a in sys.argv[1:] or D: D[a]()

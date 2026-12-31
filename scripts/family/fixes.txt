@@ -925,7 +925,6 @@ bo2947m dad Levi Yitzchok|of Berditchev/לוי יצחק|מברדיטשוב ; b 5
 [a:אברהם דוד פוזנר>f>k:שרה>w:זאב וואלף] isx malkin_lz
 [a:אברהם דוד פוזנר>f>k:שרה] isx pev_sarah
 [a:מאיר גוטניק>k:חיה בתיה] isx gut_cb
-[a:מאיר גוטניק>k:שפרינצא לאה>w:חיים שמואל] isx gurk_yy
 [a:לייב חיטריק>k:משה חיטריק>k:ברוך יעקב חיטריק>k:יהודה חיטריק>k:צבי הירש חיטריק] isx [a:יהודה חיטריק>f]
 [a:יהודה לייב מנוחין>k:יצחק אייזיק מנוחין] isx [a:לוי יצחק זלמנסון>k:שניאור זלמנסון>k:שרה ליבא>w:יצחק אייזיק מנוחין]
 [a:דורון חיים אייזנמן>k:מנחם מענדל יחיאל אייזנמן] isx [a:חיים שלום דייטש>k:?מנחם מענדל יחיאל אייזנמן>w:מנחם מענדל יחיאל אייזנמן]
@@ -2574,3 +2573,11 @@ mt_h dad Shalom|Matuf/שלום|מעטוף
 [a:שמחה צירקינד>k:ישראל צירקינד] son Mutz/מוץ
 [a:שמחה צירקינד>k:ישראל צירקינד] son Yutz/יוץ
 [a:שמחה צירקינד>k:ישראל צירקינד] son Zatz/זאץ
+== marriages | Marriages that can't be (a mother's sister, two sisters at once), found Dec 31 with audit.py marriages, each read in the fathers' articles |
+[a:יקותיאל יהודה הלברשטאם>k:?ברוך פריזנט] drop
+[a:שלום ברוכשטט>w:נחמה רוזנברג] unwed [a:שלום ברוכשטט]
+[a:דב בעריש רוזנברג>k:נחמה רוזנברג] name Nechama|Rosenberg/נחמה|רוזנברג ; d 8 Sivan 5734
+[m:5487881|Chevi Naparstek] is [a:יואל נפרסטק>w:יוכבד]
+[a:יצחק שלמה בלוי>w:חיה שרה בלומא בלוי] less m
+[a:יצחק שלמה בלוי>f] bro Michoel Tzvi|Blau/מיכאל צבי|בלוי =bl_mt
+[a:יצחק שלמה בלוי>w:חיה שרה בלומא בלוי] of bl_mt -
