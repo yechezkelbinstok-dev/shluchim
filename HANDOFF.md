@@ -204,7 +204,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   a double. Inferred, not told outright: Nechamie Silberberg is Yitzchok Rosler's, Notte is Avrohom Barber's. Not found:
   Mordechai Silberberg's parents. A twice-married woman shows her last husband's family name (export.py), whatever the
   order they were read in.
-- **Nesius** (owner, Dec 31): the years on each Rebbe's card (export.py NESIUS). The Rebbe's is "5710–" with nothing after the dash ("dash nothing not dash today"). His years of birth and passing aren't shown or in the data ("Just because I want to be sensitive remove birth and death of the Rebbe").
+- **Nesius** (owner, Dec 31): the years on each Rebbe's card (export.py NESIUS). The Rebbe's is "5710–" with nothing after the dash ("dash nothing not dash today"). His years of birth and passing stay in the data but are never shown (family.html `life`): "Just because I want to be sensitive remove birth and death of the Rebbe", then "Why would you take it out of the data keep it there just hide it".
 - **How it's made.** `scripts/family/run.sh` (30 s; needs /home/user/chabadpedia; "fast" skips reading it again; working
   files in work/family, not committed). In order: parse (family facts from every article: infobox, family section, the
   prose), graph, match (a listing to its article: name, wife, father, city), apply, tree (persons joined), fixtree (the

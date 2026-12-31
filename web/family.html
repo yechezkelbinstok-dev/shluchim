@@ -244,6 +244,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   const first = (i) => { const p = P[i], n = nm(i); if (!p.n[0] || lone(i)) return mid(n); const w = n.split(' '), k = p.k ? p.k[HE ? 1 : 0] : 1; return w.length > k ? w.slice(0, w.length - k).join(' ') : n; };
   const nee = (i) => { const m = P[i].m; return m ? L(`née ${m[0]}`, `לבית ${m[1] || m[0]}`) : ''; };
   const life = (i) => {
+    if (P[i].r && !P[i].r[1]) return ''; // (the Rebbe's years of birth and passing are in the data, not shown: owner, Dec 31)
     const { b, d, x } = P[i];
     if (b && d > 1) return `${yr(b)}–${yr(d)}`;
     if (b && d) return `${L('born', x ? 'נולדה' : 'נולד')} ${yr(b)}, ${L('passed away', x ? 'נפטרה' : 'נפטר')}`;

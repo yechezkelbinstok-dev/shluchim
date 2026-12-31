@@ -203,7 +203,6 @@ for i in order:
     if o['n'][0] in NESIUS:
         o['r']=list(NESIUS[o['n'][0]])
         if not o.get('d'): o['d']=NESIUS[o['n'][0]][1]
-        if o['n'][0]=='The Rebbe': o.pop('b',0); o.pop('d',0)  # (no years of birth and passing: owner, Dec 31)
     out.append(o)
 json.dump(order,open(S+'ids.json','w'))   # (for twice.py)
 # ---- the families with the most on shlichus: a couple's children, grandchildren and great-grandchildren on the map
