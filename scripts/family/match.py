@@ -266,8 +266,8 @@ for g_,ii in by.items():
         if i in twins and sure or i==ii[0] and sure: continue
         res.pop(i)
 # (namesakes, read by eye: not the article's man. Odessa's Wolf is married to Chana, Hanover's to Shterna; London's Gedalia
-# Hertz is alive, the article's passed away in 5738)
-NOT={('Binyamin Wolf','117885'),('Gedalia Hertz','117825')}
+# Hertz is alive, the article's passed away in 5738; Moscow's Mendy Wilansky is married to Rivky, Rabbi Lazar's son-in-law beside him is Mendel)
+NOT={('Binyamin Wolf','117885'),('Gedalia Hertz','117825'),('Mendy Wilansky','249438')}
 for i in list(res):
     if (MP[i]['k'],str(MP[i]['ls'][0]['c']['id'])) in NOT: print('namesake',MP[i]['k'],O[res[i][2]].get('he')); res.pop(i)
 used=collections.Counter(v[2] for v in res.values()); dup=[k for k,v in used.items() if v>1]; print('one graph person, two on the map:',len(dup))

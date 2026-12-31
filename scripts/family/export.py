@@ -178,7 +178,7 @@ for i in order:
     else:
         if x['f']:
             own=last(i); hl=('','')
-            if x.get('née') and par(i,'pf') is None and not s: own=tuple(x.get('née2') or (elname(cl(x['née']))[0],x['née']))
+            if x.get('née') and par(i,'pf') is None and (not s or x.get('née2') and not s[0][1].get('nee')): own=tuple(x.get('née2') or (elname(cl(x['née']))[0],x['née']))
             if s: q=s[0][1]; hl=((q.get('lastName') or '').strip(),hw1((q.get('lastName') or ''),'last'))
             elif len(hus)>=1:
                 # (whose name she's under in her own article, or the last husband's)

@@ -1605,23 +1605,18 @@ tdw dad Gershom|Balulu/גרשום|בלולו
 [a:שלום דובער שארף] isx [a:דב גרוזמן>k:מושקא#1>w:שלומקה שארף]
 [m:118645|Mendel Kesselman] isx [m:118198|Mendel Kesselman]
 [m:118645|Chaya Kesselman] is [m:118198|Chaya Kesselman]
-[m:5381238|Shmuel Shur] isx [m:117722|Yehudah L. Itkin>k:נחמה>w:שמוליק שור]
 [m:471487|Avrohom Goldberg] isx [a:בנימין גבריאל כהן>k:עלקע>w:אברהם זושא גולדברג]
 [m:471487|Elke Goldberg] is [a:בנימין גבריאל כהן>k:עלקע]
 [m:118596|Avraham Freeman] isx [m:7184219|Avraham Freeman]
 [m:7184219|Cherry Freeman] is [m:118596|Cherry Freeman]
 [m:6940306|Choli Mishulovin] isx [m:118186|Choli Mishulovin]
 [m:6940306|Chana Mushka Mishulovin] is [m:4178434|Chana Mushka Mishulovin]
-[m:118476|Mendel Pinson] isx [m:118189|Yisroel Pinson>k:מענדל פינסון]
-[m:118476|Mimi Pinson] is [m:118189|Yisroel Pinson>k:מענדל פינסון>w:מימי]
 [m:118489|Avrohom Baumgarten] isx [m:119921|Avrohom Baumgarten]
 [m:118489|Raizel Baumgarten] is [m:119921|Raizel Baumgarten]
 [m:397245|Asher Hecht] isx [m:1090905|Asher Hecht]
 [m:397245|Dina Hecht] is [m:1090905|Dina Hecht]
 [m:5175431|Yariv Klein] isx [m:5274820|Yariv Klein]
 [m:5175431|Lital Klein] is [m:5274820|Lital Klein]
-[m:7323962|Zelig Baumgarten] isx [m:119792|Leibel Baumgarten>k:זעליג בוימגרטן]
-[m:7323962|Batsheva Baumgarten] is [m:117569|Dovid Smoller>k:בת שבע]
 [m:3608151|Yosef Yitzchak Labi] isx [m:6519995|Yosef Yitzchak Labi]
 [m:3608151|Channa Labi] is [m:6519995|Channa Labi]
 == twice-11 | on the map a second time by himself (herself): the same mosad, town or family, or a name nobody else has |
@@ -1639,13 +1634,11 @@ tdw dad Gershom|Balulu/גרשום|בלולו
 [m:117536|Yossi Bendet] is [m:1601992|Yossi Bendet]
 [m:117885|Fishel Chychelnytskyi] is [m:249597|Fishel Chychelnytskyi]
 [m:117885|Lea Chychelnytskyi] is [m:249597|Lea Chychelnytskyi]
-[a:זלמן טוביה אבלסקי>w:לאה אבלסקי] is [m:6769385|Leah Abelsky]
 [m:118148|Yisroel Gottlib] is [m:117994|Yisroel Gottlib]
 [a:אלישיב קפלון] is [m:5574102|Elyashiv Kaploun]
 [m:118148|Ora Kaploun] is [m:5574102|Ora Kaploun]
 [a:ברוך שלום גרוזמן>w:חיה>f] is [m:118469|Daniel Utinsky]
 [m:117824|Naphtali Tiefenbrun>k:מענדל טיפנברון] is [m:7415385|Mendy Tiefenbrun]
-[a:יהודה צבי פוגלמן>w:רחל פוגלמן] is [m:117633|Rochel Fogelman]
 [a:משה יצחק פורסט>w:דאבא רייזא] is [m:119007|Doba Reiza Vorst]
 [m:767118|Menachem Mendel Levine] is [m:427805|Menachem Mendel Levine]
 [m:767118|Dvora Esther Levine] is [m:427805|Dvora Esther Levine]
@@ -1659,14 +1652,11 @@ tdw dad Gershom|Balulu/גרשום|בלולו
 [m:526300|Moshe Sasonkin>w:מוסי] is [m:613999|Mussie Sasonkin]
 [a:מנחם מענדל עמאר] is [m:1196977|Menachem M. Amar]
 [m:1573394|Shayna Matusof] is [m:1574050|Shayna Matusof]
-[a:משה רפפורט>k:מענדל רפפורט>w:שבע] is [m:117561|Sheva Rapoport]
-[a:יוסף לושאק>w:דבורה לושאק] is [m:117567|Devorah Loschak]
 [a:אברהם לויטנסקי>w:חיה דבורה] is [m:117572|Chaya Devorah Levitansky]
 [m:117592|Yossie Denburg>k:חיה] is [m:117592|Chaya Minsky]
 [m:117592|Yossie Denburg>k:זלמן דנבורג] is [m:117592|Zalman Denburg]
 [a:חיים צימנט>w:אסתר צימנט] is [m:117625|Esther Ciment]
 [a:חיים צימנט>k:יעקב צימנט] is [m:117625|Yaakov Ciment]
-[m:117646|Shloime Greene>w:חנה] is [m:117646|Chana Greene]
 [a:נחמיה ווגל>w:משא וואגעל] is [m:117693|Masha Vogel]
 [m:117749|Yochanan Gordon] is [m:120143|Yochanan Gordon]
 [m:117749|Rochel Gordon] is [m:120143|Rochel Gordon]
@@ -1682,25 +1672,21 @@ tdw dad Gershom|Balulu/גרשום|בלולו
 [a:יוסף יצחק רבינוביץ] is [m:118041|Yosef Yitzchok Rabinowitz]
 [a:יהודה לייב ברוד>w:מושקא] is [m:extra-el-salvador-el-tunco|Mushka Brod]
 [a:משה בלומנפלד] is [m:118232|Moshe Blumenfeld]
-[a:גרשון אוברלנדר>w:שרה לאה אוברלנדר] is [m:118239|Sarah Leah Overlander]
 [m:118377|Adel Snetkov] is [m:249409|Adel Snetkov]
 [a:מנחם מענדל דרן>k:יחזקאל דערען] is [m:119382|Yechezkel Deren]
 [a:אפרים רוזנבלום>w:מרים] is [m:120026|Miriam Rosenblum]
 [a:יוסף יצחק גוראריה (דטרויט)>w:חנה] is [m:160380|Chana Gourarie]
 [a:עזריאל שאנוביץ>k:רחל>k:מענדל פולטר>w:קיילא] is [m:160380|Kayla Polter]
 [a:דוד פלוטקה>k:מאיר פלאטקא] is [m:1037533|Meir Plotka]
-[m:2435135|Yisrael Pinson>w:דבורה לאה] is [m:2435135|Devorah Leah Pinson]
 [a:צירי לבנוני] is [m:2758990|Tsiri Levanoni]
 [a:טוביה פלס>k:חיה] is [m:4055177|Chaya Marelus]
 [a:יונתן שפיצר>w:דבורה לאה] is [m:4165972|Devorah Leah Spitzer]
 [a:שלמה תעיזי] is [m:4533902|Shlomo Taizi]
-[m:4881009|Yakov Horowitz>w:שאשי] is [m:4881009|Soshi Horowitz]
 [a:בנימין סוחייק>w:מרים סוחייק] is [m:7056161|Miriam Cohen Suchayek]
 [a:ראובן מטוסוב>k:פרלה] is [m:extra-ca-niagara-falls|Perla Zaltzman]
 [a:דניאל אהרן שהינו>w:אורנה] is [m:extra-us-lauderhill-770-moshiach|Orna Shahino]
 [a:יוסף צבי קרליבך>k:משה קרליבך] is [m:extra-us-ocean-nj-sons-of-israel|Moshe Carlebach]
 [a:יוסף צבי קרליבך>k:אפרים קרליבך] is [m:extra-us-colts-neck-carlebach|Ephraim Carlebach]
-[a:יוסף יצחק קופצ'יק>w:חיה קופציק] is [m:extra-bolivia-la-paz|Chaya Kupchik]
 [a:תומר רותם>w:רבקה] is [m:extra-ecuador-quito|Rivka Rotem]
 [a:בנימין כץ>k:ברכה לרמן>w:בערל לרמן] is [m:extra-us-sag-harbor-lerman|Berel Lerman]
 [m:extra-au-gold-coast-serebryanski|Mosheh Serebryanski] is [m:extra-au-byron-bay-serebryanski|Mosheh Serebryanski]
@@ -1754,10 +1740,6 @@ coh_bs couple [m:308001|Rivka Cohen]
 coh_sal couple coh_sal_w
 [a:הרצל כהן] son Menachem Mendel|Cohen/מנחם מענדל|כהן =coh_h
 coh_bs is coh_h
-[a:מנחם מענדל אשכנזי] part 5271713 =ash_bo
-[m:117931|Rachel Ashkenazi] part 5271713 =ash_bo_w
-[a:מנחם מענדל אשכנזי (באר אורה)] is ash_bo
-[a:מנחם מענדל אשכנזי (באר אורה)>w:רחל אשכנזי] is ash_bo_w
 [m:1574082|Shneor Zalman Levitin] part 3096341 =lev_sea
 [m:1574082|Chaya Mushka Levitin] part 1574082 =lev_tim_w
 [m:1574082|Shneor Zalman Levitin] unwed [m:1574082|Chaya Mushka Levitin]
@@ -1780,12 +1762,6 @@ seg_kat name Shlomo Yehuda|Segal/שלמה יהודה|סגל
 [a:שלמה יהודה סגל (פתח תקווה)>k:מלכה] of [a:שלמה יהודה סגל (פתח תקווה)] seg_mi
 [m:118140|Mushka Marton] of [a:שלמה יהודה סגל (פתח תקווה)] seg_mi
 [a:שלמה יהודה סגל (פתח תקווה)>k:יוסף סגל] of [a:שלמה יהודה סגל (פתח תקווה)] seg_mi
-[a:שמואל פרלשטיין] part 3588518 =per_ga
-[a:שמואל פרלשטיין] unwed [m:3588518|Golda Perlstein]
-per_ga couple [m:3588518|Golda Perlstein]
-[a:מנחם מענדל כהן (ביתר)] part 445198 =coh_ma
-[m:445198|Nehama Dina Cohen] part 445198 =coh_ma_w
-coh_ma couple coh_ma_w
 [m:117799|Levi Naparstek] part 5837382 =nap_nj
 [m:117799|Chaya Mushka Naparstek] part 5837382 =nap_nj_w
 nap_nj couple nap_nj_w
@@ -2022,7 +1998,6 @@ ras_hv isx [m:117736|Yitzchok Raskin>k:יעקב יוסף רסקין]
 [a:אברהם יהודה לוין>f] isx [m:4669173|Yossef Lewin]
 [a:אליהו מטוסוב] isx [m:118192|Elie Matusof]
 [m:117693|Dovid Aba Mochkin>k:דסי>w:מענדל וגנר] isx [m:3108509|Mendy Wagner]
-[m:117817|Mendy Sudak>w:מירי] is [m:634165|Miriam Sudak]
 bz_r0 is bz_r
 [m:119382|Hodaya Hadad] is [m:5161431|Hodaya Haddad]
 [m:960451|Ella Potash] is [a:יוסף לושאק>k:אלה פוטש]
@@ -2047,3 +2022,99 @@ yisroelmd isx [m:6076916|Dovid Pinson>k:מושקא>w:ישראל מטוסוב]
 [a:מנחם מענדל מטוסוב] dau Chaya Esther|Matusof/חיה אסתר|מטוסוב
 == harlig-chino | Rabbi Harlig of Chino Hills follows his father, Sholom Harlig | https://championnewspapers.com/community_news/article_1b1fe9e6-5b4f-4951-bc0e-57e2b88bbf74.html
 [m:4556577|Mendy Harlig] of [m:117576|Sholom Harlig] [m:117576|Chanie Harlig]
+== tzfasman | The Tzfasman family of Crown Heights and Kfar Chabad: the notice for Noti Tzfasman names his parents and all his brothers and sisters | https://collive.com/noti-tzfasman-36-obm
+[m:7276890|Zalman Tzfasman] of [a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] [a:יעקב גאנזבורג>k:?חיים עזרא צפתמן]
+[m:2760734|Levi Yitzchok Tzfasman] of [a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] [a:יעקב גאנזבורג>k:?חיים עזרא צפתמן]
+[m:6656482|Menachem Tzfasman] of [a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] [a:יעקב גאנזבורג>k:?חיים עזרא צפתמן]
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] son Nosson Note|Tzfasman/נתן נטע|צפתמן ; b 5741 ; d 21 Tishrei 5778
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] son Moshe|Tzfasman/משה|צפתמן =tzf_mo
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] dau Shternie|Levy/שטערני|לוי
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] dau Chani|Lieblich/חני|ליבליך
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] dau Shaina|Silber/שיינא|זילבר + Zelig|Silber/זעליג|זילבר
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] son Berel|Tzfasman/בערל|צפתמן
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] son Yossi|Tzfasman/יוסי|צפתמן
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] son Shmuly|Tzfasman/שמולי|צפתמן + Dina|Tzfasman/דינה|צפתמן =tzf_sh,tzf_shw
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] son Boruch|Tzfasman/ברוך|צפתמן
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] dau Mushky|Sapochkinsky/מושקי|ספוצ׳קינסקי + Mendy|Sapochkinsky/מענדל|ספוצ׳קינסקי
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] dau Nechama|Tzfasman/נחמה|צפתמן
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] dau Rivka|Tzfasman/רבקה|צפתמן
+tzf_shw nee Perl/פערל
+tzf_mo couple [a:אליעזר ונגר>k:חנה צפתמן]
+[m:2760734|Faigy Tzfasman] nee Gluckowsky/גלוכובסקי
+[m:6656482|Myriam Tzfasman] nee Simpson/סימפסון
+[m:6656482|Myriam Tzfasman] of [a:נחום וולוסוב>k:ציפורה>w:אברהם סימפסון] [a:נחום וולוסוב>k:ציפורה]
+== tzfasman-b | The notice for Mrs. Bluma Tzfasman of Kfar Chabad names her husband and her children | https://collive.com/mrs-bluma-tzfasman-90-obm
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן>w:חיים עזרא צפתמן] of [a:חיים עזרא ברונשטיין>k:בלומה>w:משה מעשל צפתמן] [a:חיים עזרא ברונשטיין>k:בלומה]
+[a:חיים עזרא ברונשטיין>k:בלומה] : b 5687 ; d 6 Cheshvan 5778
+[a:חיים עזרא ברונשטיין>k:בלומה>w:משה מעשל צפתמן] dau Gisi|Wilimovsky/גיסי|וילימובסקי
+[a:חיים עזרא ברונשטיין>k:בלומה>w:משה מעשל צפתמן] dau Rochke|Yeret/רחל׳קע|ירט ; l Ashdod
+[m:7276890|Zalman Tzfasman] name Zalman|Tzfasman/זלמן|צפתמן
+[m:2760734|Levi Yitzchok Tzfasman] name Levi Yitzchok|Tzfasman/לוי יצחק|צפתמן
+[m:6656482|Menachem Tzfasman] name Menachem|Tzfasman/מנחם|צפתמן
+[a:אליעזר ונגר>k:חנה צפתמן] name Chana|Tzfasman/חנה|צפתמן
+[a:יעקב גאנזבורג>k:?חיים עזרא צפתמן] name Dina Perel|Tzfasman/דינה פערל|צפתמן
+== newman | The Newman family: Rabbi Leibel Newman of Brooklyn, his father Pesach Chaim, and his son Mordechai of Alexandria, Virginia | https://crownheights.info/general/3217/dancing-rabbis-on-i-395/
+[m:117552|Yitzchok Newman] dad Pesach Chaim|Newman/פסח חיים|ניומן
+== palace | The Palace family of Monsey, Los Angeles and Crown Heights: the notice for Mrs. Bassie Palace names her husband, her children and her brothers | https://collive.com/bassie-palace-57-obm
+[m:117552|Yitzchok Newman] sis Bassie|Palace/באסי|פאלאס + Moshe|Palace/משה|פאלאס ; b 14 Adar 5713 ; d 25 Adar 5770 =pal_b,pal_m
+[m:117552|Yitzchok Newman] bro Leibel|Newman/לייבל|ניומן ; l Crown Heights =newm_lb
+[m:117552|Yitzchok Newman] bro Moshe Boruch|Newman/משה ברוך|ניומן ; l Staten Island
+pal_m son Dovid|Palace/דוד|פאלאס =pal_dv
+[a:חיים צבי וולוסוב>k:בערי וולוסוב>w:מרים>f] of pal_m pal_b
+pal_m dau Miriam|Schmukler/מרים|שמוקלר + [a:אפרים שמוקלר>k:דוד שמוקלר]
+pal_m son Yossi|Palace/יוסי|פאלאס =pal_y
+pal_m son Mordechai|Palace/מרדכי|פאלאס
+pal_m dau Malky|Mizrachi/מלכי|מזרחי + Yossi|Mizrachi/יוסי|מזרחי
+pal_m dau Chanie|Brikman/חני|בריקמן
+pal_m son Schneur|Palace/שניאור|פאלאס + Chani|Palace/חני|פאלאס =pal_sh,pal_shw
+pal_shw nee Abraham/אברהם
+pal_m son Shauli|Palace/שאולי|פאלאס
+pal_m dau Rivka Leah|Palace/רבקה לאה|פאלאס
+pal_m dau Chaya Mushka|Bronstein/חיה מושקא|ברונשטיין + Shlomo Aaron|Bronstein/שלמה אהרן|ברונשטיין
+== palace-k | The l'chaims and engagements of Moshe Palace's grandchildren, with the fathers' names | https://collive.com/mazel-tov/menachem-palace-ben-r-dovid-crown-heights-to-esti-alperowtiz-bas-r-yossie-bournemouth-englandlchaim-tonight-thurs-at-the-garden-house-830-pm
+[a:יוסף יצחק אלפרוביץ'>k:אסתי>w:מנחם פאלאס] of pal_dv
+pal_dv dau Mimi|Bastomski/מימי|בסטומסקי + Ari|Bastomski/ארי|בסטומסקי =pal_mb,bas_ari
+bas_ari dad Asher|Bastomski/אשר|בסטומסקי
+pal_y dau Mimi|Hoch/מימי|הוך + Ari|Hoch/ארי|הוך =pal_mh,hoch_ari
+hoch_ari of [a:שלום דובער שפירא (בן ליפמאן)>k:?אבא דייטש>k:ניסן דויטש>w:שיינא>f]
+[a:חיים צבי וולוסוב>k:בערי וולוסוב>w:מרים>f] dau Mushka|Shemtov/מושקא|שם טוב + Mendel|Shemtov/מענדל|שם טוב
+== newman-b | The Newman family: Rabbi Leibel Newman of Brooklyn, his father Pesach Chaim, and his son Mordechai of Alexandria, Virginia | https://crownheights.info/general/3217/dancing-rabbis-on-i-395/
+[m:118496|Mordechai Newman] of newm_lb
+== newman-k | Mordechai and Yehudis Newman's children of Alexandria, by the l'chaims | https://collive.com/mazel-tov/
+[m:4476658|Eli Newman] of [m:118496|Mordechai Newman] [m:118496|Yehudis Newman]
+[m:347109|Yerachmiel Wolowik>k:חיה>w:מוישי ניומן] of [m:118496|Mordechai Newman] [m:118496|Yehudis Newman]
+[m:118496|Mordechai Newman] dau Mushkie|Bronstein/מושקי|ברונשטיין + Shmuli|Bronstein/שמולי|ברונשטיין
+== browd | The children of Shraga Feivel and Shaina Browd: the notice for Yudi Browd's son names them as his grandparents; Mendy, Avrohom, Moshe and Chanie by the family name, the number of children, and the daughters named for her mother Chaya Esther | https://collive.com/mm-browd-7-months-obm/
+[a:יצחק וילהלם>k:רבקה>w:יהודה בראוד] of [a:חיים דובער זלצמן>k:שיינא>w:שרגא פייוול בראוד] [a:חיים דובער זלצמן>k:שיינא]
+[m:117889|Mendy Browd] of [a:חיים דובער זלצמן>k:שיינא>w:שרגא פייוול בראוד] [a:חיים דובער זלצמן>k:שיינא]
+[m:160382|Avrohom Browd] of [a:חיים דובער זלצמן>k:שיינא>w:שרגא פייוול בראוד] [a:חיים דובער זלצמן>k:שיינא]
+[m:2948789|Moshe Browd] of [a:חיים דובער זלצמן>k:שיינא>w:שרגא פייוול בראוד] [a:חיים דובער זלצמן>k:שיינא]
+[m:5529178|Chanie Feigin] of [a:חיים דובער זלצמן>k:שיינא>w:שרגא פייוול בראוד] [a:חיים דובער זלצמן>k:שיינא]
+[a:יצחק וילהלם>k:רבקה>w:יהודה בראוד] son Menachem Mendel|Browd/מנחם מענדל|בראוד ; d 18 Nissan 5771
+[m:160382|Avrohom Browd] son Levi|Browd/לוי|בראוד
+[m:160382|Avrohom Browd] dau Esther|Browd/אסתר|בראוד
+[m:160382|Avrohom Browd] son Yerachmiel|Browd/ירחמיאל|בראוד
+[m:160382|Avrohom Browd] son Sholom|Browd/שלום|בראוד ; b 13 Adar 5782 ; d 26 Kislev 5785
+[m:5529178|Shneor Feigin] son Mendel|Feigin/מענדל|פייגין
+[m:5529178|Shneor Feigin] dau Chaya Esther|Feigin/חיה אסתר|פייגין
+[m:5529178|Shneor Feigin] son Avremel|Feigin/אברהמל|פייגין
+[m:117889|Mendy Browd] dau Esther|Sanowicz/אסתר|סנוביץ + Tzemach|Sanowicz/צמח|סנוביץ =es_br,sanow
+sanow dad Nachman|Sanowicz/נחמן|סנוביץ
+[a:חיים דובער זלצמן>k:שיינא>k:לוי בראוד] son Menachem Mendel|Browd/מנחם מענדל|בראוד
+[a:חיים דובער זלצמן>k:שיינא>k:לוי בראוד] son Schneur Zalman Aharon|Browd/שניאור זלמן אהרן|בראוד
+[m:160382|Avrohom Browd] wife Fruma|Browd/פרומה|בראוד =fr_br
+fr_br nee Alperowitz/אלפרוביץ'
+[m:2948789|Moshe Browd] wife Chana|Browd/חנה|בראוד =ch_br
+ch_br nee Gancz/גאנץ
+== wives-31dec | the wife on the map and the wife in his family, one person whose name is spelled two ways |
+[m:118949|Ettel Refson] is [a:יהודה יעקב רפסון>w:עטיל]
+[m:117860|Soshe Shaikevitz] is [a:חיים משה מרדכי שייקביץ>w:סאשע]
+[m:118451|Esther Mor Yosef] is [a:מאיר מור יוסף>w:אתי]
+[m:118148|Chana Braindel Meshi Zahav] is [a:מנחם מענדל משי זהב>w:חנה בריינדל]
+[m:117668|Rivkah Brikman] is [a:מאיר חיים בריקמן>w:רבקה]
+[m:117867|Shterna Sara Blumenfeld] is [a:שניאור זלמן בלומנפלד>w:שטערנא שרה]
+[m:118432|Tzemach Cunin] is [a:צמח יהושע קונין]
+[m:118432|Ada Cunin] is [a:צמח יהושע קונין>w:אדא קונין]
+[m:118440|Tzivie Hendel] of [m:118355|Mordechai Rodal] [m:118355|Sara Rodal]
+== levin-london | Rabbi Yosef Levin of Palo Alto is the son of Rochel Levin of London, daughter of Yitzchok Elchonon Shagalow and Maryasha Garelik; born in Sunderland | https://jweekly.com/2008/03/21/a-tale-of-one-torah-sad-saga-in-russia-70-years-ago-at-heart-of-new-palo-al
+[m:117564|Yosef Levin>f] is [a:פייטל לוין>k:דובער לוין]

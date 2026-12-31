@@ -1652,7 +1652,7 @@ mlr wife Toiba Bracha|Rubinstein/טויבא ברכה|רובינשטיין
 [m:117676|Mendel Nemes] isx [a:יצחק נמס>k:מנחם מענדל נמס]
 [m:117622|Yossie Nemes] son Menachem Mendel|Nemes/מנחם מענדל|נמס + Nechama Leah|Nemes/נחמה לאה|נמס née Mishulovin/מישולבין =mmn,nlm
 [m:117644|Yossi Misholovin] name Yosef Yitzchok|Mishulovin/יוסף יצחק|מישולבין ; l West Bloomfield
-[m:117644|Yossi Misholovin] wife Tzipora|Mishulovin/ציפורה|מישולבין née Mann/מאן =tzm
+[m:117644|Tzippy Misholovin] name Tzipora|Mishulovin/ציפורה|מישולבין née Mann/מאן =tzm
 tzm of mann_ya
 nlm of [m:117644|Yossi Misholovin] tzm
 == kastel-silberberg | CrownHeights.info: teshura of the wedding of Nachman Yehoshua Kastel and Chana Silberberg, 21 Shevat 5784 | https://crownheights.info/?p=853718
