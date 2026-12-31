@@ -53,3 +53,17 @@ ark_ak dad Eliyahu|Yankelevsky/אליהו|ינקלבסקי =ark_el
 #21118 less b
 #21118 wife Nechama/נחמה =tum_ne
 #21118 dau Sima|Tumarkin/סימה|תומרקין ; b 5660 =tum_si
+// a son-in-law of Raskin read as his son
+#26446 of - -
+#8771 isx #26446
+#26713 of #4572 #14681
+// Hecht's daughter, mother of the shliach in Bangkok
+#10085 is bo2411m
+// one wife, written two ways
+#26064 is #30002
+#8771 less m
+// fathers-in-law who are the man himself, misread
+#12837 drop
+#15084 drop
+#15085 drop
+#2873 : ; d! 13 Nissan 5748

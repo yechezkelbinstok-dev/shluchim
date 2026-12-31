@@ -116,6 +116,16 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 31 (latest): the family tree's research stopped partway: read `scripts/family/research/WHERE-IT-STOPPED.md`
+
+- Stopped by the owner to save credits, everything pushed to `claude/gallant-ride-ntqhzn`, **not on the live branch**.
+- That file says what's done, which teshuros are read and which aren't, the mistakes left, and the owner's additions not
+  started yet (Hertzel, Groner, Okunov, Brashevitzky).
+- New since the section below: profiles in set wording (`info.py`, `bio.py`, `say.py`, `roles.txt`, `mosdos.txt`,
+  `towns.txt`; written to `web/data/people/`), head and former head shluchim joined to their people (`heads.py`,
+  `called.txt`), and facts and corrections by hand (`teshuros.py` reads `teshuros.txt` and `fixes.txt`; the notation is at
+  its top).
+
 ## ▶ Dec 31: the families: web/family.html, a shluchim family tree (LIVE)
 
 - **What was asked.** Owner, Dec 30: "do you think what we have here is enough to make a separate ... shluchim family
