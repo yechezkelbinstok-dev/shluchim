@@ -106,12 +106,12 @@ Asked by the owner. Told, but not proven, and no list of names: R' Yeshaya Horow
 
 ## Done Dec 31: kinds of mistake found, and how to look for more
 
-- One man standing twice (a son under his father; the same man under his father-in-law): 28 joined where the name and town are the same, nobody else on the tree fits and the two fathers are of one generation. About 55 more pairs share a name and a town but somebody else could be meant: left apart.
+- One man standing twice (a son under his father; the same man under his father-in-law): 28 men joined where the name and town are the same, nobody else on the tree fits and the two fathers are of one generation. About 55 more pairs share a name and a town but somebody else could be meant: left apart.
 - One woman twice (a daughter under her father; a wife with no parents): 3 joined, about 25 likely ones left apart (Leah Wolf née Refson, Chani Drizin née Schlanger, Chaya Popack née Rimler, Devorah Hershkop née Kurant...).
 - One woman as two wives of her husband: 11 joined. Four men who were two people of one name parted (Levi Yitzchok Matusof, Azriel Zelig Volpo, Schneur Zalman Kenig, Boruch Kaplan).
 - Wives whose fathers are named in their husbands' articles ("בת ר' ..."): about 90 entered, each read against its sentence. Where a man married twice, look which wife the sentence is about.
 - Still two wives and not settled: Yitzchok Sandroy (Sagiv Amit's daughter?), Avrohom Yitzchak Rabinowitz of Mevaseret Zion (Chana Miriam, on the map Odelia), Moshe Shmuel Oirechman (Nava Pnina, on the map Faiga), Dovid Feldman (Chaya Rivka, on the map Chana), Sholom Bruchstat, Shmuel Perlstein, Nechemia Vogel, Shabsi Alpern (Esther, on the map Yael), Yaakov Stambler.
-- A fresh sample of 60 (seed 3141), read against the sources: no wrong fact, one gap (a wife's parents told in the article and not on the tree; since entered).
+- A fresh sample of 60 (seed 3141): 55 read against their articles, 5 known only from l'chaims or teshuros and not read again: no wrong fact, one gap (a wife's parents told in the article and not on the tree; since entered).
 
 ## Mistakes still to fix
 
