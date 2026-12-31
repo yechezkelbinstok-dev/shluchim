@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); const errs = []; const names = JSON.parse(process.argv[2]);
   const c = await b.newContext({ viewport: { width: 1280, height: 900 } });
-  await c.addInitScript(() => { try { localStorage.setItem('shetachim-unlock', '986b5e71d314e3a0d9da59fce7ac736348e92877b5304330f35c76a50da04edf'); } catch (e) {} });
+  await c.addInitScript(() => { try { localStorage.setItem('shetachim-unlock', '<the value in web/lock.js>'); } catch (e) {} });
   const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto('http://localhost:8123/index.html?lang=en'); await p.waitForTimeout(6000);
   const sel = process.argv[3] || 'input[type=search]';
   for (const n of names) { try { await p.fill(sel, n); await p.waitForTimeout(700); const h = await p.evaluate(() => [...document.querySelectorAll('[role=option], .hit, .sr-item, #results > *')].slice(0, 3).map((x) => x.textContent.trim().slice(0, 60)));
