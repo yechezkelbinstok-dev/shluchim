@@ -2,7 +2,7 @@ import pickle,collections,json
 from en import *
 import en
 from spell import *
-X,up,fam,mi,SPEC=pickle.load(open(S+'tree2.pkl','rb')); MP=json.load(open(S+'match.json'))['mp']
+X,up,fam,mi,SPEC=pickle.load(open(S+'tree2.pkl','rb')); MP=json.load(open(S+'mp.json'))
 def tp(i):
     while up[i]!=i: i=up[i]
     return i
@@ -57,6 +57,32 @@ if os.path.exists(LCH) and not os.environ.get('NOSAME') and not os.environ.get('
         for z in(a,b): X[z]['wed']=[o['d'],o['w'],o['u']]
     for i in range(len(X)):
         if up[i]==i: X[i]['sp']={tp(y) for y in X[i]['sp']}-{i}
+# (a man with one wife: she's the mother of his children, a woman's one husband the father; not where a second marriage is told of, or the years don't fit)
+if 1:
+    TWO_=re.compile('בזיווג|מזיוו|בזו"ר|בזו"ש|מזו"ר|מזו"ש|בזוו|מזוו|נישואיו השני|נישואיה השני|נישא בשנית|התחתן בשנית|נישאה בשנית|אשתו השני|אשתו הראשונ|אשתו השלישית|אם חורגת|אמו החורגת|גרוש')
+    AT_={}
+    for l in open('/home/user/chabadpedia/index.tsv',encoding='utf-8'):
+        c=l.rstrip('\n').split('\t')
+        if len(c)>3: AT_[c[2]]='/home/user/chabadpedia/'+c[3]
+    _t={}
+    def two_(i):
+        a=X[i].get('art')
+        if not a or a not in AT_: return False
+        if a not in _t:
+            try: _t[a]=bool(TWO_.search(open(AT_[a],encoding='utf-8').read()))
+            except OSError: _t[a]=False
+        return _t[a]
+    nm_=0
+    for i in range(len(X)):
+        if up[i]!=i or i in SPEC and X[i]['pf'] is None or X[i].get('line') or X[i].get('gone'): continue
+        x=X[i]; f=tp(x['pf']) if x['pf'] is not None else None; m=tp(x['pm']) if x['pm'] is not None else None
+        if (f is None)==(m is None): continue
+        a=f if f is not None else m; s=[y for y in {tp(y) for y in X[a]['sp']} if not X[y].get('gone')]
+        if len(s)!=1 or X[a].get('line') or two_(a) or two_(s[0]) or two_(i) or s[0]==i or bool(X[s[0]]['f'])==bool(X[a]['f']): continue
+        q=X[s[0]]; b=x.get('b')
+        if b and q.get('b') and not 15<=b-q['b']<=(52 if q['f'] else 65) or b and (q.get('d') or 0)>1 and b>q['d']+(0 if q['f'] else 1): continue
+        x['pm' if f is not None else 'pf']=s[0]; nm_+=1
+    print('the other parent, by one marriage',nm_)
 FST={cl(h) for h in HF.values()}|{cl(w) for w in FIX}
 ONES=[a for a,b in json.load(open(S+'ones.json'))]
 FEMX=(set(ONES)-{w for w in ONES if w in xL})|set(FIRSTX)

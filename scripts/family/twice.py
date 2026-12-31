@@ -266,7 +266,7 @@ if __name__=='__main__':
                 if u==v or IDS[u] in SPEC or IDS[v] in SPEC or W[u].a and W[v].a or X[IDS[i]].get('line') or not W[u].g or not W[v].g: continue
                 x,y=P[u]['n'][1].split()[:-1] or P[u]['n'][1].split(),P[v]['n'][1].split()[:-1] or P[v]['n'][1].split(); m=lambda z:nz(P[z]['m'][1]) if P[z].get('m') else ''
                 if m(u) and m(v) and m(u)!=m(v) and not any(P[i]['n'][1]==h for h,_,_ in HERS) or (P[i]['n'][1],) in APART: continue
-                if any(P[i]['n'][1]==h and (x[0].startswith(p) and y[0].startswith(q) or x[0].startswith(q) and y[0].startswith(p)) for h,p,q in HERS) or ok(frozenset(x),frozenset(y)) or not dif(u,v) or m(u) and m(u)==m(v) and set(map(key2,x))&set(map(key2,y)): join(u,v,'one wife twice')
+                if any(P[i]['n'][1]==h and (x[0].startswith(p) and y[0].startswith(q) or x[0].startswith(q) and y[0].startswith(p)) for h,p,q in HERS) or ok(frozenset(x),frozenset(y)) or not dif(u,v) or m(u) and m(u)==m(v) and (set(map(key2,x))&set(map(key2,y)) or {z[:2] for z in x}&{z[:2] for z in y}): join(u,v,'one wife twice')
     json.dump(OUT,open(S+'same.json','w'))
     print('chance of one wrong among them, summed:',round(sum(z[0] for z in done),2)); print(len(OUT),{k:len(v) for k,v in WHY.items()},collections.Counter(z[1] for z in left))
     for z in done: print('JOINED',*z)

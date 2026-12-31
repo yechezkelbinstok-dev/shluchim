@@ -126,3 +126,132 @@ kr=a_('מרדכי שמואל קרול'); X[kr]['sur']=('Krol','קרול'); X[tp(
 sn=[i for i in range(len(X)) if up[i]==i and (X[i].get('he') or '')=='שלמה נח קרול']
 for i in sn[1:]: one(sn[0],i)
 X[tp(sn[0])]['sur']=('Krol','קרול'); X[tp(sn[0])]['d']=5759
+# ---- fathers told of by given names alone, which the machine took for a family name: their sons' family name (read by hand, Dec 31)
+NAMEF="""הלל כצמן|משה זלמן הכהן
+גרשון חנוך העניך אייכהורן|יעקב יצחק הכהן
+אלי כהן|גבריאל עמנואל
+צדיק נסופר (צ'ארלי)|ישראל אליעזר הלוי
+זלמן זזמר|שמואל הכהן
+זאב סירוטה (ניו יורק-קריית מלאכי)|נפתלי הערץ
+דוד צבי הילמן|אשר
+דוד זקליקובסקי (קראון הייטס)|אברהם
+איסר זלמן מלצר|ברוך פרץ
+אברהם אזדבא|שלום זאלע
+אליעזר גרייבר|יעקב
+משה בנימין מייטין|ברוך שמעון הלוי
+מאיר גרינברג|יהושע פאלק
+מאיר צבי סטמבלר (טשקנט)|זלמן מענדיל
+מנחם מענדל חרמ"ץ|שמואל דוד פלטיאל
+מנחם יעקב רייניץ|משה קלמן
+משה שמואל הרטמן|יחזקאל
+משה אליעזר קריימער|יחיאל מיכל הלוי
+נטע ברכהן|אלכסנדר זוסמן הכהן
+יעקב בן ציון יורקוביץ'|ברוך בועז
+יעקב עוזר דוברוב|אליקים געציל
+יהושע העכט|צבי אלימלך
+יונה לויטס|אברהם פסח הלוי
+יהודה לייב הורביץ|אברהם אליעזר הלוי
+יחיאל שרגא תרשיש|יצחק הלוי
+יעקב משה פריעדמאן|מאיר ישראל איסר הכהן
+יעקב פרידמן|נפתלי הירץ
+יוסף דן קירשנברג|איסר הלוי
+שלום שפלטר|צבי אלימלך
+שמואל אלעזר שאולזון|אלתר חיים פרץ
+שמעון משה דיסקין (לכוביץ')|יהושע זליג
+שאול ונקרט|אברהם גדל
+שניאור זלמן יודייקין|יהודה אייזל
+שמואל קדיש ברטנובסקי|מרדכי הכהן
+שלמה דרימר|קלונימוס קלמן
+שלמה רוזנברג|שמעיה
+חיים משולם זלמן ניימרק|משה דוב
+חיים שניאור זלמן איטקין (נעוול)|פנחס זאב וואלף
+אברהם אליהו פלאטקין|שמואל ליטמאן
+שניאור זלמן יצחק וואלשאנאק|אלכסנדר זיסקינד
+אליהו קווינט|אברהם יעקב הכהן"""
+for l in NAMEF.split('\n'):
+    t,g=l.split('|'); k=art.get(t)
+    if k is None or X[tp(k)]['pf'] is None: print('NAMEF, not found',t); continue
+    k=tp(k); f=tp(X[k]['pf'])
+    if X[f].get('art') and X[f]['art'] not in(g,): print('NAMEF, an article',t,X[f]['art']); continue
+    l_=X[k]['he'].split()[-1]; X[f]['he']=g+' '+l_; X[f].pop('own',None); X[f].pop('first',None)
+k=a_('ראובן ישראליוויטש'); X[k]['pf']=X[k]['pm']=None   # ("got close to R' Hillel Pevzner")
+k=a_('שמעון שטילרמן'); f=X[k]['pf']; X[k]['pf']=new('ישעיה משולם זושא שטילרמן',0); X[k]['pm']=new('פייגא רחל',1); couple(X[k]['pf'],X[k]['pm'])
+k=a_('גניה שניאורסון'); f=tp(X[k]['pf']); X[f]['he']='צבי הירש מאיר מילגרום'; m=X[k]['pm']
+m=tp(m) if m is not None else new('שרה',1); X[m]['he']='שרה'; X[m].pop('own',None); X[k]['pm']=m; couple(f,m); X[f]['b']=5703-60; X[f]['q']='b'
+for z in list(X[f]['sp']):
+    if tp(z)!=m: X[tp(z)]['gone']=1; X[f]['sp'].discard(z)
+# (sons-in-law in a plain list of the sons: by another family name)
+for t,g in(('מנחם מענדל מרדכי דייטש',('אלפנביין','פרדקין','כהנא')),('נפתלי הירץ קלצקין',('פיינברג',)),('חיים בן ציון רסקין',('גולדברג',))):
+    p=a_(t); w=next((tp(y) for y in X[p]['sp']),None)
+    for k in kidsof(p):
+        if (X[k].get('he') or '').split()[-1:] and X[k]['he'].split()[-1] in g and not X[k]['f']:
+            X[k]['pf']=X[k]['pm']=None; d_=next((tp(y) for y in X[k]['sp']),None) if g==('גולדברג',) else None
+            if d_ is None: d_=new('מושקא' if g==('גולדברג',) else '',1)
+            X[d_]['pf']=p; X[d_]['pm']=w; X[d_]['keep']=1; couple(k,d_)
+for k in kidsof(a_('דוד מאיר דרוקמן')):
+    if (X[k].get('he') or '').startswith('דוד שני'): X[k]['gone']=1; X[k]['pf']=X[k]['pm']=None   # ("second cousin of")
+for i in range(len(X)):
+    if up[i]==i and (X[i].get('he') or '')=='איתמר קרלין': X[i]['he']='איתמר בקרמן'
+# ---- two shluchim of one name whom the match took for one man (houses far apart, or two wives on the map): parted by hand, Dec 31
+def at_(cid,k,f=0): return next((tp(i) for i in range(len(X)) if up[i]==i and bool(X[i]['f'])==bool(f) and not X[i].get('gone') and any(cid in MP[m]['ls'] and MP[m]['k']==k for m in X[i]['mp'])),None)
+def part(i,cids,j=None):
+    """his listings at these houses go to another person (a new one)"""
+    if j is None: j=new(None,X[i]['f']); X[j]['keep']=1
+    for m in list(X[i]['mp']):
+        q=MP[m]; a=[c for c in q['ls'] if c in cids]
+        if not a: continue
+        r=[c for c in q['ls'] if c not in cids]
+        if r: q['ls']=r; MP.append({**q,'ls':a}); m2=len(MP)-1
+        else: X[i]['mp'].remove(m); m2=m
+        X[j]['mp']=X[j]['mp']+[m2]
+    return j
+def unwed(i,j): i,j=tp(i),tp(j); X[i]['sp']={y for y in X[i]['sp'] if tp(y)!=j}; X[j]['sp']={y for y in X[j]['sp'] if tp(y)!=i}
+def wifeat(cid,k): return at_(cid,k,1)
+# (Shmuel Gruzman of Migdal, and of Ashkelon)
+g=a_('שמואל גרוזמן'); h=at_('118031','Shmuel Gruzman'); w=wifeat('118031','Rivka Gruzman'); part(g,{'607995'},h); w_=wifeat('118104','Bat-sheva Gruzman'); [unwed(g,y) for y in list(X[g]['sp']) if tp(y)!=w_]; r_=wifeat('607995','Rivkah Gruzman'); r_ is not None and r_!=w and one(w,r_)
+# (Shimon Bergman of Nizhny Novgorod, and of Givat HaIrusim)
+g=a_('שמעון ברגמן'); h=a_('שמעון ברגמן (גבעת האירוסים)'); w=wifeat('3031896','Sheina Chaya Mushka Bergman'); part(g,{'3031896'},h); unwed(g,w); couple(h,w)
+y=wifeat('118301','Yael Bergman')
+for z in [tp(z) for z in X[g]['sp']]:
+    if tp(z)!=tp(y) and not X[tp(z)].get('he'): one(y,z)
+# (Mendel Krinsky is one, Needham and Brighton: Chabadpedia, his father's article; whose wife Sara Leah is, isn't told)
+unwed(at_('278349','Mendel Krinsky'),wifeat('278349','Sara Leah Krinsky'))
+# (Yisroel Segal of Kiryat Ata, Shlomo's son, and of Brunoy)
+g=at_('117831','Israel Segal'); w=wifeat('117831','Chana Segal'); h=part(g,{'117831'}); unwed(g,w); couple(h,w)
+# (Sarah, Asher Herson's wife, and Ari Herson's)
+g=wifeat('5803940','Sarah Herson'); w=at_('5803940','Ari Herson'); h=part(g,{'5803940'}); unwed(g,w); couple(h,w)
+# (Menachem Landa of Cupertino, and of Novato)
+g=at_('1728117','Menachem Landa'); w=wifeat('1728117','Adina Landa'); h=part(g,{'1728117'}); v=part(w,{'1728117'}); couple(h,v)
+# (Sholom Deitsch of Virginia, R' Yaakov Noach Kranz's son-in-law, and of Ridgefield)
+g=at_('150725','Sholom Deitsch'); w=wifeat('150725','Chanah Deitsch'); h=part(g,{'150725'}); v=part(w,{'150725'}); couple(h,v)
+# (Yossi Cohen of New Orleans, R' Chaim Shlomo's son, and of Levallois)
+g=at_('431274','Yossi Cohen'); w=wifeat('431274','Chaya Mouchka Cohen'); h=part(g,{'431274'}); v=part(w,{'431274','4249078'}); couple(h,v)
+# (Yisroel Cohen of Salford, R' Akiva's son, and Dovid Yisroel of Katzir)
+g=at_('1013158','Dovid Yisrael Cohen'); w=wifeat('1013158','Chana Cohen'); h=part(g,{'1013158'}); v=part(w,{'1013158'}); couple(h,v)
+# (Shneur Cohen of Manchester, R' Akiva's son, and of Rosh HaAyin)
+g=a_('שניאור זלמן כהן (ראש העין)'); w=wifeat('4157734','Mushky Cohen'); v=part(w,{'4157734'}); f=a_('יוסף עקיבא כהן')
+h=next((k for k in kidsof(f) if (X[k].get('he') or '').startswith('שניאור')),None); print('Shneur of Manchester',h)
+if h is None: h=new(None,0); X[h]['pf']=f; X[h]['pm']=next((tp(y) for y in X[f]['sp']),None)
+part(g,{'5774505','5811834','6621652','1179524'},h); unwed(g,w); couple(h,w); couple(g,v)
+# (one couple by two spellings)
+for a,b_ in((a_('יחזקאל הימלשטיין'),'יחזקאל הימלשטיין'),(a_('יצחק שניאורסון'),'יצחק שניאורסון')):
+    for i in range(len(X)):
+        if up[i]==i and i!=a and X[i].get('he')==b_ and not X[i].get('art') and X[i]['pf'] is None and {(X[tp(y)].get('he') or '').split(' ')[0] for y in X[i]['sp']}&{(X[tp(y)].get('he') or '').split(' ')[0] for y in X[a]['sp']}:
+            ws=[tp(y) for y in X[a]['sp']]; wi=[tp(y) for y in X[i]['sp']]; one(a,i)
+            if len(ws)==len(wi)==1 and tp(ws[0])!=tp(wi[0]): one(ws[0],wi[0])
+# (names cut or run together)
+for t,n in(('וסף יצחק גולדמן','יוסף יצחק גולדמן'),('סף יצחק גולדמן','יוסף יצחק גולדמן')):
+    for i in range(len(X)):
+        if up[i]==i and X[i].get('he')==t: X[i]['he']=n
+gm=[i for i in range(len(X)) if up[i]==i and X[i].get('he')=='יוסף יצחק גולדמן' and any((X[tp(y)].get('née') or '')=='מאראזאוו' or X[tp(y)]['pf'] is not None and X[tp(X[tp(y)]['pf'])].get('he')=='מענדל מאראזאוו' for y in X[i]['sp'])]
+for i in gm[1:]: one(gm[0],i)
+print('Goldman',gm)
+for i in range(len(X)):
+    if up[i]!=i or X[i].get('gone'): continue
+    h_=X[i].get('he') or ''
+    if h_=='אהרן יפה מלכוויץ': X[i]['own']=('Aharon Yaffe Malchovitz',h_)
+    if X[i]['pf'] is not None and X[tp(X[i]['pf'])].get('art')=='ישראל לייב ליפשיץ' and (h_.startswith('דוד')): X[i]['sur']=('Sadan-Lifshitz','סדן־ליפשיץ'); X[i]['own']=('Dovid Sadan-Lifshitz','דוד סדן־ליפשיץ')
+k=a_('ישראל לוין'); 
+for w in [tp(y) for y in X[k]['sp']]:
+    if (X[w].get('he') or '').startswith('אסתר הדסה'): unwed(k,w)
+json.dump(MP,open(S+'mp.json','w'),ensure_ascii=False)

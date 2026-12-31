@@ -47,6 +47,22 @@ def wed_(i):
     if not l or w[-1] in GIV2: return ''
     x['he']=h; t=[z for z in h.split() if cl(z)]; WED[i]=' '.join(t[-len(l.split()):]); return WED[i]
 WED={}
+# (a name that ends in a given name, "his son Michoel Gershon": the family name is the father's; and one spelled apart from the father's in his line alone, as the father's)
+LASTGIV=set('גרשון זוסמן פרץ ליפמאן ליפמן יוזפא וולף נחום הערץ הירץ פייטל אלימלך בייניש געציל דוד שאול צדוק קיילע בונם חייקל הלל ולדימיר ישראל גריגורי מנדל זאנגוויל הלוי הכהן יוזיק לב'.split())
+import difflib
+def bon_(w): w=re.sub(r"[\"'׳״\-‎]",'',w); w=re.sub('[אהיועב]','',w.replace('צ','ז').replace('ץ','ז').replace('ש','ס').replace('ת','ט').replace('כ','ק').replace('ח','ק').replace('ן','נ').replace('ף','פ').replace('ם','מ')); return re.sub(r'(.)\1+',r'\1',w)
+def fathers_(i,seen):
+    """'given', 'spell' or ''"""
+    x=X[i]; p=par(i,'pf')
+    if x.get('art') or x.get('own') or x.get('gl') or x.get('sur') or i in SPEC or p is None or p in seen or site(i) or len((x.get('he') or '').split())<2: return ''
+    w=x['he'].split()[-1]; z=last(p,seen+(i,))
+    if not z[1] or not z[0] or z[1]=='הכהן': return ''
+    f=z[1].split()[-1]
+    if cl(w) in LASTGIV and cl(w)!=cl(f): return 'given'
+    l=split(x['he'],x['f'])[1]
+    if x['f'] or not l or len(l.split())!=1 or len(z[1].split())!=1 or l[0]=='מ' and l[1:2] and l not in z[1] and bon_(l)!=bon_(f): return ''
+    a,b=elname(l)[0].lower(),z[0].lower()
+    return 'spell' if bon_(l)==bon_(f) or difflib.SequenceMatcher(None,l,f).ratio()>=.72 or difflib.SequenceMatcher(None,a,b).ratio()>=.8 else ''
 def first(i):
     s=site(i)
     if s:
@@ -59,6 +75,7 @@ def first(i):
     h=X[i].get('he') or ''
     if not h: return '',''
     f,l=split(h,X[i]['f']); q=wed_(i)
+    if l and fathers_(i,())=='given': f=cl(h); l=''
     if X[i]['f'] and l and cl(l) in GIV2 and not q: f=' '.join([z for z in cl(h).split()]); l=''
     if q: h=X[i]['he']; l=q; f=' '.join(cl(h).split()[:-len(cl(q).split())])
     w=f.split()
@@ -84,6 +101,7 @@ def last(i,seen=()):
     p=par(i,'pf')
     h=X[i].get('he') or ''; f,l=split(h,X[i]['f']) if h and not s else ('','')
     if X[i]['f'] and p is not None: return last(p,seen+(i,))
+    if l and p is not None and fathers_(i,seen): return last(p,seen+(i,))
     if l: 
         t=[x for x in h.split() if cl(x)]; return ('Schapiro' if X[i].get('art')=='ירחמיאל גדליה שפר' else AS_WRITTEN.get(cl(l)) or WORD.get(cl(l))) or elname(l)[0],' '.join(t[-len(l.split()):])
     if p is not None: return last(p,seen+(i,))
