@@ -38,6 +38,7 @@ ICON={'וידאו':'וידאו','וידיאו':'וידאו','סרטון':'ויד
  'חבד בישראל':'חב"ד בישראל','חב"ד FM':'חב"ד FM','נשי':'נשי','הב':'היברובוקס','אנגלית':'אנגלית','באנגלית':'אנגלית','יידיש':'יידיש','יוטיוב':'יוטיוב','תורת הרבי':'תורת הרבי'}
 DROP=set('''הערות שוליים|פירוש נוסף|מפנה|אין תמונה|קצרמר|קישור שבור|דרוש מקור|הבהרה|להשלים|עריכה|לשכתב|מקורות|דרושים מקורות|דרושה הבהרה|עדכון|דרייב|מיון רגיל|DEFAULTSORT|יחי|השלמה|סימון זכויות|אזהרה|שינוי|בעבודה|למחיקה|לאחד|איחוד|הערות'''.split('|'))
 REBBE=re.compile(r'''((?:כ"ק )?(?:אדמו"ר|האדמו"ר|הרבי|מרן)(?: מליובאוויטש)?)(?: מלך המשיח)?,? שליט"א(?: מלך המשיח)?''')
+ziya=lambda t:REBBE.sub(lambda m:('כ״ק אדמו״ר' if m[1]=='הרבי' else m[1])+' זי״ע',t)  # (owner, Dec 31: never הרבי זי״ע)
 unknown=collections.Counter()
 class Conv:
     def __init__(s,title): s.title=title; s.notes=[]; s.named={}; s.lead=None; s.en=None; s.quote=0; s.innote=0; s.blocks=[]
@@ -46,7 +47,7 @@ class Conv:
         t=re.sub(r'__[A-Zא-ת_]+__','',t)
         # (what was never closed there)
         if re.search(r'[\[\]{}]{2}',t): t=re.sub(r'\[\[(?:קובץ|תמונה|File):[^\]]*|\{\{[^|{}]*\|(?:\w+=)?|\{\{|\}\}|\[\[(?:[^|\]]*\|)?|\]\]','',t)
-        if not s.quote: t=REBBE.sub(r'\1 זי״ע',t)
+        if not s.quote: t=ziya(t)
         return E(t)
     def go(s,code): return ''.join(s.node(n) for n in code.nodes) if code is not None else ''
     def inline(s,code): return re.sub(r'\s*\n\s*',' ',s.go(code)).strip(' \x03\x04\x05\x06')
@@ -188,7 +189,7 @@ class Conv:
                 if k in('טקסט','תבנית','קטגוריה','משתמש','מיוחד','קובץ','תמונה'): return s.inline(n.text) if n.text is not None else ''
             shown=s.inline(n.text) if n.text is not None else E(t.lstrip(':').replace('_',' '))
             if n.text is not None and not shown: shown=E(re.sub(r'\s*\([^)]*\)$','',t))
-            if not s.quote: shown=REBBE.sub(r'\1 זי״ע',shown)
+            if not s.quote: shown=ziya(shown)
             return s.link(t,shown)
         if isinstance(n,ExternalLink):
             u=str(n.url).strip(); q=s.inline(n.title) if n.title is not None else ''

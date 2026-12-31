@@ -230,7 +230,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     if (s != null && deep < 3) return p.x ? L(`${nm(s, deep + 1)}’s wife`, `אשתו של ${nm(s, deep + 1)}`) : L(`${nm(s, deep + 1)}’s husband`, `בעלה של ${nm(s, deep + 1)}`);
     return '?';
   }
-  const REB = /^(The |Reb Levi Yitzchok Schneerson|Rebbetzin |אדמו|הצמח צדק|הרבי |הרבנית |ר׳ לוי יצחק שניאורסאהן)/;
+  const REB = /^(The |Reb Levi Yitzchok Schneerson|Rebbetzin |אדמו|כ״ק אדמו|הצמח צדק|הרבי |הרבנית |ר׳ לוי יצחק שניאורסאהן)/;
   // (inside a sentence: the Rebbe; and לרבי, not להרבי)
   const mid = (n) => n.replace(/^The /, 'the ');
   const le = (n) => (/^(הרבי|הרבנית|הצמח) /.test(n) ? `ל${n.slice(1)}` : `ל${n}`);
@@ -265,7 +265,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
   // (what they're called, for the name in the papers: Avremel for Avrohom, Berel for Dov Ber)
   const CALLED = `avremel avremi avrumi avrohom avraham abraham;berel berl ber dovber dov;yossi yossel yosel yoske yosef joseph yoseph yossef;mendy mendi mendel;shimkeh shimke shimon;itche itchke yitzi itzik yitzchok yitzchak yitzhak itzhak isaac;zalmen zalmy zalmi zalman;shmulik shmuly shmulie shmuel;moishe moishy moshe;leibel leibl leib;hershel hershl hirshel hirsh tzvi zvi;srulik sruli srully yisroel yisrael israel;yanky yankel yankie yankele yaakov yakov yaacov jacob;motti motty mordy mottel motel mordche mordechai;shloimy shloime shloimie shlomo;laizer lazer leizer eliezer elazar;dudi duvid dovi dovid david;velvel wolf volf zev zeev;shua sheya shea yehoshua;shaya shaye yeshaya yeshayahu;pinny pini pinchas;benny binyomin binyamin;zushe zusha zusya zusia zushya;nussi nosson noson nosn natan;hendel henoch henich chanoch;eli elye eliyahu elia;shneur schneur shneor;chani chanie chany channah chana;mushky mushkie mussie mussi mushka mouchka;rochie rochi ruchie rochel rachel;rivky rivkie rivka rivkah;esty estie esther ester;dini dinie dina dinah;devory devorie devorah devora dvora;sary sari surie sarah sara;tzippy tzipora tzippora;feigie feigy feiga faiga feigel;goldie goldy golda;bassie bassy batya basya batsheva;fraidy fraidel freida frada;raizy raizel reiza;itty ittie ita etty;shternie sterna shterna;blumi blumie bluma;malky malkie malka;pessy pessie pesha pesia;yudi yehuda yudel;ברל בערל בער דובער דב;אברמל אברעמל אברהם;יוסי יוסל יאסל יוסף;מענדי מנדי מענדל מנדל;שמקה שימקע שמעון;איצ'ה איטשע יצחק;זלמי זלמן;שמוליק שמואל;לייבל לייב ליב;הערשל הירשל הירש צבי;שרוליק ישראל;יענקי יענקל יעקב;מוטי מאטל מוטל מרדכי;לייזער לייזר אליעזר אלעזר;דודי דוד;וועלוול וולוול וולף זאב;שוקי שיע יהושע;פיני פנחס;בני בנימין;זושא זוסיא;נוסי נתן נטע;חני חנה;מושקי מוסי מושקא;רחלי רוחי רחל;ריבי רבקי רבקה;אסתי אסתר;דיני דינה;שרי שרה;ציפי ציפורה;אלי אליהו`.split(';').map((g) => g.split(' ').map(plain));
   const called = new Map(); for (const g of CALLED) for (const w of g) called.set(w, [...(called.get(w) || []), ...g]);
-  const HAY = P.map((p) => { const w = plain([...p.n, ...(p.m || []), ...(p.c || []).map((c) => c[1])].join(' ')).split(/\s+/).filter(Boolean); return { w, b: w.map(bones) }; });
+  const HAY = P.map((p) => { const w = plain([...p.n, p.n[0] === 'The Rebbe' ? 'הרבי' : '', ...(p.m || []), ...(p.c || []).map((c) => c[1])].join(' ')).split(/\s+/).filter(Boolean); return { w, b: w.map(bones) }; });
   const WT = P.map((p, i) => (p.c ? 6 : 0) + (p.a ? 3 : 0) + Math.min(5, KIDS[i].length / 2));
   function search(q) {
     const t = plain(q).split(/\s+/).filter(Boolean);

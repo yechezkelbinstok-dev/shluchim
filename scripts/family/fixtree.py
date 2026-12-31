@@ -256,7 +256,7 @@ for n,i in(('Alter Rebbe',AR),('Mitteler Rebbe',MR),('Tzemach Tzedek',TT),('Maha
 i=tp(RB); c=[]
 while i is not None: c.append(X[i].get('he')); i=X[i]['pf']
 print('The Rebbe, father to father:',' ← '.join(map(str,c)))
-SPEC={AR:('The Alter Rebbe','אדמו"ר הזקן'),MR:('The Mitteler Rebbe','אדמו"ר האמצעי'),TT:('The Tzemach Tzedek','הצמח צדק'),MS:('The Rebbe Maharash','אדמו"ר המהר"ש'),RS:('The Rebbe Rashab','אדמו"ר הרש"ב'),FR:('The Frierdiker Rebbe','אדמו"ר הריי"צ'),RB:('The Rebbe','הרבי זי״ע')}
+SPEC={AR:('The Alter Rebbe','אדמו"ר הזקן'),MR:('The Mitteler Rebbe','אדמו"ר האמצעי'),TT:('The Tzemach Tzedek','הצמח צדק'),MS:('The Rebbe Maharash','אדמו"ר המהר"ש'),RS:('The Rebbe Rashab','אדמו"ר הרש"ב'),FR:('The Frierdiker Rebbe','אדמו"ר הריי"צ'),RB:('The Rebbe','כ״ק אדמו״ר זי״ע')}
 c=collections.Counter()
 for i in live():
     h=cl(X[i].get('he') or '')
