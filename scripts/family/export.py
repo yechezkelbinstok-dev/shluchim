@@ -155,7 +155,7 @@ for i in order:
         elif len(e_)>1 and e_[-1]==l[0]: f=(' '.join(e_[:-1]),f[1])
         en=' '.join(z for z in (f[0],l[0]) if z); he=' '.join(z for z in (f[1],l[1]) if z)
     if x.get('own'): en,he=x['own']; r['k']=[0,0] if x.get('whole') else r.get('k')
-    if x['f'] and x.get('own') and x.get('née') and not r.get('n') and en: r['n']=(elname(cl(x['née']))[0],x['née'])
+    if x['f'] and x.get('own') and x.get('née') and (x.get('née2') or not r.get('n')) and en: r['n']=tuple(x.get('née2') or (elname(cl(x['née']))[0],x['née']))
     r['en'],r['he']=en,he
     rec[i]=r
 out=[]; houses={}

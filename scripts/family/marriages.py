@@ -177,7 +177,7 @@ for l in NAMEF.split('\n'):
 k=a_('ראובן ישראליוויטש'); X[k]['pf']=X[k]['pm']=None   # ("got close to R' Hillel Pevzner")
 k=a_('שמעון שטילרמן'); f=X[k]['pf']; X[k]['pf']=new('ישעיה משולם זושא שטילרמן',0); X[k]['pm']=new('פייגא רחל',1); couple(X[k]['pf'],X[k]['pm'])
 k=a_('גניה שניאורסון'); f=tp(X[k]['pf']); X[f]['he']='צבי הירש מאיר מילגרום'; m=X[k]['pm']
-m=tp(m) if m is not None else new('שרה',1); X[m]['he']='שרה'; X[m].pop('own',None); X[k]['pm']=m; couple(f,m); X[f]['b']=5703-60; X[f]['q']='b'
+m=tp(m) if m is not None else new('שרה',1); X[m]['he']='שרה'; X[m].pop('own',None); X[m].pop('first',None); X[k]['pm']=m; couple(f,m); X[f]['b']=5703-60; X[f]['q']='b'
 for z in list(X[f]['sp']):
     if tp(z)!=m: X[tp(z)]['gone']=1; X[f]['sp'].discard(z)
 # (sons-in-law in a plain list of the sons: by another family name)
@@ -254,4 +254,51 @@ for i in range(len(X)):
 k=a_('ישראל לוין'); 
 for w in [tp(y) for y in X[k]['sp']]:
     if (X[w].get('he') or '').startswith('אסתר הדסה'): unwed(k,w)
+# ---- the Deitsch family's chart (the Garelik - Klein wedding's teshura, p. 34: teshura.com/teshurapdf/levi%20Garelik.pdf)
+def she_(i,he,en,née): X[i].update(he=he,own=(en,he)); X[i]['née']=née
+dy=a_('יוסף דייטש'); dc=next(tp(y) for y in X[dy]['sp'] if (X[tp(y)].get('he') or '').startswith('חנה דבורה')); vb=a_("ישראל בער מוועליז'"); ds=a_('שלום ישעיה דייטש'); dm=a_('מנחם מענדל דייטש')
+sh=next(k for k in kidsof(dy) if (X[k].get('he') or '')=='אלטא שולא'); mr=next(tp(y) for y in X[sh]['sp']); mi_=next(tp(y) for y in X[ds]['sp']); one(mr,tp(X[mi_]['pf'])); mr=tp(mr); X[mr].update(he='מנחם מענדל רובין',own=('Menachem Mendel Rubin','מנחם מענדל רובין')); X[mi_]['pm']=sh; X[mi_]['b'],X[mi_]['d']=5680,5754
+# (Tzivia Gopin and Alta Shula Schwartz, told of as sisters with no father named: his)
+tg=a_('צביה גופין'); nf=tp(X[tg]['pf']); as_=[k for k in kidsof(nf) if (X[k].get('he') or '').startswith('אלטע שולה')]
+if not X[nf].get('he'): one(ds,nf); X[ds]['he']='שלום ישעיה דייטש'
+for k in kidsof(ds):
+    if k!=tg and (X[k].get('he') or '').startswith("צבי'ה"): h1,h2=[tp(y) for y in X[tg]['sp']],[tp(y) for y in X[k]['sp']]; one(tg,k); [one(h1[0],y) for y in h2 if h1 and y!=h1[0]]
+al=[k for k in kidsof(ds) if (X[k].get('he') or '').startswith('אלט')]
+if len(al)==2:
+    al.sort(key=lambda k:not any(X[tp(y)].get('art') for y in X[k]['sp'])); h1,h2=[tp(y) for y in X[al[0]]['sp']],[tp(y) for y in X[al[1]]['sp']]; one(al[0],al[1]); [one(h1[0],y) for y in h2 if h1 and y!=h1[0]]
+for n in('זלמן','יוסף יצחק','אברהם משה','רחל לאה'):
+    ks=sorted((k for k in kidsof(ds) if (X[k].get('he') or '').startswith(n)),key=lambda k:(not X[k].get('art'),-len(X[k].get('he') or '')))
+    for k in ks[1:]:
+        h1,h2=[tp(y) for y in X[ks[0]]['sp']],[tp(y) for y in X[k]['sp']]; one(ks[0],k); [one(h1[0],y) for y in h2 if h1 and len(h1)==len(h2)==1 and y!=h1[0]]
+print('Deitsch',[X[k].get('he') for k in kidsof(ds)])
+# (his son Avrohom Moshe's wife, Risha Gordon; his son-in-law Gavriel Gopin is R' Yeshaya's son: the articles)
+am=next(k for k in kidsof(ds) if (X[k].get('he') or '').startswith('אברהם משה')); [one(am,i) for i in ones('אברהם משה דייטש',lambda i:i!=am and any((X[tp(y)].get('he') or '').startswith('רישא') for y in X[i]['sp']))]
+gg=tp(next(iter(X[tg]['sp']))); [one(gg,k) for k in kidsof(a_('ישעיהו גופין')) if k!=gg and (X[k].get('he') or '').startswith('גבריאל')]
+# (Yosef Yitzchok's children: his notice, crownheights.info/notices/2835)
+yd=a_('יוסף יצחק דייטש'); cw=tp(next(iter(X[yd]['sp'])))
+for he,f,en in(('פרומא איטא מאראזאוו',1,'Fruma Itta Morosow'),('אלטע הלר',1,'Alte Heller'),('ציפי רובשקין',1,'Tzippy Rubashkin'),('אליהו דייטש',0,'Eliyahu Deitsch'),('הינדי',1,'Hindy'),('חנוך דייטש',0,'Chanoch Deitsch'),('מושקי',1,'Mushky')):
+    if not any((X[k].get('he') or '').split(' ')[0]==he.split(' ')[0] for k in kidsof(yd)): own_(he,f,en,yd,cw,**({'née':'דייטש'} if f and ' ' in he else {}))
+rs=at_('150725','Sholom Deitsch'); X[rs].update(pf=yd,pm=cw); print('Ridgefield',X[rs])
+zr=own_('זלמן יודא רובין',0,'Zalman Yuda Rubin'); ts=own_('ציפה שרה רובין',1,'Tzipa Sarah Rubin',vb); couple(zr,ts); X[mr].update(pf=zr,pm=ts)
+hd=next(k for k in kidsof(dm) if (X[k].get('he') or '')=='הענדל דייטש'); hc=own_('חנה דבורה דייטש',1,'Chana Devorah Deitsch',mr,sh); X[hc]['née']='רובין'; couple(hd,hc); own_('ישראל בער רובין',0,'Yisroel Ber Rubin',mr,sh)
+# (Maryasha Bodana, Hinda's sister, was R' Mendel Futerfas's mother; Bentzion Shemtov's and Zalman Serebryanski's wives, his sisters)
+fm=tp(X[a_('מענדל פוטערפאס')]['pf']); mb=next(k for k in kidsof(a_('אברהם יצחק שגלוב')) if (X[k].get('he') or '').startswith('מאריאשא')); one(fm,next(tp(y) for y in X[mb]['sp'])); fm=tp(fm); X[fm]['sp']={mb}; X[mb]['sp']={fm}
+for k in kidsof(fm): X[k]['pm']=mb
+for w,he,en in((next(tp(y) for y in X[a_('בן ציון שם טוב')]['sp']),'אסתר גולדה שם טוב','Esther Golda Shemtov'),(next(tp(y) for y in X[a_('יהושע שניאור זלמן סרברנסקי')]['sp']),'ברכה סרברנסקי','Brocha Serebryanski')): she_(w,he,en,'פוטערפאס'); X[w].update(pf=fm,pm=mb)
+# (Masha Arshinov of Petersburg, Yuri and Sonya Evreison's daughter: Mirel Deitsch was "my father's first cousin" (L'Chaim 750).
+#  R' Yosef Deitsch's children are all named, so Yuri's mother was a Rubin; her name isn't told)
+ev=new(None,0); X[ev].update(sur=('Evreison','יבריסון'),keep=1); em=new(None,1); X[em].update(pf=zr,pm=ts); couple(ev,em)
+yu=own_('יורי יבריסון',0,'Yuri Evreison',ev,em); so=own_('סוניה יבריסון',1,'Sonya Evreison'); couple(yu,so)
+ar=own_('אברהם ארשינוב',0,'Avrohom Arshinov',b=None); ma=own_('מאשה ארשינוב',1,'Masha Arshinov',yu,so); X[ma]['née']='יבריסון'; X[ma]['née2']=('Evreison','יבריסון'); couple(ar,ma)
+zy=own_('זלמן יהודה ארשינוב',0,'Zalman Yehuda Arshinov',ar,ma); own_('יוסף יצחק ארשינוב',0,'Yosef Yitzchok Arshinov',ar,ma); own_('לוי ארשינוב',0,'Levi Arshinov',ar,ma,5765)
+# (the Binstoks)
+yb=own_('יעקב דוד בינשטוק',0,'Yaakov Dovid Binstok'); sb=own_('שרה בינשטוק',1,'Sarah Binstok'); X[sb]['née']='שולניק'; X[sb]['née2']=('Scholnick','שולניק'); couple(yb,sb)
+own_('דוד ירדן בינשטוק',0,'David Yarden Binstok',yb,sb); own_('איתן שמחה בינשטוק',0,'Eiton Simcha Binstok',yb,sb); own_('ציפורה בינשטוק',1,'Tzipporah Binstok',yb,sb); own_('נחמה דינה בינשטוק',1,'Nechama Dina Binstok',yb,sb)
+eb=own_('אסתר ארשינוב',1,'Esther Arshinov',yb,sb); X[eb]['née']='בינשטוק'; X[eb]['née2']=('Binstok','בינשטוק'); couple(zy,eb)
+own_('יחזקאל בינשטוק',0,'Yechezkel Binstok',yb,sb,5766,q='b'); own_('ישראל בינשטוק',0,'Yisroel Binstok',yb,sb,5769,q='b')
+# (a father who's nameless, the mother having one husband, a named one: he's the father)
+for i in range(len(X)):
+    if up[i]!=i or X[i].get('gone') or X[i]['pf'] is None or X[i]['pm'] is None: continue
+    f=tp(X[i]['pf']); h=[tp(y) for y in X[tp(X[i]['pm'])]['sp']]
+    if not X[f].get('he') and not X[f]['mp'] and not X[f]['sp'] and len(set(h))==1 and h[0]!=f and X[h[0]].get('he'): X[i]['pf']=h[0]; print('nameless father',X[i].get('he'),X[h[0]]['he'])
 json.dump(MP,open(S+'mp.json','w'),ensure_ascii=False)
