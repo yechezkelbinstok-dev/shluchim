@@ -171,7 +171,7 @@ for i in order:
 # (photos: a head shliach's own, as the map matches them, photos.json; the Rebbeim's)
 FACES=json.load(open(R+'data/family-photos.json'))
 PHOTO=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'photos.json')))
-# (nesius, Hebrew years, as Chabadpedia in English counts it: from the day of the histalkus before; 0: till today, owner, Dec 31)
+# (nesius, Hebrew years, as Chabadpedia in English counts it: from the day of the histalkus before; 0: no end, "5710–", owner, Dec 31)
 NESIUS={'The Maggid of Mezritch':(5521,5533),'The Alter Rebbe':(5533,5573),'The Mitteler Rebbe':(5573,5588),'The Tzemach Tzedek':(5588,5626),'The Rebbe Maharash':(5626,5643),'The Rebbe Rashab':(5643,5680),'The Frierdiker Rebbe':(5680,5710),'The Rebbe':(5710,0)}
 FACE={'The Alter Rebbe':'alter-rebbe','The Mitteler Rebbe':'mitteler-rebbe','The Tzemach Tzedek':'tzemach-tzedek','The Rebbe Maharash':'rebbe-maharash','The Rebbe Rashab':'rebbe-rashab','The Frierdiker Rebbe':'frierdiker-rebbe','The Rebbe':'the-rebbe'}
 CI=HE_['cities']

@@ -250,7 +250,7 @@ html[dir="rtl"] .zoom { right: auto; left: 14px; }
     if (d) return `${L('passed away', x ? 'נפטרה' : 'נפטר')}${d > 1 ? ` ${yr(d)}` : ''}`;
     return b ? `${L('born', x ? 'נולדה' : 'נולד')} ${yr(b)}` : '';
   };
-  const nesius = (i) => { const r = P[i].r; return r ? `${L('Nesius', 'נשיאות')} <span class="nb">${yr(r[0])}–${r[1] ? yr(r[1]) : L('today', 'היום')}</span>` : ''; };
+  const nesius = (i) => { const r = P[i].r; return r ? `${L('Nesius', 'נשיאות')} <span class="nb">${yr(r[0])}–${r[1] ? yr(r[1]) : ''}</span>` : ''; };
   const onMap = (i) => !!P[i].c && !P[i].d;
   const cities = (i) => [...new Map((P[i].c || []).map(([id, k]) => [(H[id] || ['', ''])[HE ? 1 : 0] || '', [id, k]])).entries()].filter(([c]) => c);
   // (the wife or husband shown with someone: the one with children, or the first)
