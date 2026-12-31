@@ -1,0 +1,263 @@
+== box | the boxes of Chabadpedia articles: parents, wives and husbands |
+#1202 dad Shmuel|Perelmuter/שמואל|פרלמוטר =bx1202f
+#1069 dad Eliyahu|Benshimon/אליהו|בן שמעון =bx1069f
+#1210 dad Shimon|Farkash/שמעון|פרקש ; l Tzfas =bx1210f
+#693 dad Binyomin|Touger/בנימין|תגר =bx693f
+#693 mom Mirel|Touger/מירל|תגר =bx693m
+#1141 dad Ben Ami|Zilber/בן עמי|זילבר =bx1141f
+#453 dad Avrohom|Katzenellenbogen/אברהם|קצנלבויגן ; l Lubavitch =bx453f
+bx453f dad Yehoshua|Katzenellenbogen/יהושע|קצנלבויגן =bx453ff
+#590 dad Yisroel|Rikman/ישראל|ריקמן ; l Yekaterinoslav =bx590f
+#477 dad Yaish|Vaknin/יעיש|ווקנין =bx477f
+#577 dad Yosef|Yifrach/יוסף|יפרח =bx577f
+#577 mom Rochel|Yifrach/רחל|יפרח =bx577m
+#402 dad Yechiel Yehoshua|Rabinowitz/יחיאל יהושע|רבינוביץ׳ ; s Biala Rebbe, the Chelkas Yehoshua/האדמו״ר מביאלא, בעל חלקת יהושע =bx402f
+#556 dad Reuven|Iftach/ראובן|יפתח ; l Tehran =bx556f
+#556 mom Yafa|Iftach/יפה|יפתח =bx556m
+#312 dad Tzvi|Nov/צבי|נוב ; l Rishon LeTzion =bx312f
+bx312f of #13010 -
+#2761 dad Avrohom|Segal/אברהם|סגל ; l Vitebsk =bx2761f
+#2967 dad Avrohom|Benzecry/אברהם|בן זכרי ; l Belém =bx2967f
+#2953 dad Asher Alter|Gloiberman/אשר אלתר|גלויברמן ; l Yerushalayim =bx2953f
+#2949 dad Avrohom|Singavi/אברהם|סינגאווי =bx2949f
+#2732 dad Aharon|Block/אהרן|בלוק ; l Nashville =bx2732f
+#2732 mom Rose|Block/רוז|בלוק =bx2732m
+#2775 dad Kaduri|Yadgar/כדורי|יאדגר ; d 5720 ; l Yerushalayim =bx2775f
+#1815 dad Elimelech|Zeiler/אלימלך|זיילר =bx1815f
+#1352 dad Gershon|Tabachnik/גרשון|טבצ׳ניק ; l S. Paulo =bx1352f
+#1353 dad Yosef|Hadad/יוסף|חדד ; l Yavne'el =bx1353f
+#1353 mom Natalie|Hadad/נטלי|חדד =bx1353m
+#1439 dad Yochanan Tzvi Hirsh|Schlank/יוחנן צבי הירש|שלאנק ; l Yerushalayim =bx1439f
+#1713 dad Yaakov|Fisk/יעקב|פיסק ; l Vienna =bx1713f
+#1869 of #25023 -
+#2279 dad Yaish|Cohen/יעיש|כהן =bx2279f
+#75 dad Yoav|Antian/יואב|אנטיאן ; l Tel Aviv =bx75f
+#75 mom Esther|Antian/אסתר|אנטיאן =bx75m
+#3845 dad Uri|Ben Dor/אורי|בן דור ; l Ramat Gan =bx3845f
+#3816 dad Moshe|Soukenik/משה|סוקניק ; l Bnei Brak =bx3816f
+#4261 dad Yoel|Itkin/יואל|איטקין ; l Alexandria ; s Rov in Alexandria/רב באלכסנדריה =bx4261f
+bx4261f dad Shlomo|Itkin/שלמה|איטקין ; l Starodub ; s Rov in Starodub/רב בסטרודוב =bx4261ff
+#3892 dad Aharon|Krugliak/אהרן|קרוגליאק ; l Boguslav / Moscow ; s Rov in Boguslav/רב בבוגוסלב =bx3892f
+bx3892f dad Dovid|Krugliak/דוד|קרוגליאק =bx3892ff
+#4040 of #30663 -
+#4040 of #30663 #30664
+#1081 mom Hena|Laufer/הענא|לאופר =bx1081m
+bx1081m dad Yosef Shimon|-/יוסף שמעון|- =bx1081mf
+#3182 of #20059 bx1081m
+#1068 mom Chaya Rasha|Plotkin/חיה ראשא|פלאטקין =bx1068m
+#1169 mom Fruma|Kogan/פרומה|קוגן =bx1169m
+#911 mom Chana|Bravman/חנה|ברוומן =bx911m
+#645 mom Beila|Ganin/ביילא|גנין =bx645m
+#1215 mom Raizel|Wilhelm/רייזל|וילהלם =bx1215m
+#864 mom Chaya|Maidantzik/חיה|מיידנצ'יק =bx864m
+#799 mom Sheina|Zaltzman/שיינא|זלצמן =bx799m
+#747 mom Rochel Miriam|Zilber/רחל מרים|זילבר née Hamburger/המבורגר ; d 19 Nissan 5774 =bx747m
+bx747m dad Pinchas|Hamburger/פינחס|המבורגר =bx747mf
+#1193 mom Dina|Ladyov/דינה|לדיוב =bx1193m
+#1038 mom Sarah|Rosenbaum/שרה|רוזנבוים =bx1038m
+#836 mom Jacqueline|Dreyfus/ז׳קלין|דרייפוס =bx836m
+#1211 mom Goldie|Baumgarten/גולדי|בוימגרטן =bx1211m
+#699 mom Aziza|Suissa/עזיזה|סויסה =bx699m
+#858 mom Sarah Rivkah|Lichtenstein/שרה רבקה|ליכטשטיין =bx858m
+#615 mom Henya|Epstein/העניה|אפשטיין née Alexandrov/אלכסנדרוב =bx615m
+bx615m dad Nochum|Alexandrov/נחום|אלכסנדרוב =bx615mf
+#644 mom Simcha|Abuhatzeira/שמחה|אבוחצירא =bx644m
+#581 of #1856 bx644m
+#712 mom Yael|Spiegel/יעל|שפיגל =bx712m
+#611 mom Devorah|Krelenstein/דבורה|קרלנשטיין née Porush/פרוש =bx611m
+#1070 mom Malka|Scheiner/מלכה|שיינר =bx1070m
+#3450 mom Dganit Amalia|Suchayek/דגנית אמליה|סוחייק =bx3450m
+#3556 mom Sarah|Chanovitch/שרה|חאנאוויטש née Schildkraut/שילדקראוט =bx3556m
+#3470 of #587 #7420
+#3539 mom Ateret|Hasofer/עטרה|הסופר =bx3539m
+#138 mom Aliya|Manor/עליה|מנור =bx138m
+#404 mom Yacha Perla|Helman/יכה פערלא|הלמן =bx404m
+#404 wife Hania|Helman/הניה|הלמן =bx404w
+#391 mom Golda|Patashnik/גולדה|פטשניק =bx391m
+#415 mom Tzipora|Aizenman/ציפורה|אייזנמן =bx415m
+#117 mom Basya|-/בתיה|- =bx117m
+#89 mom Gensia|Farber/גענסיא|פרבר née Ginodman/גינודמן =bx89m
+#104 of #5027 #25299
+#352 mom Yasha Liba|Grossbaum/יאשא ליבא|גרוסבוים =bx352m
+#354 mom Miriam|Zavulunov/מרים|זבולונוב =bx354m
+#4381 mom Sarah|Brod/שרה|ברוד =bx4381m
+#4432 mom Bas Sheva|Druk/בת שבע|דרוק =bx4432m
+#4403 of #16719 #24033
+#2083 mom Ada|Chavkin/עדה|חבקין =bx2083m
+#2075 mom Jacqueline|Kotlan/ז׳קלין|קטלן =bx2075m
+#2500 mom Bas Sheva|Fogelman/בת שבע|פוגלמן =bx2500m
+#2693 mom Yitta Dreizel|Hecht/ייטא דרייזעל|העכט =bx2693m
+#2609 mom Chana|Schwartzman/חנה|שורצמן =bx2609m
+#3304 mom Bas Sheva|Charitonow/בת שבע|חריטונוב =bx3304m
+#3426 mom Mazal|Yemini/מזל|ימיני =bx3426m
+#2457 mom Yehudis|Kaplan/יהודית|קפלן =bx2457m
+#2623 mom Leah|Sheinberg/לאה|שיינברג née Kavshansky/קאוושאנסקי =bx2623m
+#2640 mom Masha|Salomon/מאשה|סלומון =bx2640m
+#2612 mom Sheina|Chanin/שיינא|חנין =bx2612m
+#2435 mom Ettel|Yurkowicz/עטל|יורקוביץ' =bx2435m
+#3174 mom Zissel|Heber/זיסל|הבר =bx3174m
+#2840 mom Yocheved|Mayesky/יוכבד|מאיעסקי =bx2840m
+#3002 mom Feiga|Friedman/פייגא|פריעדמאן née Peterfreund/פטרפרוינד =bx3002m
+bx3002m dad Avrohom Shabsi|Peterfreund/אברהם שבתי|פטרפרוינד =bx3002mf
+#2445 mom Devorah|Dobrov/דבורה|דוברוב =bx2445m
+#2723 mom Bas Sheva|Friedman/בת שבע|פרידמן =bx2723m
+#3007 mom Hinda|Tzirkus/הינדא|צירקוס ; d 5 Teves 5747 =bx3007m
+#2424 mom Susya|Kuklin/סוסיע|קוקלין =bx2424m
+#3259 mom Genia|-/גניה|- =bx3259m
+#2579 mom Chasya|Shatz/חסיה|שץ =bx2579m
+#3324 mom Bracha|Wilansky/ברכה|ווילנסקי =bx3324m
+#3278 of #2416 #28732
+#2841 mom Feiga|Deitsch/פייגא|דייטש =bx2841m
+bx2841m dad Yisroel|-/ישראל|- =bx2841mf
+#2882 mom Fruma|Goldshmid/פרומה|גולדשמיד =bx2882m
+#2766 mom Chanina|Edrey/חנינה|אדרעי =bx2766m
+#2529 mom Freida|Teitelbaum/פריידה|טייטלבוים =bx2529m
+#2145 mom Chana|Baumgarten/חנה|בוימגארטן =bx2145m
+#1931 mom Esther|Avtzon/אסתר|אבצן =bx1931m
+#1773 mom Yuta|Amsel/יוטא|אמסל =bx1773m
+#1572 mom Tamar|Vazana/תמר|ואזנה =bx1572m
+#1406 mom Malka|Namdar/מלכה|נמדר =bx1406m
+#1847 mom Shifra|Dvorkin/שפרה|דבורקין =bx1847m
+#1746 mom Chana|Zuber/חנה|זובר =bx1746m
+#1663 of #3863 #24566
+#1930 mom Chana|Margolin/חנה|מרגולין =bx1930m
+#1867 mom Genia|Yisraeli/גניה|ישראלי =bx1867m
+#1677 of #3670 #28932
+#1461 mom Kamshina Chana|Hadad/כמשנה חנה|חדד =bx1461m
+#1737 mom Teibel|Fischer/טייבל|פישר =bx1737m
+#1536 mom Sarah|-/שרה|- =bx1536m
+bx1536m dad Mordechai Shmuel|-/מרדכי שמואל|- =bx1536mf
+#1594 mom Rochel|Margel/רחל|מארגעל née Hollander/הולנדר =bx1594m
+bx1594m dad Moshe Aharon|Hollander/משה אהרן|הולנדר =bx1594mf
+bx1594m mom Vitel|Hollander/וטישל|הולנדר =bx1594mm
+#1662 mom Lifsha|Belinson/ליפשא|בלינסון née Margolis/מרגליות =bx1662m
+bx1662m dad Yehuda Yudel|Margolis/יהודה יודל|מרגליות ; l Mohilev =bx1662mf
+bx1662mf dad Moshe|Margolis/משה|מרגליות =bx1662mff
+#1812 mom Sarah|Antizada/שרה|אנטיזדה ; d 21 Adar 5779 =bx1812m
+#1527 mom Dina|Goldshmid/דינה|גולדשמיד =bx1527m
+#1880 mom Yona|Hillel/יונה|הלל =bx1880m
+#1704 mom Menucha Shaindel|Brockman/מנוחה שנדל|ברוקמן =bx1704m
+bx1704m dad Meshulam Zusia|-/משולם זושא|- =bx1704mf
+#2365 mom Frida|Wolosow/פרידא|וולוסוב =bx2365m
+#2368 mom Chunia|Pinson/חוניא|פינסון =bx2368m
+bx2368m dad Moshe|-/משה|- =bx2368mf
+#2353 mom Shima Rochel|Wichnin/שימא רחל|וויכנין =bx2353m
+#2257 of #2200 #30363
+#2300 mom Bunia|-/בוניא|- née Merson/מערסון =bx2300m
+bx2300m dad Binyomin|Merson/בנימין|מערסון =bx2300mf
+#2372 mom Pradel|Roth/פראדל|רוט =bx2372m
+#636 wife Faya|Gelbstein/פיה|גלבשטיין née Tzaftman/צפתמן =bx636w
+bx636w of #26247 -
+#2363 of #636 bx636w
+#2231 mom Faij|Mauda/פאיג׳|מעודה =bx2231m
+#2198 mom Pua|Rahav/פועה|רהב =bx2198m
+#2216 mom Bas Sheva|Listvand/בת שבע|ליסטוונד =bx2216m
+#2206 mom Rivkah|Shoshan/רבקה|שושן =bx2206m
+#2042 mom Tania|Zisman/טאניא|זיסמן =bx2042m
+#2040 mom Chana|Mann/חנה|מן =bx2040m
+#207 of #3217 #14741
+#4187 of #3217 #14741
+#230 mom Miriam|Chanun/מרים|חנון =bx230m
+#257 mom Ettel|Kogan/אטל|קוגן =bx257m
+#268 mom Chana|Spalter/חנה|שפלטר =bx268m
+#190 mom Masha Rochel|Nesofer/מאשה רחל|נסופר =bx190m
+#599 mom Nechama|Tamarin/נחמה|תמרין née Kogan/קוגן =bx599m
+#24 mom Miri|Schneerson/מירי|שניאורסון =bx24m
+#4116 mom Lipa|Silem/ליפה|סילם =bx4116m
+#3866 mom Chana|Katash/חנה|קטש =bx3866m
+#4108 mom Ruth|Aligulashvili/רות|אליגולשוילי =bx4108m
+#17698 name Bas Sheva Reizel|Kievman/בת שבע רייזל|קיבמן née Itson/איטסון
+#3699 mom Chana|Tzikvashvili/חנה|ציקוושווילי =bx3699m
+#3817 mom Aisha|Weizman/עישה|ויצמן =bx3817m
+#4229 of #2086 #28682
+#3868 mom Imma|Maman/אמה|ממן =bx3868m
+#4288 mom Shoshana|Garbarchik/שושנה|גרברצ'יק =bx4288m
+#3707 of #22702 #30114
+#4298 mom Bluma|Ende/בלומה|ענדע =bx4298m
+#4131 mom Edna|Makmel/עדנה|מקמל =bx4131m
+#3708 mom Aviva|Cohen/אביבה|כהן =bx3708m
+#3772 mom Dona|Ohana/דונה|אוחנה =bx3772m
+#4217 mom Esther|Ash/אסתר|אש ; d 22 Adar II 5765 =bx4217m
+#3752 mom Geisha|Diskin/גיישא|דיסקין ; d 5653 =bx3752m
+bx3752m dad Saadia|-/סעדיה|- =bx3752mf
+#4121 mom Faya Chasya|Prus/פאיה חסיה|פרוס ; d 12 Shevat 5758 =bx4121m
+#4283 mom Golda|Kahana/גולדה|כהנא =bx4283m
+#3741 of #1048 #3999
+#3993 mom Liba|Garelik/ליבא|גרליק =bx3993m
+#3607 mom Menucha|Weinstein/מנוחה|וויינשטיין =bx3607m
+#3775 mom Sarah|Rubashov/שרה|רובשוב =bx3775m
+#3704 mom Esther|Rochwerger/אסתר|רוכוורגר =bx3704m
+#991 wife ?/? =bx991w
+bx991w dad Avrohom Shlomo|-/אברהם שלמה|- ; l Nevel =bx991wf
+#1068 wife Chaya Tzirla|Plotkin/חיה צירלא|פלאטקין née Yaakobson/יעקבסון =bx1068w
+bx1068w of #19933 -
+#645 wife Aspir|Ganin/אספיר|גנין =bx645w
+#868 wife Yuta Leah|Schapiro/יוטא לאה|שפירא née Wax/וקס =bx868w
+bx868w dad Nesanel Tzvi|Wax/נתנאל צבי|וקס ; l Netanya =bx868wf
+#842 wife ?/? née Tzioni/ציוני =bx842w
+#934 wife Chani|Kaller/חני|קאלער née Altein/אלטיין =bx934w
+#712 wife Aviva|Spiegel/אביבה|שפיגל =bx712w
+#3458 couple #30865
+#453 wife Roda|Katzenellenbogen/ראדא|קצנלבויגן =bx453w
+#540 wife Ora|Mizrahi/אורה|מזרחי =bx540w
+#580 wife ?/? née Panet/פאנעט =bx580w
+bx580w dad Tzvi Meir|Panet/צבי מאיר|פאנעט ; s Rebbe of Dej/האדמו״ר מדעעש =bx580wf
+#418 wife Bas Sheva|Schochet/בת שבע|שוחט née Sudak/סודק =bx418w
+#511 wife Varda|Hadad/ורדה|חדד née Buchritz/בוכריץ =bx511w
+#109 wife Bas Sheva|Liberow/בת שבע|ליברוב ; d 16 Tammuz 5753 ; u Montefiore, New York =bx109w
+#4586 wife Bruria|Ashkenazi/ברוריה|אשכנזי née Shiner/שיינר =bx4586w
+#4447 wife Esther|Salomon/אסתר|סלומון née Stark/שטארק =bx4447w
+#4556 wife Menucha|Karasik/מנוחה|קרסיק née Levin/לוין =bx4556w
+#4438 wife Feiga|Wilmowsky/פייגא|וילימובסקי née Pucker/פוקר =bx4438w
+#4587 wife Einat|Miodownik/עינת|מידובניק =bx4587w
+#2084 wife Tzipora|Vehava/ציפורה|והבה =bx2084w
+#2646 wife Bas Sheva|Botrashvili/בת שבע|בוטרשווילי née Chein/חן =bx2646w
+#3113 wife Arlene|Rubin/ארלין|רובין =bx3113w
+#3187 wife Bat Chen|Elishevitz/בת חן|אלישביץ née Naziri/נזירי =bx3187w
+#2420 wife Ariela|Dashif/אריאלה|דאשיף =bx2420w
+#2609 wife Nisa|Schwartzman/ניסא|שורצמן née Yitzchaki/היצחקי =bx2609w
+bx2609w dad Eliezer|Yitzchaki/אליעזר|היצחקי =bx2609wf
+#3191 wife Vichna|Belkin/וויכנא|בעלקין née Kaufman/קאופמן ; d 2 Tammuz 5768 =bx3191w
+#3366 wife Bas Sheva|Schmerling/בת שבע|שמרלינג née Roginsky/רוגינסקי =bx3366w
+bx3366w dad Yosef|Roginsky/יוסף|רוגינסקי ; l Rogatchov =bx3366wf
+bx3366w mom Chaya Rivkah|Roginsky/חיה רבקה|רוגינסקי =bx3366wm
+#2586 wife Ora|Zohar/אורה|זוהר née Yitzchak/יצחק =bx2586w
+bx2586w dad Dovid|Yitzchak/דוד|יצחק =bx2586wf
+bx2586w mom Chana|Yitzchak/חנה|יצחק =bx2586wm
+#2846 wife Ida|Blumenfeld/אידה|בלומנפלד =bx2846w
+#3218 wife Zulfa|Leviev/זלפה|לויוב née Borochov/בורוכוב =bx3218w
+#2618 wife ?/? =bx2618w
+bx2618w dad Shmuel Abba|-/שמואל אבא|- =bx2618wf
+#3110 wife Yocheved|Schneerson/יוכבד|שניאורסון née Gelbach/גלבך =bx3110w
+#2624 wife Hila|Neeman/הילה|נאמן =bx2624w
+#2843 wife Malka|Itkin/מלכה|איטקין née Chefetz/חפץ ; d 5722 =bx2843w
+bx2843w dad Feivish Yaakov|Chefetz/פייביש יעקב|חפץ ; l Pochep =bx2843wf
+#1795 wife Bas Sheva|Rotenstreich/בת שבע|רוטנשטרייך =bx1795w
+#1634 wife Sof|Stazgovsky/סוף|סטזגובסקי née Ron/רון =bx1634w
+bx1634w dad Amir|Ron/אמיר|רון ; l Tzrufa =bx1634wf
+bx1634w mom Nitzan|Ron/ניצן|רון =bx1634wm
+#1774 wife Hentsha|Levenharts/הענטשא|לבנהרץ =bx1774w
+bx1774w dad Mordechai|-/מרדכי|- =bx1774wf
+bx1774w mom Esther|-/אסתר|- =bx1774wm
+#2201 wife Hila|Keidar/הילה|קידר née Taub/טאוב =bx2201w
+bx2201w of #9092 -
+#2231 wife Ora|Mauda/אורה|מעודה =bx2231w
+#2226 wife Anat|Vaspi/ענת|וספי =bx2226w
+#2212 wife Soulika|Crispin/סוליקא|קריספין née Abuhatzeira/אבוחצירא =bx2212w
+#227 wife ?/? née Gold/גולד =bx227w
+#3988 wife Ora Rivkah|Weingort/אורה רבקה|וינגורט =bx3988w
+#3691 wife Jill|Katz/ג׳יל|כ״ץ =bx3691w
+#4246 wife ?/? née Azulai/אזולאי =bx4246w
+#4343 wife Etta Devorah|Morosov/עטא דבורה|מאראזאוו née Glick/גליק ; d 2 Tammuz 5774 =bx4343w
+#3957 wife ?/? née Ornstein/אורנשטיין =bx3957w
+bx3957w dad Meir|Ornstein/מאיר|אורנשטיין ; l Bnei Brak =bx3957wf
+#3801 wife Noa|Machfutz/נועה|מחפוץ =bx3801w
+#4217 wife Fanya|Ash/פאנה|אש ; d 14 Iyar 5773 =bx4217w
+#4344 wife ?/? née Sanger/סנגר =bx4344w
+#3776 wife Yafa|Schmerling/יפה|שמרלינג =bx3776w
+#4339 wife Toiba Feiga|Schneerson/טויבה פיגה|שניאורסון née Wolfenson/וולפנזון =bx4339w
+bx4339w dad Avrohom|Wolfenson/אברהם|וולפנזון =bx4339wf
+#3896 wife ?/? née Gansburg/גאנזבורג =bx3896w
+#4347 wife Ateret|Hershkovitz/עטרת|הרשקוביץ née Herzberg/הרצברג =bx4347w
+#1869 of #25023 #25022
+#30750 is #30664

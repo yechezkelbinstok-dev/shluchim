@@ -41,7 +41,7 @@ BADH=re.compile(r"יחי אדונ|התגרש|גירוש|הורשע|הונאה|ש
 _V='נישא|נישאה|התחתן|התחתנה|נשא לאישה|נשא לאשה|נשא את|השתדך|עבר|עברה|עלה|עלתה|היגר|היגרה|התיישב|התיישבה|השתקע|השתקעה|קבע את|התמנה|נתמנה|מונה|מונתה|התמנתה|נבחר|נבחרה|נשלח|נשלחה|יצא|יצאה|נסע|נסעה|ייסד|יסד|ייסדה|יסדה|הקים|הקימה|פתח|פתחה|נאסר|נאסרה|נעצר|נכלא|שוחרר|השתחרר|הוגלה|נידון|נדון|נשפט|גויס|התגייס|הוסמך|קיבל|קיבלה|החל|החלה|התחיל|התחילה|כיהן|כיהנה|שימש|שימשה|היה מ[א-ת]+|היה ה[א-ת]+|למד|למדה|נכנס|נכנסה|התקבל|התקבלה|נתקבל|לימד|לימדה|הוציא לאור|פרסם|סיים|סיימה|חזר|חזרה|שב|שבה|הצטרף|הצטרפה|עזב|עזבה|הגיע|הגיעה|ירש|מילא את מקום|מילא את מקומו|ברח|ברחה|נמלט|נמלטה|הבריח את|עבד|עבדה|ניהל|ניהלה|בנה|השיק|השיקה|חיבר|כתב|ערך|השתתף|ביקר|ביקרה|נפגש|פרש|התגורר|התגוררה|גר|חי|הוזמן|הוכתר|חנך|רכש|קנה|פעל|פעלה|הדפיס|הלחין|הופיע|הופקד|הועבר|הועמד|הוצב|יזם|ארגן|קבע|נקרא|נענה|זכה ל[א-ת]+|זכתה ל[א-ת]+|הרבי שלח|הרבי מינה|הרבי הורה|הרבי סידר|הרבי בירך|סידר'.split('|')
 OKH=re.compile(r"(?<![א-ת])(?:"+'|'.join(sorted(_V,key=len,reverse=True))+r")(?![א-ת\"'׳״])")
 # (the verb is somebody else's: "his father left", "the yeshivah went into debt", "the book came out"; or a woman's in a man's article)
-OTHER=re.compile(r"^(?:יצא לאור|יצאה לאור|נקראה? (?:ה|על)|זכה הספר|הגיעה? (?:מכתב|הוראה|מענה|ה)|נכנסה? (?:ה|לתוקף)|נוסדה?|\S+ (?:אביו|אמו|אחיו|אחותו|בנו|בתו|אשתו|רעייתו|חותנו|חמיו|סבו|בעלה|אביה|הרבי|הרב|ר'|רבי|הישיבה|הספר|המשפחה|הקהילה|המכון|הארגון|העיתון|הבניין|בית הספר|השלטונות|הנאצים|הגרמנים|אדמו\"ר|כ\"ק|הממשלה|העיר|המוסד|הקו|הגיליון|הקובץ|המחתרת|הצבא)(?![א-ת])(?! (?:ל|ש?ב)))")
+OTHER=re.compile(r"^(?:יצא לאור|יצאה לאור|נקראה? (?:ה|על)|זכה הספר|הגיעה? (?:מכתב|הוראה|מענה|ה)|נכנסה? (?:ה|לתוקף)|נוסדה?|\S+ (?:אביו|אמו|אימו|אחיו|אחותו|בנו|בתו|אשתו|רעייתו|חותנו|חמיו|סבו|זקנו|זקינו|בעלה|אביה|אמה|אימה|אחיה|אחותה|בנה|בתה|חותנה|הוריו|הוריה|הרבי|הרב|ר'|רבי|הישיבה|הספר|המשפחה|הקהילה|המכון|הארגון|העיתון|הבניין|בית הספר|השלטונות|הנאצים|הגרמנים|אדמו\"ר|כ\"ק|הממשלה|העיר|המוסד|הקו|הגיליון|הקובץ|המחתרת|הצבא)(?![א-ת])(?! (?:ל|ש?ב)))")
 MALE_=re.compile(r"^(?:נישאה|התחתנה|עברה|עלתה|היגרה|התיישבה|השתקעה|מונתה|התמנתה|נבחרה|נשלחה|יצאה|נסעה|ייסדה|יסדה|הקימה|פתחה|נאסרה|קיבלה|החלה|התחילה|כיהנה|שימשה|היתה|למדה|נכנסה|התקבלה|לימדה|סיימה|חזרה|שבה|הצטרפה|עזבה|הגיעה|ברחה|נמלטה|עבדה|ניהלה|השיקה|ביקרה|התגוררה|פעלה|זכתה)(?![א-ת])")
 def lab_h(m):
     y=year(m['y'])
@@ -84,7 +84,7 @@ def kinds(z,fem,man):
     """one clause, from its verb on -> [English, Hebrew, the one he married (or None)] or None"""
     q=z.replace('״','"').replace('׳',"'").replace('־','-'); f=lambda m,w:w if fem else m
     # married
-    if re.match(r"(?:נישא(?:ה)?|התחתנ?(?:ן|ה)|נשא (?:לאישה|לאשה|את)|בא(?:ה)? בברית ה?נישואי|נערכה? חתונת)",q) and not re.search(r'בשנית|בשניה|בשנייה|בזיווג שני|זיווג שני',q):
+    if re.match(r"(?:נישא(?:ה)?(?! (?:ה?נאום|דברים))|התחתנ?(?:ן|ה)|נשא (?:לאישה|לאשה|את(?! (?:ה?נאום|ה?נאומו|דבר\S*|ה?משא|ה?עול|ה?תפקיד|ה?משרה|מדבר)))|בא(?:ה)? בברית ה?נישואי|נערכה? חתונת)",q) and not re.search(r'בשנית|בשניה|בשנייה|בזיווג שני|זיווג שני',q):
         s=[j for j in P[man].get('s') or [] if P[j]['n'][0] or P[j]['n'][1]]
         if len(s)>1:   # (more than one: whichever he names)
             t=[j for j in s if (P[j]['n'][1] or '').split(' ')[0] and re.search(r"(?<![א-ת])"+re.escape(P[j]['n'][1].split(' ')[0]),z)]; s=t if len(t)==1 else []
@@ -187,6 +187,10 @@ def parse_start(r,R):
     """the role stands right at the head of the words (not one further on, in another clause)"""
     from say import RXH
     m=RXH.match(re.sub(r'^(?:אחד |אחת |גם |ה)*(?:מ(?=[א-ת]{4}))?','',r)) or RXH.match(r); return bool(m) and m.lastgroup in R.r
+def alive(man,y,k):
+    """the year is one of his own years: a wedding not under thirteen, nothing before he was born or after he passed away"""
+    b,d=P[man].get('b') or 0,P[man].get('d') or 0
+    return not(b>3000 and y<b+(12 if k=='Married' else 0 if re.match(r'Came|Moved|Left|Fled|Went|Lived|Returned',k) else 3) or d>3000 and y>d)
 RANK={'Married':9,'Went on':9,'Shliach':8,'Rav':8,'Founded':7,'Came to':8,'Left Russia':8,'Arrested':7,'Released':6,'Exiled':6,'Kvutzah':7,'Sentenced':6,'Opened':6,'Rosh':8,'Mashpia':7,'Moved':5,'Learned':5,'Semicha':5,'First':5,'Talmid':5,'Yechidus':1,'Lived':2,'Returned':3}
 def life(a):
     p=HPATH.get(a)
@@ -209,20 +213,25 @@ def life(a):
                 l=lab_h(m); d=lab_en(m)
                 if not l or not d: continue
                 pre=c[:m.start()].rstrip(' ,'); post=c[m.end():].lstrip(' ,')
-                z=(pre+' '+post).strip() if pre and post else pre or post
+                if re.search(r"(?<![א-ת])(?:(?:ש?ילי?ד(?:ת|י|ות)?|ש?נולדה?|ש?נפטרה?)(?: [א-ת'\"״]+){0,2}|ל?פטירת\S*(?: [א-ת'\"״]+){0,5})[\s(,]*$",pre): continue   # (whose year of birth or passing it is)
+                at0=not pre; z=(pre+' \x01 '+post).strip() if pre else post   # (\x01: where the year stood)
                 z=re.sub(r'\s+([,.;])',r'\1',z).strip(' ,;.'); k=SUB.match(z); z=z[k.end():] if k else z
                 z=re.sub(r'^ו(?=(?:התמנה|מונה|עבר|נסע|נישא|התחתן|החל|היה|הקים|ייסד|למד|שימש|כיהן|נשלח|יצא|עלה)(?![א-ת]))','',z); q=OKH.search(z)
                 if not q or q.start()>70: continue
                 if q.start():
                     b=z[:q.start()].strip(' ,')
-                    if re.match(r"(?:אביו|אמו|אחיו|בנו|בתו|אשתו|רעייתו|הוריו|חמיו|חותנו|סבו|אביה|אמה|בעלה|אחותו|גיסו|דודו|משפחתו|הם |שני|כל|חסידי|ר'|רבי|הרב|מר |מרת)(?![א-ת])",b) or re.search(r"(?<![א-ת])(?:אשר|לא|כי|ש[א-ת]{0,2})$",b): continue
+                    if re.match(r"(?:אביו|אמו|אימו|אחיו|בנו|בתו|אשתו|רעייתו|הוריו|הוריה|חמיו|חותנו|סבו|סבתו|זקנו|זקינו|אבי|אם|אחי|חתנו|חתן|נכדו|נכדתו|כלתו|בנם|בתם|אביה|אמה|אימה|בעלה|אחותו|אחותה|אחיה|גיסו|גיסתו|דודו|דודתו|משפחתו|הם |שני|כל|חסידי|ר'|רבי|הרב|מר |מרת)(?![א-ת])",b) or re.search(r"(?<![א-ת])(?:אשר|לא|כי|ש[א-ת]{0,2})$",b): continue
                     if re.search(r'''(?<![א-ת])(?:ה?רבי|אדמו"ר [א-ת"]+|הרש"ב|הריי"צ|הצמח צדק)$''',b): continue
                     z=z[q.start():]
                 if OTHER.match(z): continue
                 if not re.match(r'(?:עברה|עלתה) המשפחה',z) and bool(MALE_.match(z))!=fem and (fem or MALE_.match(z)): continue
-                for n,w in enumerate(CLAUSE.split(z)[:3]):
+                CC=CLAUSE.split(z); mk=0 if at0 else next((i for i,q in enumerate(CC) if '\x01' in q),0); CC=[re.sub(r'\s+',' ',q.replace('\x01',' ')).strip() for q in CC]
+                for n,w in enumerate(CC[:3]):
                     if n and (OTHER.match(w) or bool(MALE_.match(w))!=fem and (fem or MALE_.match(w))): break
                     r=kinds(OWNV.sub(r'\1 ',w.strip(' ,')).strip(),fem,man)
+                    if r and r[0]=='Married' and pre and re.search(r"(?:נישא|התחתן|התחתנה|נשא (?:לאישה|לאשה|את))(?![א-ת]).*(?<![א-ת])(?:אשר (?:היה|היתה|הייתה|הרבי|שימש|כיהן|נשלח|נבחר)|אחד מ\S*|מ(?:חברי|ראשי|קבוצת|גדולי|חסידי)|ש(?:היה|היתה|הייתה|הרבי|עסק\S*|שימש|כיהן|נשלח|נבחר|פעל|למד|הגיע|עלה|ייסד|נולד\S*|נפטר\S*))(?![א-ת])",pre): continue   # (what's told of her father)
+                    if r and not alive(man,l[0],r[0]): continue
+                    if r and n<mk and not(n==mk-1 and re.match('Left Russia|First came to the Rebbe|Came to Eretz',r[0]) and re.match('הגיע|התיישב|השתקע|התקבל|עלה|עלתה',CC[mk]) and 'עד ש' not in w): continue   # (told before the year is: it was earlier)
                     k=r and r[0] and r[1] and onename(r[0],r[1])
                     if k: out.append([l[0],d,l[1],*k,r[2]])
     # (each thing once: the first time it's told; in the order of the years)

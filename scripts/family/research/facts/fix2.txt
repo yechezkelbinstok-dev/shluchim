@@ -1,0 +1,107 @@
+== names | names misread, put right by hand |
+#30334 name Chava|of Probitch/חוה|מפרוביטש
+#30334 is #29016
+#18183 name Basya|Hartman/בתיה|הרטמן née Lehrer/לרר
+#30398 name Tzvia|Cohen/צביה|כהן
+#30578 name Yoav|Vaspi/יואב|וספי
+#18120 name Riva|Chaimson/ריווא|חיימסון née Heisler/הייזלער
+#23793 name Riva|Sharfstein/ריבה|שרפשטיין née Kazarnovsky/קזרנובסקי
+#30647 name Rivka|Ben Dor/רבקה|בן דור
+#30660 name Tzipora|Krugliak/ציפורה|קרוגליאק née Orbach/אורבך
+#30185 name Ita|Benzecry/איטא|בן זכרי
+#30262 name Aliza Aziza|Singavi/עליזה עזיזה|סינגאווי née Mazuz/מאזוז
+#30360 name Chaya Vita|Zeiler/חיה ויטא|זיילר
+#30453 name Irena|Fisk/אירנה|פיסק
+#30363 name Aliza|Mor Yosef/עליזה|מור יוסף
+#29666 name Yael|Mor Yosef/יעל|מור יוסף née Malka/מלכה
+#14914 name Refoel|Mor Yosef/רפאל|מור יוסף
+#14915 name Aviezer|Mor Yosef/אביעזר|מור יוסף
+#14916 name Betzalel|Mor Yosef/בצלאל|מור יוסף
+#1690 name The Chasam Sofer|-/החתם סופר|- ; s Rov in Pressburg/רב בפרשבורג
+#26881 is #22019
+#2702 name Yehosef Gedalia|Ralbag/יהוסף גדליה|רלב״ג
+#17466 name Menachem Isaac|Ralbag/מנחם אייזיק|רלב״ג
+#2519 name Yosef Sholom|Elyashiv/יוסף שלום|אלישיב ; b 1 Nissan 5670 ; d 28 Tammuz 5772 ; l Yerushalayim
+#10175 name Sheina Chaya|Elyashiv/שיינא חיה|אלישיב née Levin/לוין
+#30229 name Chaya Musha|Levinson/חיה מושא|לוינסון née Elyashiv/אלישיב
+#30229 dad Shlomo|Elyashiv/שלמה|אלישיב ; s The Leshem/בעל הלשם שבו ואחלמה =leshem
+#86 name Rochel|Zamir/רחל|זמיר née Kleyman/קליימן
+#86 husb Refoel|Zamir/רפאל|זמיר =zamir_r
+#1691 name Malka|Chanukah/מלכה|חנוכה née Brook/ברוק
+#1691 husb Avrohom|Chanukah/אברהם|חנוכה =chanuka_a
+#3546 name Bas Sheva|Rubstein/בת שבע|רובשטיין née Althaus/אלטהויז ; u Lod
+#351 name Zev Wolf|of Tcherny-Ostrah/זאב וולף|מצ׳רני-אוסטראה ; b , Tcherny-Ostrah ; d 5 Adar 5583, Teveria ; l Haifa / Teveria
+#6286 name Naftoli Tzvi|-/נפתלי צבי|-
+#29542 name Gela|-/געלע|- ; d 5597
+#6289 name Shlomo|-/שלמה|-
+#6290 name Avrohom Naftoli|-/אברהם נפתלי|-
+#2514 name Yaakov|of Yanovitch/יעקב|מיאנאוויטש
+#419 name Devorah|-/דבורה|- née Altshuler/אלטשולער
+#4484 name Chaim Chaikel|-/חיים חייקל|-
+#2046 name Pesach|Baal Agalah/פסח|בעל-עגלה
+#29095 name ?/?|- née Rivlin/ריבלין
+#7707 name ?/?|- née Kletzker/קלעצקער
+#5527 name ?/?|- née Rivlin/ריבלין
+#17611 name Yehuda|HaChassid/יהודה|החסיד
+#4060 name Sarah|Derbaremdiker/שרה|דרברמדיקר
+#13875 name Yosef Yitzchok|Bar/יוסף יצחק|בר
+#29370 name Nechama|Schneerson/נחמה|שניאורסון née Frenkel-Teomim/פרנקל תאומים
+#25363 name Yitzchok Dovid|Grossman/יצחק דוד|גראסמאן
+#25362 name Perel|Grossman/פערל|גראסמאן
+#18339 name Shaul|of Dvinsk/שאול|מדווינסק
+#30313 name Chaya Musia|-/חיה מוסיא|-
+#22979 name Tzipora Tzippy|Segal/ציפורה ציפי|סג״ל
+#12688 name Sholom Dovber|Schechter/שלום דובער|שכטר
+#3775 name Zalman|Shazar/זלמן|שז״ר
+#31502 name Mati|Ceitlin/מאטי|צייטלין
+#23529 name Feigel|of Pandelys/פייגל|מפאנדעלי
+#23530 name Gershon|of Pandelys/גרשון|מפאנדעלי
+#30892 name Genia|-/גענא|-
+// Rivlin of Ula: one man told under three names
+#2109 name Aryeh Leib|Rivlin/אריה לייב|ריבלין ; l Ula
+#2109 is #5526
+#2109 is #10120
+#201 is #14616
+#5525 is #14617
+#5525 name Bas Tzion|Rivlin/בת ציון|ריבלין née Rivlin/ריבלין
+#1128 of #2109 #5525
+#3419 name Yitzchok|Yaffe/יצחק|יפה ; l Ula
+#6224 name Mordechai|Rivlin/מרדכי|ריבלין
+#201 : ; l Ula
+#1253 : ; d 23 Shevat 5560, Shklov
+#1128 : ; d 12 Tammuz 5625, Yerushalayim ; u Har HaZeisim ; l Dribin / Polotzk / Yerushalayim
+#10123 : ; d 9 Teves 5656
+#2084 man
+#10614 less a
+// misread names
+#16848 drop
+#13298 drop
+#12678 name Shimon|Sofer/שמעון|סופר ; l Erlau
+#12678 of #12677 -
+#18588 name Dov Eliezer|Goldshmid/דב אליעזר|גולדשמיד ; d 2 Shevat 5762
+#9041 name Yisroel|Yisraeli/ישראל|ישראלי
+#9040 name Bracha|Yisraeli/ברכה|ישראלי née Kaplan/קפלן
+#30639 name Naomi|Ben Shahar/נעמי|בן שחר
+#30022 name Mazal Tov|Hadad/מזל טוב|חדד
+#13482 name Shmuel|Marmulstein/שמואל|מרמולשטיין ; l Crown Heights
+#8382 name Menachem Mendel|Baal/מנחם מענדל|בעל ; l Crown Heights
+#6287 name Yisroel Avrohom|-/ישראל אברהם|-
+#6287 dad Meshulam Zusha|of Anipoli/משולם זושא|מאניפולי ; d 2 Shevat 5560, Anipoli =zusha_anipoli
+#19706 name Avrohom|Raichman/אברהם|רייכמן ; l Emmanuel
+#19705 name Miriam|Raichman/מרים|רייכמן née Rubin/רובין
+#9086 name Yisroel Dov|Cohen/ישראל דב|כהן ; l Haifa
+#2226 man
+#2651 name Yaacov|Behrman/יעקב|ברמן
+#19982 name Eyal|Zuchman/אייל|זוכמן
+#19982 man
+// parents who weren't a couple, and the like (check.py)
+#4797 man
+#16668 couple #13561
+#9176 couple #2027
+#8900 couple #29066
+#2687 of #7994 #29150
+#26416 name Yechezkel Shlomo|Rubin/יחזקאל שלמה|רובין
+#26416 couple #26101
+#2635 of #6337 #169
+#6337 : ; d 5702 ; l Bishinkovitz
+#5352 name Pinchas HaLevi|-/פנחס הלוי|-

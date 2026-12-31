@@ -1,0 +1,64 @@
+== 2d53cc8150 | Pewzner, bar mitzvah of Berl, 17 Sivan 5782: the roots of the Pewzner family | https://files.anash.org/uploads/2022/06/Pewzner-teshura.pdf
+== d8be3be081 | Feldman–Mondshine, 17 Shevat 5783: chapter 24 of Beis Rabbi with Rabbi Yehoshua Mondshine's notes, and the descendants of the Alter Rebbe's brothers | https://col.org.il/files/uploads/original/2023/02/63e494883fb2e_1675924616.pdf
+#21487 is #5850
+#5850 name Moshe Nissan|Azimov/משה ניסן|אזימוב
+#21486 unwed #5850
+#21486 name Sarah|-/שרה|- née Posner/פוזנר
+#3439 wife Risha/רישא =risha ; l Klimovitch
+#30594 of #3439 risha
+#5850 son Shlomo Menachem Mendel/שלמה מנחם מענדל + Rochel/רחל =az_shlomo
+#5850 dau Risha|Tzivin/רישא|ציבין + Mordechai|Tzivin/מרדכי|ציבין =az_risha,tzivin_m
+#28743 of #5850 #30594
+#29282 of #5850 #30594
+#5850 dau Masha/מאשה + Boruch|Sheinker/ברוך|שיינקר =az_masha
+#21483 is #7851
+#7851 : ; d 17 Menachem Av 5668 ; l Klimovitch
+#16313 isx #16110
+#16313 isx #10397
+#7851 dau Shaina Rivka/שיינא רבקה + #16313 =belinov_sr
+#29874 is #21485
+#21485 name Avrohom Abba|Bunin/אברהם אבא|בונין
+#21484 name Shaina Rochel|Bunin/שיינא רחל|בונין
+#1615 : ; d 11 Adar 5583, Kopust
+#12350 son Dovber|Lifshitz/דובער|ליפשיץ =lifshitz_db ; b 5590 ; d Kislev 5648 ; s Rov in Vietka, author of Gulos Iliyos/רב בוויעטקא, מחבר ספר גולות עליות
+#3739 : ; l Chaslavitch
+#22803 : ; l Chaslavitch
+#22803 dau Frada/פראדע
+#22803 dau Faiga Aidele/פייגא איידלע + #22747 =faiga_aidele ; d 17 Teves 5710
+#22803 son Pesach/פסח
+#22803 dau Sima/שימע
+#22748 of #22747 faiga_aidele
+#22748 : ; b 5656 ; d 28 Adar 5702, Pochep
+#22747 dau Tamar|Kral/תמר|קרל =agr_tamar
+#22747 dau Brocha/ברכה ; b 5665 ; d 29 Tishrei 5743
+#22747 son Yisroel Alter/ישראל אלטער
+#28650 of #22747 faiga_aidele
+#28650 : ; b 11 Nissan 5666 ; d 4 Adar 5747
+#3504 : ; l Chaslavitch
+#29087 : ; d 5732, Leningrad
+#1533 : ; b 5612 ; d 24 Iyar 5673, Klimovitch
+#3722 : ; b 5649, Klimovitch ; d 29 Adar 5702, Pochep
+#3722 son Pesach/פסח =pw_pesach ; d Shushan Purim 5704, Samarkand
+#3722 son Zelig/זעליג =pw_zelig
+#3032 : ; b 7 Kislev 5674, Klimovitch ; d 19 Tishrei 5746, Riga
+#19287 of #3032 #31136
+#19288 of #3032 #31136
+#19288 husb Shmuel Menachem Mendel|Rivkin/שמואל מנחם מענדל|ריבקין
+#19291 : ; d 1 Sivan 5765
+#17421 : ; b 20 Tammuz 5684 ; d 30 Nissan 5760
+#9691 is #22498
+#22499 is #1046
+#22500 : ; b 27 Kislev 5711
+#9691 : ; b 4 Shevat 5714
+#22501 : ; b Kislev 5715
+#18541 : ; d 5590
+#29337 : ; b 5531
+#18542 : ; b 5570 ; d 6 Elul 5642 ; u Har HaZeisim
+#29338 name Shaina Ita|of Yanovitch/שיינא איטא|מינוביץ' ; b 5566
+#18543 : ; b 5571
+#29339 : ; b 5574
+#30890 : ; b 5590, Vitebsk
+#30889 : ; b 5592
+#30888 : ; b 5594, Vitebsk
+#30894 : ; b 5596
+#19524 : ; b 5565, Mohilev

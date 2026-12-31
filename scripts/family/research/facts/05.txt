@@ -1,0 +1,34 @@
+== b3577b6d78 | Gurkov–Gutnick, 26 Menachem Av 5779: the Gutnick, Braverman, Feiglin and Gurkov families | https://files.anash.org/uploads/2019/08/Master-GUTNIK-26-Av-5779-ENGLISH-2.pdf
+#2011 : ; b 5657, Pereyaslav ; d 19 Kislev 5692, London ; l Tarashcha / Chevron / Tel Aviv / London
+#911 name Avrohom|Braverman/אברהם|ברוורמן ; l Zolotonosha / Yerushalayim
+#8967 nee Braverman/ברוורמן
+#911 dau Mirel/מירל ; by #8962
+#911 son Sholom/שלום ; by #8962
+#8963 name Esther Golda|Herzen/אסתר גולדה|הרזן =gerson_eg
+gerson_eg dau Chaya Sarah|Teleshevsky/חיה שרה|טלשבסקי née Herzen/הרזן ; by #8964
+#882 : ; b 5670, Disna ; l London / Sydney
+#4150 : ; b 5684, Tarashcha
+#28992 nee Feiglin/פייגלין
+#12716 name Avrohom|Feiglin/אברהם|פייגלין ; b 5660, Tzfas ; d 16 Tishrei 5755 ; l Shepparton
+#12716 wife Zelda/זעלדא née Gross/גרוס ; b 5666, Teveria ; d 18 Nissan 5744 =gross_zelda
+#28992 of #12716 gross_zelda
+#28992 : ; b 8 Cheshvan 5690, Shepparton
+gross_zelda dad Meir|Gross/מאיר|גרוס ; d 21 Sivan 5697, Teveria ; l Teveria
+gross_zelda mom Pesha|Gross/פעשא|גרוס ; d 7 Av 5708, Tzfas
+#1696 : ; b! 28 Kislev 5636, Horki ; d 3 Iyar 5717 ; l Metulah / Shepparton
+#1696 son Aharon/אהרן ; by #12711
+#1687 dau Chaya Batya/חיה בתיה + Yaakov Yosef|Gurkov/יעקב יוסף|גורקוב ; by #6993 =gut_cb,gurk_yy
+@117992|Michel_Gurkov : =gurk_michel
+@117992|Chani_Gurkov : =gurk_chani
+gurk_michel couple gurk_chani
+gurk_yy of gurk_michel gurk_chani
+#12717 name Yosef|Feiglin/יוסף|פייגלין
+#12717 wife ?/? née Rosen/רוזן
+#12719 name Dovid|Feiglin/דוד|פייגלין
+#12719 wife ?/? née Yaffe/יפה
+== 5379c63028 | Levy–Fischer, 9 Elul 5781: the Bronstein, Pewzner and Pinson families | https://files.anash.org/uploads/2021/08/Levy-Fischer-Memento.pdf
+#7223 is levy_men
+#31706 of levy_men bron_chani
+#31706 name Dovie|Levy/שלום דובער|לוי
+== jstandard-gurkov | New voices in the community (Jewish Standard): Mendy Gurkov, son of Michel and Chani | https://jewishstandard.timesofisrael.com/new-voices-in-the-community-5/
+#7917 of gurk_michel gurk_chani

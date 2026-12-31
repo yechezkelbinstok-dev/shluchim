@@ -354,3 +354,14 @@ klim_gb : ; s The ilui of Krotzk/העילוי מקרוצע
 [a:גרשון בער מפהר] : ; b 5585, Klimovitch ; d Cheshvan 5658 ; l Klimovitch / Pohar / Nevel
 [a:זאב וולף לוויטין>w:טעמא] is [a:זאב וולף לוויטין>w:?זאב וולף לוויטין]
 [a:שמעון ריבקין>w:שטערנא שרה] unwed [a:שמעון ריבקין]
+== df | Deitsch–Feiglin, 19 Cheshvan 5785 | https://chabadpedia.co.il/images/e/ed/TeshurahDeitchFaiglinOnlinePdf.pdf
+// "to the grandfather of the kallah's grandfather, R' Moshe Zalman Feiglin"; Chabadpedia: Mordechai Aharon is a grandson by the youngest son, R' Shmuel
+[a:מרדכי אהרון פייגלין] of - -
+[a:מרדכי אהרון פייגלין] dad Shmuel|Feiglin/שמואל|פייגלין =df_shmuel
+df_shmuel of [a:משה זלמן פייגלין] [a:משה זלמן פייגלין>w:שפרינצא לאה]
+[a:מרדכי אהרון פייגלין>k:משה פייגלין] name Moshe Zalman/משה זלמן ; l Crown Heights
+[a:מרדכי אהרון פייגלין>k:משה פייגלין] wife Sarah|Feiglin/שרה|פייגלין =df_sarah
+[a:מרדכי אהרון פייגלין>k:משה פייגלין] dau Aliza|Deitsch/עליזה|דייטש + Yosef Chaim|Deitsch/יוסף חיים|דייטש =df_kal,df_cho
+df_cho of [m:118383|Nechemia Deitsch] [m:118383|Devorah Deitsch]
+[m:118383|Nechemia Deitsch] name Nechemia Moshe/נחמיה משה
+[m:118383|Devorah Deitsch] isx [a:מיכאל סלאווין>k:דבורה דייטש]

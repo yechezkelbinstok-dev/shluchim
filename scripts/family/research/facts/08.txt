@@ -1,0 +1,11 @@
+== df | Deitsch–Feiglin, 19 Cheshvan 5785 | https://chabadpedia.co.il/images/e/ed/TeshurahDeitchFaiglinOnlinePdf.pdf
+// "to the grandfather of the kallah's grandfather, R' Moshe Zalman Feiglin"; Chabadpedia: Mordechai Aharon is a grandson by the youngest son, R' Shmuel
+#1588 of - -
+#1588 dad Shmuel|Feiglin/שמואל|פייגלין =df_shmuel
+df_shmuel of #1696 #12711
+#12236 name Moshe Zalman/משה זלמן ; l Crown Heights
+#12236 wife Sarah/שרה =df_sarah
+#12236 dau Aliza/עליזה + Yosef Chaim|Deitsch/יוסף חיים|דייטש =df_kal,df_cho
+df_cho of #5943 #27487
+#5943 name Nechemia Moshe/נחמיה משה
+#27487 isx #14082

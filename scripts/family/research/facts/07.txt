@@ -1,0 +1,91 @@
+== 98452331fb | Kaminetzky–Gurevitch, 5 Elul 5783: Mir Zeinen Fun Klimovitch, the families of Klimovitch | https://col.org.il/files/uploads/original/2023/08/64e5d942e311a_1692784962.pdf
+#3504 name Boruch Yaakov|Reisenberg/ברוך יעקב|ריזנברג
+#3504 wife ?/?|- née Reisenberg/ריזנברג
+#29087 name Shifra|Reisenberg/שפרה|ריזנברג
+#22803 name Shaina Basha|Chazanov/שיינא באשא|חאזאנאווא
+#12008 : ; b , Klimovitch ; d 2 Teves 5722, Kfar Chabad
+#9080 : ; d 18 Kislev 5702, Tashkent ; l Klimovitch / Yegoryevsk
+#9080 dad Moshe|Feldman/משה|פלדמן ; l Baku
+#3799 : ; b 23 Tishrei 5662, Klimovitch ; d 9 Adar 5734, Kfar Chabad ; u Har HaZeisim
+#23091 name Perla|Feldman/פערלא|פלדמן ; d , Samarkand
+#6457 : ; b 17 Iyar 5692, Klimovitch
+#2733 : ; b 5698, Yegoryevsk
+#930 : ; b 23 Tishrei 5670, Klimovitch ; d 1 Kislev 5749, Kfar Chabad
+#9081 name Tzipora|Vishetzky/ציפורה|וישצקי
+#4325 : ; b 10 Shevat 5672, Klimovitch ; d 18 Iyar 5759
+#22398 : ; d 5694
+#3637 : ; b 15 Av 5693, Klimovitch ; d 27 Nissan 5775 ; l Kfar Chabad
+#12009 : ; b 5641, Klimovitch ; d Chanukah 5726, Kfar Chabad
+#2845 : ; d 5690, Klimovitch ; u Klimovitch
+#3631 : ; d 5681, Klimovitch ; l Khotimsk
+#3631 bro Eliezer/אליעזר
+#3631 bro Nosson Nota/נתן נטע
+#3798 : ; b 15 Tishrei 5671, Klimovitch ; l Kfar Chabad
+#23081 name Rivka|Engel/רבקה|אנגל
+#23082 name Gedul Anshel|Engel/גדול אנשיל|אנגל
+#1683 : ; b 14 Adar 5677, Klimovitch ; d 2 Nissan 5768
+#12635 couple #9594
+#9595 of #9594 #12635
+#12638 name Leibel|Karp/לייבל|קארפ
+#1851 : ; b 14 Elul 5659, Chaussy ; d 15 Cheshvan 5735
+#12010 : ; b 5645, Klimovitch ; d 5744, Kfar Chabad
+#1712 of #2610 #12010
+#16999 of #2610 #12010
+#17000 of #2610 #12010
+#17002 of #2610 #12010
+#17003 of #2610 #12010
+#17004 of #2610 #12010
+#29733 of #2610 #12010
+#29733 : ; d , Yegoryevsk
+#6566 of #413 #29733
+#6567 of #413 #29733
+#17000 : ; d 28 Adar 5702, Pochep
+#16999 : ; l Klimovitch
+#2610 dau Ita Henia/איטה העניא ; by #12010 ; b 5682 ; d 26 Shevat 5702, Tashkent
+#2610 dau Esther Hadassa/אסתר הדסה ; by #12010
+#681 : ; d 1 Kislev 5704, Klimovitch
+#7856 : ; d 16 Cheshvan 5704 ; l Shklov
+#4324 : ; b 18 Kislev 5670, Klimovitch ; d 14 Shevat 5763 ; l Klimovitch / Paris / Crown Heights
+#2882 : ; s Rov in Vinograd/רב בוינוגראד
+#25382 name Fruma|Belinow/פרומא|בלינוב
+#1176 : ; d 5681, Romny
+#1058 of #21485 #21484
+#1058 : ; b 5671, Klimovitch
+#7857 : ; d 5704
+#7853 : ; d 1 Adar 5731
+#7854 : ; d 9 Cheshvan 5764
+#29068 drop
+#29069 drop
+#29070 drop
+#1514 : ; b 5698, Klimovitch
+#12637 : ; d +
+#17422 wife Chana Sheina/חנה שיינא =gur_cs
+#17422 : ; l Lyon
+#26703 wife Esther Hadassa/אסתר הדסה née Gurevitch/גורביץ׳ =gur_eh
+gur_eh of #17422 gur_cs
+#261 : ; b 5645, Klimovitch ; d 28 Menachem Av 5678
+#261 of #5850 #30594
+#3034 : ; b 10 Nissan 5675, Klimovitch ; d 20 Teves 5756 ; u Har HaZeisim
+#3663 : ; b 18 Kislev 5687, Klimovitch ; d 19 Sivan 5747
+#19291 : ; b 5677
+#30441 dad Moshe Leib|Paz/משה לייב|פז ; l Klimovitch
+// the shochet Hirshel Pevzner's children (Avrohom Dovid of Klimovitch): two columns, his sisters stand beside the Azimovs'
+#1176 dad Tzvi Hirsh|Pevzner/צבי הירש|פבזנר ; s Shochet in Klimovitch/שוחט בקלימוביץ׳ =pev_hirsh
+#1176 mom Chiena Devorah|Pevzner/חיענא דבורה|פבזנר =pev_chiena
+#8757 : ; l Pochep
+#31127 of #8757 -
+#8758 alone
+#8758 of pev_hirsh pev_chiena
+#8758 name Esther|Morosov/אסתר|מאראזאוו née Pevzner/פבזנר ; d , Lubavitch
+#31127 nee Katz/כ״ץ
+#31127 : ; d 5747, New York
+pev_hirsh dau Malka/מלכה + Gershon|Maarim/גרשון|מערים =pev_malka,pev_gershon
+pev_hirsh dau Sarah/שרה + Levi Zev Wolf|Malkin/לוי זאב וולף|מלכין =pev_sarah,malkin_lz
+malkin_lz : ; l Klimovitch / Pochep ; s Shochet and mohel in Klimovitch/שו״ב ומוהל בקלימוביץ׳ ; d , Pochep
+// Meir Zalman of Klimovitch, the ilui of Krotzk, Gershon Ber of Pohar
+#1287 dau ?/? + Gershon Ber|-/גרשון בער|- =klim_d,klim_gb
+klim_gb : ; s The ilui of Krotzk/העילוי מקרוצע
+#135 of klim_gb klim_d
+#135 : ; b 5585, Klimovitch ; d Cheshvan 5658 ; l Klimovitch / Pohar / Nevel
+#5162 is #6174
+#8838 unwed #3631

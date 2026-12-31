@@ -1,0 +1,34 @@
+== 54594b47f5 | Eidelman, 10 Tammuz 5781: Shlomo Aharon Kazarnovsky and Asher Grossman | https://media.chabadinfo.com/wp-content/uploads/2021/06/הרהח-שלמה-אהרן-קאזארנאווסקי.pdf
+#23791 : ; b 26 Av 5681, Moscow
+#1686 : ; b ~5685, Moscow
+#23792 : ; d 11 Cheshvan 5768
+#23793 name Reba|Sharfstein/ריבה|שרפשטיין
+#3952 : ; d 7 Cheshvan 5743 ; l Rochester / Brooklyn
+#23790 : ; l Worcester
+== ed3faf1ece | Edelman–Polter, 8 Shevat 5783: Chaim Mordechai Perlow | https://files.anash.org/uploads/2023/02/Teshura-Edelman-Polter-English.pdf
+#4510 son Dovid/דוד ; l Melbourne =perlow_d
+perlow_d wife Ida/אידא =perlow_i
+perlow_d son Avrohom/אברהם
+#8597 of perlow_d perlow_i
+@117782|Zalman_Edelman son Yoel|Edelman/יואל|איידלמן + Chaya Mushka/חיה מושקא née Polter/פולטר ; by @117782|Hennie_Edelman =edel_yoel,polter_cm
+@117782|Zalman_Edelman son Dovid Eliyohu|Edelman/דוד אליהו|איידלמן ; by @117782|Hennie_Edelman
+@117782|Zalman_Edelman name Zalman|Edelman/זלמן|איידלמן
+@117782|Hennie_Edelman name Henna|Edelman/הענא|איידלמן
+polter_cm dad Tzvi|Polter/צבי|פולטר
+polter_cm mom Goldie|Polter/גאלדי|פולטר
+== a4f15716f3 | Piekarski–Samuels, 7 Teves 5785: Nissan Mindel, Avrohom Sender Nemtzov, Sholom Ber Schapiro | https://files.anash.org/uploads/2025/01/TeshurahPiekarskiEnglish.pdf
+#22610 dau Devorah Leah/דבורה לאה + Chaim|Piekarski/חיים|פיקרסקי ; by #22611
+#28549 nee Mindel/מינדל
+== 278894fa47 | Rodal–Amar, 20 Cheshvan 5783: the Rodal, Weinbaum, Rader and Baumgarten families | https://files.anash.org/uploads/2022/11/%D7%AA%D7%A9%D7%95%D7%A8%D7%94-%D7%A8%D7%90%D7%93%D7%90%D7%9C-%D7%A2%D7%9E%D7%90%D7%A8.pdf
+@118355|Sara_Rodal part 118355 =rodal_sd
+rodal_sd name Sarah Devorah|Rodal/שרה דבורה|ראדאל née Weinbaum/ויינבוים
+rodal_sd of #3456 #21535
+#27465 couple rodal_sd
+#20867 of #27465 rodal_sd
+#2961 : ; d 1 Adar I 5749, Montreal ; l Otwock / Montreal
+#501 : ; b 25 Av 5682 ; l Brooklyn
+#1650 : ; b 15 Shevat 5687 ; l Brooklyn
+#29924 nee Waterman/ווטרמן
+#29924 dad Yaakov|Waterman/יעקב|ווטרמן ; b , Mezritch ; l London
+#28912 nee Garfinkel/גרפינקל
+#3543 : ; b 5685, London ; l London

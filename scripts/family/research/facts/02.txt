@@ -1,0 +1,31 @@
+== 58261eae72 | Fearless Faith: Sudakevitch–Raskin, 21 Sivan 5785: the Raskin, Vygon and Levin families | https://files.anash.org/uploads/2025/06/Sudekewitz-Raskin-21-Sivan-5785-Eng-b.pdf
+#30077 dad Shimon|Krimer/שמעון|קרימער =krimer
+#15382 of #25746 #30077
+#15382 wife Rochel Leah/רחל לאה
+#15382 : ; l Gorki
+#25746 son Mendel/מענדל =raskin_mendel ; l Kovna
+raskin_mendel dau ?/? =budnov_w
+budnov_w dau Sarah Basya/שרה בתיה née Budnov/בודנוב + #22449 =budnov_sb
+#25746 dau Sarah/שרה =raskin_sarah
+#4408 : ; l Rudnia
+#3648 : ; b 13 Adar 5647, Rudnia ; d 2 Sivan 5704, Gorki
+#21217 name Basya Chaya Yenta|Raskin/בתיה חיה יענטא|רסקין ; d 5712
+#7973 : ; b 5668, Shcherbina
+#22450 is #29546
+#6281 name Luba Michla|Vigan/ליבא מיכלא|וויגאן
+
+#8367 name Sofia|Vigan/סופיה|וויגאן
+#2448 wife Beila/ביילא née Shevelev/שוועלוב =shevelev_b
+#2448 son Michel/מיכל
+shevelev_b dad Moshe|Shevelev/משה|שוועלוב ; l Vitebsk
+shevelev_b mom Henya|Shevelev/העניא|שוועלוב
+#3394 son Zalman Ber/זלמן בער ; s Shochet in Leningrad/שוחט בלנינגרד
+#29985 husb Shraga Feitel|Kahanson/שרגא פייטל|כהנסון =kahanson
+#20787 of kahanson #29985
+#7119 name Binyomin|Kopelkov/בנימין|קופלקוב ; l Nevel
+#28671 nee Seminsky/סמינסקי
+#28671 mom Doba|Seminsky/דובא|סמינסקי
+#2026 name Shraga Feitel|Levin/שרגא פייטל|לוין
+#2026 son Avrohom Yaakov/אברהם יעקב ; d 5702
+#29089 nee Karasik/קרסיק
+#14263 couple #20589

@@ -1,0 +1,55 @@
+== odd | a wife who stood twice, a husband who was another's, and the like |
+#29674 is #29884
+#29670 is #30083
+bx404w is bo34m
+bx511w is bo3530m
+bx1068w is bo3780m
+bx2084w is bo1518m
+bx4556w is bo285m
+bx4586w is bo938m
+bx1406m is bo384m
+bx2040m is bo3069m
+bx4432m is bo2781m
+bx4283m is bo4504m
+#31333 is #28432
+#28878 is #18750
+#20739 is bo1170m
+#21555 name Pesya|Wenkert/פסי|ונקרט née Wilhelm/וילהלם
+#29389 is #21556
+#26474 drop
+#18086 drop
+#21755 unwed #3681
+#24177 unwed #2066
+#24177 husb Wolf|Bromberg/וולף|ברומברג =bromberg_wolf
+#29668 of - #24177
+#29668 dad Yosef|Patshin/יוסף|פאטשין =patshin_y
+#29037 is #30430
+#29561 of #2634 -
+#1251 is #28218
+#28138 is #10698
+#18452 drop
+#18451 drop
+#3741 is #24014
+#29656 of #15251 -
+#15252 : ; d 15 Kislev 5697
+#29656 : ; d 7 Shevat 5722
+#29657 : ; d 24 Shevat 5734
+#14770 is #21357
+#29823 is #26455
+#28095 is #8466
+#1698 son Shlomo Ben Tzion/שלמה בנציון ; by -
+#31132 : ; d 17 Tishrei 5652
+#21667 unwed #21668
+#18771 is #21667
+#21668 name Menachem|Sheinkin/מנחם|שיינקין
+#18771 dau Hinda/הינדא + ?|Gurevitch/?|גורביץ =hinda_gur
+#18771 dau Miriam/מרים + #21668 =miriam_shein
+// years that can't be (tools/ages.py)
+#30803 less b
+#8227 husb Akiva|Yankelevsky/עקיבא|ינקלבסקי =ark_ak
+ark_ak dad Eliyahu|Yankelevsky/אליהו|ינקלבסקי =ark_el
+#2336 : ; b! 5605, Olgopol
+#116 less b
+#21118 less b
+#21118 wife Nechama/נחמה =tum_ne
+#21118 dau Sima|Tumarkin/סימה|תומרקין ; b 5660 =tum_si

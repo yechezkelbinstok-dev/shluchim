@@ -1,0 +1,398 @@
+3 f Aharon|Kaminker/אהרן|קמינקר
+34 m Hania/הניה
+67 f Menachem|Levinson/מנחם|לוינסון
+67 m Rivka/רבקה
+134 m ?/? née Hertz/הרץ
+^ f Yitzchok Meir|Hertz/יצחק מאיר|הרץ
+137 m Freida/פריידא née Kleiner/קליינר
+165 f Binyomin|Burkis/בנימין|בורקיס
+165 m Sarah/שרה
+169 m Pesya/פסיא
+170 m Gittel/גיטל
+182 m Miriam Ita Gittel/מרים איטא גיטל née Frumkin/פרומקין
+219 m Leah/לאה
+245 m Priva/פריבה
+^ f Yisroel Yitzchok|-/ישראל יצחק|-
+259 m Sarah Malka/שרה מלכה née Horenstein/הורנשטיין
+^ f Yehuda Leibush|Horenstein/יהודה לייבוש|הורנשטיין
+270 m Fruma Traina/פרומא טריינא née Kuratin/קוראטין
+^ f Meshulam Yedidya|Kuratin/משולם ידידיה|קוראטין
+285 m Menucha/מנוחה née Levin/לוין
+353 m Mazal/מזל
+355 m Anat Ahuva/ענת אהובה
+359 m Chaya/חיה
+384 m Malka/מלכה
+407 m Devorah/דבורה
+423 m ?/? née Raskin/רסקין
+^ f Yehuda Leib|Raskin/יהודא לייב|רסקין
+448 m Mina/מינה née Yudelevitz/יודלביץ
+^ f Shmuel Leib|Yudelevitz/שמואל ליב|יודלביץ
+475 m Chaya Sarah/חיה שרה
+^^ : ; b , Czechoslovakia
+488 f Meir|Shaul/מאיר|שאול
+488 m Elisheva/אלישבע
+538 m Hindy/הינדי
+545 f Efraim|Okunov/אפרים|אוקינוב ; l Mirgorod / Romen
+^ f Yitzchok|Okunov/יצחק|אוקינוב
+545 m Esther/אסתר née Kit/קיט
+^ f Hirsh|Kit/הירש|קיט ; l Romen
+^ f Avrohom Yitzchok|Kit/אברהם יצחק|קיט
+m545 m Sima/סימא
+596 m Shoshana/שושנה
+604 m Chaya Guta/חיה גוטא
+606 f Yechizkiyahu Shmuel|Weiss/יחזקיהו שמואל|וייס
+606 m Esther/אסתר
+608 m Rivka/רבקה
+641 m Tcherna Sharona/טשערנא שרונה
+648 m Shaindel/שיינדל
+651 f Aryeh|Shadmi/אריה|שדמי ; l Bat Yam
+651 m Rivka/רבקה
+656 m Luba Feiga/לובא פייגע
+669 m Tcherna/טשערנא
+670 m Yetta/יעטא
+687 m ?/? née Kletzker/קלצקר
+^ f Binyomin|Kletzker/בנימין|קלצקר
+706 f Yitzchok Isaac|Levitansky/יצחק אייזיק|לויטנסקי ; l Chicago
+706 m Rivka/רבקה
+708 m Aga/אגא née Levi/לוי
+713 f Menachem Mendel|Zigman/מנחם מענדל|זיגמן ; l Haifa
+713 m Zelda/זלדה
+720 m Faigel/פייגעל
+725 m Tzivia Luba/צביה לובא
+730 m Duba/דובה
+776 m Lipa/ליפה
+781 m Rada/ראדא
+792 m Zelda/זעלדא
+809 f Moshe|Spalter/משה|שפלטר ; l Lantzut
+809 m Liba/ליבה
+813 m Ada/אדא
+4007 m Ada/אדא
+818 f Pinchas|Goren/פנחס|גורן ; l Raanana
+818 m Meira/מאירה
+835 f Eliyahu|Mizrahi/אליהו|מזרחי ; l Tel Aviv
+835 m Sima/סימה
+866 m Rochel Naomi/רחל נעמי
+867 m Perel/פערל
+875 m Rochel Leah/רחל לאה
+f906 f Gershon|Aronin/גרשון|ארונין
+^ f Dan|-/דן|-
+f906 m Liba/ליבא
+^ f Moshe|-/משה|-
+916 m Perel/פערל
+920 f Yitzchok Moshe|Giladi/יצחק משה|גלעדי ; l Yerushalayim
+920 m Bella/בלה
+938 m Bruria/ברוריה
+939 m Basya Rochel Leah/בתיה רחל לאה
+955 m Esther Leah/אסתר לאה
+984 m Tufacha/טופחה
+1028 m Munia/מוניא
+1065 m Hania/הניה née Provinsky/פרוינצקה ; d 5723 ; u Bnei Brak
+^ f Eliyahu|Provinsky/אליהו|פרוינצקה
+^^ m Yehudis/יהודית
+1116 m Fruma/פרומה
+1170 f Yaakov Peretz|Mann/יעקב פרץ|מן
+1170 m Esther Malka/אסתר מלכה
+1195 f Michoel|Kahana/מיכאל|כהנא
+1195 m Ziva/זיוה
+1203 m Pesya Paula/פסיה פאולה née Cohn/כהן
+^ f Asher Michoel (Arthur)|Cohn/אשר מיכאל (ארתור)|כהן ; l Basel ; s Rov in Basel/רב בבזל
+1216 m Zelda/זלדה
+1240 m Rivka/רבקה
+1265 m Lydia/לידיה
+1272 m Miriam Rochel/מרים רחל
+1288 m Braindel/בריינדל
+1291 m Shterna Rochel/שטערנא רחל née Twersky/טברסקי
+1293 f Ezra|Aronbayev/עזרא|ארונביוב ; l Samarkand
+1293 m Shira/שירה née Shavkov/שבקוב
+1322 f Yosef|Gal/יוסף|גל
+1322 m Rochel/רחל
+1346 m Bracha Rivka/ברכה רבקה
+1377 m Chava/חווה
+4148 m Chava/חווה
+1378 m Chava/חווה
+1380 m Sheina/שיינא
+f1380 f Mordechai|Chefetz/מרדכי|חפץ
+1381 m Sarah/שרה
+1382 m Itu/איטו
+1389 m Yedidya/ידידיה
+1390 m Tzila/צילה
+1430 m Leah/לאה
+1508 m Chaya/חיה
+1517 f Yitzchok|Barlev/יצחק|ברלב ; l Ashdod
+1517 m Devorah/דבורה
+1518 f Toby|Vehava/טובי|והבה
+1518 m Tzipora/ציפורה
+1520 m Leah Fruma/לאה פרומה
+1541 m Sarah Chatzil/שרה חאציל née Chayus/חיות
+^ f Aharon Moshe|Chayus/אהרן משה|חיות
+1544 m Keila/קיילא née Zislin/זיסלין
+f1544 : ; d 14 Tammuz 5711, Yerushalayim ; l Tchernigov
+f1544 f Yehoshua|Ashkenazi/יהושע|אשכנזי
+1574 m Chaya/חיה
+1624 m Miriam Leah/מרים לאה
+1638 m Tcherna Malka/טשרנא מלכה
+1641 m Malka/מלכה
+^ f Moshe|-/משה|-
+2520 m Malka/מלכה
+1646 m Tzivia/צביה née Chaikin/חייקין
+^ f Yoel|Chaikin/יואל|חייקין
+1660 m Miriam/מרים
+1701 m Devorah/דבורה née Safrin/סאפרין
+^ f Yisroel|Safrin/ישראל|סאפרין
+1703 m Menucha/מנוחה
+1750 f Yosef|Bardugo/יוסף|ברדוגו
+1750 m Juliette/ז׳ולייט
+1756 f Yosef Eliyahu|Deitsch/יוסף אליהו|דייטש
+1756 m Miriam/מרים
+4454 f Yosef Eliyahu|Deitsch/יוסף אליהו|דייטש
+4454 m Miriam/מרים
+1763 m Ita Devorah/איטה דבורה née Niskerov/ניסקערוב
+^ f Yekusiel|Niskerov/יקותיאל|ניסקערוב
+1768 m Esther Rivka/אסתר רבקה née Fradkin/פרדקין
+^ f Shlomo|Fradkin/שלמה|פרדקין
+f1768 f Chaim|Novikov/חיים|נוביקוב
+^ f Shlomo|Novikov/שלמה|נוביקוב
+f1768 m Tchernia/טשערניא
+^ f Nochum|-/נחום|-
+1785 m Ruthie/רותי
+1800 m Braindel/בריינדל
+1805 m Tzipora Chana/צפורה חנה
+1817 m ?/? née Kornet/קורנט
+^ f Yehuda Aryeh|Kornet/יהודה אריה|קורנט
+1853 m Chana/חנה
+2835 m Chana/חנה
+4299 m Chana/חנה
+4371 m Chana/חנה
+1856 m Fracha/פרחה
+1884 m Ella/אלה
+1923 m Rivka/רבקה née Shavetz/שעבץ
+^ f Avrohom Nochum|Shavetz/אברהם נחום|שעבץ
+f1923 f Yisroel Yaakov|Lokshin/ישראל יעקב|לאקשין
+1949 f Eliezer Tzvi|Raichman/אליעזר צבי|רייכמן ; l Grodzisk
+^ f Dov Ber|Raichman/דב בער|רייכמן
+1991 m Sarah Kraina/שרה קריינא née Rubin/רובין
+^ f Moshe|Rubin/משה|רובין
+2010 m Bas Sheva/בת שבע
+2022 m Esther/אסתר
+2059 m Pera/פערע
+f2059 f Leib|Rauch/לייב|רוך
+2061 m Duba Bina/דובא בינה
+2101 m Raya/רעיה
+2108 m Chana/חנה née Garelik/גרליק
+^ f Sholom Dovber|Garelik/שלום דובער|גרליק
+2112 m Rivka/רבקה
+2153 m Feiga/פייגא
+3223 m Feiga/פייגא
+2167 m Bracha/ברכה
+2186 m Claudia/קלאודיה
+2205 m Rochel/רחל
+2207 m Hinda Gittel Alta Chaya/הינדא גיטל אלטע חיה
+2214 m Saida/סעידה
+2234 m Miriam/מרים
+2243 m Georgia/ג׳ורג׳יה
+2247 m Tova/טובה
+2277 f Uri|Harpaz/אורי|הרפז
+2277 m Miriam/מרים
+2280 m Reisel/ריסל
+2292 m Braindel/בריינדל née Yacobovitch/יעקובוביץ
+2293 m Freida Zissel/פריידא זיסל
+2297 m Malya/מאליע née Socharevitch/סוכארעוויטש
+^ f Dovid Getshe|Socharevitch/דוד געטשע|סוכארעוויטש
+2307 m Miriam Shoshana/מרים שושנה
+f2307 f Hillel|Rabinowitz/הלל|רבינוביץ
+2337 m Mina/מינה née Chaikin/חייקין
+^ f Nochum Zalman|Chaikin/נחום זלמן|חייקין
+^^ m Raizel/רייזל
+2696 m Mina/מינא
+f2337 : ; b 1 Shevat 5641, Zhlobin ; d 5702, Homel
+f2337 f Yaakov Berel|Gurevitch/יעקב בערל|גורביץ
+f2337 m Esther/אסתר
+2355 m Rochel/רחל née Kasvin/קסווין
+^ f Yosef|Kasvin/יוסף|קסווין
+f2355 f Dovid|Labkowski/דוד|לבקובסקי
+^ f Nochum|Labkowski/נחום|לבקובסקי
+2362 f Yaish|Vaknin/יעיש|ווקנין
+2362 m Rochel/רחל
+2375 f Yaakov|Schmerling/יעקב|שמרלינג ; l Tel Aviv
+2375 m Gila/גילה
+2411 m Nechama/נחמה
+2467 m Esther/אסתר
+2498 m Devorah/דבורה
+2499 m Feiga Tzippa/פייגא ציפה
+2506 m Rochel/רחל
+f2506 f Boruch Kalman|Malinovsky/ברוך קלמן|מלינובסקי
+2540 m Chava/חוה
+2553 m Leah/לאה née Gutnick/גוטניק
+f2553 f Betzalel Alter|Rapoport/בצלאל אלתר|רפופורט
+f2553 m Esther Golda/אסתר גולדה
+2556 m Shoshana/שושנה
+2565 f Geula|Naki/גאולה|נקי ; l Yerushalayim
+2565 m Malka/מלכה
+2568 m Esther Chana/אסתר חנה née Parshan/פרשן
+^ f Avrohom|Parshan/אברהם|פרשן
+f2568 f Moshe Mordechai|Biderman/משה מרדכי|בידרמן ; s Lelover Rebbe/האדמו״ר מלעלוב
+2584 m Mina/מינא née Klein/קליין
+^ f Tzvi Hirsh|Klein/צבי הירש|קליין
+^^ m Yehudis/יהודית
+2599 f Fishel|Kotzer/פישל|קוצר ; l Dovrat
+2599 m Miriam/מרים
+2611 m Chana/חנה
+f2611 f Eliyahu|Belinitzky/אליהו|בעליניצקי
+^ f Efraim|Belinitzky/אפרים|בעליניצקי
+f2611 m Sheina Risya/שיינא ריסייא
+2616 m Devorah Leah/דבורה לאה
+^ f Chaim Chaikel|-/חיים חייקל|-
+f2616 f Levi Yitzchok|Matlin/לוי יצחק|מטלין
+2619 f Shimshon Yaakov|Ginsburg/שמשון יעקב|גינזבורג
+2619 m Braina Malka/בריינה מלכה
+2656 m Fromet/פרומט
+f2680 f Chaim|Zalmanov/חיים|זלמנוב
+^ f Michel|Zalmanov/מיכל|זלמנוב
+f2680 m Leah/לאה
+^ f Feivish|-/פייביש|-
+2718 m Sima Chaya/סימה חיה née Kagan/כגן
+2720 m Alta Yehudis/אלטע יהודית
+4232 m Chana Liba/חנה ליבה née Shulman/שולמאן
+2737 m Sarah Devorah/שרה דבורה
+f2737 f Dovid|Edelkopf/דוד|איידלקופ
+2759 f Moshe Yosef|Rubin/משה יוסף|רובין ; l Kimpolung ; s Rov in Kimpolung/רב בקימפולונג
+2759 m Sarah/שרה née Farkash/פרקש
+2762 m Tzipora Feiga/ציפורה פייגא née Feldman/פלדמן
+2769 m ?/? née Shick/שיק
+^ f Yom Tov Lipman|Shick/יום טוב ליפמן|שיק
+2771 m Esther/אסתר
+2774 m Rochel/רחל
+2781 m Bas Sheva/בת שבע
+2796 m Tirtza/תרצה
+2896 f Tzvi Hirsh|Goldstein/צבי הירש|גולדשטיין
+2896 m Leah Toiba/לאה טאובה
+2898 m Keila Rus Chedva/קיילא רות חדוה
+2930 m Rochel/רחל
+2931 m Shoshana/שושנה
+2933 m Nechama/נחמה
+2941 m ?/? née Zeldovitch/זלדוביץ
+^ f Dovid|Zeldovitch/דוד|זלדוביץ ; l Berezin
+f2941 f Dan|Tumarkin/דן|תומרקין
+2947 m Liba Tirtza/ליבא תרצה
+f2947 f Aharon|Walless/אהרן|ולס
+2963 m Yenta Perel/יענטע פערל née Trashchansky/טרשצ׳אנסקי
+^ f Shaul|Trashchansky/שאול|טרשצ׳אנסקי
+^^ m Chana Gittel/חנה גיטל
+2976 m Fruma/פרומה
+3012 m Frada/פרדה
+3599 m Frada/פרדה
+3068 m Chaya/חיה
+3069 m Chana/חנה
+3074 m ?/? née Aharonov/אהרונוב
+^ f Menachem Mendel|Aharonov/מנחם מענדל|אהרונוב
+3077 m Alta Chava/אלטע חוה
+3096 m Chana/חנה
+3129 m Sheina Rochel/שיינא רחל
+3145 m Tzipora/ציפורה
+3146 m Chana Raizel/חנה רייזל
+3189 m Rochel/רחל
+3203 m Chaya Elka/חיה עלקא
+3246 m Gita Feiga/גיטה פייגא
+3249 m Rochel/רחל
+3253 f Menashe|Hoshiar/מנשה|הושיאר ; l Kiryat Gat
+3253 m Basya/בתיה
+3258 m Rochel/רחל
+3270 m Aiza/איזה née Turjeman/תורג׳מן
+3296 m Shifra/שפרה née Lagviner/לגוויער
+^ f Levi|Lagviner/לוי|לגוויער
+3299 m Chaya Yenta/חיה יענטא
+3309 m Tova/טובה
+3334 m Susia/סוסיא
+3357 m Zehava/זהבה née Sofer/סופר
+^ f Yaakov Yosef|Sofer/יעקב יוסף|סופר
+3368 m Devorah/דבורה née Honig/הניג
+^ f Shlomo Aharon|Honig/שלמה אהרן|הניג
+3380 m ?/? née Beer/בעער
+^ f Yoel|Beer/יואל|בעער ; s Rebbe of Ratzfert/האדמו״ר מראצפערט
+3398 m Eshka/עשקא née Mirsky/מירסקי
+3416 m Chava/חווה
+3437 m Bunia/בוניא
+^ f Dovber|-/דובער|-
+3497 m Tzivia/צביה
+3507 m Rivka Henna/רבקה הענא
+3523 f Gavriel Moshe|Cohen/גבריאל משה|כהן ; l Indianapolis
+3523 m Chaya/חיה
+3524 m Fruma Sarah/פרומא שרה née Dubinsky/דובינסקי
+^ f Isaac|Dubinsky/אייזיק|דובינסקי
+^^ m Zisel Chinia/זיסל חינא
+3525 f Ezra|Lerner/עזרא|לרנר ; l Ramat Gan
+3525 m Yehudis/יהודית
+3530 m Varda/ורדה
+3561 f Said|Akiva/סעיד|עקיבא
+3561 m Bracha/ברכה
+3594 f Chaim|Atia/חיים|עטיה
+3594 m Esther/אסתר
+3643 f Tzvi Hirsh|Maidantzik/צבי הירש|מיידנצ׳יק ; l Minkovitz
+^ f Shlomo|Maidantzik/שלמה|מיידנצ׳יק
+^^ m Beila/ביילא
+3643 m Miriam Etel/מרים עטל née Friedman/פרידמן
+^ f Yaakov Moshe|Friedman/יעקב משה|פרידמן
+^^ m Tcherna/טשארנא
+3697 m Esther Mattel/אסתר מאטל
+3702 m Shterna Slava/שטערנא סלאווא
+3706 m Nechama/נחמה née Rivlin/ריבלין
+3725 m Elana/אלנה
+3726 m Chaya/חיה
+f3726 f Shlomo|Kupchik/שלמה|קופצ׳יק
+3731 m Esther/אסתר
+3734 f Moshe|Schwartz/משה|שוורץ ; l Atlantic City
+3734 m Esther/אסתר
+3780 m Chaya Tzirla/חיה צירלא
+3792 m ?/? née Lishner/לישנר
+^ f Sholom|Lishner/שלום|לישנר
+3832 m Chaya Perla/חיה פערלא
+3842 m Chasia Hadassa/חסיא הדסה
+3873 m Basha/באשע
+3880 m Sonia/סוניא
+3885 m Miriam/מרים
+3911 f Aharon|Fischer/אהרון|פישר ; l Holon
+3911 m Shoshana/שושנה
+3930 m Zlata Masha/זלטא מאשה née Kovner/קובנר
+^ f Noach Tzvi|Kovner/נח צבי|קובנר
+3948 m Chaya/חיה
+3969 m ?/? née Levin/לוין
+^ f Aryeh|Levin/אריה|לוין
+3970 m Chaviva/חביבה
+3978 m Rivka Tzira/רבקה צירה née Alperowitz/אלפרוביץ
+^ f Yerachmiel|Alperowitz/ירחמיאל|אלפרוביץ
+4002 m Chava/חוה
+4029 m Rivka/רבקה
+4054 m Nechama/נחמה
+^ f Shlomo|-/שלמה|-
+4082 m Basya Devorah/בתיה דבורה
+4086 m Sarah Raizel/שרה רייזל
+4144 m Miriam/מרים
+f4144 f Yom Tov Lipman|Klein/יום טוב ליפמאן|קליין
+4145 m Freida/פריידא
+4153 m Esther Rivka/אסתר רבקה
+4155 f Aryeh Leib Yaakov|Minovitz/אריה לייב יעקב|מינוביץ ; l Rogatchov
+4155 m Feiga Rivka/פייגה רבקה
+4208 m Yehudis/יהודית
+^ f Moshe|-/משה|-
+f4208 f Moshe Eliezer|Kesselman/משה אליעזר|קסלמן
+4233 m Rivka/רבקה
+4253 m Chaya Sarah/חיה שרה
+4274 m Sarah/שרה
+4304 m Rochel/רחל
+4314 m Golda Beila/גולדה ביילה
+4322 m ?/?
+4359 m Ita Beila/איטא ביילא
+^ f Menachem Mendel|-/מנחם מענדל|- ; l Liepli
+4369 m Pesha/פעשא
+4474 m Chava Traina/חוה טריינא
+4484 m ?/?
+4487 m Eidel/איידל
+f4487 f Shmuel|Wolowik/שמואל|וולוביק
+4504 m Golda/גולדה
+4512 m Devorah Feiga/דבורה פייגא
+f4524 f Yaakov|Kowalsky/יעקב|קובלסקי
+f4524 m Rochel/רחל
+4543 m Pesha Miriam/פעשא מרים née Karelitz/קרליץ
+4571 m Miriam Leah/מרים לאה
+^ f Shimon|-/שמעון|-
+f4571 f Aharon|Litvin/אהרן|ליטווין

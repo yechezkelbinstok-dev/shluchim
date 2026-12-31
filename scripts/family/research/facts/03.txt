@@ -1,0 +1,49 @@
+== 859242d586 | A Chossid Without Fanfare: Shoel Moshe and Chaya Liba Klein (Gurary–Levin, 27 Adar) | https://files.anash.org/uploads/2021/02/Chossid-Without-Fanfare-Online-Copy.pdf
+#3844 : ; b 5 Teves 5687, Poltava ; d 26 Tishrei 5754
+#4275 : ; d 4 Sivan 5682, Poltava
+#25161 : ; l Tashkent
+#25162 is #13682
+#13683 of #25162 #25161
+#25162 : ; d 19 Kislev 5702
+#25159 wife Fruma/פרומא
+#25303 is #25160
+#25160 : ; l Tashkent
+#5790 name Dovid Ber|Shmulevitz/דוד בער|שמואלביץ
+#5790 wife Bluma Rivka/בלומא רבקה =shm_bluma
+#9417 of #5790 shm_bluma
+#9417 name Michoel Gershon|Shmulevitz/מיכאל גרשון|שמואלביץ
+#9418 nee Shmulevitz/שמואלביץ
+#5790 son Elchonon/אלחנן ; l Leningrad
+#5791 name Ruda|Massin/ראדע|מאסין née Shmulevitz/שמואלביץ
+#5794 : ; b 5686, Nevel
+#5792 : ; d 5702
+== 429b177b6d | Reb Yankel Lipskier | https://files.anash.org/uploads/2021/04/Schmukler-BM-2-Iyar-5781-Yankel-Lipskier.pdf
+#2446 : ; b! 8 Shevat 5667, Poltava
+#1610 : ; l Mariupol
+#26306 dad Yaakov|Aronov/יעקב|אהרונוב
+== 4ef21d0375 | Denburg–Levy, 6 Adar II 5782: the Bronstein, Pewzner and Nemanow families | https://collive.com/wp-content/uploads/2022/03/Denburg-Levy-Memento.pdf
+#6244 name Nosson|Bronstein/נתן|ברונשטיין
+#6244 dad Zev Volf|Bronstein/זאב וולף|ברונשטיין
+#30035 name Pesya Bluma|Bronstein/פעסיא בלומא|ברונשטיין née Vinokur/וינוקור
+#30035 dad Avrohom|Vinokur/אברהם|וינוקור
+#28408 nee Pekel/פקל
+#28408 dad Moshe Dovber|Pekel/משה דובער|פקל =pekel
+pekel wife Shaina/שיינא =pekel_s
+#28408 of pekel pekel_s
+pekel dad Shlomo Elya|Pekel/שלמה אליהו|פקל
+#29125 name Leah|Bronstein/לאה|ברונשטיין ; d 5690
+#29125 dad Chaim/חיים
+#6248 : ; d 5 Shevat 5680
+#28923 of #6248 #29125
+#28923 : ; b 5676 ; d 3 Adar 5756
+#6248 dau Rivka/רבקה ; by #29125
+#6248 son Zev Volf/זאב וולף ; by #29125
+#22276 couple #22501
+#22276 dau Chana/חנה + Menachem|Levy/מנחם|לוי =bron_chani,levy_men
+levy_men dau Chaya/חיה + Mendel|Denburg/מענדל|דנבורג ; by bron_chani =levy_chaya,denb_mendel
+denb_mendel of #17841 #17840
+#20754 is #15381
+#20755 name Henya Chiena|Denburg/העניא חיענא|דנבורג
+#3313 : ; d 5703, Tashkent
+#2793 wife Esther/אסתר née Sonnenschein/זוננשיין
+#2793 : ; l Montreal

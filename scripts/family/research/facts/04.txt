@@ -1,0 +1,54 @@
+== a68b7f3416 | 26 Years, 52 Stories (Raphael Tennenhaus), Tishrei 5780: the Tennenhaus and Dalfen families | https://files.anash.org/uploads/2020/06/Rabbi-T-52-Books-Inside-Pages-FINAL.pdf
+@117595|Raphael_Tennenhaus name Raphael|Tennenhaus/רפאל ראובן|טננהויז =tenn_raphael
+tenn_raphael dad Avrohom Dovid|Tennenhaus/אברהם דוד|טננהויז ; b 5681, Romania ; d 3 Tishrei 5754 ; l Bathurst / Montreal =tenn_ad
+tenn_ad wife Chana/חנה née Faust/פאוסט =faust_chana
+tenn_raphael of tenn_ad faust_chana
+faust_chana dad Refoel Reuven|Faust/רפאל ראובן|פאוסט
+faust_chana mom Adele|Faust/איידל|פאוסט
+faust_chana bro Joe/יוסף
+tenn_ad dad Yisroel|Tennenhaus/ישראל|טננהויז ; l Montreal =tenn_yis
+tenn_yis wife Sheva Esther/שבע אסתר née Dalfen/דלפן =dalfen_se
+tenn_ad of tenn_yis dalfen_se
+tenn_yis dau Shirley|Kaspi/שולמית|כספי ; by dalfen_se
+dalfen_se dad Menachem Mendel|Dalfen/מנחם מענדל|דלפן ; l Radautz / Montreal
+dalfen_se mom Tova Devorah|Dalfen/טובה דבורה|דלפן
+dalfen_se bro Manuel/מנחם
+dalfen_se sis Bertha|Sand/ברטה|סאנד + Mayer|Sand/מאיר|סאנד
+dalfen_se sis Clara|Hutman/קלרה|הוטמן + Yossel|Hutman/יוסף|הוטמן =hutman_c,hutman_y
+hutman_y son Manuel/מנחם ; by hutman_c
+tenn_ad son Yisroel/ישראל ; b 5710 ; d + ; by faust_chana
+tenn_ad dau Chaya Aydel/חיה איידל + Yitzchok|Lebovics/יצחק|לייבאוויטש ; by faust_chana =tenn_ch,lebov_y
+lebov_y son Yossi/יוסף ; by tenn_ch
+tenn_ad dau Esther/אסתר ; by faust_chana
+@117595|Goldie_Tennenhaus name Goldie|Tennenhaus/גאלדי|טננהויז née Fellig/פעליג =tenn_goldie
+tenn_goldie dad Yosef Mordechai|Fellig/יוסף מרדכי|פעליג
+tenn_raphael son Shmuly/שמואל ; b 13 Tishrei 5741
+tenn_raphael dau Sheva/שבע + Yehoshua|Kastel/יהושע|קסטל =kastel_sheva,kastel_shui
+@117595|Mordy_Feiner name Mordechai|Feiner/מרדכי|פיינר =feiner_m
+@5215397|Itty_Feiner name Itty|Feiner/איטי|פיינר née Tennenhaus/טננהויז =feiner_itty
+feiner_itty of tenn_raphael tenn_goldie
+feiner_m couple feiner_itty
+feiner_m dad Yisroel|Feiner/ישראל|פיינר =feiner_yis
+feiner_yis wife Miriam/מרים =feiner_mir
+feiner_m of feiner_yis feiner_mir
+@5694930|Mendel_Kastel : =kastel_mendel
+@5694930|Tzippora_Kastel : =kastel_tz
+kastel_shui of kastel_mendel kastel_tz
+== 31c78b4bcb | The Atvotzkers: the Bryski and Gerlitzky families | https://files.anash.org/uploads/2021/01/The-Atvotzkers.pdf
+#1695 : ; l Borough Park / Crown Heights
+#30448 nee Weinreb/ויינרב
+#30448 dad Yechiel Aharon|Weinreb/יחיאל אהרן|ויינרב ; s Rav in Dzialoszyce, later in Chmielnik/רב בדזיאלושיץ, ואחר כך בחמיעלניק =weinreb
+weinreb wife Chava Sarah/חוה שרה =weinreb_w
+#30448 of weinreb weinreb_w
+#1695 sis Esther Shaindel/אסתר שיינדל
+#1695 sis Chana Miriam/חנה מרים
+#1695 sis Feiga Leah/פייגא לאה
+#29637 name Etel Nechama|Bryski/עטל נחמה|בריסקי née Eckhaus/עקהויז
+#29637 dad Yisroel Yosef|Eckhaus/ישראל יוסף|עקהויז =eckhaus
+eckhaus wife Beila/ביילא =eckhaus_b
+#29637 of eckhaus eckhaus_b
+#1500 : ; b 5675, Lodz
+#30230 dad Nota|Rosenblum/נטע|רוזנבלום ; l Montreal =rosenb_nota
+rosenb_nota wife Mindel/מינדל née Shano/שאנא ; d 5686 =shano_mindel
+#30230 of rosenb_nota shano_mindel
+shano_mindel of #2791 -
