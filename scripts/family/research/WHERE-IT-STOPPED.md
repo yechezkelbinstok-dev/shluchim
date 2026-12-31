@@ -74,6 +74,10 @@ He wants all of it done without being asked again ("Do everything"). The order:
 - `teshuros.csv` is every teshura found, by key, with its link. Texts: `curl` the PDF, `pdftotext -layout`.
 - `candidates.csv` is 245 pairs that look like one person standing twice, both told with the same town or post. All read on Dec 31 against the articles of the father and of the father-in-law: about 125 joined, the rest are cousins of one name and stay apart.
 
+## Related to himself (web/family.html, asked by the owner Dec 31)
+
+"Add where you can see how someone is related to themselves, since there's a lot of intermarriage in Chabad." `?p=X&to=X`, or Related to > Himself. `selfRed`: his father and mother by blood, then his wife and he by blood (also a row on his profile, "Related to himself"). `rings`: any other ring that comes back to him, no household twice on it. `ring` draws the first two closed, the forebears on top. 370 people whose parents are of one family, 398 married into their own. Check: `tools/tests/self.mjs LANG W H`, with the unlock code in UNLOCK (never written in the file).
+
 ## Rules that cost the most to learn
 
 - No sentences taken from Chabadpedia. Every line on a profile is in wording set once, the way a Lubavitcher says it: "770", "Kvutzah at 770", "talmidim hashluchim", "learned", never a nameless "Kollel". What doesn't fit the set wording gets a wording of its own (`say.py`), it isn't dropped.
