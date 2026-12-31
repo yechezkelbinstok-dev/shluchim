@@ -281,6 +281,7 @@ def add(path,out=FILE,write=1,LS=None):
     def ref(m):
         n=int(m[1])
         if n>=len(IDS): er.append(('no such number',m[0])); return m[0]
+        if IDS[n]>=len(X): er.append(('made by this file itself: a label, or a way',m[0],P[n]['n'])); return m[0]
         r=T.ref(IDS[n])
         if not r: er.append(('no way to',m[0],P[n]['n'])); return m[0]
         return r
@@ -311,6 +312,7 @@ def add(path,out=FILE,write=1,LS=None):
         l=ln.rstrip()
         if not l.strip(): continue
         if l.lstrip()[:2] in('//','=='): res.append(l.strip()); continue
+        if l.lstrip()[0]=='~': res.append(re.sub(r'#(\d+)(?![^\[]*\])',ref,l.strip()[1:].strip())); continue   # ("~ LABEL ...": about one whom an earlier line of the file made, by his label there; the line as it stands, with every family name told)
         l=l.strip(); lab=LAB.search(l); labs=lab[1].split(',') if lab else []; tail=lab[0].rstrip() if lab else ''; l=l[:lab.start()].rstrip()+l[lab.end():] if lab else l
         m=re.match(r'(#\d+|@\d+\|\S+|\w+)\s+(\S+)\s*(.*)$',l)
         if not m: er.append(('line?',ln)); continue

@@ -51,8 +51,12 @@ bx1081m dad Yosef Shimon/יוסף שמעון =bx1081mf
 [a:אברהם דוד וילהלם] mom Raizel|Wilhelm/רייזל|וילהלם =bx1215m
 [a:אברהם דוד מיידנצ'יק] mom Chaya|Maidantzik/חיה|מיידנצ'יק =bx864m
 [a:אברהם זלצמן] mom Sheina|Zaltzman/שיינא|זלצמן =bx799m
-[a:אברהם חיים זילבר] mom Rochel Miriam|Zilber/רחל מרים|זילבר née Hamburger/המבורגר ; d 19 Nissan 5774 =bx747m
-bx747m dad Pinchas|Hamburger/פינחס|המבורגר =bx747mf
+[a:אברהם חיים זילבר] mom Rosha Eidel|Zilber/ראשה איידל|זילבר née Hamburger/המבורגר =bx747m
+bx747m dad Pinchas Nochum|Hamburger/פנחס נחום|המבורגר ; d 5 Sivan 5780 =bx747mf
+bx747m mom Miriam|Hamburger/מרים|המבורגר ; d 5 Iyar 5776 =bx747mm
+bx747mm dad Moshe/משה
+bx747mf dad Yosef Leib|Hamburger/יוסף לייב|המבורגר
+bx747m husb Moshe Tzvi|Rubinstein/משה צבי|רובינשטיין
 [a:אברהם חיים לדיוב] mom Dina|Ladyov/דינה|לדיוב =bx1193m
 [a:אברהם חיים רוזנבוים] mom Sarah|Rosenbaum/שרה|רוזנבוים =bx1038m
 [a:אברהם מאיר נתנאל דרייפוס] mom Jacqueline|Dreyfus/ז׳קלין|דרייפוס =bx836m
