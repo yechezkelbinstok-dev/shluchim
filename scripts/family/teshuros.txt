@@ -1132,7 +1132,7 @@ gr_s dad Notte Zev/נטע זאב
 [a:אהרון חיטריק] : ; d 29 Tishrei 5772
 [a:שלום דובער שפירא (בן ליפמאן)>k:?אבא דייטש>w:אבא דייטש] name Abba Eliyahu|Deitsch/אבא אליהו|דייטש
 [a:שלום דובער שפירא (בן ליפמאן)>k:?אבא דייטש] name Mina Bunya|Deitsch/מינא בוניא|דייטש
-[a:שלום דובער שפירא (בן ליפמאן)>k:?אבא דייטש>w:אבא דייטש] dad Chaim Shimon|Deitsch/חיים שמעון|דייטש
+[a:שלום דובער שפירא (בן ליפמאן)>k:?אבא דייטש>w:אבא דייטש] dad Chaim Shimon|Deitsch/חיים שמעון|דייטש =dts_cs
 [a:שלום דובער שפירא (בן ליפמאן)>k:?אבא דייטש>w:אבא דייטש] mom Chaya Leah|Deitsch/חיה לאה|דייטש
 [a:אליהו גרוס>k:נחום גרוס] son Eliyahu Aryeh Leib|Gross/אליהו אריה לייב|גרוס + Adina Rochel|Gross/עדינה רחל|גרוס née Deitsch/דייטש ; by [a:אהרון חיטריק>k:רחל] =gr_e,gr_a
 gr_a of [a:שלום דובער שפירא (בן ליפמאן)>k:?אבא דייטש>w:אבא דייטש] [a:שלום דובער שפירא (בן ליפמאן)>k:?אבא דייטש]
@@ -1493,7 +1493,6 @@ co_yi wife Sara|Cohen/שרה|כהן née Dadon/דדון
 == yiz-5782 | COLlive, Yizkor: the souls we lost in 5782 | https://collive.com/yizkor-the-souls-we-lost-in-5782
 [a:יצחק ארנולד] : ; d 10 Menachem Av 5782
 [a:יהודה לייב וולוביק>w:שרה רייזל וולוביק] : ; d 11 Iyar 5782
-[a:בנימין אליהו גורודצקי>f] : ; d 30 Nissan 5782
 [a:ישראל נח וואגל>w:שטערנא שרה] : ; d 21 Nissan 5782
 [a:מרדכי דוד בוימלגרין>w:חנה בוימלגרין] : ; d 3 Nissan 5782
 [a:יוסף הכט>k:אברהם יהושע הכט] : ; d 28 Shevat 5782
@@ -1501,13 +1500,12 @@ co_yi wife Sara|Cohen/שרה|כהן née Dadon/דדון
 [a:מנחם זאב גרינגלס>k:יוסף גרינגלאס] : ; d 28 Teves 5782
 [m:117822|Rochel Bernstein] : ; d 24 Teves 5782
 [a:אפרים לרר>w:חיה דישא] : ; d 6 Teves 5782
-[a:משה בוגומילסקי>k:מרים בלומה] : ; d 8 Kislev 5782
 [a:יהודה וועג>f] : ; d 22 Tishrei 5782
 [a:יוסף חיים סלאווין>w:פעסיא פלה סלאווין] : ; d 17 Tishrei 5782
 == yiz-5783 | COLlive, Yizkor: the souls we lost in 5783 | https://collive.com/yizkor-the-souls-we-lost-in-5783
 [a:פנחס אהרן ווברמן>k:אלי ווברמן] : ; d 25 Elul 5783
 [a:אהרן סרברנסקי>w:זלטה סרברנסקי] : ; d 17 Elul 5783
-[a:יהושע פינסון>w:ליבא] : ; d 17 Elul 5783
+[a:יהושע פינסון>w:ליבא] : ; d +
 [a:יצחק מרקוביץ>w:זהבה גולדה] : ; d 8 Elul 5783
 [a:עזריאל שאנוביץ>w:שפרה שאנוביץ] : ; d 19 Menachem Av 5783
 [a:בנימין אלטהויז (מלבורן)>w:מרים] : ; d 11 Menachem Av 5783
@@ -1627,7 +1625,7 @@ ag of [a:חיים מרדכי פרלוב>k:דוד פרלוב] [a:חיים מרד�
 new man Yaakov Meir|Getz/יעקב מאיר|געץ =ymg
 ymg dau Chana Golda|Engel/חנה גאלדא|ענגעל + Yosef Yitzchok|Engel/יוסף יצחק|ענגעל =cgg,yye
 yye dad Yisroel Shmuel|Engel/ישראל שמואל|ענגעל =yse
-yse wife Leah|Engel/לאה|ענגעל
+yse wife Leah|Engel/לאה|ענגעל née Fogelman/פאגעלמאן
 yye son Schneur Zalman|Engel/שניאור זלמן|ענגעל + Mira Basha|Engel/מירא באשא|ענגעל née Simon/סיימאן
 == vogel-junik | CrownHeights.info: teshura of the wedding of Simcha Vogel and Chaya Mushka Junik, 1 Tammuz 5786 | https://crownheights.info/?p=950258
 [a:שמשון יוניק] dau Chaya Mushka|Vogel/חיה מושקא|וואגעל + Simcha|Vogel/שמחה|וואגעל =cmj,smv
@@ -1678,7 +1676,7 @@ nds isx [m:290969|Nechama Dina Tennenhaus]
 [m:290969|Mendy Tennenhaus] dau Sarah|Tennenhaus/שרה|טננהויז
 [m:290969|Mendy Tennenhaus] dau Chana|Tennenhaus/חנה|טננהויז
 [m:290969|Mendy Tennenhaus] son Shneur|Tennenhaus/שניאור|טננהויז
-fellig_ym wife Miriam|Fellig/מרים|פעליג
+fellig_ym wife Miriam|Fellig/מרים|פעליג ; b 5692, Warsaw ; d 8 Kislev 5782 =fellig_mi
 [m:117797|Bassie Spalter] dad Yosef|Goldberg/יוסף|גולדברג =ygb
 ygb wife Tzuppy|Goldberg/ציפי|גולדברג
 == lebovics-korf | CrownHeights.info: teshura of the wedding of Menachem Mendel Lebovics and Mushka Korf, 11 Teves 5782 | https://crownheights.info/?p=755342
@@ -1718,7 +1716,7 @@ brg dad Aizik Hirsh/אייזיק הירש
 [a:דוד יצחק חסדן>k:גולדה>w:שמואל סימפסאן] of ssf
 [a:דוד יצחק חסדן>k:גולדה] name Goldie|Simpson/גולדי|סימפסון née Chasdan/חסדן
 == pinson-2 | Chabadpedia, "יהושע פינסון" (copy of 24 Dec 2026) |
-[a:יהושע פינסון] wife Leah|Pinson/לאה|פינסון ; d 17 Elul 5783
+[a:יהושע פינסון] wife Leah|Pinson/לאה|פינסון née Gansburg/גנזבורג ; b 5683, Haditch ; d 17 Elul 5783
 == 04aa84c209 | teshura of the wedding of Mordechai Dov Wilschanski and Yita Chaya Rendler, 8 Teves 5778 | https://chabad.info/wp-content/uploads/2017/12/29-12-2017-17-23-59-Wil.pdf
 [a:שלום מנחם מענדל סימפסון>k:?חיים אליהו ווילשאנסקי] name Feiga|Wilschanski/פייגא|וילשאנסקי
 [a:רפאל וילשאנסקי>k:חיים אליהו ווילשאנסקי] son Mordechai Dov|Wilschanski/מרדכי דוב|וילשאנסקי =wmd
@@ -1838,3 +1836,624 @@ gsx dau Chaya Mushka|Feigin/חיה מושקא|פייגין née Gurary/גורא�
 == sandroy | Chabadpedia, "יצחק סנדרוי" and "שגיב עמית" (copy of 24 Dec 2026) |
 [a:יצחק סנדרוי>w:?יצחק סנדרוי] less f
 [a:יצחק סנדרוי>w:?יצחק סנדרוי] is [a:יצחק סנדרוי>w:רבקה]
+== yizf-5785 | COLlive, Yizkor: the souls we lost in 5785, and the notices it links to | https://collive.com/yizkor-the-souls-we-lost-in-5785
+[a:מנחם יעקב רייניץ>f>k:יוסף זאב רייניץ] : ; d 24 Tishrei 5785
+[a:שמואל חיים קובלקין>k:בתיה באשע] : ; d 5768
+[a:מנחם יעקב רייניץ>f>k:יוסף זאב רייניץ] son Shmuel|Reinitz/שמואל|רייניץ ; l Emanuel
+[a:מנחם יעקב רייניץ>f>k:יוסף זאב רייניץ] son Moshe|Reinitz/משה|רייניץ ; l Tzfas
+[a:מנחם יעקב רייניץ>f>k:יוסף זאב רייניץ] son Binyomin|Reinitz/בנימין|רייניץ ; l Nachlas Har Chabad
+[a:מנחם יעקב רייניץ>f>k:יוסף זאב רייניץ] dau Sarah|Kopel/שרה|קופל ; l Lakewood
+[a:מנחם יעקב רייניץ>f>k:יוסף זאב רייניץ] dau Pnina|Segal/פנינה|סגל ; l Crown Heights
+[a:עובדיה שטראקס>k:נחמה דינה>w:דוד רייניץ] of [a:מנחם יעקב רייניץ>f>k:יוסף זאב רייניץ] [a:שמואל חיים קובלקין>k:בתיה באשע]
+[a:מנחם יעקב רייניץ>f>k:יוסף זאב רייניץ] son Menachem Mendel|Reinitz/מנחם מענדל|רייניץ ; d 12 Tammuz 5784
+[a:משה לברטוב>w:ברכה לברטוב] : ; b 5694, Bronx
+[a:משה לברטוב>w:ברכה לברטוב] dad Aharon|Muskal/אהרן|מוסקל =d33613
+[a:משה לברטוב>w:ברכה לברטוב] mom Esther/אסתר =m33613
+[a:משה לברטוב>w:ברכה לברטוב] sis Malka Sarah|Kuperman/מלכה שרה|קופרמן ; l Crown Heights =kupm
+[a:משה לברטוב>w:ברכה לברטוב] bro Yaakov|Muskal/יעקב|מוסקל ; l Crown Heights
+[a:משה לברטוב>k:?לוי מרוזוב] name Chana|Morosov/חנה|מורוסוב
+dts_cs : ; d 4 Cheshvan 5785
+dts_cs dau Rivka|Baum/רבקה|באום
+dts_cs dau Chana|Niasoff/חנה|ניאסוף
+dts_cs dau Sarah|Kapeluschnik/שרה|קפלושניק
+dts_cs son Elchonon|Deitsch/אלחנן|דייטש
+dts_cs dau Necha|Eckhaus/נעכא|עקהויז
+[a:נחום יוסף בנימינסון>k:מרדכי שאול בנימינסון] wife Esther|Benjaminson/אסתר|בנימינסון
+[a:נחום יוסף בנימינסון>k:מרדכי שאול בנימינסון] dau Chana Miriam|Perel/חנה מרים|פערל
+[a:נחום יוסף בנימינסון>k:מרדכי שאול בנימינסון] dau Tova Bracha|Feiler/טובה ברכה|פיילר
+[a:נחום יוסף בנימינסון>k:מרדכי שאול בנימינסון] son Avrohom|Benjaminson/אברהם|בנימינסון
+[a:נחום יוסף בנימינסון>k:מרדכי שאול בנימינסון] son Moshe|Benjaminson/משה|בנימינסון
+[a:ישראל מרדכי טייטלבוים>w:חיה טייטלבוים] of [m:117564|Yosef Levin>f] [a:יצחק אלחנן שגלוב>k:רחל לוין]
+[m:5826636|Elka Popack] of [m:117564|Yosef Levin>f] [a:יצחק אלחנן שגלוב>k:רחל לוין]
+[a:זאב וואלף זלמנוב>k:?שרגא פייטל לוין>w:שרגא פייטל לוין] of [m:117564|Yosef Levin>f] [a:יצחק אלחנן שגלוב>k:רחל לוין]
+[m:117564|Yosef Levin>f] son Menachem Mendel|Levin/מנחם מענדל|לוין ; l Los Angeles
+[m:117743|Rivka Grunblatt] of [m:117564|Yosef Levin>f] [a:יצחק אלחנן שגלוב>k:רחל לוין]
+[m:117564|Yosef Levin>f] dau Esther|Cohen/אסתר|כהן + Shaul|Cohen/שאול|כהן ; l London ; d 16 Kislev 5785 =ecoh
+ecoh son Choni|Cohen/חוני|כהן ; l Florida
+ecoh son Yehuda|Cohen/יהודה|כהן ; l London
+ecoh dau Chana|Pshemish/חנה|פשמיש ; l Florida
+ecoh dau Dina|Forer/דינה|פורר ; l California
+ecoh son Shmuel|Cohen/שמואל|כהן ; l Florida
+ecoh dau Sarah|Shain/שרה|שיין ; l Florida
+ecoh dau Rivka|Cohen/רבקה|כהן ; l Florida
+ecoh dau Chaya|Cohen/חיה|כהן ; l Florida
+ecoh dau Bracha|Roth/ברכה|רוט ; l California
+ecoh son Moshe|Cohen/משה|כהן ; l London
+ecoh son Schneur Zalman|Cohen/שניאור זלמן|כהן ; l Israel
+[a:משה הערסאן>k:?שלמה חיים ברפמן] name Sarah|Brafman/שרה|ברפמן
+[a:אשר אייזנבך>f] : ; d 3 Teves 5785
+[a:אשר אייזנבך>f] son Tzvi|Eisenbach/צבי|אייזנבך ; l Yerushalayim
+[a:אשר אייזנבך>f] son Ephraim|Eisenbach/אפרים|אייזנבך ; l Yerushalayim
+[a:בנימין לויטין>w:שיינדל זעלדא לויטין] : ; d 22 Teves 5785
+[a:בנימין לויטין>w:שיינדל זעלדא לויטין] mom Fruma/פרומא =m33875
+[a:בנימין לויטין>w:שיינדל זעלדא לויטין] sis Shulamis|Shputz/שולמית|שפוטץ ; l Montreal
+[a:בנימין לויטין] : ; d 18 Tishrei 5774
+[a:אברהם יצחק ברוך גרליצקי>w:שרה טעמא] : ; d 23 Cheshvan 5777
+[a:בנימין לויטין>k:פריידא] : ; d 25 Adar 5778
+[a:בנימין לויטין>k:יוסף יצחק לויטין] : ; d 30 Tishrei 5780
+[a:בן ציון ליפסקר>w:שרה ליפסקר] name Sarah Gittel|Lipsker/שרה גיטל|ליפסקר ; d 24 Teves 5785
+[m:117654|Levi Wolosow] : ; d 5 Shevat 5785
+[m:117654|Chana Wolosow] of [m:117654|Boruch Chazanow] [m:117654|Tova Chazanow]
+[m:117654|Levi Wolosow] son Nochum|Wolosow/נחום|וולוסוב
+[m:117654|Levi Wolosow] son Dov|Wolosow/דב|וולוסוב
+[m:117654|Levi Wolosow] son Menachem Mendel|Wolosow/מנחם מענדל|וולוסוב
+[m:117654|Levi Wolosow] dau Tzipa|Wolosow/ציפה|וולוסוב
+[m:117654|Levi Wolosow] dau Miriam|Wolosow/מרים|וולוסוב
+[m:117654|Levi Wolosow] son Uziel|Wolosow/עוזיאל|וולוסוב
+[m:118188|Mimi Wilhelm] of [a:חיים צבי וולוסוב] [m:117631|Sara Wolosow]
+[m:4881009|Rivka Horowitz] of [a:חיים צבי וולוסוב] [m:117631|Sara Wolosow]
+[a:חיים צבי וולוסוב] son Pesach|Wolosow/פסח|וולוסוב ; l Toronto
+[a:חיים צבי וולוסוב] son Leibel|Wolosow/לייבל|וולוסוב ; l Crown Heights
+[a:חיים צבי וולוסוב>k:?מנחם מענדל פלוטקין] name Goldie|Plotkin/גאלדי|פלוטקין
+[a:שניאור זלמן לוין>w:רחל] : ; b 5688 ; d 18 Adar 5785
+[a:מנפרד דבורצן>k:ארי דבורצן>k:שיינא] son Menachem Mendel|Chaikin/מנחם מענדל|חייקין ; d 19 Adar 5785
+[a:יהודה לנדס>w:שרה לנדס] : ; d 22 Adar 5785
+[a:רפאל וילשאנסקי>w:חווה ווילשאנסקי] : ; b 29 Adar 5698, Budapest
+[a:רפאל וילשאנסקי>w:חווה ווילשאנסקי] dad Shlomo Zev|Blum/שלמה זאב|בלום =d34619
+[a:רפאל וילשאנסקי>w:חווה ווילשאנסקי] mom Devorah/דבורה =m34619
+[a:רפאל וילשאנסקי>w:חווה ווילשאנסקי] sis Mirka|Schwartz/מירקא|שוורץ ; l Williamsburg
+[a:רפאל וילשאנסקי>w:חווה ווילשאנסקי] husb Yosef Aryeh|Friedman/יוסף אריה|פרידמן =yafr
+[a:רפאל וילשאנסקי>w:חווה ווילשאנסקי] dau Dina|Lebovic/דינה|לבוביץ ; l Crown Heights ; by yafr
+[a:רפאל וילשאנסקי>w:חווה ווילשאנסקי] dau Chana|Ceitlin/חנה|צייטלין ; l Toronto ; by yafr
+[a:רפאל וילשאנסקי>w:חווה ווילשאנסקי] son Avrohom|Friedman/אברהם|פרידמן ; l Coral Springs ; by yafr
+[a:יצחק דוד גורחאווער>k:דינה גוראריה] : ; l Crown Heights
+[a:שלום דובער ליברוב>w:דבורה] sis Matil|Katzman/מאטיל|כצמן ; l Crown Heights
+[a:שלום דובער ליברוב>w:דבורה] bro Yosef Yehuda|Silber/יוסף יהודה|זילבר ; l Montreal
+[a:שלום דובער ליברוב>w:דבורה] bro Chaim Yekusiel|Silber/חיים יקותיאל|זילבר
+[a:שלום דובער ליברוב>w:דבורה>f] name Yeshaya|Silber/ישעי׳|סילבער
+[a:יצחק חזן>k:אלקנה פנחס חזן] : ; d 9 Iyar 5785
+[a:יצחק חזן>k:?צבי מנשה ליפשיץ] name Mushky|Lifshitz/מושקי|ליפשיץ
+[m:531506|Chana Benjaminson] of [a:יצחק חזן] [m:118623|Sarah Hazan]
+[a:יצחק חזן] son Shmuel|Hazan/שמואל|חזן ; l Miami
+[a:יצחק חזן] son Schneur Zalman|Hazan/שניאור זלמן|חזן
+[a:משה מילר>k:יוסף יצחק מילר>w:בתיה] of [a:יצחק חזן] [m:118623|Sarah Hazan]
+[a:יצחק חזן] dau Esther|Hazan/אסתר|חזן
+[a:יצחק חזן] son Mordechai|Hazan/מרדכי|חזן ; l Crown Heights
+[a:יצחק חזן] dau Rivka|Hazan/רבקה|חזן ; l Crown Heights
+[a:אברהם יעקב גלוכובסקי>k:יחיאל אפרים פישל גלוכובסקי] : ; d 19 Iyar 5785
+[a:אברהם יעקב גלוכובסקי>k:יחיאל אפרים פישל גלוכובסקי] dau Chaya|Muchnik/חיה|מוצ׳ניק + Gershon|Muchnik/גרשון|מוצ׳ניק ; l Crown Heights
+[a:סעדיה מעטוף (קריית מלאכי)>k:מרים נטקין>w:משה נטקין] : ; d 21 Sivan 5785
+[a:חיים סרברנסקי>w:אסתר סרברנסקי] dad Moshe Mordechai|Magnes/משה מרדכי|מגנס =d34018
+[a:חיים סרברנסקי>w:אסתר סרברנסקי] mom Basya/בתיה =m34018
+[a:חיים סרברנסקי>w:אסתר סרברנסקי] bro Yehoshua|Magnes/יהושע|מגנס ; l Yerushalayim
+[m:117633|Rochel Fogelman] of d34018 m34018
+[a:חיים סרברנסקי>w:אסתר סרברנסקי] sis Rikki|Magnes/ריקי|מגנס ; l Yerushalayim
+[m:5702437|Sholom Ber Stock] son Mendy|Stock/מענדל|סטאק ; l Oak Park
+[m:5702437|Sholom Ber Stock] son Schneur Zalman|Stock/שניאור זלמן|סטאק ; l Crown Heights
+[m:5702437|Sholom Ber Stock] dau Rivka|Andrusier/רבקה|אנדרוסיער ; l Crown Heights
+[m:5702437|Sholom Ber Stock] dau Chana|Selwyn/חנה|סלוין ; l Crown Heights
+[m:5702437|Sholom Ber Stock] son Ephraim|Stock/אפרים|סטאק
+[m:269188|Leah Goldblatt] of [m:5702437|Sholom Ber Stock] [a:יחזקאל שפרינגר>k:חיה]
+[m:5702437|Sholom Ber Stock] dau Dina|Weiss/דינה|וייס ; l Tarzana
+[m:5702437|Sholom Ber Stock] dau Miriam|Lerner/מרים|לרנר ; l Crown Heights
+[m:5702437|Sholom Ber Stock] son Shlomo|Stock/שלמה|סטאק ; l Crown Heights
+[m:5702437|Sholom Ber Stock] dau Fraida|Simpson/פריידא|סימפסון ; l Crown Heights
+[a:משה סירוטה>k:פרץ סירוטה] wife Galia|Sirota/גליה|סירוטה
+[a:משה סירוטה>k:פרץ סירוטה] son Mordechai|Sirota/מרדכי|סירוטה
+[a:משה סירוטה>k:פרץ סירוטה] son Nati|Sirota/נתי|סירוטה
+[a:משה סירוטה] : ; d 10 Nissan 5785
+[a:מנחם מענדל אופן>w:שושנה>f] : ; d 11 Elul 5785
+[a:מנחם מענדל אופן>w:שושנה>f] dad Yosef|Horowitz/יוסף|הורביץ =d11972
+[a:מנחם מענדל אופן>w:שושנה>f] mom Mina/מינה =m11972
+[a:מנחם מענדל אופן>w:שושנה>f] wife Yehudis|Horowitz/יהודית|הורביץ
+[a:מנחם מענדל אופן>w:שושנה>f] son Shuki|Horowitz/שוקי|הורביץ
+[a:מנחם מענדל אופן>w:שושנה>f] son Eliyahu Dov|Horowitz/אליהו דב|הורביץ ; l Beitar Illit
+[a:מנחם מענדל אופן>w:שושנה>f] son Sholom Yaakov|Horowitz/שלום יעקב|הורביץ ; l Hollywood
+[m:extra-us-sf-schneerson-center|Bentziyon Pil>k:חיים פיל>w:דבורה לאה] of [a:מנחם מענדל אופן>w:שושנה>f] -
+[a:מנחם מענדל אופן>w:שושנה>f] son Levi|Horowitz/לוי|הורביץ ; l New Haven
+[a:מנחם מענדל אופן>w:שושנה>f] dau Shaindel|Miller/שיינדל|מילר ; l Phoenix
+[a:מנחם מענדל אופן>w:שושנה>f] son Menachem Mendel|Horowitz/מנחם מענדל|הורביץ
+[a:מנחם מענדל אופן>w:שושנה>f] dau Chaya|Schmalberg/חיה|שמאלבערג
+[a:מנחם מענדל אופן>w:שושנה>f] dau Rochel|Epstein/רחל|אפשטיין ; l Crown Heights
+[a:מנחם מענדל אופן>w:שושנה>f] sis Esther|Reinitz/אסתר|רייניץ
+[a:מנחם מענדל אופן>w:שושנה>f] bro Mordechai|Horowitz/מרדכי|הורביץ
+[a:ברוך צבי רייניץ>w:פסיה רייניץ] : ; d 13 Kislev 5786
+[a:גרשון נוף>k:ברושי וינטרפלד] name Bruchy|Winterfeld/ברוכי|וינטרפלד
+[a:אהרון אליהו גרשוני>k:מרים מלכה] name Miriam Malka|Roitblatt/מרים מלכה|רויטבלט
+== yizf-5784 | COLlive, Yizkor: the souls we lost in 5784, and the notices it links to | https://collive.com/yizkor-the-souls-we-lost-in-5784
+[a:יצחק פרץ ליפשיץ>k:שלמה זלמן ליפשיץ>k:יוסף יחיאל ליפשיץ] : ; d 16 Elul 5784
+[a:יצחק פרץ ליפשיץ>k:שלמה זלמן ליפשיץ>k:יוסף יחיאל ליפשיץ] wife Devorah|Lifshitz/דבורה|ליפשיץ née Eichler/אייכלר
+[a:יצחק פרץ ליפשיץ>k:שלמה זלמן ליפשיץ>k:יוסף יחיאל ליפשיץ] son Binyomin|Lifshitz/בנימין|ליפשיץ ; l Crown Heights
+[a:יצחק פרץ ליפשיץ>k:שלמה זלמן ליפשיץ>k:יוסף יחיאל ליפשיץ] son Menachem Mendel|Lifshitz/מנחם מענדל|ליפשיץ ; l Crown Heights
+[a:יצחק פרץ ליפשיץ>k:שלמה זלמן ליפשיץ>k:יוסף יחיאל ליפשיץ] dau Bella|Brook/בלה|ברוק ; l Crown Heights
+[a:יצחק פרץ ליפשיץ>k:שלמה זלמן ליפשיץ>k:יוסף יחיאל ליפשיץ] sis Mushka|Goldshmid/מושקא|גולדשמיד ; l Kfar Chabad
+[a:יצחק פרץ ליפשיץ>k:שלמה זלמן ליפשיץ>k:יוסף יחיאל ליפשיץ] sis Chana|Olidort/חנה|אולידורט ; l Kfar Chabad
+[a:גדליה בלומינג] son Menachem Mendel|Bluming/מנחם מענדל|בלומינג ; d 15 Elul 5784
+[a:אהרן פופאק>w:חנה] : ; b 5686, Moscow
+[a:אהרן פופאק>w:חנה] mom Chaya Sarah/חיה שרה =m9919
+[a:אהרן פופאק>k:?יוסף שלום יארמוש] name Rivka|Yarmush/רבקה|ירמוש
+[m:6518301|Miriam Mintz] mom Elisheva/אלישבע =m32772
+[a:שלום בער גולדשמיד>k:חיים משה גולדשמיד] : ; d Tammuz 5784
+[a:שלום בער גולדשמיד>k:חיים משה גולדשמיד] dau Esther|Schwartz/אסתר|שוורץ ; l Rishon LeZion
+[a:שלום בער גולדשמיד>k:חיים משה גולדשמיד] son Menachem Mendel|Goldshmid/מנחם מענדל|גולדשמיד ; l Kiryat Malachi
+[a:שלום בער גולדשמיד>k:חיים משה גולדשמיד] dau Chana|Casdan/חנה|קסדן ; l Hadera
+[a:שלום בער גולדשמיד>k:חיים משה גולדשמיד] son Aharon|Goldshmid/אהרן|גולדשמיד ; l Fort Lauderdale
+[a:שלום בער גולדשמיד>k:חיים משה גולדשמיד] dau Devorah|Neuman/דבורה|נוימן ; l Dnipro
+[a:שלום בער גולדשמיד>k:חיים משה גולדשמיד] son Meir|Goldshmid/מאיר|גולדשמיד ; l Kiryat Ata
+[a:שלום בער גולדשמיד>k:חיים משה גולדשמיד] dau Mushka|Barsela/מושקא|ברסלע ; l Kfar Chabad
+[a:שלום בער גולדשמיד>k:חיים משה גולדשמיד] son Schneur|Goldshmid/שניאור|גולדשמיד ; l Los Angeles
+[a:שלום בער גולדשמיד>k:חיים משה גולדשמיד] son Levi|Goldshmid/לוי|גולדשמיד ; l Beit Shemesh
+[a:שלום בער גולדשמיד>k:חיים משה גולדשמיד] sis Bassy|Gottesman/בסי|גוטסמן ; l Montreal
+[m:117691|Chany Kotlarsky] of [a:שלום בער גולדשמיד] [a:שלום בער גולדשמיד>w:רבקה גולדשמיד]
+[m:699445|Hindy Plotkin] of [a:אברהם יהודה קיבמן>w:?אברהם יהודה קיבמן>f] [a:משה רובין>k:רחל דבורה]
+[m:699445|Yosef Plotkin] son Schneur Zalman|Plotkin/שניאור זלמן|פלאטקין ; d Sivan 5784
+[m:699445|Yosef Plotkin] son Menachem Mendel|Plotkin/מנחם מענדל|פלאטקין
+[m:699445|Yosef Plotkin] dau Chaya|Plotkin/חיה|פלאטקין
+[m:699445|Yosef Plotkin] dau Chevy|Plotkin/חוי|פלאטקין
+[m:699445|Yosef Plotkin] son Levi|Plotkin/לוי|פלאטקין
+[m:699445|Yosef Plotkin] son Yisroel|Plotkin/ישראל|פלאטקין
+[m:699445|Yosef Plotkin] son Avraham|Plotkin/אברהם|פלאטקין
+[a:ישראל הרשקוביץ>k:הנערה חיה מושקא הרשקוביץ] : ; d 29 Sivan 5771
+[a:אליהו עקיבא ליפסקר>w:רחל ביילא ליפסקר] : ; d 11 Iyar 5784
+[a:מרדכי זאב אווערבוך>w:רות] : ; d 2 Iyar 5784
+[a:מרדכי זאב אווערבוך>w:רות] husb ?|Steinmetz/?|שטיינמעץ =stzm
+[m:118185|Chaim Gershon Steinmetz] of stzm [a:מרדכי זאב אווערבוך>w:רות]
+[m:117688|Chana Silberstein] of stzm [a:מרדכי זאב אווערבוך>w:רות]
+[a:מרדכי זאב אווערבוך>w:רות] son Avrohom Meir Binyomin|Steinmetz/אברהם מאיר בנימין|שטיינמעץ ; l Sao Paulo ; by stzm
+[a:אריה זאב סימפסון>w:חנה באשע] : ; d 29 Nissan 5784
+[a:נתן יצחק אוירכמן>k:?אוריאל ליטוואק] name Rivka|Litvak/רבקה|ליטבק
+[m:117951|Menachem Mendel Landa] : ; d 16 Adar II 5784
+[a:שלום לברטוב>w:פעסיא נחמה] : ; b 5690, Nevel ; d 16 Adar I 5784
+[a:אליעזר מזרחי>w:שושנה מזרחי] : ; d 11 Adar I 5784
+[a:אליעזר מזרחי] son Shmuel|Mizrahi/שמואל|מזרחי ; l Nachlas Har Chabad
+[m:117634|Rochel Kaplan] : ; d 19 Shevat 5784
+[a:יצחק ברבר>w:רבקה מאטיל] : ; d 20 Teves 5784
+[a:יצחק ברבר>w:רבקה מאטיל>f] name Efraim Aryeh|Weiss/אפרים אריה|וייס
+[a:יצחק ברבר>w:רבקה מאטיל] mom Devorah/דבורה =m16578
+[a:יצחק ברבר>w:רבקה מאטיל] bro Moshe|Weiss/משה|וייס ; l Flatbush
+[a:יצחק ברבר>w:רבקה מאטיל] bro Chaim Eliezer|Weiss/חיים אליעזר|וייס ; l Monsey
+[a:יצחק ברבר>w:רבקה מאטיל] bro Yoel|Weiss/יואל|וייס ; l Monsey
+[a:אליעזר ליין>k:פרץ ליין] : ; d 10 Teves 5784
+[a:חיים אליהו מישולובין>w:פרומה שרה] : ; d 23 Kislev 5784
+[a:שלום מתתיהו לפידות] : ; d 1 Kislev 5784
+[a:יעקב ישראל רייך>k:שמואל רייך] wife Raizel|Reich/רייזל|רייך
+[a:יעקב ישראל רייך>k:שמואל רייך] son Gershon Aharon|Reich/גרשון אהרן|רייך
+[a:יעקב ישראל רייך>k:שמואל רייך] dau Shterna Sarah|Reich/שטערנא שרה|רייך
+[a:יעקב ישראל רייך>k:שמואל רייך] son Menachem Mendel|Reich/מנחם מענדל|רייך
+[a:יעקב ישראל רייך>k:שמואל רייך] dau Chana|Reich/חנה|רייך
+[a:יעקב ישראל רייך>k:שמואל רייך] dau Mazal|Reich/מזל|רייך
+[a:יעקב ישראל רייך>k:שמואל רייך] son Eliyahu|Reich/אליהו|רייך
+[a:חיים דוד נטע וויכנין>w:מאלע] mom Zelda/זעלדא =m24677
+[a:חיים דוד נטע וויכנין>w:מאלע>f] name Yoel|Zebrowitz/יואל|זברוביץ
+[a:חיים דוד נטע וויכנין>w:מאלע] : ; b 5705
+kupm dau Devorah Leah|Blau/דבורה לאה|בלוי + Reuven|Blau/ראובן|בלוי ; d 13 Cheshvan 5784 =dlbl,rvbl
+rvbl son Menachem Mendel|Blau/מנחם מענדל|בלוי ; l East Flatbush
+[m:308007|Chaya Cheruty] of rvbl -
+rvbl dau Rivka|Abramson/רבקה|אברמסון ; l East Flatbush
+rvbl dau Esther|Blasenstein/אסתר|בלזנשטיין ; l Crown Heights
+rvbl dau Mushka|Blau/מושקא|בלוי ; l Crown Heights
+rvbl son Yosef|Blau/יוסף|בלוי
+rvbl dau Shaina|Glick/שיינא|גליק ; l Crown Heights
+rvbl dau Shterna|Grosh/שטערנא|גרוש ; l Crown Heights
+rvbl son Schneur Zalman|Blau/שניאור זלמן|בלוי ; l Crown Heights
+rvbl dau Rochel|Blau/רחל|בלוי ; l Crown Heights
+rvbl dau Fraida|Grossman/פריידא|גרוסמן ; l Crown Heights
+rvbl son Moshe|Blau/משה|בלוי ; l Crown Heights
+rvbl son Dovber|Blau/דובער|בלוי ; l Crown Heights
+kupm son Notte|Kuperman/נטע|קופרמן ; l Crown Heights
+kupm son Avrohom Leib|Kuperman/אברהם לייב|קופרמן
+kupm dau Hinda Beila|Reizes/הינדא ביילא|רייזס ; l Crown Heights
+[a:חיים הורביץ (טשקנטר)>k:לובה בודנוב>w:שלום בער] name Sholom Dovber|Budnov/שלום דובער|בודנוב
+[a:חיים הורביץ (טשקנטר)>k:לובה בודנוב] dau Sonia|Budnov/סוניה|בודנוב
+[a:חיים הורביץ (טשקנטר)>k:לובה בודנוב] dau Rochel|Budnov/רחל|בודנוב
+[a:חיים הורביץ (טשקנטר)>k:לובה בודנוב] dau Esther|Budnov/אסתר|בודנוב
+[a:חיים הורביץ (טשקנטר)>k:לובה בודנוב] son Michoel|Budnov/מיכאל|בודנוב
+[a:חיים הורביץ (טשקנטר)>k:לובה בודנוב] son Avraham|Budnov/אברהם|בודנוב
+[m:398220|Dovid Lewin] son Levi|Lewin/לוי|לוין ; d 3 Tishrei 5784
+[a:אברהם קאפל בכר] sis Minnie|Daniels/מיני|דניאלס ; l Johannesburg
+[a:אברהם קאפל בכר] sis Sarah|Sher/שרה|שר ; l Sydney
+[a:שלום בער גנזבורג] : ; b 11 Tammuz 5697
+[a:שלום בער גנזבורג] son Levi Yitzchok|Gansburg/לוי יצחק|גנזבורג
+[a:שלום בער גנזבורג] dau Chana|Gansburg/חנה|גנזבורג
+[a:חיים דובער וילשאנסקי] wife Naomi|Wilschanski/נעמי|וילשאנסקי
+== yizf-5783 | COLlive, Yizkor: the souls we lost in 5783, and the notices it links to | https://collive.com/yizkor-the-souls-we-lost-in-5783
+[a:פנחס אהרן ווברמן>k:אלי ווברמן] wife Gracie|Weberman/גרייסי|ווברמן
+[a:פנחס אהרן ווברמן>k:אלי ווברמן] son Yossi|Weberman/יוסי|ווברמן
+[a:פנחס אהרן ווברמן>k:אלי ווברמן] son Yechiel|Weberman/יחיאל|ווברמן
+[a:פנחס אהרן ווברמן>k:אלי ווברמן] son Shimi|Weberman/שימי|ווברמן
+[a:פנחס אהרן ווברמן>k:אלי ווברמן] dau Ilana|Weberman/אילנה|ווברמן
+[a:פנחס אהרן ווברמן>k:אלי ווברמן] bro Ben|Weberman/בן|ווברמן
+[m:118155|Segev Levy] son Schneur Zalman|Levy/שניאור זלמן|לוי ; d 10 Elul 5783
+[m:118041|Devorah Greenberg] : ; d 21 Menachem Av 5783
+[a:עזריאל שאנוביץ>w:שפרה שאנוביץ] nee From/פראם
+[m:118251|Menachem Mendel Blum] of [a:צבי לייב לוין>k:איידלא בלום>w:יעקב בלום] [a:צבי לייב לוין>k:איידלא בלום]
+[a:צבי לייב לוין>k:איידלא בלום] son Levi|Blum/לוי|בלום
+[a:צבי לייב לוין>k:איידלא בלום] dau Chaya|Raskin/חיה|רסקין ; l Crown Heights
+ygb : ; d 11 Sivan 5783
+ygb son Menachem|Goldberg/מנחם|גולדברג ; l Boro Park
+ygb dau Rochel|Bukiet/רחל|בוקיעט ; l Chicago
+ygb dau Devorah|Munitz/דבורה|מוניץ ; l Monsey
+ygb son Yehuda|Goldberg/יהודה|גולדברג ; l Monsey
+ygb son Shmuel|Goldberg/שמואל|גולדברג ; l Scranton
+ygb dad ?|Goldberg/?|גולדברג =d38664
+ygb sis Devorah|Marcovich/דבורה|מרקוביץ ; l Mexico City
+ygb sis Yaspah|Werner/יאספה|ורנר
+ygb bro Levi|Goldberg/לוי|גולדברג ; l Boro Park
+[a:שלום דובער שניאורסון (פלטבוש)>w:שיינדל שניאורסאהן] : ; b 2 Iyar 5692 ; d 14 Iyar 5783
+[m:516456|Zev Baram] dad Dovid|Baram/דוד|ברעם =baramf
+[m:516456|Zev Baram] mom Dalia/דליה =m30662
+baramf : ; d 17 Adar 5783
+[m:516456|Zev Baram] sis Shira|Baram/שירה|ברעם ; l Manchester
+[m:516456|Zev Baram] bro Yosef|Baram/יוסף|ברעם ; l Crown Heights
+[m:516456|Zev Baram] sis Rivka|Baram/רבקה|ברעם ; l Manchester
+[m:516456|Zev Baram] bro Dovber|Baram/דובער|ברעם ; l Lauderhill
+[m:516456|Zev Baram] sis Devorah|Baram/דבורה|ברעם ; l Manchester
+[m:516456|Zev Baram] sis Chana|Baram/חנה|ברעם ; l London
+[a:יצחק ריבקין (כפר חב"ד)>w:מינה] : ; b Sivan 5690, Bobruisk ; d 7 Adar 5783
+[a:דניאל יצחק מוסקוביץ>f] wife Tzivia|Moscowitz/צביה|מוסקוביץ ; d 5782
+[a:דניאל יצחק מוסקוביץ>f] son Moshe|Moscowitz/משה|מוסקוביץ ; l Chicago
+[a:דניאל יצחק מוסקוביץ>f] son Eliyahu|Moscowitz/אליהו|מוסקוביץ ; l Great Neck
+[m:117715|Nissen Moscowitz>f] of [a:דניאל יצחק מוסקוביץ>f] -
+[a:מרדכי מאיר בריסקי>w:עטיל נחמה בריסקי] : ; d 11 Kislev 5783
+[a:מרדכי מאיר בריסקי>w:עטיל נחמה בריסקי] bro Yaakov Moshe|Eckhaus/יעקב משה|עקהויז
+[a:מרדכי מאיר בריסקי>w:עטיל נחמה בריסקי] bro Avraham Simcha|Eckhaus/אברהם שמחה|עקהויז
+[a:ישראל דוכמן>k:?זלמן גולדשטיין] name Chana|Goldstein/חנה|גולדשטיין
+[a:ישראל דוכמן] dau Guggy|Tzivin/גוגי|ציבין ; l Five Towns
+[a:צבי אריה בעגון>w:רבקה] dad ?|Herson/?|הערסאן =d12365
+[a:צבי אריה בעגון>w:רבקה] bro Isaac|Herson/אייזיק|הערסאן ; d 21 Tishrei 5783
+[a:יצחק ידגר>k:?דני אדרי] name Chana|Ederi/חנה|אדרי
+[a:יצחק ידגר>k:?אבי לוי] name Pnina|Levy/פנינה|לוי
+[a:יצחק ידגר>k:?נפתלי חייבי] name Shterna Sarah|Hiyev/שטערנא שרה|חייב
+[a:אברהם סילבר>w:צביה הינדה>f] : ; d 11 Tishrei 5783
+[a:אברהם סילבר>w:צביה הינדה>f] wife Sheila|Simon/שיילא|סימון
+[a:ליפא ברנן>w:מלכה ברנן] of [a:אברהם סילבר>w:צביה הינדה>f] -
+[a:נתן וואגעל (ירושלים)>k:שרה>w:משה סיימאן] of [a:אברהם סילבר>w:צביה הינדה>f] -
+[a:אברהם סילבר>w:צביה הינדה>f] son Yosef|Simon/יוסף|סימון ; l Crown Heights
+[a:ברוך צבי רייניץ>k:ציפורה>w:שלמה סיימאן] of [a:אברהם סילבר>w:צביה הינדה>f] -
+[a:חיים סרברנסקי>k:מרים סיימאן>w:יעקב מנחם מענדל סיימאן] of [a:אברהם סילבר>w:צביה הינדה>f] -
+[m:117693|Moshe Vogel] of [a:נחמיה ווגל] [m:117693|Masha Vogel]
+[m:117693|Mendel Vogel] of [a:נחמיה ווגל] [m:117693|Masha Vogel]
+[a:נחמיה ווגל>k:חיים יהושע פוגל] of [a:נחמיה ווגל] [m:117693|Masha Vogel]
+[a:נחמיה ווגל>k:מושקי] of [a:נחמיה ווגל] [m:117693|Masha Vogel]
+[m:117693|Devorah Leah Yaras] of [a:נחמיה ווגל] [m:117693|Masha Vogel]
+[m:581876|Levi Vogel] of [a:נחמיה ווגל] [m:117693|Masha Vogel]
+[a:שמואל יחזקאל כהן>w:רבקה] : ; d 1 Tishrei 5783
+[m:409084|Sara Klyne] is [a:יצחק קליין>w:שרה]
+[a:נחמן נחמנסון] sis Shterna Sarah|Gilernter/שטערנא שרה|גילרנטר
+[a:נחמן נחמנסון] bro Yoel Yair|Nachmanson/יואל יאיר|נחמנסון
+[a:נחמן נחמנסון] sis Chana Rivka|Nachmanson/חנה רבקה|נחמנסון
+[a:אשר פדרמן] dau Chaya Mushka|Federman/חיה מושקא|פדרמן
+[a:אשר פדרמן] son Menachem Mendel|Federman/מנחם מענדל|פדרמן
+[a:אשר פדרמן] son Yitzchok Leib|Federman/יצחק לייב|פדרמן
+[a:אשר פדרמן] son Levi|Federman/לוי|פדרמן
+[a:אשר פדרמן] son Schneur Zalman|Federman/שניאור זלמן|פדרמן
+[a:אשר פדרמן] dau Chana|Federman/חנה|פדרמן
+[a:אשר פדרמן] dau Feigel|Federman/פייגל|פדרמן
+[a:אשר פדרמן] dau Zelda Rochel|Federman/זעלדא רחל|פדרמן
+[a:אשר פדרמן] son Yehuda|Federman/יהודה|פדרמן
+[a:אשר פדרמן] son Meir Shlomo|Federman/מאיר שלמה|פדרמן
+[a:אשר פדרמן] dau Nechama Raizel|Federman/נחמה רייזל|פדרמן
+[a:אשר פדרמן] dau Shaina|Federman/שיינא|פדרמן
+== yizf-5782 | COLlive, Yizkor: the souls we lost in 5782, and the notices it links to | https://collive.com/yizkor-the-souls-we-lost-in-5782
+[a:שמואל גיטלין>k:רבקה שובוב] : ; d 4 Sivan 5782
+[a:שמואל גיטלין>k:רבקה שובוב] husb ?|Shubov/?|שובוב =shubf
+[a:שמואל גיטלין>k:רבקה שובוב] son Bentzion|Shubov/בנציון|שובוב ; l Crown Heights ; by shubf
+[a:שמואל גיטלין>k:רבקה שובוב] son Menachem Mendel|Shubov/מנחם מענדל|שובוב ; l Toronto ; by shubf
+[m:117662|Rochel Chaiton] of shubf [a:שמואל גיטלין>k:רבקה שובוב]
+[a:שמואל גיטלין>k:רבקה שובוב] dau Esther|Krinsky/אסתר|קרינסקי ; l Crown Heights ; by shubf
+[a:שניאור זלמן בלסופסקי>k:אריה לייב בלסופסקי] : ; d 22 Iyar 5782
+[a:מרדכי ריבקין>k:סימא] : ; d 21 Iyar 5782
+[a:מרדכי ריבקין>k:סימא>w:לייבל שיחי קארפ] son Menachem Mendel|Karp/מנחם מענדל|קארפ ; l Crown Heights
+[a:מנחם אהרן רודל>k:מאיר יצחק הכהן ראדאל>w:חיה] of [a:מרדכי ריבקין>k:סימא>w:לייבל שיחי קארפ] [a:מרדכי ריבקין>k:סימא]
+[a:מרדכי ריבקין>k:סימא>w:לייבל שיחי קארפ] son Zevi|Karp/זבי|קארפ ; l Crown Heights
+[a:מרדכי ריבקין>k:סימא>w:לייבל שיחי קארפ] son Shuzy|Karp/שוזי|קארפ ; l Miami
+[a:מרדכי ריבקין>k:סימא>w:לייבל שיחי קארפ] dau Shaina Basha|Langsam/שיינא באשע|לנגזם ; l Crown Heights
+[a:מרדכי ריבקין>k:סימא>w:לייבל שיחי קארפ] dau Rochel|Karp/רחל|קארפ ; l Crown Heights
+[a:מרדכי ריבקין>k:סימא>w:לייבל שיחי קארפ] son Schneur|Karp/שניאור|קארפ ; l Crown Heights
+[a:יוסף חיים רוזנפלד>w:מלכה רייזל] : ; d 9 Iyar 5782
+[a:יוסף חיים רוזנפלד>k:?יוסף יצחק כץ] name Nechama Dina|Katz/נחמה דינה|כץ
+[a:מנחם מענדל ברוק>k:שרה] : ; d 8 Iyar 5782
+[a:מאיר פלאטקין] dau Rivka|Bogomilsky/רבקה|בוגומילסקי ; l New Jersey
+[a:מאיר פלאטקין] dau Nechama Dina|Lipsker/נחמה דינה|ליפסקר ; l Crown Heights
+[m:1279173|Mendy Plotkin] : ; d 6 Iyar 5782
+[m:1279173|Mendy Plotkin] unwed [m:1279173|Mushka Plotkin]
+[m:1279173|Mendy Plotkin] part 1279173 =plk_dal
+plk_dal couple [m:1279173|Mushka Plotkin]
+[a:מנחם מענדל פרידמן (טורונטו)>w:דבורה>f] is [a:מאיר פלאטקין>k:שמריהו פלאטקין]
+[a:מרדכי גורודצקי] : ; b 20 Menachem Av 5692, Samarkand ; d 30 Nissan 5782
+[a:מרדכי גורודצקי>k:?אהרן לייב רסקין] name Raya|Raskin/ראיה|רסקין
+[a:ישראל נח וואגל>w:שטערנא שרה] mom Leah|Gurkov/לאה|גורקוב
+[a:שלום דובער גורקוב>k:?שמעון סטילרמן] name Rivka|Stillerman/רבקה|סטילרמן
+[a:שלום דובער גורקוב>k:?מנחם מענדל הלל] name Feiga|Hillel/פייגא|הילל
+[a:שלום דובער גורקוב>k:?המשבק ר מאיר שלמה יוניק] name Malka|Junik/מלכה|יוניק
+[a:שלום דובער גורקוב] dau Nechama Dina|Sirota/נחמה דינה|סירוטה ; l Nachlas Har Chabad
+[a:שלום דובער גורקוב] dau Chaya|Gurkov/חיה|גורקוב ; l Montreal
+[a:מיכאל סלאווין>w:לאה סלאווין] dad Yehoshua|Korik/יהושע|קוריק =d33653
+[a:מיכאל סלאווין>w:לאה סלאווין] mom Freida/פריידא =m33653
+[a:מיכאל סלאווין>w:לאה סלאווין] : ; b 5712, Paris ; d 21 Nissan 5782
+[a:אהרון גינזבורג>m] : ; d 10 Nissan 5782
+[a:אהרון גינזבורג>f] son Sholom Binyomin|Ginsberg/שלום בנימין|גינזבורג ; l New Jersey
+[a:אהרון גינזבורג>f] son Yitzchok|Ginsberg/יצחק|גינזבורג ; l Beitar Illit
+[a:אהרון גינזבורג>f] dau Rivka|Steinmetz/רבקה|שטיינמץ ; l Brooklyn
+[a:אהרון גינזבורג>f] son Elazar Yonah|Ginsberg/אלעזר יונה|גינזבורג
+[a:אהרון גינזבורג>f] dau Perel|Ginsberg/פערל|גינזבורג
+[a:מרדכי דוד בוימלגרין>k:?ארי חיטריק] name Rochel|Chitrik/רחל|חיטריק
+[a:מרדכי דוד בוימלגרין>w:חנה בוימלגרין] : ; b 5685, Lodz
+[a:מרדכי דוד בוימלגרין] son Levi Yitzchok|Boymelgreen/לוי יצחק|בוימלגרין
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] : ; d 13 Adar II 5782
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] wife Zehava|Okunov/זהבה|אוקינוב
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] son Dovid|Okunov/דוד|אוקינוב
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] son Levi Yitzchok|Okunov/לוי יצחק|אוקינוב
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] son Aharon|Okunov/אהרן|אוקינוב
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] son Moshe|Okunov/משה|אוקינוב
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] son Yosef|Okunov/יוסף|אוקינוב
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] dau Chaya Mushka|Rutman/חיה מושקא|רוטמן
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] dau Basya Rivka|Okunov/בתיה רבקה|אוקינוב
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] son Sholom Dovber|Okunov/שלום דובער|אוקינוב
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] son Schneur Zalman|Okunov/שניאור זלמן|אוקינוב
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] son Shmuel|Okunov/שמואל|אוקינוב
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] son Yisroel Aryeh Leib|Okunov/ישראל אריה לייב|אוקינוב
+[a:דוד אוקינוב>k:מנחם מענדל אוקינוב] son Boruch|Okunov/ברוך|אוקינוב
+[a:ראובן סירוטה>k:יצחק סירוטה] : ; d Adar I 5782
+[a:ראובן סירוטה>k:יצחק סירוטה] wife Shterna|Sirota/שטערנא|סירוטה
+[a:ראובן סירוטה>k:יצחק סירוטה] dau Beila|Sirota/ביילא|סירוטה
+[a:ראובן סירוטה>k:יצחק סירוטה] dau Chana|Sirota/חנה|סירוטה
+[a:ראובן סירוטה>k:יצחק סירוטה] son Shlomo|Sirota/שלמה|סירוטה
+[a:ראובן סירוטה>k:יצחק סירוטה] dau Rivka|Sirota/רבקה|סירוטה
+[a:יעקב נח שטרסברג>k:?אלימלך בינשטוק] name Pnina|Binshtock/פנינה|בינשטוק
+[a:גרשון אלישע שוחט>k:חנה] : ; d 21 Teves 5782
+[a:גרשון אלישע שוחט>k:חנה>w:אברהם מרדכי זיטלני] son Shimon|Zhitlani/שמעון|ז'יטלני
+[a:גרשון אלישע שוחט>k:חנה>w:אברהם מרדכי זיטלני] dau Beila|Kutner/ביילא|קוטנר
+[a:גרשון אלישע שוחט>k:חנה>w:אברהם מרדכי זיטלני] dau Sarah|Zhitlani/שרה|ז'יטלני
+[a:גרשון אלישע שוחט>k:חנה>w:אברהם מרדכי זיטלני] son Dov Yehuda|Zhitlani/דב יהודה|ז'יטלני
+[a:חיים שלמה רייניץ>k:?לוי יצחק קופציק] name Molly|Kupchik/מאלי|קופצ'יק
+[a:אפרים לרר>w:חיה דישא] : ; b 15 Shevat 5678
+[m:117590|Yakov Fellig] of fellig_ym fellig_mi
+fellig_ym son Tzvi Hirsh|Fellig/צבי הירש|פעליג ; l Montreal
+[m:118534|Mendy Fellig] of fellig_ym fellig_mi
+fellig_ym dau Chana|Silverman/חנה|סילברמן ; l Hallandale
+fellig_ym dau Shulamis|Lurie/שולמית|לוריא ; l Hallandale
+[a:משה בוגומילסקי>k:מרים בלומה>w:שניאור זלמן פעלליג] of fellig_ym fellig_mi
+fellig_ym son Shlomo|Fellig/שלמה|פעליג ; l Miami
+fellig_ym son Ouli|Fellig/אולי|פעליג ; l Miami
+fellig_ym dau Itty|Ainsworth/איטי|איינסוורת' ; d 14 Tammuz 5781
+[a:שמואל חפר>w:רבקה] : ; d 27 Tishrei 5782
+[a:שלמה יהודה סגל (ירושלים)>k:מרים] : ; d 13 Tishrei 5782
+[a:שלמה יהודה סגל (ירושלים)>k:מרים>w:יוסף אליהו דייטש] dau Malka|Pollak/מלכה|פולק
+yse : ; b 5694 ; d 3 Tishrei 5782
+yse dau Esther Bas Sheva|Engel/אסתר בת שבע|ענגעל ; l Brooklyn
+yse dau Chana|Blumenfeld/חנה|בלומנפלד ; l Brooklyn
+yse dau Nechama Dina|Brenenson/נחמה דינה|ברננסון ; l Brooklyn
+[a:מאיר רוטנשטרייך] wife Libby|Rotenstreich/ליבי|רוטנשטרייך
+[a:יהודה קלר>k:חיה מושקא קירש] husb Yitzchok|Kirsh/יצחק|קירש
+[a:פנחס שמואל קרינסקי>k:חיה גיטל פוגל] : ; d 7 Tishrei 5782
+== yizf-5786 | COLlive, Yizkor: the souls we lost in 5786, and the notices it links to | https://collive.com/yizkor-the-souls-we-lost-in-5786
+[a:אליעזר ליין>w:חיה דבורה לאה>f] : ; l Rakishok
+[a:אליהו חיים קרליבך>w:הדסה קרליבך] : ; b 5687, Leningrad ; d 24 Elul 5786
+[a:צבי סלאווין>w:מרים] : ; b Ostrow Mazowiecka
+[a:אברהם אריה סטאון>w:שפרה] : ; d 3 Elul 5786
+[m:117789|Shmuel Altein] dau Mussie|Altein/מוסי|אלטיין
+[m:117789|Shmuel Altein] son JJ|Altein/ג'יי ג'יי|אלטיין
+[m:117789|Shmuel Altein] son Yisroel|Altein/ישראל|אלטיין
+[m:117789|Shmuel Altein] dau Goldie|Altein/גאלדי|אלטיין
+[m:117789|Shmuel Altein] son Yosef|Altein/יוסף|אלטיין
+[a:אברהם אלטיין] dau Nechama|Piekarski/נחמה|פיקרסקי ; l Crown Heights
+[a:אברהם אלטיין] dau Rivka|Strasberg/רבקה|שטרסברג ; l Philadelphia
+[a:אברהם אלטיין] son Yisroel|Altein/ישראל|אלטיין ; l Crown Heights
+[m:3518711|Boruch Altein] of [a:אברהם אלטיין] [m:117789|Brocha Altein]
+[m:117789|Adina Altein] of [a:ישראל דוכמן>k:מנחם מענדל דוכמן] [a:יעקב יהודה העכט>k:חנה רחל דוכמן]
+[a:חיים ברוך הלברשטם>w:מינדי>f] name Binyomin|Wolgemuth/בנימין|וולגמוט
+[a:חיים ברוך הלברשטם>w:מינדי] : ; b Milan
+[a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] wife Chana|Scheiner/חנה|שיינר née Rabinowitz/רבינוביץ
+[a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] son Menachem Mendel|Scheiner/מנחם מענדל|שיינר ; l Philadelphia
+[a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] son Dovid|Scheiner/דוד|שיינר ; l Detroit
+[a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] son Dovber|Scheiner/דובער|שיינר ; l Detroit
+[a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] dau Menucha|Baruch/מנוחה|ברוך ; l Pomona
+[m:5568314|Malkie Raskin] of [a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] -
+[a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] dau Rivka|Lishner/רבקה|לישנר ; l Crown Heights
+[a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] son Shmuel|Scheiner/שמואל|שיינר ; l Detroit
+[a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] dau Chaya|Zirkind/חיה|צירקינד ; l Crown Heights
+[a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] dau Esther|Scheiner/אסתר|שיינר
+[a:אריה לייב אברהם יעקב שיינר>k:פנחס לוי יצחק שיינר] son Moshe|Scheiner/משה|שיינר
+[a:בנימין כץ>k:מנדל כץ] wife Devorah|Katz/דבורה|כץ née Rosenswaig/רוזנצווייג
+[a:בנימין כץ>k:מנדל כץ] son Moshe Yitzchok|Katz/משה יצחק|כץ ; d 10 Nissan 5786
+[a:בנימין כץ>k:מנדל כץ] dau Adina|Katz/עדינה|כץ
+[a:בנימין כץ>k:מנדל כץ] son Yehuda|Katz/יהודה|כץ
+[a:בנימין כץ>k:מנדל כץ] son Yehoshua|Katz/יהושע|כץ
+[a:בנימין כץ>k:מנדל כץ] son Dovber|Katz/דובער|כץ
+[a:ברוך טאלער>f] sis Zisel Leah|Younger/זיסל לאה|יאנגר
+[a:דוד אליהו משה יוניק>w:רבקה] : ; b 5699, Leningrad ; d 19 Shevat 5786
+[m:117981|Luba Schtroks] is [a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס]
+[a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס] son Levi Yitzchok|Schtroks/לוי יצחק|שטראקס ; l Tzfas
+[a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס] son Schneur Zalman|Schtroks/שניאור זלמן|שטראקס ; l Kiryat Malachi
+[a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס] dau Chana|Teichtel/חנה|טייכטל ; l Moscow
+[a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס] dau Bluma|Schtroks/בלומה|שטראקס
+[a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס] son Sholom Dovber|Schtroks/שלום דובער|שטראקס
+[a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס] dau Chaya Devorah Leah|Schtroks/חיה דבורה לאה|שטראקס
+[a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס] dau Shterna Sarah|Schtroks/שטערנא שרה|שטראקס
+[a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס] son Shmuel|Schtroks/שמואל|שטראקס
+[a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס] son Nochum Gavriel|Schtroks/נחום גבריאל|שטראקס
+[a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס] son Avrohom Yeshaya|Schtroks/אברהם ישעיה|שטראקס
+[a:אריה לייב חצרנוב>k:ליבא בריינא שטראקס] son Ovadya|Schtroks/עובדיה|שטראקס
+[a:יוסף אריה פלר>k:מרים דיסקינד] son Moshe Aharon|Diskind/משה אהרן|דיסקינד
+[a:יוסף אריה פלר>k:מרים דיסקינד] son Pesach|Diskind/פסח|דיסקינד
+[a:יוסף אריה פלר>k:מרים דיסקינד] son Tuvia|Diskind/טוביה|דיסקינד
+[a:יוסף אריה פלר>k:מרים דיסקינד] dau Matil|Shaingarten/מאטיל|שיינגרטן
+[a:יוסף אריה פלר>k:מרים דיסקינד] dau Fraida|Klapper/פריידא|קלפר
+[a:ברוך גופין>k:מנחם מענדל גופין] son Moshe|Gopin/משה|גופין ; l Melbourne
+[m:5694978|Zev Gopin] of [a:ברוך גופין>k:מנחם מענדל גופין] -
+[a:ברוך גופין>k:מנחם מענדל גופין] son Yosef|Gopin/יוסף|גופין ; l Hollywood
+[a:ברוך גופין>k:מנחם מענדל גופין] dau Beila|Levy/ביילא|לוי ; l Crown Heights
+[a:ברוך גופין>k:מנחם מענדל גופין] son Shmuel|Gopin/שמואל|גופין ; l Sydney
+[a:ברוך גופין>k:מנחם מענדל גופין] dau Sarah|Blumenfeld/שרה|בלומנפלד ; l Hollywood
+[a:חיים זושא וילימובסקי>k:יעקב וילימובסקי] wife Esther|Wilmowsky/אסתר|וילימובסקי
+[a:חיים זושא וילימובסקי>k:יעקב וילימובסקי] dau Sarah Miriam|Pruvli/שרה מרים|פרובלי
+[m:831117|Sarah Teitlebaum] : ; b Toronto ; d 14 Cheshvan 5786
+lebov_y : ; d 14 Cheshvan 5786
+lebov_y dau Raizel|Dworcan/רייזל|דבורצן ; by tenn_ch =raizd
+lebov_y dau Rochel|Rosenberg/רחל|רוזנברג + Shlomo|Rosenberg/שלמה|רוזנברג ; l Florida ; by tenn_ch
+[a:מנפרד דבורצן>k:ארי דבורצן>k:שיינא] mom Raizel|Dworcan/רייזל|דבורקן =raizm
+raizm is raizd
+[a:ניסן גורדון>k:יונתן בנימין גורדון] : ; d 30 Tishrei 5786
+[a:ניסן גורדון>k:יונתן בנימין גורדון] wife Sandy|Gordon/סנדי|גורדון
+[a:ניסן גורדון>k:יונתן בנימין גורדון] dau Perel|Hodakov/פערל|חדקוב
+[a:ניסן גורדון>k:יונתן בנימין גורדון] dau Naomi|Milchman/נעמי|מילכמן
+[a:ניסן גורדון>k:יונתן בנימין גורדון] dau Malka|Bennet/מלכה|בנט
+[a:משה יצחק העכט>k:רחל מטלס] son Aharon|Mathless/אהרן|מטלס ; l Crown Heights
+[a:משה יצחק העכט>k:רחל מטלס] dau Miriam|Abrams/מרים|אברמס
+[m:6382479|Mendy Mathless] of - [a:משה יצחק העכט>k:רחל מטלס]
+[a:משה יצחק העכט>k:רחל מטלס] dau Souchie|Kievman/סוצ'י|קיבמן ; l Crown Heights
+[a:משה לבנהרץ] : ; d 24 Menachem Av 5786
+[a:יוסף יצחק וילימובסקי] son Shimi|Wilmowsky/שימי|וילימובסקי
+[a:יוסף יצחק וילימובסקי] dau Yaffa|Wilmowsky/יפה|וילימובסקי
+[a:דורון חיים אייזנמן>k:חיה>w:זושע ווילמאווסקי] of [a:יוסף יצחק וילימובסקי] [a:יוסף יצחק וילימובסקי>w:דבורה לאה וילימובסקי]
+[a:יוסף יצחק וילימובסקי] dau Miriam|Perlow/מרים|פרלוב
+[a:יוסף יצחק וילימובסקי] son Menachem Mendel|Wilmowsky/מנחם מענדל|וילימובסקי
+[a:יוסף יצחק וילימובסקי] dau Tova|Feiner/טובה|פיינר
+[a:יוסף יצחק וילימובסקי] son Nissi|Wilmowsky/ניסי|וילימובסקי
+[a:יוסף יצחק וילימובסקי] dau Esty|Wilmowsky/אסתי|וילימובסקי
+[a:יוסף יצחק וילימובסקי] dau Feiga|Rimler/פייגא|רימלר
+[m:7251670|Raphael Wilmowsky] of [a:יוסף יצחק וילימובסקי] [a:יוסף יצחק וילימובסקי>w:דבורה לאה וילימובסקי]
+[a:יוסף יצחק וילימובסקי] son Binyomin|Wilmowsky/בנימין|וילימובסקי
+[a:יודי דוכס] : ; d 8 Shevat 5781
+[a:יודי דוכס] mom Hinda/הינדא =m3447
+[a:יודי דוכס] sis Chana Feiga|Dukes/חנה פייגא|דוכס ; l Minnesota
+[a:יודי דוכס] bro Dovber|Dukes/דובער|דוכס ; l Chicago
+[a:יודי דוכס] sis Shifra|Livne/שפרה|לבנה ; l Israel
+[a:יודי דוכס] bro Asher|Dukes/אשר|דוכס ; l Minnesota
+[a:יודי דוכס] sis Hadassah|Burrows/הדסה|בורוז ; l Rechovot
+[a:יוסף אריה שימענוביץ>k:?שמואל דוקס>w:שמואל דוקס] of [a:יודי דוכס>f] -
+[a:יודי דוכס] sis Rochel|Dukes/רחל|דוכס ; l Minnesota
+[a:יודי דוכס] sis Elisheva|Dukes/אלישבע|דוכס ; l Minnesota
+[a:אברהם לידר (קראון הייטס)] son Naftoli|Lider/נפתלי|לידר ; l Crown Heights
+[a:אברהם לידר (קראון הייטס)] son Shmuel|Lider/שמואל|לידר ; l Crown Heights
+[a:אברהם לידר (קראון הייטס)] dau Malka|Janowsky/מלכה|ינובסקי ; l Toronto
+[a:אברהם לידר (קראון הייטס)] dau Bassie|Lider/בסי|לידר ; l Crown Heights
+== yizf-5781 | COLlive, Yizkor: the souls we lost in 5781, and the notices it links to | https://collive.com/yizkor-the-souls-we-lost-in-5781
+[a:אברהם רוחמקין>k:דובי רוחמקין] : ; d 25 Elul 5781
+[a:יהורם אולמן>f] wife Sophia|Ulman/סופיה|אולמן
+[a:יהורם אולמן>f] dau Rina|Ulman/רינה|אולמן
+[a:יהורם אולמן>f] son Yosef|Ulman/יוסף|אולמן
+[a:מנחם מענדל אראנאוו>w:גולדה] : ; b 3 Tishrei 5692 ; d 19 Iyar 5781
+[a:יוסף גרינברג>w:לאה רבקה גרינברג] dad Efraim Menashe|Scheiner/אפרים מנשה|שיינר =d33849
+[a:יוסף גרינברג>w:לאה רבקה גרינברג] mom Fruma/פרומא =m33849
+[a:יוסף גרינברג>w:לאה רבקה גרינברג] bro Moshe|Scheiner/משה|שיינר ; l Kfar Chabad
+[a:יוסף גרינברג>w:לאה רבקה גרינברג] bro Shlomo|Scheiner/שלמה|שיינר ; l Yesodot
+[a:שלמה גדליה טאלר>m] : ; d 10 Adar 5781
+[a:ברוך שלום שווי>w:ביילא] : ; d 29 Teves 5781
+[a:בנימין נחום זילברשטרום>w:לאה] : ; d 1 Teves 5781
+[a:מנחם מענדל לבקובסקי] dau Aidy|Chazan/איידי|חזן ; l Los Angeles
+[m:347109|Nochum Labkowsky] of [a:מנחם מענדל לבקובסקי] [a:מנחם מענדל לבקובסקי>w:מרים לבקובסקי]
+[a:מנחם מענדל לבקובסקי] dau Leah|Kesselman/לאה|קסלמן
+[a:מנחם מענדל לבקובסקי] dau Mushka|Rosenfeld/מושקא|רוזנפלד ; l Florida
+[a:מנחם מענדל לבקובסקי] son Schneur Zalman|Labkowski/שניאור זלמן|לבקובסקי ; l Crown Heights
+[a:יהושע דובראווסקי>k:זלטה גייסינסקי] : ; d 5770
+[a:אליעזר ליפמן דוברבסקי (קנדה)] : ; d 5773
+[a:נחום וולוסוב] son Tzvi Hirsh|Wolosow/צבי הירש|וולוסוב ; l Sharon
+[a:ברוך גורין>f] : ; d 6 Kislev 5781
+[a:אריה לייב אברהם יעקב שיינר>w:לאה יהודית שיינר] dad ?|Spanier/?|שפנייר =d33522
+[a:אריה לייב אברהם יעקב שיינר>w:לאה יהודית שיינר] sis Rochel|Andrusier/רחל|אנדרוסיער ; l Crown Heights
+[a:אריה לייב אברהם יעקב שיינר>w:לאה יהודית שיינר] bro Yosef|Spanier/יוסף|שפנייר
+[a:אריה לייב אברהם יעקב שיינר>w:לאה יהודית שיינר] sis Judy|Klass/ג'ודי|קלאס
+[a:ראובן סירוטה>w:אסתר רחל סירוטה] dad Chaim Mordechai Shlomo|Kozofsky/חיים מרדכי שלמה|קוזובסקי =d33358
+[a:ראובן סירוטה>w:אסתר רחל סירוטה] mom Beila/ביילא =m33358
+[a:ראובן סירוטה>w:אסתר רחל סירוטה] : ; b 5688, Gomel
+[a:ישעיה זושא פלדמן>w:חנה עטקא] : ; d 27 Cheshvan 5781
+[a:ישעיה זושא פלדמן>w:חנה עטקא] mom Rikel/ריקל =m19994
+[a:ישעיה זושא פלדמן>w:חנה עטקא>f] son Sholom|Rosenblum/שלום|רוזנבלום ; l Crown Heights
+[a:סעדיה ליברוב>k:קריינא דבורה>w:שמואל גרינפלד] : ; b 18 Elul 5686, Lodz ; d 22 Cheshvan 5781
+[a:סעדיה ליברוב>k:קריינא דבורה>w:שמואל גרינפלד] son Sholom|Greenfeld/שלום|גרינפלד ; l Antwerp
+[a:סעדיה ליברוב>k:קריינא דבורה>w:שמואל גרינפלד] dau Zelda Bracha|Fishman/זעלדא ברכה|פישמן ; l Monsey
+[a:סעדיה ליברוב>k:קריינא דבורה>w:שמואל גרינפלד] dau Shaina Rivka|Adolf/שיינא רבקה|אדולף ; l Antwerp
+[a:סעדיה ליברוב>k:קריינא דבורה>w:שמואל גרינפלד] son Saadia|Greenfeld/סעדיה|גרינפלד ; l Manchester
+[a:גימפל אברהם הירש>k:שניאור הירש] wife Devorah Leah|Hirsch/דבורה לאה|הירש née Gitlin/גיטלין
+[a:גימפל אברהם הירש>k:שניאור הירש] son Menachem Mendel|Hirsch/מנחם מענדל|הירש
+[a:גימפל אברהם הירש>k:שניאור הירש] son Dovid Mordechai|Hirsch/דוד מרדכי|הירש
+[a:גימפל אברהם הירש>k:שניאור הירש] son Hershel Leib|Hirsch/הערשל לייב|הירש
+[a:גימפל אברהם הירש>k:שניאור הירש] son Yisroel|Hirsch/ישראל|הירש
+[a:גימפל אברהם הירש>k:שניאור הירש] son Sholom Dovber|Hirsch/שלום דובער|הירש
+[a:גימפל אברהם הירש>k:שניאור הירש] son Levi Yitzchok|Hirsch/לוי יצחק|הירש
+[a:גימפל אברהם הירש] son Yosef|Hirsch/יוסף|הירש ; l Monsey
+[a:גימפל אברהם הירש] dau Nechama|Samuels/נחמה|סמואלס ; l Howard Beach
+[a:גימפל אברהם הירש] son Mordechai|Hirsch/מרדכי|הירש ; l Crown Heights
+[a:גימפל אברהם הירש] dau Chaya|Lebovic/חיה|לבוביץ ; l Crown Heights
+[a:גימפל אברהם הירש] dau Shaina|Gurevich/שיינא|גורביץ׳ ; l Crown Heights
+[a:שלמה זלמן העכט>k:צבי אלימלך העכט] wife Basya|Hecht/בתיה|העכט née Rivkin/ריבקין
+[a:שלמה זלמן העכט>k:צבי אלימלך העכט] dau Chana|Shmulevitch/חנה|שמולביץ ; l Or Akiva
+[a:שלמה זלמן העכט>k:צבי אלימלך העכט] dau Rivka|Lehrer/רבקה|לרר ; l Ashkelon
+[a:אברהם אליעזר זיגלבוים>k:רחל>w:ישראל העכט] of [a:שלמה זלמן העכט>k:צבי אלימלך העכט] -
+[m:118148|Zalmen Hecht] of [a:שלמה זלמן העכט>k:צבי אלימלך העכט] -
+[a:איסר קלובגנט>k:סימא פלטיאל] : ; b 5696, Leningrad ; d Tishrei 5781
+[a:איסר קלובגנט>k:סימא פלטיאל] husb Eliezer|Paltiel/אליעזר|פלטיאל
+[a:איסר קלובגנט>k:סימא פלטיאל] dau Risha|Feiglin/רישא|פייגלין ; l Melbourne
+[a:איסר קלובגנט>k:סימא פלטיאל] dau Minna|Paltiel/מינא|פלטיאל ; l Melbourne
+[a:איסר קלובגנט>k:סימא פלטיאל] dau Leah|Gedalyovich/לאה|גדליוביץ
+[a:איסר קלובגנט>k:סימא פלטיאל] son Yisroel|Paltiel/ישראל|פלטיאל ; l Melbourne
+[a:איסר קלובגנט>w:חיה שצערא] nee Lazaroff/לאזאראוו
+== yizf-5780 | COLlive, Yizkor: the souls we lost in 5780, and the notices it links to | https://collive.com/yizkor-the-souls-we-lost-in-5780
+[a:יעקב יהודה מאייעסקי>k:אפרים דובער מאיעסקי] wife Sarah Mirel|Majeski/שרה מירל|מאיעסקי née Rosenfeld/רוזנפלד
+[a:יעקב יהודה מאייעסקי>k:אפרים דובער מאיעסקי] son Yaakov Yehuda|Majeski/יעקב יהודה|מאייעסקי ; l Baltimore
+[a:יעקב יהודה מאייעסקי>k:אפרים דובער מאיעסקי] son Moshe|Majeski/משה|מאייעסקי ; l Five Towns
+[m:3059640|Yisroel Noach Majesky] of [a:יעקב יהודה מאייעסקי>k:אפרים דובער מאיעסקי] -
+[a:יעקב יהודה מאייעסקי>k:אפרים דובער מאיעסקי] son Elchonon|Majeski/אלחנן|מאייעסקי ; l Connecticut
+[a:יעקב יהודה מאייעסקי>k:אפרים דובער מאיעסקי] son Yissochor|Majeski/יששכר|מאייעסקי ; l Brooklyn
+[a:יעקב יהודה מאייעסקי>k:?יוסף יצחק מוניץ] name Devorah|Munitz/דבורה|מוניץ
+[a:אברהם יצחק קורנבליט>w:פייגא] : ; d 24 Nissan 5780
+[a:גדליה קארף>k:יעקב אהרון קארף] wife Batya|Korf/בתיה|קארף
+[a:גדליה קארף>k:יעקב אהרון קארף] dau Chana|Zirkind/חנה|צירקינד
+[a:גדליה קארף>k:יעקב אהרון קארף] son Menachem Mendel|Korf/מנחם מענדל|קארף
+[a:גדליה קארף>k:יעקב אהרון קארף] son Schneur Zalman|Korf/שניאור זלמן|קארף
+[a:מנחם מענדל ברוק>k:אברהם אהרן ברוק] wife Bas Sheva|Brook/בת שבע|ברוק
+[a:מנחם מענדל ברוק>k:אברהם אהרן ברוק] dau Tzivia|Rosenberg/צביה|רוזנברג ; l New Jersey
+[a:מנחם מענדל ברוק>k:אברהם אהרן ברוק] son Pinchas|Brook/פנחס|ברוק ; l Lakewood
+[a:מנחם מענדל ברוק>k:אברהם אהרן ברוק] son Yosef Chaim|Brook/יוסף חיים|ברוק ; l Coral Springs
+[m:117609|Yossi Jacobson] dad ?|Jacobson/?|יעקובסון =d27349
+[m:117609|Yossi Jacobson] mom Feiga/פייגא =m27349
+[m:117609|Yossi Jacobson] bro Shlomo|Jacobson/שלמה|יעקובסון ; d 12 Nissan 5780
+[m:117673|Simon Jacobson] of d27349 m27349
+[m:117609|Yossi Jacobson] bro Yerachmiel|Jacobson/ירחמיאל|יעקובסון ; l Crown Heights
+[m:117609|Yossi Jacobson] bro Yehoshua|Jacobson/יהושע|יעקובסון ; l Montreal
+[m:117609|Yossi Jacobson] sis Fraida|Teichman/פריידא|טייכמן ; l Crown Heights
+[m:117609|Yossi Jacobson] sis Miriam|Kopfstein/מרים|קופפשטיין ; l Crown Heights
+[m:117609|Yossi Jacobson] sis Chana|Jacobson/חנה|יעקבסון ; l Crown Heights
+[m:117609|Yossi Jacobson] bro Menachem Mendel|Jacobson/מנחם מענדל|יעקובסון ; l Crown Heights
+[a:חיים יוסף מוצ'קין>w:חיה] : ; b 5705, Tashkent ; d 11 Nissan 5780
+[a:חיים יוסף מוצ'קין>k:?זאב קנייבסקי] name Sarah|Kanievsky/שרה|קניבסקי
+[a:צבי הירש שיפרין>w:גולדה מרים] : ; d 11 Nissan 5780
+[a:שמואל גורביץ (מלבורן)>k:שלום גורביץ] : ; d 10 Nissan 5780
+[a:שמואל גורביץ (מלבורן)>k:שלום גורביץ] wife Chaya Sarah|Gurewicz/חיה שרה|גורביץ née Korbel/קורבל
+[a:שמואל גורביץ (מלבורן)>k:שלום גורביץ] dau Chana Feigel|Hyams/חנה פייגל|היימס ; l London
+[a:שמואל גורביץ (מלבורן)>k:שלום גורביץ] son Dovber|Gurewicz/דובער|גורביץ ; l Hollywood
+[a:שמואל גורביץ (מלבורן)>k:שלום גורביץ] dau Rikki|Honickman/ריקי|הוניקמן ; l Chicago
+[a:שמואל גורביץ (מלבורן)>k:שלום גורביץ] dau Layle|Kenigsberg/לייל|קניגסברג ; l New Jersey
+[a:שמואל גורביץ (מלבורן)>k:שלום גורביץ] son Menachem Mendel|Gurewicz/מנחם מענדל|גורביץ
+[a:שמואל גורביץ (מלבורן)>k:שלום גורביץ] dau Menucha|Gurewicz/מנוחה|גורביץ
+[a:אברהם קארפ (מונטריאול)>w:רבקה] : ; b Voronezh ; d 11 Nissan 5780
+[a:משה יצחק קוניקוב>k:חיים צבי דוד קוניקוב] : ; d! 2 Nissan 5780
+[a:משה יצחק קוניקוב>k:חיים צבי דוד קוניקוב] son Moshe Yitzchok Meir|Konikov/משה יצחק מאיר|קוניקוב ; l Crown Heights
+[a:אריה זאב ליפסקר>k:חיה צביה>w:יעקב גרוסמן] son Yosef Yitzchok|Grossman/יוסף יצחק|גרוסמן + Leah|Grossman/לאה|גרוסמן ; d 2 Nissan 5780 =yygr,lgr
+yygr son Shlomo|Grossman/שלמה|גרוסמן ; l Las Vegas
+yygr son Menachem Mendel|Grossman/מנחם מענדל|גרוסמן ; l Brooklyn
+[a:שלום דוכמן>k:גרונייא>w:ישי גרוסמן] of yygr -
+yygr dau Shoshana|Janowski/שושנה|ינובסקי ; l Toronto
+yygr dau Michal|Ezagui/מיכל|אזגי ; l Boro Park
+yygr son Moshe|Grossman/משה|גרוסמן ; l Florida
+[a:אריה זאב ליפסקר>k:חיה צביה>w:יעקב גרוסמן] dau Chana|Margolin/חנה|מרגולין ; l Kfar Chabad
+[a:אריה זאב ליפסקר>k:חיה צביה>w:יעקב גרוסמן] dau Leah|Tenenbaum/לאה|טננבוים ; l Petach Tikva
+[a:אריה זאב ליפסקר>k:חיה צביה>w:יעקב גרוסמן] dau Nechama|Rivkin/נחמה|ריבקין ; l Kfar Chabad
+[a:לוי יצחק שפירא>k:?שמעון שרייבר] name Raizel|Schreiber/רייזל|שרייבר
+[a:לוי יצחק שפירא>k:?צבי בנימין קרינסקי] name Shterna Sarah|Krinsky/שטערנא שרה|קרינסקי
+[a:לוי יצחק שפירא>k:?בערל גורביץ] name Hinda|Gurevitch/הינדא|גורביץ
+== yz-small | Chabadpedia, "מאיר גוטניק", "שלמה וישצקי" (copy of 24 Dec 2026) |
+[a:מאיר גוטניק>k:שפרינצא לאה>w:חיים שמואל] name Chaim Shmuel|Ladyov/חיים שמואל|לדיוב
+[a:שלום דובער רסקין>k:?שלמה וישצקי] name Risha|Vishetzky/רישא|וישצקי née Raskin/רסקין

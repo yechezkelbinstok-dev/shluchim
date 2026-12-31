@@ -236,6 +236,10 @@ bx2618w dad Shmuel Abba/שמואל אבא =bx2618wf
 [a:ישראל לייב איטקין] wife Malka|Itkin/מלכה|איטקין née Chefetz/חפץ ; d 5722 =bx2843w
 bx2843w dad Feivish Yaakov|Chefetz/פייביש יעקב|חפץ ; l Pochep =bx2843wf
 [a:מאיר רוטנשטרייך] wife Bas Sheva|Rotenstreich/בת שבע|רוטנשטרייך =bx1795w
+[a:מאיר רוטנשטרייך] son Yaakov|Rotenstreich/יעקב|רוטנשטרייך ; d + ; by bx1795w
+[a:מאיר רוטנשטרייך>k:בראנדעל גולדה גיטלר] of [a:מאיר רוטנשטרייך] bx1795w
+[a:מאיר רוטנשטרייך>k:נפתלי רוטנשטרייך] of [a:מאיר רוטנשטרייך] bx1795w
+[m:117608|Pearl Krasnjansky] of [a:מאיר רוטנשטרייך] bx1795w
 [a:מנחם מענדל סטזגובסקי] wife Sof|Stazgovsky/סוף|סטזגובסקי née Ron/רון =bx1634w
 bx1634w dad Amir|Ron/אמיר|רון ; l Tzrufa =bx1634wf
 bx1634w mom Nitzan|Ron/ניצן|רון =bx1634wm
@@ -293,7 +297,7 @@ bx4339w dad Avrohom|Wolfenson/אברהם|וולפנזון =bx4339wf
 [a:יוסף שלום אלישיב>m] name Chaya Musha|Levinson/חיה מושא|לוינסון née Elyashiv/אלישיב
 [a:יוסף שלום אלישיב>m] dad Shlomo|Elyashiv/שלמה|אלישיב ; s The Leshem/בעל הלשם שבו ואחלמה =leshem
 [a:רחל זמיר] name Rochel|Zamir/רחל|זמיר née Kleyman/קליימן
-[a:רחל זמיר] husb Refoel|Zamir/רפאל|זמיר =zamir_r
+[a:רחל זמיר] husb Refoel|Zamir/רפאל|זמיר ; d 18 Nissan 5781 =zamir_r
 [a:מלכה חנוכה] name Malka|Chanukah/מלכה|חנוכה née Brook/ברוק
 [a:מלכה חנוכה] husb Avrohom|Chanukah/אברהם|חנוכה =chanuka_a
 [a:בת שבע רובשטיין] name Bas Sheva|Rubstein/בת שבע|רובשטיין née Althaus/אלטהויז ; u Lod
