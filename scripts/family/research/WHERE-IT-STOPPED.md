@@ -18,7 +18,7 @@ He stopped it himself: "wrap up and push and make sure that we can easily pick t
    - Chaya Mushka Mayzlesh (Mendel Wolowik, 2017), Blumi Alpern; name likeness only: Yankel Wilansky, Pushnitz, Braverman, Shuchat.
 6. **The map** (tasks from before): postings (drop "since" where a year in Merkos's list is no later than the start of an earlier posting: Krichevsky London, Edelkopf Podgorica, Perman San Bernardino, Deren Stamford, Oirechman Buenos Aires, Begun S. Paulo, Leibel Shuchat, Mondshine Moscow); a flagship star for one-house shetachim; flagships of sub-shetachim; the top bar and settings menu (he disliked the floating header: "scared you might screw things up"); start years for 158 undated houses.
 
-**Photos of the women: to do, near the top.** They were left out by a rule in HANDOFF.md that wasn't his ("No women, boys..."); he found out on Dec 31 and was furious. Go through the same sources again for the women, clear photos cropped to the face, and take out any filter in the scripts that skips them. The "nobody under 18" rule is gone: it wasn't his either.
+**No made-up rules.** Women, children and drawings are in with the photos (Dec 31), everybody on the map is on the tree whether his family is known or not, and nobody is kept off for his age. None of those rules was the owner's. Before writing "left out" anywhere, ask whether he said it.
 
 `tools/`: push.sh (commits, pushes both branches), bld.sh (rebuilds from fixtree on, 85 s), dry.sh + mk.py (tries a file of facts), w.py (`w.py 'word word' '#num'`), f1.py (fathers on the tree against the posts), lost.py + o2n.py (who an earlier build had and this one hasn't), dbg2.py; `tools/tests/`: the browser tests (the server on 127.0.0.1:8765; scroll2.mjs drags a finger down both lists). They name the old scratch folder: set `S` to yours.
 
@@ -46,7 +46,7 @@ He stopped it himself: "wrap up and push and make sure that we can easily pick t
 
 ## Rules that cost the most to learn
 
-- No sentences taken from Chabadpedia. Every line on a profile is in wording set once, the way a Lubavitcher says it: "770", "Kvutzah at 770", "talmidim hashluchim", "learned", never a nameless "Kollel". What doesn't fit is left out.
+- No sentences taken from Chabadpedia. Every line on a profile is in wording set once, the way a Lubavitcher says it: "770", "Kvutzah at 770", "talmidim hashluchim", "learned", never a nameless "Kollel". What doesn't fit the set wording gets a wording of its own (`say.py`), it isn't dropped.
 - A fact found only on Chabadpedia is low confidence. Its text isn't copied into this public repo.
 - teshura.com's robots.txt disallows everything, so it isn't crawled: 632 of the 984 teshuros Chabadpedia cites are there. Its owners' permission would open it.
 - Geni: a key is free, but its terms bar competing apps, showing other users' data to third parties and taking more than needed. Good for checking older generations by hand, not for bringing in bulk.

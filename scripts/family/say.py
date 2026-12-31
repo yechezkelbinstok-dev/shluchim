@@ -667,7 +667,7 @@ def rel(t):
         n=r.match(q)
         if n and re.match(r"$|,? (?:and|who|passed|died|wife|rabbi|rav|in|of)\b|,",q[n.end():]):
             f=k in('Mother','Wife','Daughter','Sister','Aunt','Granddaughter','Grandmother','Daughter-in-law','Mother-in-law','Great-granddaughter')
-            return [(m[1]+' '+k.lower() if m[1] else k)+' of '+REBBE[z][0],RELE[k]+(' '+ORD[m[1]][f] if m[1] else '')+' של '+REBBE[z][1]]
+            return [REBBE[z][0][0].upper()+REBBE[z][0][1:]+'’s '+(m[1].lower()+' ' if m[1] else '')+k.lower(),RELE[k]+(' '+ORD[m[1]][f] if m[1] else '')+' של '+REBBE[z][1]]
 def both(en,he,woman=0):
     """the English line and the Hebrew one -> [[English, Hebrew], ...], the first the one that says what he was"""
     RE_=[]

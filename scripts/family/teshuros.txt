@@ -1258,7 +1258,6 @@ al_2 son Dovber|Chanun/דובער|חנון =al_3
 [a:מרדכי דובינסקי>k:מנחם מענדל דובינסקי] is [a:פנחס אהרן ווברמן>k:שושנה>w:ממ דובינסקי]
 [a:מאיר פלאטקין>k:מנחם מענדל פלאטקין] is [a:חיים צבי וולוסוב>k:?מנחם מענדל פלוטקין>w:מנחם מענדל פלוטקין]
 [a:עזריאל זעליג שרפשטיין>k:מענדל שארפשטיין] is [a:ישעיה זושא פלדמן>k:שרה>w:מענדי שרפשטיין]
-[a:צבי אבא לרמן>k:נחמה דינה פוטרפס>w:שלמה] is [a:שלום דובער פוטערפאס>k:שלמה פוטרפס]
 [a:זאב יחזקאל כ"ץ>k:?נחום טננבוים>w:נחום טננבוים] isx [m:1487398|Nochem Tenenboim]
 [a:דוד יואל ויינפלד>k:בינה>w:ברוך שפרינגער] is [a:נפתלי יהודה שפרינגר>k:ברוך שפרינגר]
 [a:אהרון גינזבורג>k:פערל>w:יחימלך הכהן פרידמן] is [a:מנחם מענדל פרידמן (אור יהודה)>k:יחימלך הכהן פרדימן]
@@ -1294,7 +1293,6 @@ al_2 son Dovber|Chanun/דובער|חנון =al_3
 [a:עשהאל ישעיהו>k:?יחיאל אוירכמן>w:יחיאל אוירכמן] is [a:נתן יצחק אוירכמן>k:יחיאל ברוך אוירכמן]
 [a:נחום תמרין>k:מנחם מענדל תמרין] is [a:נפתלי יהודה שפרינגר>k:פריידי>w:מנחם מענדל תמרין]
 [a:נתן אשכנזי>k:לאה וישצקי>w:שלמה וישצקי] is [a:חיים בן ציון וישצקי>k:שלמה וישצקי]
-[a:ישבעם סגל>k:?שלום דובער לבנהרץ>w:שלום דובער לבנהרץ] is [a:יונה לבנהרץ>k:שלום לבנהרץ]
 [a:ירחמיאל בנימין קליין>k:?לוי יצחק סודק>w:לוי יצחק סודק] isx [m:117817|Leivi Sudak]
 [a:ירחמיאל בנימין קליין>k:?מאיר שמעון מאסקאוויץ>w:מאיר שמעון מאסקאוויץ] isx [m:118576|Meir Shimon Moscowitz]
 [a:יוסף יצחק פייגלשטוק>k:אברהם פייגלשטוק] is [a:יעקב הורוביץ>k:?אברהם פייגעלשטאק>w:אברהם פייגעלשטאק]
@@ -1340,7 +1338,6 @@ al_2 son Dovber|Chanun/דובער|חנון =al_3
 [a:נפתלי צבי ברג>k:?משה רייניץ>w:משה רייניץ] is [a:חיים שלמה רייניץ>k:משה קלמן רייניץ]
 [a:יצחק יהודה ציטרון>k:?שניאור זלמן אשכנזי>w:שניאור זלמן אשכנזי] is [a:חיים אשכנזי>k:שניאור זלמן אשכנזי]
 [a:יצחק נמנוב>k:?יוסף עבער>w:יוסף עבער] isx [m:371894|Yossi Eber]
-[a:יצחק יהודה הולצמן>k:?דב בער ירוסלבסקי>w:דב בער ירוסלבסקי] is [a:שניאור זלמן ירוסלבסקי>k:דוב בער ירוסלבסקי]
 [a:מנחם מענדל וולף>k:אברהם וולף] is [a:חיים פרוס>k:?אברהם וולף>w:אברהם וולף]
 [a:צבי יצחק רוזנבלוה>k:?מנחם מענדל קארף>w:מנחם מענדל קארף] is [a:בן-ציון קארף>k:מנחם מנדל קארף]
 [a:זלמן אהרן גרוסבאום>k:?מענדל פלדמן>w:מענדל פלדמן] isx [m:117790|Mendel Feldman]
@@ -1587,8 +1584,33 @@ hl_c of [m:117662|Shea Harlig] [m:117662|Dina Harlig]
 [m:5000322|Nechama Harlig] nee Deren/דערען
 [m:117662|Shea Harlig] son Mendy|Harlig/מענדי|הרליג + Gitty|Harlig/גיטי|הרליג née Wilhelm/ווילהלם
 == sudak | Anash.org, September 2020: Mendel Sudak ben Sholom Ber of London and Miri Presman bas Nochum of Potsdam; chabad.org, June 2014: Nachman Sudak's own son Mendy, of London, is another | https://anash.org/simchas/
-[m:634165|Sholem Ber Sudak>k:מענדל סודק] isx [m:634165|Mendel Sudak]
 [m:634165|Mendel Sudak] of [m:634165|Sholem Ber Sudak] [m:634165|Devorah Leah Sudak]
 [m:117824|Nachman Sudak] son Mendel|Sudak/מענדל|סודק ; l London
 == broner-1 | COLlive, January 2016: the engagement of Nissy Deitsch ben R' Avrohom Moshe and Chaya Broner of S. Paulo, her uncle Yirmi Cohen writing | https://collive.com/mazel-tov/new-engagement-12-1-1/
 [a:יצחק ברונר>k:חיה>w:ניסן דייטש] of [a:שלום ישעיה דייטש>k:אברהם משה דייטש] [a:ישראל גורדון>k:רישא]
+== markowitz-gopin | CrownHeights.info, 28 Adar: "The Language of Faith", the teshura of Getzy Markowitz and Shaina Gopin | https://crownheights.info/?p=28028
+[m:3827161|Getzel Markowitz] is [a:נחום מרקוביץ'>k:שניאור זלמן יששכר געצל]
+[a:תנחום דונין>w:פייגא רייזל>f] name Shmuel Ben-Tziyon|Kagan/שמואל בן ציון|כגן ; l Slobodka
+[a:תנחום דונין>w:פייגא רייזל] nee Kagan/כגן
+[a:תנחום דונין>k:פרומה אלישיב] husb Shlomo|Elyashiv/שלמה|אלישיב
+[a:תנחום דונין>k:שמואל דונין] wife Shoshana|Dunin/שושנה|דונין
+[a:אהרן לייב ליין] : ; b! 29 Kislev 5666, Beshenkovitz ; d 10 Shevat 5702, Leningrad
+[a:אהרן לייב ליין] son Bentzion|Laine/בן ציון|ליין ; l Gorky
+[a:אהרן לייב ליין>w:דאבא רייזא] : ; d 4 Cheshvan 5734
+[a:שלמה רסקין (רודניא)] : ; d 5 Sivan 5704, Gorky
+[a:יהושע ליין] : ; d Tishrei 5702
+[a:געצל רובשקין>f] dad Menachem Mendel|Rubashkin/מנחם מענדל|רובשקין =mmr
+mmr wife Badana|Rubashkin/באדאנא|רובשקין née Rothenburg/רוטנברג
+[a:בצלאל רובשקין>f] of mmr
+mmr son Hillel|Rubashkin/הלל|רובשקין
+mmr son Chaim Kifke|Rubashkin/חיים קיפקע|רובשקין
+mmr son Shimon|Rubashkin/שמעון|רובשקין
+[a:געצל רובשקין] : ; b 30 Menachem Av 5659, Nevel
+[a:געצל רובשקין>w:ראשא>f] wife Zelda|Charapkovsky/זלדה|חאראפקאווסקי
+[a:געצל רובשקין>w:ראשא>f] dau Sara Feiga|Aronov/שרה פייגא|אראנאוו
+[a:געצל רובשקין>w:ראשא>f] dau Danya|Charapkovsky/דניא|חאראפקאווסקי
+[a:בצלאל רובשקין] : ; d 12 Shevat 5702
+[a:יחיאל מיכל רסקין>k:אברהם רסקין] couple [a:יהודה אריה ניו>k:רבקה רסקין]
+[m:117802|Shaina Markowitz] of [a:ברוך גופין>k:אברהם גופין]
+[a:ברוך גופין>k:אברהם גופין] wife ?|Gopin/|גופין née Perlow/פרלוב =ag
+ag of [a:חיים מרדכי פרלוב>k:דוד פרלוב] [a:חיים מרדכי פרלוב>k:דוד פרלוב>w:אידא פרלוב]

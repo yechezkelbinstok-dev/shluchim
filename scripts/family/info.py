@@ -39,11 +39,17 @@ def fin_h(t):
     t=REB.sub(lambda m:('כ״ק אדמו״ר' if m[1]=='הרבי' else m[1])+' זי״ע',t); t=re.sub(r'(?<!ה)(?<![א-ת])מלך המשיח| שליט"א','',t)
     t=re.sub(r"(?<![א-ת])'([^']{3,60})'(?![א-ת])",r'“\1”',t); t=re.sub(r'(?<![א-ת])([ובהלמכש]?)"([^"]{3,60})"(?![א-ת])',r'\1“\2”',t)
     t=re.sub(r'(?<=[א-ת])"(?=[א-ת])','״',t); t=re.sub(r"(?<=[א-ת])'",'׳',t); return balance(re.sub(r'\s+([,.])',r'\1',re.sub(r'\s+',' ',t)).strip(" ,;.-–"))
+# (the towns and words as Lubavitchers say them)
+LUB=[(re.compile(a),b) for a,b in ((r'(?<!University of )\bJerusalem\b(?! Post)','Yerushalayim'),(r'\bTiberias\b','Teveria'),(r'\b(?:Tzfat|Safed|Zefat)\b','Tzfas'),(r'\bHebron\b','Chevron'),(r'\bAcre\b','Akko'),
+    (r"\b[Tt]he Rebbe’s emissaries\b",'The Rebbe’s shluchim'),(r'\bemissaries\b','shluchim'),(r'\bemissary\b','shliach'),(r'\bnon-Jews\b','goyim'),(r'\bnon-Jew\b','goy'),(r'\bnon-Jewish\b','goyishe'),(r',? of blessed memory\b,?',''),(r'\bson of (?=R’|Rabbi )','ben '),(r'\bdaughter of (?=R’|Rabbi )','bas '),(r'\bin Israel\b(?! [A-Z])','in Eretz Yisroel'))]
+def lub(t):
+    for a,b in LUB: t=a.sub(b,t)
+    return t
 def fin_e(t):
     t=re.sub(r'\b([Tt])he Rebbe (?:Rayatz|Rayatz)\b|\b([Tt])he Previous Rebbe\b',lambda m:f'{m[1] or m[2]}he Frierdiker Rebbe',t); t=t.replace(' - ',', ').replace("'’",'’'); t=re.sub(r"(?<=\w)'(?=\w|\s|$)",'’',t)
     t=re.sub(r'"([^"]*)"',r'“\1”',t).replace(' · ',', ')
     if not re.search('Ha(?:Melech|melech)',t): t=re.sub(r",? ?\b(?:Shlita,? )?(?:the )?(?:King Moshiach|Melech HaMoshiach)(?:,? [Ss]hlita)?,?",' of the Rebbe',t)
-    t=re.sub(r',? ?\b[Ss]hlita\b,?','',t); return balance(re.sub(r'\s+',' ',t).strip(' ,;.-–'))
+    t=re.sub(r',? ?\b[Ss]hlita\b,?','',t); return balance(re.sub(r'\s+',' ',lub(t)).strip(' ,;.-–'))
 cap=lambda t:t[:1].upper()+t[1:]
 def plain(v,keep=0):
     """wikitext to text; keep: the links stay"""
@@ -294,7 +300,7 @@ def folk(v,me=None):
         else:
             z=fin_e(re.sub(r"^(?:Rabbi|R['’]|Reb|the)\s+",'',z.strip()))
             if re.fullmatch(r"[A-Z][\w’'.-]+(?: (?:[A-Z][\w’'.-]+|of|ben|HaLevi|HaKohen)){1,4}",z): ts.append([z,''])
-    return [z for i,z in enumerate(ts) if z not in ts[:i] and z!=me][:8]
+    return [z for i,z in enumerate(ts) if z not in ts[:i] and z!=me]
 import say as SY
 # (the seven Rebbeim: their lines and towns are told here)
 REBL={'The Alter Rebbe':['The first Rebbe of Chabad','האדמו״ר הראשון של חב״ד'],'The Mitteler Rebbe':['The second Rebbe of Chabad','האדמו״ר השני של חב״ד'],'The Tzemach Tzedek':['The third Rebbe of Chabad','האדמו״ר השלישי של חב״ד'],'The Rebbe Maharash':['The fourth Rebbe of Chabad','האדמו״ר הרביעי של חב״ד'],'The Rebbe Rashab':['The fifth Rebbe of Chabad','האדמו״ר החמישי של חב״ד'],'The Frierdiker Rebbe':['The sixth Rebbe of Chabad','האדמו״ר השישי של חב״ד'],'The Rebbe':['The seventh Rebbe of Chabad','נשיא דורנו, האדמו״ר השביעי של חב״ד']}
@@ -410,18 +416,18 @@ for n,p in enumerate(P):
         for k,q in(('teachers','t'),('predecessor','pr'),('successor','su'),('students','td')):
             if b.get(k) and not reb:
                 ts=folk(b[k],n)
-                if ts: o[q]=ts[:6]
+                if ts: o[q]=ts
         g=BIO.get(a) or {}
         if nm not in REBL and not tanach:
             for k,q in(('y','e'),('learned','y'),('at','i'),('mem','m'),('craft','j')):
                 if g.get(k): o[q]=g[k]
             v={k:g[k] for k in('kv','mk','sem','left','jail','army','era','desc') if g.get(k)}
             if v: o['v']=v
-        if g.get('g') and not tanach and not reb: o['g']=g['g']
+        if g.get('g'): o['g']=g['g']
         if b.get('works') and 'See' not in b['works']:
             w=[fin_e(z) for z in plain(b['works']).split(';') if z.strip()]; hw=[fin_h(z) for z in re.split(r'[;,](?![^()]*\))',plain(h.get('חיבוריו') or '')) if z.strip()]
             w=[z for z in w if len(z)<90 and not re.match(r'and |See',z)]
-            if w or hw: o['o']=[w[:6],hw[:6]]
+            if w or hw: o['o']=[w,hw]
         st['article']+=1
     v=[list(REBL[nm])] if nm in REBL else [] if tanach else told(en,he,w_)
     if not v and nm not in REBL and not tanach:
@@ -452,7 +458,7 @@ for n,p in enumerate(P):
         k=goes(n,p); k=k and called(k,nm)
         if k: o['k']=k; st['called']+=1
     # (his house on the map says it already: "Shliach in Calgary")
-    if v: o['s']=v[0]
+    if v: o['s']=[re.sub(r'(?:the )?Chassidic [Mm]ovement\b','Chassidus',v[0][0] or ''),*v[0][1:]]
     if v[1:]: o['r']=v[1:9]
     if not card and v: card=town_in(v)
     if p.get('c'):

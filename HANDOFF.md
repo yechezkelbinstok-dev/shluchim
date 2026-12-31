@@ -177,15 +177,22 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   own address. Links to people on the tree open here, others there; words linked from everywhere are plain words. The Rebbe's
   own article isn't put here (its opening has him living), and "אדמו\"ר שליט\"א" outside of quotations is shown with זי״ע.
 - **Photos of people who aren't heads** (Dec 31; owner: "if there's very clear, obvious photos of them on Chabadpedia ... crop it
-  to their face"): 2,159, in web/img/people (200 px), listed in data/family-photos.json {article title: [file, the picture's
-  name on Chabadpedia]}. Only a picture on his own article, named for him, with one clear grown man's face in it; each was
-  looked at. Women too (leaving them out was never the owner's rule; he was furious, Dec 31); no drawings or blurred ones. export.py puts them on the tree (f) and in family-map.json (fifth in
-  each listing, and _f for fathers who aren't on the map), which the map's profiles use.
+  to their face"): 3,221, in web/img/people (200 px), listed in data/family-photos.json {article title: [file, the picture's
+  name on Chabadpedia]}. **Everyone goes in: men, women, children, drawings** (owner: "Get rid of the no children pictures rule
+  also ... Like no drawings, what the hell? Why shouldn't there be drawings? If there's a good drawing of someone, put it in").
+  An earlier session had made up rules against all three. What does count: it's a good picture, cropped properly (the whole
+  head, not half a face; owner: "some of them were like retardedly cropped or just were overall retarded"), and it's surely
+  him: the caption says which one he is, or his is the face that comes back over the pictures of his article, or it's
+  obvious. Every one was looked at again on Dec 31: 114 came off (blurred, a building, somebody else), 54 were cropped
+  again or changed for a better one, 440 were taken out of group pictures. export.py puts them on the tree (f) and in
+  family-map.json (fifth in each listing, and _f for fathers who aren't on the map), which the map's profiles use.
 - **All of Chabad, not only the map's families** (Dec 31; owner: "do you feel confident saying that this essentially has all
-  major chabad on it"): keep2.py also starts from every person with an article under Chabadpedia's lists of Chassidim,
-  shluchim, rabbonim, mashpi'im and talmidim who has any family known (2,300 more people: Chanzin, Zeligson, Persitz,
-  Wilimovsky, Kovlenov...). Not on it: those of whom no family is known at all (some 270), and families Chabadpedia doesn't
-  tell of (mostly younger ones outside Eretz Yisroel). Surnames are checked against the English titles of the articles (spell.py).
+  major chabad on it"): keep2.py starts from everybody on the map and every person with an article under Chabadpedia's lists of
+  Chassidim, shluchim, rabbonim, mashpi'im and talmidim, **whether his family is known or not** (leaving out those with no
+  family known was a made-up rule; it had kept off some 6,000, most of them couples on the map). lchaim.py: a man of whom
+  nothing is known but his listing isn't taken for the father only because of his name and town (`lone`); where it was read by
+  hand it's in lchaim-fathers.txt. Families Chabadpedia doesn't tell of are mostly younger ones outside Eretz Yisroel.
+  Surnames are checked against the English titles of the articles (spell.py, names-en.txt).
 - **A wife that wasn't** (owner, Dec 31: "Why did you lie that moshe groner was married to chanah groner"): wives.py read "the
   picture of Reb Levi Yitzchok ... came to his wife, Rebbetzin Chana" in Moshe Groner's article as his own wife. All 925 wives
   read from running text were then read over by eye against their sentences: one more was wrong (Avrohom Meshulam Zalman Landa,

@@ -320,7 +320,7 @@ def facts(a):
         m=re.search(r"(?:הוסמך|סמיכה|הסמכה|סמיכתו|נסמך)(?![א-ת])[^.\n]{0,70}?(?:על ידי|ע\"י|מאת|אצל|מה|מ)\s*((?:(?:ה?רב|רבי|ר'|הגאון|הגה\"ח|הרה\"ג|הרבנים|ו?מהרב|ו?הרב|,|ו|מ)*\s*(?:הרב |ר' )?\[\[[^\]]+\]\][^\[\].\n]{0,14})+)",t)
         if m:
             w=[res(z[1]) for z in LK.finditer(m[1])]; w=[z for z in w if z and (z in BY or H2E.get(z)) and not re.search('ישיב|תומכי|כולל|בית דין|תש|מכון|רבנות',z)]
-            if w: o['sem']=[BY[z] if z in BY else nice(bare(H2E[z]),bare(z)) for z in dict.fromkeys(w)][:6]
+            if w: o['sem']=[BY[z] if z in BY else nice(bare(H2E[z]),bare(z)) for z in dict.fromkeys(w)]
     def tidy(l,no=()):
         q=[]
         for e,h in l:
@@ -329,8 +329,8 @@ def facts(a):
         return q
     for k in ('learned','at','mem'): o.pop(k,None)
     if learned: o['learned']=tidy(learned,NOLEARN)[:9]
-    if at: o['at']=tidy(at)[:8]
-    if mem: o['mem']=tidy(mem)[:6]
+    if at: o['at']=tidy(at)
+    if mem: o['mem']=tidy(mem)
     return {k:v for k,v in o.items() if v}
 # ---------- the pictures in his article, each with what's written under it
 def md5path(f):
@@ -350,13 +350,15 @@ def shots(t):
         r.append([md5path(f),f,x[-1] if x else ''])
     return r
 FACES=json.load(open(R+'data/family-photos.json'))
-NOPIC=re.compile(r'לוגו|logo|סמליל',re.I)
+NOPIC=re.compile(r'לוגו|logo|סמליל|^עיתון הגאולה 38',re.I)
 def pics(a):
     p=HPATH.get(a); e=(B.get(a) or {}).get('en'); q=EPATH.get(e)
     h=shots(open(CH+p,encoding='utf8').read()) if p else []; en={k:c for k,f,c in shots(open(CB+q,encoding='utf8').read()) if c} if q else {}
-    b=B.get(a) or {}; main=re.sub(r'^.*?:|\|.*$|\]\]','',str((b.get('h') or {}).get('תמונה') or (b.get('e') or {}).get('image') or '')).strip(); main=md5path(main) if main else ''
-    # (not the one his face on the tree is cut from)
-    r=[]; seen={main,md5path(FACES[a][1]) if a in FACES and FACES[a][1:] else ''} if P[BY[a]].get('f') else set()
+    b=B.get(a) or {}; bh,be=b.get('h') or {},b.get('e') or {}; mf=re.sub(r'^.*?:|\|.*$|\]\]','',str(bh.get('תמונה') or be.get('image') or '')).strip(); main=md5path(mf) if re.search(r'\.(?:jpe?g|png)$',mf,re.I) else ''
+    # (the box's own picture first. The one his face on the tree is cut from isn't shown again when it's that one, or has nothing written under it)
+    face=md5path(FACES[a][1]) if a in FACES and FACES[a][1:] else main if P[BY[a]].get('f') else ''
+    r=[]; seen={face} if face and (face==main or not any(k==face and c for k,f,c in h)) else set()
+    if main: h=[[main,mf,str(bh.get('תיאור') or '')]]+h; en.setdefault(main,str(be.get('caption') or ''))
     for k,f,c in h:
         if NOPIC.search(f+c+en.get(k,'')) or k in seen: continue
         seen.add(k); z=fin_h(plain(c)); y=re.sub(r'(5[67]\d\d) \(\d{4}(?:-\d+)?\)',r'\1',fin_e(plain(en.get(k,''))))

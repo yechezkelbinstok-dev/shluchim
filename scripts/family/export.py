@@ -92,10 +92,10 @@ INI=[]
 def first(i):
     s=site(i)
     if s:
-        q=s[0][1]; a=q.get('firstNameHe') or hw1(q['firstName'],'first')
+        q=s[0][1]; a=q.get('firstNameHe') or hw1((q.get('firstName') or ''),'first')
         # (a name the map has no Hebrew for: as his article has it)
         if not a and X[i].get('he'): f,l=split(X[i]['he'],X[i]['f']); a=f
-        return initials(i,q,q['firstName'].strip(),a)
+        return initials(i,q,(q.get('firstName') or '').strip(),a)
     if X[i].get('gl') and i not in SPEC: return X[i]['gl'][0],X[i]['gl'][1]
     if X[i].get('first') and i not in SPEC: h=X[i]['first']; return ' '.join(ename(cl(w),1)[0] for w in h.split()),h
     h=X[i].get('he') or ''
@@ -120,7 +120,7 @@ def last(i,seen=()):
     if X[i].get('line'): return '',''
     if i in SPEC: return {'The Alter Rebbe':('',''),'The Mitteler Rebbe':('Schneuri','שניאורי')}.get(SPEC[i][0],('Schneerson','שניאורסון')) if not X[i]['f'] else ('','')
     s=site(i)
-    if s and not X[i]['f']: q=s[0][1]; return q['lastName'].strip(),hw1(q['lastName'],'last')
+    if s and not X[i]['f']: q=s[0][1]; return (q.get('lastName') or '').strip(),hw1((q.get('lastName') or ''),'last')
     if s and X[i]['f']:
         q=s[0][1]
         if q.get('nee'): return q['nee'],q.get('neeHe') or hw1(q['nee'],'last')
@@ -137,7 +137,7 @@ def last(i,seen=()):
         for k in kids[i]:
             if k not in N or k in seen or X[k].get('own') or k in SPEC: continue
             if X[k]['f']: c+=[(elname(cl(X[k]['née']))[0],X[k]['née'])] if X[k].get('née') else []
-            elif site(k): z=site(k)[0][1]; c.append((z['lastName'].strip(),hw1(z['lastName'],'last')))
+            elif site(k): z=site(k)[0][1]; c.append(((z.get('lastName') or '').strip(),hw1((z.get('lastName') or ''),'last')))
             elif X[k].get('he'):
                 z=split(X[k]['he'])[1]
                 if z and z not in TOWN and z[0]!='מ' and z not in ('השוחט','הרב','כהן','לוי'): t=[y for y in X[k]['he'].split() if cl(y)]; c.append((WORD.get(cl(z)) or elname(z)[0],' '.join(t[-len(z.split()):])))
@@ -165,7 +165,7 @@ for i in order:
         if x['f']:
             own=last(i); hl=('','')
             if x.get('née') and par(i,'pf') is None and not s: own=tuple(x.get('née2') or (elname(cl(x['née']))[0],x['née']))
-            if s: q=s[0][1]; hl=(q['lastName'].strip(),hw1(q['lastName'],'last'))
+            if s: q=s[0][1]; hl=((q.get('lastName') or '').strip(),hw1((q.get('lastName') or ''),'last'))
             elif len(hus)>=1:
                 # (whose name she's under in her own article, or the last husband's)
                 # (two husbands: the one an article tells of, or the map; not one whose family name isn't told; or LASTH's)
@@ -208,7 +208,7 @@ for i in order:
     if x.get('art') in KNOWN: o['n'][0]=KNOWN[x['art']]
     if x['f']: o['x']=1
     if r.get('k') not in (None,[1,1]): o['k']=r['k']
-    if r.get('n') and not r['n'][0].startswith('of '): o['m']=list(r['n'])
+    if r.get('n') and not r['n'][0].startswith('of ') and not(x['pf'] is not None and X[x['pf']].get('art')=='הבעל שם טוב'): o['m']=list(r['n'])
     if x.get('b'): o['b']=x['b']
     if x.get('d'): o['d']=x['d']
     elif s and any(q.get('isDeceased') for _,q in s): o['d']=1
@@ -274,7 +274,7 @@ fm={}
 for i in order:
     s=site(i)
     for cid,q in s:
-        f,m=par(i,'pf'),par(i,'pm'); fm[re.sub(r'\s+',' ',f"{cid}|{q['firstName']} {q['lastName']}").strip()]=[N[i],N[f] if f is not None else -1,N[m] if m is not None else -1]
+        f,m=par(i,'pf'),par(i,'pm'); fm[re.sub(r'\s+',' ',f"{cid}|{(q.get('firstName') or '')} {(q.get('lastName') or '')}").strip()]=[N[i],N[f] if f is not None else -1,N[m] if m is not None else -1]
 # (the fourth: his article on Chabadpedia, read on web/article.html, not the Rebbe's; the fifth: his photo)
 for k,v in fm.items():
     o=out[v[0]]; t=o.get('a') if o['n'][0]!='The Rebbe' else None

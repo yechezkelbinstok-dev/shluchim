@@ -219,7 +219,7 @@ for i in live:
 SP={i:{tp(y) for y in X[i]['sp']} for i in live}
 blood=lambda i:bool(kids[i]) or X[i]['pf'] is not None or X[i]['pm'] is not None
 adj={i:set(kids[i])|{tp(X[i][k]) for k in('pf','pm') if X[i][k] is not None}|SP[i] for i in live}
-# (the owner, Dec 31: "all major chabad": a Gezhe tree, so also the Chassidim whom nothing joins to anybody on the map:
+# (the owner, Dec 31: "all major chabad": so also the Chassidim whom nothing joins to anybody on the map:
 # everyone with an article under one of Chabadpedia's lists of Chassidim, shluchim, rabbonim, mashpi'im or talmidim)
 import re as _r
 LIST=_r.compile(r'^(חסידים (?:ב|מ)תקופת|חסידים ש|חסידי חב"ד|שלוחים|בוגרי (?:תומכי|ישיבת|תורת)|משפיעים|רבני (?:חב"ד|קהילות חב"ד)|מנהלי מוסדות חב"ד|עסקנים חב"דיים|סופרים חב"דיים|גבירים חב"דיים|ראשי ישיבות חב"ד|אישים בכפר חב"ד|אישים בקראון הייטס|אישים בנחלת הר חב"ד|אישים הטמונים בחלקת חב"ד)')
@@ -227,7 +227,12 @@ CB='/home/user/chabadpedia/'; CHAB=set()
 for r in open(CB+'index.tsv',encoding='utf8'):
     r=r.rstrip('\n').split('\t')
     if r[1]=='0' and any(LIST.match(c.strip()) for c in _r.findall(r'\[\[(?:קטגוריה|Category):([^\]|]+)',open(CB+r[3],encoding='utf8').read())): CHAB.add(r[2])
-seen={i for i in live if X[i]['mp'] and blood(i) or X[i].get('art') in CHAB and (blood(i) or SP[i])}; q=list(seen)
+# (every shliach on the map, and every Chossid with an article, whether or not anything is known of his family: nobody is left off for
+# that. Not these, which are no one man; nor those who were never Lubavitchers)
+NOMAN=set("""רשימת תלמידי הקבוצה|האוכלוסיה החב"דית|השלוחים לארץ הקודש|התאומים מצרפת|Chabad on Campus|זקני אנ"ש|מאסרי חסידים ברוסיה הסובייטית|יציאת רוסיה תש"ו|ישיבת מחנה ישראל|בית דין רבני חב"ד בארץ הקודש|בית דין צדק קראון הייטס|שלשת הרועים|תומכי תמימים לודז (פולין)|חב"ד בקמפוס (ישראל)|חסידי אדמו"ר הזקן""".split('|'))
+OUT=set("""דודו פישר|איסר יהודה אונטרמן|מנחם זמבה|מאיר עמית|פרידריך וישינסקי|יעקב כ"ץ (פוליטיקאי)|יוסף בא-גד|יונתן זקס|יצחק קראוס|בן ציון דינור|שולי רנד|שמואל רשבסקי|יצחק הוטנר|יצחק כדורי|יעקב ישראל הרצוג|שמואל יזהר|האריס סידלסקי""".split('|'))
+CHAB|=set("""הבעל שם טוב|אליהו בייטלמן|אלתר אשר ריבלין|ברוך פריזנט|גרשון צבי רוזנשטיין|דוד בבינה|דוד טייבלום|דניאל סמדג'ה|חיים זאב וואלף רבינוביץ|יהושע זעליג פרסיץ (מוסקבה)|יעקב סלומון|מיכאל שניידר|נחום זוין|עודד קרבצ'יק|שניאור זלמן שניאורסון (מוויעליז, לודז')""".split('|'))
+seen={i for i in live if X[i]['mp'] or X[i].get('art') in CHAB and (blood(i) or SP[i] or X[i]['art'] not in NOMAN|OUT)}; q=list(seen)
 while q:
     for y in adj[q.pop()]:
         if y not in seen: seen.add(y); q.append(y)

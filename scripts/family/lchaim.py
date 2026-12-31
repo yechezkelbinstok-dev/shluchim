@@ -165,12 +165,19 @@ def fathers(e,z):
         # (himself a groom in the posts less than 19 years before, or his parents too young)
         if groomed(i,s,y): continue
         o.append(i)
+    # (the couple's own brothers on shlichus there with the father, of whom the tree knows nothing else, aren't fathers to choose among)
+    if len(o)>1: o=[i for i in o if not lone(i)] or o
     # (another father of that family there, by the lists: whose child it is isn't known)
     if len(o)==1 and any(sur(s,n) and not any(okm(v,w) for w in GV[o[0]]) for q in t for v,n in NAMED[sk(s.split('-')[-1]),q]): return []
     return o
+DADS={tuple(l.split()[:3]):l.split()[3] for l in open(R+'scripts/family/lchaim-fathers.txt',encoding='utf8') if l.strip() and l[0]!='#'}
 def fathers2(e,z):
     """the father the post names: a man by that name and family, of the right age, in that town, or a name nobody else would have"""
     f=fg(e,z); s=e[z][1]; t=twn(e[z][2]); y=ypost(e); c=[]
+    if DADS.get((e['d'],z,s))=='yes':
+        q=[i for i in BYS[0].get(sk(s.split('-')[-1]),[]) if any(sur(s,v) for v in FA[i][:1]) and any(okm(f,v) for v in GV[i])]
+        if len(q)==1: return q
+        print('HAND FATHER, NOT ONE',e['d'],s,[nm(i) for i in q])
     for i in BYS[0].get(sk(s.split('-')[-1]),[]):
         x=P[i]
         if not any(sur(s,v) for v in FA[i][:1]) or not any(okm(f,v) for v in GV[i]): continue
@@ -182,7 +189,7 @@ def fathers2(e,z):
         if m: l*=min(TC[v] for v in m)/TN
         c.append((l*(1 if m or not(t and h) else 4),i,m))
     c.sort()
-    if not c or c[0][0]>(.12 if c[0][2] else .04) or any(q[0]<=(max(.05,c[0][0]*8) if c[0][2]-MANY and not q[2] else max(.3,c[0][0]*4)) for q in c[1:]): return []   # (one in that town, the others not)
+    if not c or c[0][0]>(.12 if c[0][2] else .04) or any(q[0]<=(max(.05,c[0][0]*8) if c[0][2]-MANY and not q[2] else max(.3,c[0][0]*4)) and not(lone(q[1]) and not lone(c[0][1]) and c[0][2] and not q[2]) for q in c[1:]): return []   # (one in that town, the others not)
     return [c[0][1]]
 def kid_of(p,g,f):
     return [k for k in KID[p] if bool(P[k].get('x'))==bool(f) and any(ok(g,v) for v in GV[k])]
@@ -212,13 +219,16 @@ def who(e,z,hide=None):
     if good and not any(q[1]!=good[0][1] and not q[3] and q[0]<=max(.3,good[0][0]*4) for q in c): return good[0][1],'person'
     if good: return None,'two could be'
     if e.get('b'): return None,'no'
-    F=fathers2(e,z) if fa else fathers(e,z); t=twn(e[z][2])
-    if len(F)==1 and (fa or not t&MANY):
-        k=kid_of(F[0],g,f)
+    r=kin(e,z,[q[1] for q in c]); return r or (None,'no' if not c else 'not sure')
+lone=lambda i:not KID[i] and max(P[i].get('p') or [-1])<0 and not P[i].get('a') and not age(i)
+def kin(e,z,c,me=None):
+    """the family that side is of (or the child of it by that name)"""
+    f=1 if z=='k' else 0; fa=fg(e,z); F=fathers2(e,z) if fa else fathers(e,z)
+    if len(F)==1 and F[0]!=me and (fa or not twn(e[z][2])&MANY):
+        k=kid_of(F[0],gk(e[z][0]),f)
         if not k: return F[0],'family'
-        if len(k)==1 and k[0] in [q[1] for q in c]: return k[0],'person'
+        if len(k)==1 and k[0] in c: return k[0],'person'
         return None,'a child by that name, married to another'
-    return None,'no' if not c else 'not sure'
 # ---- the Hebrew of a name as the posts spell it: as the tree and the map have it
 from en import translit
 import unicodedata
@@ -270,7 +280,9 @@ if __name__=='__main__':
     # (one couple's l'chaim and wedding both: the wedding)
     BYK=collections.defaultdict(list)
     for e in E: BYK[key2(e)].append(e)
-    SKIP_={id(min(a,b,key=lambda z:(bool(z['w']),len(twn(z['g'][2]))+len(twn(z['k'][2])),z['d']))) for v in BYK.values() for x,a in enumerate(v) for b in v[x+1:] if same_(a,b)}
+    cv=lambda w:re.sub(r'(.)\1',r'\1',re.sub('[aeiouyh ]','',w.lower().replace('ie','i')))
+    alike=lambda a,b:abs(int(a['d'][:4])*12+int(a['d'][5:7])-int(b['d'][:4])*12-int(b['d'][5:7]))<=8 and sur(a['g'][1],b['g'][1]) and sur(a['k'][1],b['k'][1]) and any(ok(gk(a[z][0]),gk(b[z][0])) or cv(a[z][0])==cv(b[z][0]) for z in 'gk')   # (Dvori and Devorie, Shifra and Shiffy: the two families within the year)
+    SKIP_={id(min(a,b,key=lambda z:(bool(z['w']),len(twn(z['g'][2]))+len(twn(z['k'][2])),z['d']))) for v in BYK.values() for x,a in enumerate(v) for b in v[x+1:] if same_(a,b) or alike(a,b)}
     for n,e in enumerate(E):
         if id(e) in SKIP_: st['the same couple posted twice']+=1; continue
         y=ypost(e); done=False
@@ -290,6 +302,30 @@ if __name__=='__main__':
         if done: continue
         if a is None and b is None: st['neither on the tree']+=1; continue
         res.append(('pair',n,(a,ha),(b,hb)))
+    # (one man who might be the groom of two posts: his town tells, or his father; the others are another by his name, a child of the family they tell of)
+    BYP=collections.defaultdict(list)
+    for n_,r in enumerate(res):
+        if r[0]=='pair' and not E[r[1]].get('b'):
+            for z,(x,h) in zip('gk',r[2:]):
+                if h=='person': BYP[x].append((n_,z))
+        elif r[0]!='pair': BYP[r[3]].append((n_,None)); BYP[r[4]].append((n_,None))
+    for x,v in BYP.items():
+        if len(v)<2: continue
+        sure=[(n_,z) for n_,z in v if z is None]; hit=[(n_,z) for n_,z in v if z and (fok(x,fg(E[res[n_][1]],z)) or twn(E[res[n_][1]][z][2])&T1[x]-BIG)]
+        if len(sure)>1:
+            both=[(n_,z) for n_,z in sure if any(twn(E[res[n_][1]][q][2])&(T1[x]-BIG) for q in 'gk') or twn(E[res[n_][1]].get('at',''))&(T1[x]-BIG)]
+            if len({key2(E[res[n_][1]]) for n_,z in sure})<2: continue
+            sure=both if len(both)==1 else []
+        keep=sure if len(sure)==1 else hit if not sure and len(hit)==1 else []
+        for n_,z in v:
+            if (n_,z) in keep: continue
+            r=list(res[n_]); e=E[r[1]]; 
+            if r[0]!='pair':
+                if e.get('b'): continue
+                r=['pair',r[1],kin(e,'g',[],x) or (None,'no'),kin(e,'k',[],x) or (None,'no')]; st['another by that name']+=1; LOG.append(('ANOTHER',show(e),d(x))); res[n_]=tuple(r); continue
+            if z is None: continue   # (settled already, by the other side)
+            r[2 if z=='g' else 3]=kin(e,z,[],x) or (None,'no'); st['another by that name']+=1; LOG.append(('ANOTHER',show(e),d(x))); res[n_]=tuple(r)
+    res=[r for r in res if r[0]!='pair' or r[2][0] is not None or r[3][0] is not None]
     # (one man in two couples: not sure which)
     cnt=collections.Counter()
     for born in(0,1):   # (a birth gives way to an engagement)
@@ -308,7 +344,10 @@ if __name__=='__main__':
         if len(w)>1 and sur(w[-1],fn): w=w[:-1]
         if e.get('b') or not fa or len(w)>3 or not all(re.fullmatch(r"[A-Z][a-z'’]+(?:-[A-Z]?[a-z]+)?",v) for v in w): return None
         if x is not None and par(x,0)>=0: return None
-        if any(okm(fa,v) for i in BYS[0].get(sk(fn.split('-')[-1]),[]) if any(sur(fn,q) for q in FA[i][:1]) for v in GV[i]): return None
+        q=[i for i in BYS[0].get(sk(fn.split('-')[-1]),[]) if any(sur(fn,q) for q in FA[i][:1]) and any(okm(fa,v) for v in GV[i])]
+        if q and DADS.get((e['d'],z,fn))!='new':
+            if len(q)==1 and lone(q[0]): LOG.append(('FATHER?',show(e),z,nm(q[0]),IDS[q[0]],'/'.join(sorted(T1[q[0]])),'+',' '.join(nm(w) for w in P[q[0]].get('s',[]))))
+            return None
         t=twn(e[z][2])-BIG; y=ypost(e)
         for n,(f_,t_,y_,s_,_) in enumerate(ND):
             if f_==fa and sur(fn,s_) and t&t_ and abs(y-y_)<=22: ND[n][1].update(t); return n
@@ -335,6 +374,7 @@ if __name__=='__main__':
                 if nd is not None: OPS.append(dict(k='nd',a=I(x),nd=nd)); st['father put']+=1; LOG.append(('FATHER PUT',show(e),d(x),'<',ND[nd][4]['g'][0]))
                 # (and he, or she, again by the parents: one person)
                 j,h=who(e,q,x)
+                if h=='person' and j==x and par(x,0)<0 and not e.get('b'): j,h=kin(e,q,cand(gk(e[q][0]),e[q][1],1 if q=='k' else 0,ypost(e)),x) or (None,'')   # (he himself is there: whose child he is)
                 if h=='person' and j!=x and j not in(i,w) and cnt[j]==0:
                     ag=against(x,j)
                     if ag or [v for v in P[j].get('s',[]) if GV[v]]: LOG.append(('DOUBLE, LEFT',show(e),d(x),'|',d(j),ag)); st['double, left']+=1

@@ -367,7 +367,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
   // (what tells two of one name apart: where, whose child, whom he's married to, the years)
   const home = (i) => { const l = P[i].l == null ? null : D.pl[P[i].l]; return l ? l[HE ? 1 : 0] || l[HE ? 0 : 1] : ''; }; // (where he lived, or served)
   const place = (i, n = 2) => { const c = cities(i).map((x) => x[0]); if (!c.length) return esc(home(i)); return c.length ? esc(c.slice(0, n).join(', ')) + (c.length > n ? ` +${c.length - n}` : '') : ''; };
-  const tell = (i) => { const f = (P[i].p || [-1])[0], s = mate(i), bits = [place(i)]; if (f >= 0 && P[f].n[0]) bits.push(esc(L(`${P[i].x ? 'daughter' : 'son'} of ${mid(nm(f))}`, `${P[i].x ? 'בת' : 'בן'} ${nm(f)}`))); else if (s != null) bits.push(esc(L(`married to ${mid(nm(s))}`, `${P[i].x ? 'נשואה' : 'נשוי'} ${le(nm(s))}`))); const y = life(i); if (y && !P[i].c) bits.push(y); return bits.filter(Boolean).join(', '); };
+  const tell = (i) => { const f = (P[i].p || [-1])[0], s = mate(i), bits = [place(i)]; if (f >= 0 && P[f].n[0]) bits.push(esc(L(`${P[i].x ? 'bas' : 'ben'} ${mid(nm(f))}`, `${P[i].x ? 'בת' : 'בן'} ${nm(f)}`))); else if (s != null) bits.push(esc(L(`married to ${mid(nm(s))}`, `${P[i].x ? 'נשואה' : 'נשוי'} ${le(nm(s))}`))); const y = life(i); if (y && !P[i].c) bits.push(y); return bits.filter(Boolean).join(', '); };
   const face = (i) => `<span class="ph${P[i].x ? ' w' : ''}">${P[i].f ? `<img src="img/${P[i].f}.jpg" alt="" draggable="false">` : `<svg><use href="#${P[i].x ? 'woman' : 'man'}"/></svg>`}</span>`;
   function searchBox(box, pick, list = $('.hits', box)) {
     const inp = $('input', box); let hits = [], on = -1;
@@ -742,7 +742,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     add(L('Home', 'מגורים'), (o.l || []).map((x) => esc(any(x))));
     add(L('Active in', 'מקום פעילות'), out.map((x) => esc(any(x))));
     // (his main one, said under his name, is the first of them)
-    const main = o.s && o.s[0] && (o.r || /^Head shl/.test(o.s[0])) && !/^(great-|grand)*(son|daughter|brother|sister|father|mother|uncle|aunt|one of|wife|nephew|niece|relative|cousin|descendant|talmid|chassid)\b/i.test(o.s[0]) ? [o.s] : [];
+    const main = o.s && o.s[0] && (o.r || /^Head shl/.test(o.s[0])) && !/^(the [^’]+’s )?(first |second |third |fourth |fifth |sixth |eldest |oldest |youngest |only |middle )?(great-|grand)*(son|daughter|brother|sister|father|mother|uncle|aunt|one of|wife|nephew|niece|relative|cousin|descendant|talmid|chassid)\b/i.test(o.s[0]) ? [o.s] : [];
     add(L('Positions', 'תפקידים'), [...new Set([...main, ...(o.r || [])].map((x) => esc(one(x))))], 1);
     add(L('Work', 'מלאכה'), o.j ? [esc(o.j.map(one).join(', '))] : []);
     add(L('Learned in', m ? 'למדה ב' : 'למד ב'), (o.y || []).map((x) => esc(one(x))), 1);
@@ -766,7 +766,7 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
     const kin = (j, who, say) => `<button type="button" class="row" data-go="${j}">${face(j)}<span><b${P[j].n[0] || P[j].n[1] ? '' : ' class="un"'}>${esc(P[j].n[0] || P[j].n[1] ? nm(j) : who[P[j].x ? 1 : 0])}</b>${say.filter(Boolean).length ? `<span class="sub">${say.filter(Boolean).join(', ')}</span>` : ''}</span></button>`;
     const wed = (j) => { const m = mate(j); return m != null && (P[m].n[0] || P[m].n[1]) ? esc(L(`Married to ${mid(nm(m))}`, `${P[j].x ? 'נשואה' : 'נשוי'} ${le(nm(m))}`)) : ''; };
     const wedTo = (j) => (P[j].d || P[j].b && P[j].b < 5670 ? wed(j).replace(/^נשואה /, 'נישאה ').replace(/^נשוי /, 'נישא ') : wed(j));
-    const of = (j) => { const f = known(j).find((q) => P[q].n[0] || P[q].n[1]); return f == null ? '' : esc(L(`${P[j].x ? 'daughter' : 'son'} of ${mid(nm(f))}`, `${P[j].x ? 'בת' : 'בן'} ${nm(f)}`)); };
+    const of = (j) => { const f = known(j).find((q) => P[q].n[0] || P[q].n[1]); return f == null ? '' : esc(L(`${P[j].x ? 'bas' : 'ben'} ${mid(nm(f))}`, `${P[j].x ? 'בת' : 'בן'} ${nm(f)}`)); };
     const sec = (t, list, n) => (list.length ? `<section><h2>${t}${n ? `<span>${list.length}</span>` : ''}</h2>${list.join('')}</section>` : '');
     const ms = matesOf(i), ks = kidsOf(i), pa = known(i), bs = byAge(sibs(i)), up_ = pa.length > 1 ? L('Parents', 'הורים') : pa.length ? (P[pa[0]].x ? L('Mother', 'אם') : L('Father', 'אב')) : '';
     const bt = bs.every((j) => P[j].x) ? [L('Sister', 'אחות'), L('Sisters', 'אחיות')] : bs.every((j) => !P[j].x) ? [L('Brother', 'אח'), L('Brothers', 'אחים')] : ['', L('Brothers and sisters', 'אחים ואחיות')];
