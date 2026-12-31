@@ -155,6 +155,12 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - **No counts of shlichus on the tree** (owner: "it makes it like this is what it's all about. This is also just overall a
   Gezhe family tree"): none under the title or in the Families list, which goes by the size of the family, in alphabetical
   order.
+- **The articles, read here** (Dec 31; owner: "Instead of linking to Chabadpedia, you can make some sort of beautiful interface
+  ... present the article locally on the website"): web/article.html?a=<title>, from the tree's and the map profile's
+  Chabadpedia buttons. scripts/articles/build.py makes the wikitext of the tree people's articles into HTML packs
+  (web/data/articles, 128 files; run it after the tree), check.py looks for leftover code. Pictures come from Chabadpedia's
+  own address. Links to people on the tree open here, others there; words linked from everywhere are plain words. The Rebbe's
+  own article isn't put here (its opening has him living), and "אדמו\"ר שליט\"א" outside of quotations is shown with זי״ע.
 - **Chabadpedia's own family charts** (charts.py, after wives.py): 36 families drawn there with characters in a grid, read
   as parents, children and couples. They add whoever and whatever link the tree lacks, join a man who was in twice, and put
   back a generation the tree had skipped. Where an article says otherwise, the article stays (listed in work/family/c.log).

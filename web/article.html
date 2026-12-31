@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="lock.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chabadpedia</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { const t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('shetachim-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400..800&family=Heebo:wght@400..700&display=swap">
+<style>
+/* Chabadpedia's articles, read here (owner, Dec 31: "Instead of linking to Chabadpedia, you can make some sort of beautiful
+   interface when you press Chabadpedia. And you would present the article locally on the website"). A page of a sefer: Frank
+   Ruhl, one column, his picture and particulars beside it on a wide screen and above it on a phone. A footnote's number
+   opens the note at the foot of the screen, a picture opens whole. Data: data/articles (scripts/articles/build.py). */
+:root { --bg: #fbfaf7; --ink: #1d2126; --muted: #6d7075; --hair: #e4e1d9; --soft: #f2efe7; --accent: #1f5fbf; --bar: rgb(251 250 247 / .92); color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #14171a; --ink: #e6e4df; --muted: #9a9c9e; --hair: #2b2f33; --soft: #1e2226; --accent: #8ab8f5; --bar: rgb(20 23 26 / .92); color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #14171a; --ink: #e6e4df; --muted: #9a9c9e; --hair: #2b2f33; --soft: #1e2226; --accent: #8ab8f5; --bar: rgb(20 23 26 / .92); color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 20px/1.72 "Frank Ruhl Libre", "Times New Roman", serif; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+[hidden] { display: none !important; }
+.i { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 12px; background: var(--bar); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 550 15px/1 Heebo, sans-serif; border-bottom: 1px solid transparent; transition: border-color .2s; }
+header.down { border-color: var(--hair); }
+header b { flex: 1; min-width: 0; text-align: center; font-weight: 650; font-size: 16px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .2s; }
+header.down b { opacity: 1; }
+header a, header button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; height: 44px; padding: 0 8px; border-radius: 10px; color: var(--muted); text-decoration: none; }
+header a:hover, header button:hover { color: var(--ink); background: var(--soft); }
+
+main { max-width: 1060px; margin: 0 auto; padding: 10px 22px 90px; }
+h1 { margin: 0 0 20px; font-size: clamp(36px, 9vw, 56px); line-height: 1.08; font-weight: 720; letter-spacing: -.012em; text-wrap: balance; }
+h1 small { display: block; margin-top: 8px; font-size: .42em; line-height: 1.3; font-weight: 450; letter-spacing: 0; color: var(--muted); }
+.lead { margin: 0 0 26px; }
+.lead img { display: block; width: 100%; max-height: 78vw; object-fit: cover; object-position: 50% 20%; border-radius: 14px; cursor: zoom-in; background: var(--soft); }
+figcaption { margin-top: 8px; font: 400 14.5px/1.45 Heebo, sans-serif; color: var(--muted); }
+.side nav { display: none; }
+
+article > :first-child { margin-top: 0; }
+article p { margin: 0 0 .95em; }
+article h2 { margin: 1.75em 0 .5em; font-size: 29px; line-height: 1.2; font-weight: 700; }
+article h3 { margin: 1.5em 0 .4em; font-size: 23px; line-height: 1.25; font-weight: 700; }
+article h4 { margin: 1.3em 0 .3em; font-size: 20px; line-height: 1.35; font-weight: 700; }
+article ul, article ol { margin: 0 0 1em; padding-inline-start: 1.1em; }
+article li { margin: .3em 0; padding-inline-start: .15em; }
+article li::marker { color: var(--muted); }
+article ul ul, article ol ul { margin: .2em 0 .4em; }
+.in { margin-inline-start: 1.2em !important; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a.x { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 22%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a.x:hover { text-decoration-color: var(--ink); }
+i { font-style: normal; } article i, #note i { font: 400 .72em/1 Heebo, sans-serif; color: var(--muted); white-space: nowrap; }
+q { quotes: "”" "“"; }
+q::before { content: "”"; } q::after { content: "“"; }
+blockquote { margin: 1.3em 0; padding: 2px 20px 2px 0; border-inline-start: 0; border-right: 3px solid var(--hair); }
+blockquote p:last-of-type { margin-bottom: 0; }
+cite { display: block; margin-top: 6px; font: 400 15px/1.5 Heebo, sans-serif; color: var(--muted); }
+aside { margin: 1.4em 0; padding: 18px 20px; border-radius: 14px; background: var(--soft); }
+aside h4 { margin: 0 0 6px; } aside p:last-child { margin: 0; }
+.more { font-size: 18px; color: var(--muted); }
+sup { font: 500 12px/1 Heebo, sans-serif; vertical-align: baseline; position: relative; top: -.55em; }
+sup a { display: inline-block; padding: 5px 2px; margin: -5px 0; }
+article figure { margin: 1.3em 0; }
+article figure img { display: block; max-width: 100%; max-height: 74vw; margin: 0 auto; border-radius: 10px; cursor: zoom-in; background: var(--soft); }
+.gal { display: flex; flex-wrap: wrap; gap: 14px 10px; margin: 1.3em 0; clear: both; }
+.gal figure { flex: 1 1 145px; margin: 0; min-width: 0; }
+.gal figure img { width: 100%; height: 170px; max-height: none; object-fit: cover; object-position: 50% 22%; }
+.gal figcaption { font-size: 13.5px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 0 18px; margin: 0 0 26px; padding: 8px 0; border-block: 1px solid var(--hair); font: 400 15.5px/1.5 Heebo, sans-serif; }
+dt { padding: 5px 0; color: var(--muted); } dd { margin: 0; padding: 5px 0; min-width: 0; overflow-wrap: anywhere; }
+.line { margin: 1.3em 0; padding: 14px 18px; border-radius: 14px; background: var(--soft); font: 400 15.5px/1.5 Heebo, sans-serif; clear: both; }
+.line b { display: block; font-weight: 650; } .line span { color: var(--muted); }
+.line p { margin: 6px 0 0; } .line i { display: inline-block; min-width: 56px; font-size: 14px; }
+.tab { overflow-x: auto; margin: 1.3em 0; } table { border-collapse: collapse; font: 400 15px/1.45 Heebo, sans-serif; } td, th { padding: 7px 12px; border-bottom: 1px solid var(--hair); text-align: start; }
+.notes { list-style: none; margin: 3em 0 0 !important; padding: 20px 0 0 !important; border-top: 1px solid var(--hair); font: 400 14.5px/1.6 Heebo, sans-serif; color: var(--muted); clear: both; overflow-wrap: anywhere; }
+.notes li { position: relative; margin: 0 0 7px; padding-inline-start: 34px; }
+.notes li > a:first-child { position: absolute; inset-inline-start: 0; width: 26px; }
+.end { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; font: 550 15px/1 Heebo, sans-serif; }
+.end a { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 11px; background: var(--soft); color: var(--ink); }
+.end a:hover { text-decoration: none; background: var(--hair); }
+.gone { padding: 60px 0; text-align: center; color: var(--muted); }
+
+/* a footnote at the foot of the screen; the parts of the article; a picture whole */
+#note { position: fixed; inset-inline: 0; bottom: 0; z-index: 20; margin: 0 auto; max-width: 640px; max-height: 60vh; overflow: auto; padding: 20px 22px calc(22px + env(safe-area-inset-bottom)); background: var(--bg); border-radius: 18px 18px 0 0; box-shadow: 0 0 0 1px var(--hair), 0 -12px 40px rgb(0 0 0 / .22); font: 400 17px/1.6 Heebo, sans-serif; overflow-wrap: anywhere; animation: rise .22s cubic-bezier(.2, .8, .3, 1); }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+#note > a:first-child { display: none; }
+#parts { position: fixed; inset-inline: 0; top: 56px; z-index: 4; max-height: 70vh; overflow: auto; padding: 8px 14px 18px; background: var(--bg); border-bottom: 1px solid var(--hair); box-shadow: 0 18px 40px rgb(0 0 0 / .16); font: 500 17px/1.35 Heebo, sans-serif; }
+#parts a { display: block; padding: 11px 10px; border-radius: 9px; color: var(--ink); }
+#parts a:hover { background: var(--soft); text-decoration: none; }
+#big { position: fixed; inset: 0; z-index: 30; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: rgb(8 10 12 / .95); color: #fff; cursor: zoom-out; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+#big img { width: 100%; height: 100%; object-fit: contain; padding: 14px; }
+#big div { padding: 0 20px 22px; text-align: center; font: 400 16px/1.45 Heebo, sans-serif; color: #d9dcde; } #big a { color: #fff; }
+
+@media (min-width: 900px) {
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 0 64px; padding: 34px 32px 120px; }
+  h1 { grid-column: 1 / -1; margin-bottom: 30px; }
+  .side { grid-column: 2; grid-row: 2; }
+  .text { grid-column: 1; grid-row: 2; min-width: 0; }
+  .side nav { display: block; position: sticky; top: 84px; padding: 4px 0; font: 450 15.5px/1.35 Heebo, sans-serif; }
+  .side nav a { display: block; padding: 7px 0; color: var(--muted); }
+  .side nav a:hover, .side nav a.on { color: var(--ink); text-decoration: none; }
+  .side nav a.on { font-weight: 600; }
+  .lead img { max-height: 420px; }
+  .side:has(nav a) { display: flex; flex-direction: column; } .side nav { align-self: stretch; }
+  article figure { float: left; clear: left; width: 250px; margin: 6px 30px 18px 0; }
+  article figure img { max-height: 340px; }
+  .gal figure { float: none; width: auto; }
+  .gal figure { flex-basis: 180px; } .gal figure img { height: 210px; }
+  #tocb { display: none; }
+  article :target { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+<header id="bar"><button type="button" id="back"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><b></b><button type="button" id="tocb" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><a id="tree"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><circle cx="5.5" cy="19" r="2.6"/><circle cx="18.5" cy="19" r="2.6"/><path d="M12 7.6V12M5.5 16.4V14a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v2.4"/></svg></a></header>
+<nav id="parts" hidden></nav>
+<main id="m"></main>
+<div id="note" hidden></div>
+<div id="big" hidden></div>
+<script>
+const $ = (q, r = document) => r.querySelector(q);
+let HE = false; try { HE = localStorage.getItem('shetachim-lang') === 'he'; } catch (e) {}
+const L = (en, he) => (HE ? he : en), esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const IMG = 'https://chabadpedia.co.il/images/', SITE = 'https://chabadpedia.co.il/index.php/';
+const thumb = (f) => `${IMG}thumb/${f}/640px-${f.split('/').pop()}`;
+const pack = (s) => { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) h = Math.imul(h ^ b, 0x01000193) >>> 0; return h % 128; };
+const got = {}, load = (n) => got[n] || (got[n] = fetch(`data/articles/${n}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => { delete got[n]; return {}; }));
+let spy = null, cur = null;
+$('#back').setAttribute('aria-label', L('Back', 'חזרה')); $('#tree').setAttribute('aria-label', L('Family tree', 'עץ משפחה')); $('#tocb').setAttribute('aria-label', L('Contents', 'תוכן'));
+
+// where he is in it: which paragraph is at the top (pictures above may not have come yet when he's back)
+const here = () => { const k = [...document.querySelectorAll('article > *')], n = k.findIndex((e) => e.getBoundingClientRect().bottom > 60); return scrollY < 300 || n < 0 ? 0 : [n, Math.round(k[n].getBoundingClientRect().top)]; };
+async function show(t, y = 0) {
+  const a = (await load(pack(t)))[t], m = $('#m'); cur = t; shut();
+  // (Chabadpedia's own names of the Rebbe's family's articles have him living)
+  const w = /^(.*?)\s*\(([^)]*)\)$/.exec(t.replace(/ שליט"א/g, ' זי״ע')), nm = w ? w[1] : t;
+  document.title = nm; $('#bar b').textContent = nm; $('#tree').href = `family.html?p=${encodeURIComponent('~' + t)}`;
+  const out = SITE + encodeURIComponent(t.replace(/ /g, '_'));
+  if (!a) { m.innerHTML = `<div class="gone"><a href="${out}">Chabadpedia</a></div>`; return; }
+  m.innerHTML = `<h1>${esc(nm)}${w ? `<small>${esc(w[2])}</small>` : ''}</h1><div class="side">${a.i ? `<figure class="lead"><img data-f="${a.i}" alt="">${a.c ? `<figcaption>${a.c}</figcaption>` : ''}</figure>` : ''}<div class="dl"></div><nav></nav></div><div class="text"><article>${a.h}</article><div class="end"><a href="${out}" target="_blank" rel="noopener">Chabadpedia</a>${a.e ? `<a href="https://chabadpedia.com/${encodeURIComponent(a.e.replace(/ /g, '_'))}" target="_blank" rel="noopener">English</a>` : ''}</div></div>`;
+  const dl = $('article > dl', m); if (dl) $('.dl', m).append(dl);
+  for (const i of m.querySelectorAll('img[data-f]')) {
+    // (a picture narrower than that has no such copy: then the picture itself; none at all: nothing)
+    i.onerror = () => { if (!i.dataset.o) { i.dataset.o = 1; i.src = IMG + i.dataset.f; } else { const g = i.closest('.gal'); i.closest('figure').remove(); if (g && !g.children.length) g.remove(); } };
+    i.src = thumb(i.dataset.f);
+  }
+  for (const x of m.querySelectorAll('a.x, a.o')) { x.target = '_blank'; x.rel = 'noopener'; }
+  const hs = [...m.querySelectorAll('article > h2')]; hs.forEach((h, k) => { h.id = `s${k + 1}`; });
+  const toc = hs.length > 2 ? hs.map((h) => `<a href="#${h.id}">${esc(h.textContent)}</a>`).join('') : '';
+  $('.side nav', m).innerHTML = toc; $('#parts').innerHTML = toc; $('#tocb').hidden = !toc;
+  spy?.disconnect();
+  if (toc) { spy = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) for (const l of $('.side nav').children) l.classList.toggle('on', l.hash === `#${e.target.id}`); }, { rootMargin: '-70px 0px -65% 0px' }); hs.forEach((h) => spy.observe(h)); }
+  const to = y && document.querySelectorAll('article > *')[y[0]];
+  scrollTo(0, 0); if (to) { const put = () => scrollBy(0, to.getBoundingClientRect().top - y[1]); put(); let n = 0; const early = [...m.querySelectorAll('img')].filter((i) => i.compareDocumentPosition(to) & 4); const user = () => { n = 1; }; addEventListener('touchstart', user, { once: true, passive: true }); addEventListener('wheel', user, { once: true, passive: true }); for (const i of early) { i.loading = 'eager'; i.addEventListener('load', () => { if (!n) put(); }); } }
+  bar();
+}
+const bar = () => $('#bar').classList.toggle('down', scrollY > 90);
+const shut = () => { let any = false; for (const q of ['#note', '#parts', '#big']) if (!$(q).hidden) { $(q).hidden = true; any = true; } return any; };
+addEventListener('scroll', bar, { passive: true });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+$('#back').onclick = () => { if (history.state?.in || (document.referrer && new URL(document.referrer).origin === location.origin)) history.back(); else location.href = $('#tree').href; };
+$('#tocb').onclick = (e) => { e.stopPropagation(); const h = !$('#parts').hidden; shut(); $('#parts').hidden = h; };
+document.addEventListener('click', (e) => {
+  const im = e.target.closest('main img');
+  if (im) { shut(); const c = im.parentNode.querySelector('figcaption'); $('#big').innerHTML = `<img src="${im.currentSrc || im.src}" alt="">${c ? `<div>${c.innerHTML}</div>` : '<div></div>'}`; const full = new Image(); full.onload = () => { const b = $('#big img'); if (b) b.src = full.src; }; full.src = IMG + im.dataset.f; $('#big').hidden = false; return; }
+  const a = e.target.closest('a');
+  if (a && a.closest('sup')) { e.preventDefault(); const n = document.getElementById(a.hash.slice(1)), was = !$('#note').hidden && $('#note').dataset.n === a.hash; shut(); if (n && !was) { $('#note').innerHTML = n.innerHTML; $('#note').dataset.n = a.hash; $('#note').hidden = false; $('#note').scrollTop = 0; } return; }
+  if (a && a.getAttribute('href')?.startsWith('#')) { e.preventDefault(); shut(); document.getElementById(a.hash.slice(1))?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
+  if (a && a.getAttribute('href')?.startsWith('?a=') && !e.metaKey && !e.ctrlKey && !e.button) { e.preventDefault(); const t = new URLSearchParams(a.getAttribute('href')).get('a'); history.replaceState({ ...history.state, y: here() }, ''); history.pushState({ in: 1 }, '', `?a=${encodeURIComponent(t)}`); show(t); return; }
+  if (!e.target.closest('#note, #parts')) shut();
+});
+const at = () => new URLSearchParams(location.search).get('a') || '';
+addEventListener('popstate', (e) => { if (at() !== cur) show(at(), e.state?.y || 0); });
+history.scrollRestoration = 'manual';
+addEventListener('pagehide', () => history.replaceState({ ...history.state, y: here() }, ''));
+show(at(), history.state?.y || 0);
+</script>
+</body>
+</html>

@@ -159,6 +159,9 @@ for i in order:
     s=site(i)
     for cid,q in s:
         f,m=par(i,'pf'),par(i,'pm'); fm[f"{cid}|{q['firstName']} {q['lastName']}".strip()]=[N[i],N[f] if f is not None else -1,N[m] if m is not None else -1]
+# (the fourth: his article on Chabadpedia, read on web/article.html; not the Rebbe's)
+for k,v in fm.items():
+    if out[v[0]].get('a') and out[v[0]]['n'][0]!='The Rebbe': fm[k]=[*v,out[v[0]]['a']]
 json.dump(fm,open(R+'web/data/family-map.json','w'),ensure_ascii=False,separators=(',',':'))
 import random
 r=random.Random(5)
