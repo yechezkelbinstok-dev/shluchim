@@ -3310,6 +3310,24 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mydgvr32xo9",
+   "t": "2027-01-01T20:50",
+   "at": "e:mydgvekdsme",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "David",
+    "Lakein",
+    "דוד",
+    "לייקין"
+   ],
+   "label": "David Lakein, brother of Meyer Lakein",
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
