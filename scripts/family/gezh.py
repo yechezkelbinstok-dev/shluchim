@@ -79,8 +79,13 @@ for _ in range(14):
 # nothing - because a family can be as gezh as they come with none of it, and descent from the
 # Mitteler Rebbe does not make a family gezh. The profile says whom a man descends from on its own
 # line, which is where that belongs.
-WORTH={'chossid-russia':.9,'chossid-frierdiker':.6,'chossid':.15,
-       'tt-russia':.5,'jail':.6,'anash-rov':.35,'old-yishuv':.4}
+# Being a chossid in Russia of the Rebbeim is what makes a line anash, and that is the whole base
+# of the reading already, so paying much for it again counts one fact twice; and nearly everyone in
+# Lubavitch then has it, so it dates a family rather than telling it apart. Sitting in Siberia and
+# learning in the underground Tomchei Tmimim are the things beyond that - costly, rare and chosen -
+# so they weigh the most.
+WORTH={'jail':.9,'tt-russia':.7,'chossid-russia':.45,'old-yishuv':.4,'anash-rov':.4,
+       'chossid-frierdiker':.3,'chossid':.1}
 ONCE=set()
 def score(i,deep=14):
     """how much of his ancestry is anash, how far it is traced, and the small things"""
