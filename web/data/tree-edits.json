@@ -3410,6 +3410,24 @@
      "Chana Ida Lakein"
     ]
    }
+  },
+  {
+   "id": "mydgxj06sgh",
+   "t": "2027-01-01T20:51",
+   "at": "e:mydgqalxqyc",
+   "do": "add",
+   "rel": "wife",
+   "n": [
+    "Sara",
+    "Lakein",
+    "שרה",
+    "לייקין"
+   ],
+   "label": "Sara Lakein, wife of Kalman Zev Wolf Lakein",
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
