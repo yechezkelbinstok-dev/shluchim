@@ -3037,6 +3037,25 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mycl11f00h7",
+   "t": "2027-01-01T05:58",
+   "at": "e:myca16fk7yn",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "Sholom Ber",
+    "Levin",
+    "שלום בער",
+    "לוין"
+   ],
+   "label": "Sholom Ber Levin, brother of Zalman Levin",
+   "b": 5784,
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
