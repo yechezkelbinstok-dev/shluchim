@@ -392,7 +392,7 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
 <div id="veil" hidden></div>
 <div id="pic" role="dialog" aria-modal="true" hidden></div>
 <div id="toast" role="status" hidden></div>
-<script src="tree-edit.js?v=3"></script>
+<script src="tree-edit.js?v=4"></script>
 <script>
 (async () => {
   const HE = document.documentElement.lang === 'he';
@@ -1363,8 +1363,10 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
     }
     if (e.dx) e.dx.addEventListener('change', () => { e.d1.parentNode.hidden = !e.dx.checked; if (!e.dx.checked) e.d.value = e.d1.value = e.d2.value = ''; f.look_d(0); });
   }
+  // (a name put in all in small letters gets its capitals: levi yitzchok -> Levi Yitzchok)
+  const caps = (t) => (/[a-z]/.test(t) && t === t.toLowerCase() ? t.replace(/(^|[\s(-])([a-z])/g, (_, a, b) => a + b.toUpperCase()) : t);
   const took = (f, x) => {
-    const e = f.elements, t = (n) => (e[n] ? clean_(e[n].value) : ''), o = { n: ['g', 'f', 'hg', 'hf'].map(t) };
+    const e = f.elements, t = (n) => (e[n] ? (/^h?[gfm]$/.test(n) ? caps : String)(clean_(e[n].value)) : ''), o = { n: ['g', 'f', 'hg', 'hf'].map(t) };
     if (x) { const m = [t('m'), t('hm')]; o.m = HE ? [m[1] || spell(m[0], true, 1), m[0]] : [m[0], m[1] || (m[0] ? spell(m[0], false, 1) : '')]; if (!o.m[0] && !o.m[1]) o.m = null; }
     for (const q of ['b', 'd']) { const r = q === 'b' || e.dx.checked ? dayIn(e, q) : {}; o[q] = r.y || (q === 'd' && e.dx.checked ? 1 : null); if (r.h) o[`${q}d`] = { h: r.h, ...(r.g ? { g: r.g } : {}), by: r.by }; }
     if (e.l) { const l = clean_(e.l.value), z = l ? D.pl.find((y) => y[HE ? 1 : 0] === l || y[HE ? 0 : 1] === l) : null; o.l = !l ? null : z ? [z[0], z[1]] : HE ? [spell(l, true, 1), l] : [l, spell(l, false, 1)]; }
@@ -1384,7 +1386,7 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
     open_(`<h2>${esc(nm(i))}</h2><div class="chips">${adds.map((r) => `<button type="button" data-add="${r}">${ic('plus')}${REL[r][0]}</button>`).join('')}</div>
       <form>${nameFields(v, p.x, née)}${yearFields(p.b, p.d, p.c ? null : home(i), dayOf(i, 'b'), dayOf(i, 'd'))}<button class="do" disabled>${L('Save', 'שמירה')}</button></form>
       ${kin.length ? `<section>${kin.map(([q, w, k]) => `<div class="row">${face(q)}<span><b>${esc(named(q) ? nm(q) : w)}</b><span class="sub">${w}</span></span><button type="button" class="off" data-off="${k},${q}">${L('Unlink', 'ניתוק')}</button></div>`).join('')}</section>` : ''}
-      <section class="lk"><button type="button" data-tie>${L('Connect to…', 'קישור אל…')}</button><button type="button" data-same>${L('Same person as…', 'אותו אדם כמו…')}</button><button type="button" data-drop>${L('Remove from the tree', 'הסרה מהאילן')}</button></section>
+      <section class="lk"><button type="button" data-tie>${L('Connect to…', 'קישור אל…')}</button><button type="button" data-same>${L('Same person as…', 'אותו אדם כמו…')}</button>${kidsOf(i).length || (p.s || []).length ? '' : `<button type="button" data-sex>${p.x ? L('Change to male', 'שינוי לזכר') : L('Change to female', 'שינוי לנקבה')}</button>`}<button type="button" data-drop>${L('Remove from the tree', 'הסרה מהאילן')}</button></section>
       <section class="st"></section>`, esc(nm(i)));
     const fm = $('form', veil), go_ = $('.do', fm); towns(); follow(fm, v); status(); const o0 = took(fm, p.x);
     fm.addEventListener('input', () => { go_.disabled = false; });
@@ -1404,7 +1406,8 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
         const [k, q_] = off.dataset.off.split(','), q = +q_, lb = `${nm(i)}, ${mid(nm(q))}`;
         const o = k === 's' ? change(i, { do: 'uncouple', to: wayTo(q), label: lb }) : k === 'p' ? change(i, { do: 'less', q: q === f ? 'f' : 'm', label: lb }) : change(q, { do: 'less', q: (P[q].p || []).every((z) => z < 0 || z === i || (P[i].s || []).includes(z)) ? 'fm' : p.x ? 'm' : 'f', label: lb });
         if (make([o], { at: i })) edit(i);
-      } else if (on('same')) same(i);
+      } else if (on('sex')) { if (make([change(i, { do: 'set', set: { x: p.x ? 0 : 1 }, label: nm(i) })], { at: i })) shut(); }
+      else if (on('same')) same(i);
       else if (on('tie')) tie(i);
       else if (on('drop')) { const b = on('drop'); if (!b.classList.contains('sure')) { b.classList.add('sure'); return; } const n = [f, m, ...(p.s || []), ...KIDS[i]].find((q) => q >= 0); if (make([change(i, { do: 'drop', label: nm(i) })], { at: i, next: n })) shut(); } else more_(e);
     };
@@ -1412,15 +1415,19 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
   // (the towns known here, to pick from)
   const towns = () => { if ($('#towns')) return; const d = document.createElement('datalist'); d.id = 'towns'; d.innerHTML = [...new Set(D.pl.map((x) => x[HE ? 1 : 0]).filter(Boolean))].map((x) => `<option value="${esc(x)}">`).join(''); document.body.append(d); };
   // a relative: somebody new, or somebody who stands on the tree already (found as the name is typed)
-  function addTo(i, rel) {
+  function addTo(i, rel, held) {
     const p = P[i], x = REL[rel][1], v = parts(i), [f, m] = p.p || [-1, -1], ms = (p.s || []).filter(named), up_ = f >= 0 && named(f) ? f : -1;
     const fam = rel === 'wife' || rel === 'mom' ? (rel === 'mom' && up_ >= 0 ? parts(up_) : v) : rel === 'husb' ? ['', '', '', ''] : rel === 'bro' || rel === 'sis' || rel === 'dad' ? (p.x ? (up_ >= 0 ? parts(up_) : p.m ? ['', p.m[0], '', p.m[1]] : v) : v) : p.x ? (p.s && p.s.length ? parts(p.s[0]) : ['', '', '', '']) : v;
     const t = ofWhom(rel, i), many = /son|dau|bro|sis/.test(rel);
-    open_(`${backBt}<h2>${esc(t)}</h2><form>${nameFields(['', fam[1], '', fam[3]], x, ['', ''])}<div class="hits on" hidden></div>${yearFields('', 0, '')}
+    const two = /son|dau/.test(rel) ? ['son', 'dau'] : ['bro', 'sis'], pick_ = many ? `<div class="seg">${two.map((r) => `<label><input type="radio" name="sx" value="${r}"${r === rel ? ' checked' : ''}><span>${REL[r][0]}</span></label>`).join('')}</div>` : '';
+    open_(`${backBt}<h2>${esc(t)}</h2><form>${pick_}${nameFields(['', fam[1], '', fam[3]], x, ['', ''])}<div class="hits on" hidden></div>${yearFields('', 0, '')}
       ${/son|dau/.test(rel) && ms.length > 1 ? `<div class="fl wd"><span>${P[ms[0]].x ? REL.mom[0] : REL.dad[0]}</span><div class="seg">${ms.map((j, n) => `<label><input type="radio" name="by" value="${j}"${n ? '' : ' checked'}><span>${esc(first(j))}</span></label>`).join('')}</div></div>` : ''}
       <div class="dos"><button class="do">${L('Save', 'שמירה')}</button>${many ? `<button class="do alt" value="more">${L('Save and add another', 'שמירה והוספת עוד')}</button>` : ''}</div></form>`, esc(t));
     const fm = $('form', veil), e = fm.elements, list = $('.hits', fm); towns();
-    e[HE ? 'f' : 'hf'].dataset.auto = '1'; follow(fm);
+    e[HE ? 'f' : 'hf'].dataset.auto = '1';
+    if (held) { for (const [n, y] of held.v) if (e[n]) e[n].value = y; if (held.dx) { e.dx.checked = true; e.d1.parentNode.hidden = false; } for (const n of ['g', 'f', 'hg', 'hf']) if (held.auto.includes(n)) e[n].dataset.auto = '1'; else delete e[n].dataset.auto; }
+    follow(fm);
+    fm.querySelectorAll('[name=sx]').forEach((z) => z.addEventListener('change', () => addTo(i, z.value, { v: ['g', 'f', 'hg', 'hf', 'b', 'b1', 'b2', 'd', 'd1', 'd2', 'l'].filter((n) => e[n]).map((n) => [n, e[n].value]), dx: e.dx.checked, auto: fm.auto() })));
     const near = [], g = e[HE ? 'hg' : 'g'], fa = e[HE ? 'hf' : 'f'];
     // (whom he could be: not himself, nor one of his own, nor one whose father is somebody else)
     const fits = (j) => j !== i && !!P[j].x === !!x && !P[j].gone && wayTo(j) && !P[j].r && !KIDS[i].includes(j) && !(p.p || []).includes(j) && !(p.s || []).includes(j) && !(many && known(j).some((q) => named(q) && (rel === 'son' || rel === 'dau' ? q !== i && !(p.s || []).includes(q) : !(p.p || []).includes(q))));

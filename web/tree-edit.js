@@ -12,6 +12,7 @@
      join     to: the two are one person (one: only these two; else whoever stands twice about them too)
      drop     taken off the tree
      undo     what: the ID of the change taken back
+   (after 1: put right later, when a batch of changes was gone over; the change it puts right stays as it was made)
    and, for going over them later (scripts/family/edits.py): was, what stood there before; auto, the names the page filled in by itself */
 (function (root) {
   const REPO = 'yechezkelbinstok-dev/shluchim', FILE = 'web/data/tree-edits.json', LOCAL = 'shetachim-tree-edits', KEYK = 'shetachim-gh-key';
