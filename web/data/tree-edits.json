@@ -2999,6 +2999,25 @@
      "Boruch Sholom Schwei"
     ]
    }
+  },
+  {
+   "id": "myckv9mt4k5",
+   "t": "2027-01-01T05:54",
+   "at": "a:אהרן יעקב שוויי>k:ברוך שלום שווי",
+   "do": "add",
+   "rel": "son",
+   "n": [
+    "Shlomo",
+    "Schwei",
+    "שלמה",
+    "שוויי"
+   ],
+   "label": "Shlomo Schwei, son of Boruch Sholom Schwei",
+   "b": 5769,
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
