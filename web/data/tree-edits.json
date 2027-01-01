@@ -3133,6 +3133,24 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "myd2ocpzjut",
+   "t": "2027-01-01T14:12",
+   "at": "a:יצחק זאב וולפא>f>f>f>m>m",
+   "label": "Chana- daughter of Gra, daughter of the Vilna Gaon",
+   "do": "of",
+   "f": "a:אליהו (פלוטקעס) ריבלין>f>f>f>k:יששכר דב בער>k:שלמה זלמן>k:הגרא",
+   "m": "a:אליהו (פלוטקעס) ריבלין>f>f>f>k:יששכר דב בער>k:שלמה זלמן>k:הגרא>w:חנה",
+   "was": {
+    "n": [
+     "Chana- daughter of Gra",
+     ""
+    ],
+    "s": [
+     "Shlomo Zalman Kretchmer"
+    ]
+   }
   }
  ]
 }
