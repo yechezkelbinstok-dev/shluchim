@@ -3114,6 +3114,25 @@
     ],
     "d": 1
    }
+  },
+  {
+   "id": "myclmju2wsg",
+   "t": "2027-01-01T06:15",
+   "at": "a:אליעזר ונגר>k:חנה צפתמן>w:משה צפתמן",
+   "do": "add",
+   "rel": "son",
+   "n": [
+    "Yaakov Dov",
+    "Tzfasman",
+    "יעקב דב",
+    "צפתמן"
+   ],
+   "label": "Yaakov Dov Tzfasman, son of Moshe Tzfasman",
+   "b": 5769,
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
