@@ -40,13 +40,18 @@ def trim(ws):
         if len(out)==4: break
     return out
 def find(raw):
+    # Two words are not a name here: the tree holding exactly one Chaim Dovid says nothing about
+    # which Chaim Dovid a booklet means, so three words are the least that will do.
+    #
+    # Nor is the spelling bridged any more. Dropping the vowel letters was meant to let פוטרפס meet
+    # פוטערפאס, but it also brings חיים down to חמ, and so does חמו, and Schneur Zalman Chaim of
+    # Tomchei Tmimim became a man named Hamo. Two names that differ by a letter in Hebrew are
+    # usually two names, and no rule told them apart, so the letters have to match as they stand.
+    # Fewer facts are taken this way and every one of them is the right man.
     w=trim(hb(raw).split())
     if not w or ' '.join(w) in NOTAMAN: return None,'not a man'
+    if len(w)<3: return None,'too little name'
     for n in range(min(4,len(w)),2,-1):
-        ids=LOOSE.get(key(w[:n]))
-        if ids and len(ids)==1: return next(iter(ids)),'ok'
-        if ids: return None,'several of the name'
-    for n in range(min(4,len(w)),1,-1):
         ids=EXACT.get(' '.join(w[:n]))
         if ids and len(ids)==1: return next(iter(ids)),'ok'
         if ids: return None,'several of the name'
@@ -62,7 +67,7 @@ def prof(i):
         f=R+'web/data/people/%d.json'%n
         PEOPLE[n]=[json.load(open(f,encoding='utf8')) if os.path.exists(f) else {},False]
     return PEOPLE[n]
-c=collections.Counter()
+c=collections.Counter(); DONE=[]
 for kind in ('jail','learn'):
     for raw,b in L[kind]:
         i,why=find(raw)
@@ -81,6 +86,47 @@ for kind in ('jail','learn'):
         else:
             if 'Tomchei' in t: c['Tomchei Tmimim: already said']+=1; continue
             q.setdefault('y',[]).append(list(TT)); c['Tomchei Tmimim: added']+=1; pk[1]=True
+# The years the booklets give. A year only goes on a man the tree has none for, and only if it
+# sits right with the rest of his family - a father is twelve to seventy years older than his son,
+# and nobody lives past a hundred and ten. The booklets name a lot of famous men in passing, and the
+# year beside a name is as often the year of the story being told as the year he was born, so a year
+# that quarrels with his own family is the reading being wrong, not the family.
+Y=json.load(open(R+'data/teshuros-dates.json'))
+KIDS=collections.defaultdict(list)
+for k,q in enumerate(P):
+    for z in (q.get('p') or []):
+        if z is not None and z>=0: KIDS[z].append(k)
+def sits(i,kind,y):
+    q=P[i]
+    b,d=q.get('b'),q.get('d')
+    if kind=='born':
+        if d and not (0<d-y<=110): return False
+        for z in (q.get('p') or []):
+            if z is not None and z>=0 and P[z].get('b') and not (12<=y-P[z]['b']<=70): return False
+        for z in KIDS.get(i,()):
+            if P[z].get('b') and not (12<=P[z]['b']-y<=70): return False
+    else:
+        if b and not (0<y-b<=110): return False
+        for z in KIDS.get(i,()):
+            if P[z].get('b') and y<P[z]['b']: return False     # (he did not pass away before his child was born)
+    return True
+for kind in ('born','died'):
+    f='b' if kind=='born' else 'd'
+    for raw,y,b_,said in Y[kind]:
+        i,why=find(raw)
+        if i is None: c[kind+': '+why]+=1; continue
+        if P[i].get(f): c[kind+': the tree has one']+=1; continue
+        if not sits(i,kind,y): c[kind+': quarrels with his family']+=1; continue
+        pk=prof(i); pk[0].setdefault(str(i),{})
+        P[i][f]=y; c[kind+': added']+=1; pk[1]=True
+        DONE.append([i,kind,y,b_])
 for n,(o,hit) in PEOPLE.items():
     if hit: json.dump(o,open(R+'web/data/people/%d.json'%n,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 for k,v in sorted(c.items()): print('%-32s %d'%(k,v))
+nm=lambda i:(P[i]['n'][0] or P[i]['n'][1] or '?')
+for i,kind,y,b_ in DONE: print('   %-5s %-5d %-28s %s'%(kind,y,nm(i)[:28],b_[:34]))
+if any(x[1] in ('born','died') for x in DONE):
+    F=json.load(open(R+'web/data/family.json'))
+    for i,kind,y,b_ in DONE:
+        if kind in ('born','died'): F['p'][i]['b' if kind=='born' else 'd']=y
+    json.dump(F,open(R+'web/data/family.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
