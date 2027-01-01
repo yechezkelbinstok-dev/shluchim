@@ -3292,6 +3292,24 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mydgvekdsme",
+   "t": "2027-01-01T20:50",
+   "at": "e:mydgtzqurk2",
+   "do": "add",
+   "rel": "son",
+   "n": [
+    "Meyer",
+    "Lakein",
+    "מאיר",
+    "לייקין"
+   ],
+   "label": "Meyer Lakein, son of Berel Feivel Richard Lakein",
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
