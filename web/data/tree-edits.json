@@ -2870,6 +2870,25 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "myckk84avty",
+   "t": "2027-01-01T05:45",
+   "at": "a:אברהם מיכאל פלינט>k:יעקב שמעון פלינט>k:מנחם מענדל פלינט",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "Dovber",
+    "Flint",
+    "דובער",
+    "פלינט"
+   ],
+   "label": "Dovber Flint, brother of Menachem Mendel Flint",
+   "b": 5773,
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
