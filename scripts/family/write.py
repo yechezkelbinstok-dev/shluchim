@@ -22,7 +22,7 @@ fsrc={(c,x['person']):x['source'] for x in D['people'] for c in x['centers']}
 for i,F,b,name in A['nees']:
     m=MP[i]; h=MP[m['sp']]['k'] if m['sp'] is not None else None
     if not h: continue
-    cs=[c for c in m['ls'] if not P(c,m['k']).get('nee') and P(c,h)]
+    cs=[c for c in m['ls'] if (m['k'],c) not in BLOCK and not P(c,m['k']).get('nee') and P(c,h)]
     if not cs: continue
     s=src.get(i) or next((fsrc[(c,m['k'])] for c in m['ls'] if (c,m['k']) in fsrc),None)
     if not s: continue

@@ -1,5 +1,13 @@
 # Family tree: where the work stopped (Dec 31, 2026)
 
+**Stopped mid-build (Jan 1, 00:12 UTC).** On this session's branch only, not live: 34 Israeli houses moved, 67 fathers and 41 maiden names on the cards,
+mazal tov pages up to 250. The tree files are still the live ones (39,836 people): `run.sh fast` makes the new ones (about 40,100). Before that, in lchaim.py:
+kin() refuses a father when any of the post's towns is in MANY, and towns are now merged from two posts, so Moshe Geisinsky (Bethesda / Los Angeles) lost
+Sender: count only the towns not in MANY. "Isroeil" (Belinow) isn't read as Yisroel. Abba Deitsch counts as a groom himself because of Abie Deitsch (2021),
+so Nissan Deutsch and Shaina Hoch fall out: a line in lchaim-fathers.txt. The scripts use fixed paths: a copy of the folder still writes here.
+**Geni, no form needed (not tried, it takes his login):** logged in, geni.com/api/profile/search?names=NAME, then /api/profile-ID/ancestors?generations=20
+or /immediate-family opens in the browser; he saves the page and sends it. Living people are private. To check and fill gaps, not to copy Geni.
+
 ## Editing on the tree itself: where it stands (Dec 31, last thing done)
 
 - Live: Edit on anybody (web/family.html, web/tree-edit.js): add, change, connect two who are here, make two one (which is right, who else stands twice), unlink, remove, undo. "All N descendants" opens every branch (drawFull/scene).
@@ -37,17 +45,17 @@ Read this first, then the family section of `HANDOFF.md`. The work goes on: the 
 
 He wants all of it done without being asked again ("Do everything"). The order:
 
-1. **The rest of COLlive's mazal tov lists** (fathers: "ben R'", "bas R'"). Read: pages 2-26, about 70 of 27-510, nearly all of 511-787. Still to read, about 430: most of 27-510, 653-660, 556, 677, 680-683, 687, 690, 695, 698, 702, 706, 775, 788, 789 (`https://collive.com/mazel-tov/page/N/`; the numbers drift as new posts come). One page at a time: five at once got 429. Firecrawl batch with concurrency 1, about 5 seconds a page. `tools/join.py` puts what's read into one file {"collive/N": markdown}, `python3 -I scripts/family/mazal.py FILE` adds it to `data/mazal.json` (what's there stays), then `run.sh`. The raw pages stay out of the repo.
+1. **The rest of COLlive's mazal tov lists** (fathers: "ben R'", "bas R'"). Read: pages 2-150 (Dec 31; not 56, 58, 87, 95, 108, 118, 120-122, 133, 134, 137, 139, 148, which answered 429), about 70 of 151-510, nearly all of 511-787. Still to read: the rest of 151-510, 653-660, 556, 677, 680-683, 687, 690, 695, 698, 702, 706, 775, 788, 789 (`https://collive.com/mazel-tov/page/N/`; the numbers drift as new posts come). One page at a time: five at once got 429. Firecrawl batch with concurrency 1, about 5 seconds a page. One file {"collive/N": markdown}, `python3 -I scripts/family/mazal.py FILE` adds it to `data/mazal.json` (what's there stays; two posts of one couple share the fathers either names), then `run.sh`. The raw pages stay out of the repo.
 2. **Yizkor: read and entered (Dec 31).** All 232 notices whose person is on the tree were read: dates, parents, spouses, brothers and sisters, children (`teshuros.txt`, keys yizf-5780 … yizf-5786). In `yizkor.csv` "read" marks them; the 49 "unsure" still wait for who it is, and 5779's page is laid out otherwise (https://collive.com/yizkor-the-souls-we-lost-in-5779). Left apart, the name alone wasn't enough: Bruchy Winterfeld (Nof's daughter by the notice, née Moskowitz by the map), Debby Jerufi (Mizrahi), Reuven Blau (husband of Devorah Leah née Kuperman; another Reuven is Chaim Moshe Yehuda Blau's), Menachem Mendel Bluming of Potomac (not the one who passed away in 5784).
 3. **Geni.** The app form's Submit did nothing on his phone. The way round it, given to him Dec 31: his own export, geni.com/gedcom/export > Forest > GEDCOM 5.5, and he sends the .ged file (free account: up to 4 times the people he added, 5,000 at most; if a relative added most of them, the relative exports). When it comes: compare with the tree and enter by hand; the file itself never goes into this public repo.
-4. `python3 scripts/family/write.py --write`: fathers and maiden names found since go to the map's cards (Hebrew too). Not run since the mazal tov lists came in.
+4. `python3 scripts/family/write.py --write` (then `node scripts/build-hebrew.mjs`): fathers and maiden names found since go to the map's cards. Run Dec 31: 67 fathers, 41 maiden names. Again after the lists in 1.
 5. "Mistakes still to fix", "Ancestry still to add" below, and:
    - "Rivka Cohen", wife of Mendel Cohen of Salford (308001/421156), of Menachem Mendel Cohen of Be'er Sheva (118035) and of Mendi Cohen of Tel Aviv (760436), is three women: `part`.
    - Not the same man, though the name is: Mendel Slonim ben Aaron of Binghamton, Mendel Kaplan ben Levi, Yankele Raskin ben Yeruchim (OTHER FATHER in lc.log).
    - Rosenfeld of Zurich, Hazan of Rome, Weiss of Charlotte, Greenberg of Cleveland, Shmotkin of Milwaukee: two fathers in one town, so their children stand without parents till a post names the father. Shmuel Posner's daughter Chaya Hecht too.
    - Zhurba: Avraham as Mendel's father rests on his being the one Zhurba found in Montreal's community; the owner hasn't confirmed it. A Mushka Zhurba (Beth Rivkah Montreal) is likely Mendel's sister: not on the tree.
    - Chaya Mushka Mayzlesh (Mendel Wolowik, 2017), Blumi Alpern; name likeness only: Yankel Wilansky, Pushnitz, Braverman, Shuchat.
-6. **The map** (tasks from before; the postings' years and Cunin's name over Nevada are done, Dec 31): a flagship star for one-house shetachim; flagships of sub-shetachim; the top bar and settings menu (he disliked the floating header: "scared you might screw things up"); start years for 158 undated houses.
+6. **The map** (tasks from before; the postings' years, Cunin's name over Nevada and the Israeli houses in the wrong town are done, Dec 31): a flagship star for one-house shetachim; flagships of sub-shetachim; the top bar and settings menu (he disliked the floating header: "scared you might screw things up"); start years for 158 undated houses.
 
 **No made-up rules.** Women, children and drawings are in with the photos (Dec 31), everybody on the map is on the tree whether his family is known or not, and nobody is kept off for his age. None of those rules was the owner's. Before writing "left out" anywhere, ask whether he said it.
 

@@ -73,7 +73,32 @@ try: _o=json.load(open(ROOT+'/data/mazal.json'))
 except FileNotFoundError: _o={'e':[],'b':[]}
 _k=lambda x:json.dumps([x.get('u'),x['g'][:2],x['k'][:2],x['d']],ensure_ascii=False)
 for new,old in((E,_o['e']),(B,_o['b'])):
-    h={_k(x) for x in new}; new+=[x for x in old if _k(x) not in h]
+    h={_k(x):x for x in new}
+    for x in old:   # (a page read again keeps the fathers its entries had from the other site)
+        for w in('gf','kf'):
+            if _k(x) in h and x.get(w) and not h[_k(x)].get(w): h[_k(x)][w]=x[w]
+    new+=[x for x in old if _k(x) not in h]
 E.sort(key=lambda x:x['d']); B.sort(key=lambda x:x['d'])
+# (a town told where the father goes isn't a father; "Yosef & Yaffie" is Yosef; "Northbrook IL" is "Northbrook, IL")
+for x in E:
+    for z,w in(('g','gf'),('k','kf')):
+        v=x.get(w)
+        if v and re.search(r',\s*\S',v):
+            del x[w]
+            if not x[z][2]: x[z][2]=v
+        elif v: x[w]=re.split(r'\s+(?:&|and)\s+',v)[0]
+        x[z][2]=re.sub(r'(?<=[a-z]) ([A-Z]{2})$',r', \1',x[z][2])
+# (one couple posted by two sites, one naming the fathers and one not, or a name spelled two ways: each entry has what the
+# other tells; then the same names in one month are one entry)
+_l=lambda x:re.sub(r'[^a-z]','',x.lower())
+_day=lambda d:int(d[:4])*365+int(d[5:7])*30+int(d[8:10]) if d else 0
+_by={}
+for x in E: _by.setdefault((_l(x['k'][0]),_l(x['k'][1])),[]).append(x)
+for L in _by.values():
+    for x in L:
+        for y in L:
+            if x is y or abs(_day(x['d'])-_day(y['d']))>45 or not(_l(x['g'][0])==_l(y['g'][0]) or _l(x['g'][1])==_l(y['g'][1])): continue
+            for w in ('gf','kf'):
+                if y.get(w) and not x.get(w): x[w]=y[w]
 seen=set(); E=[x for x in E if not((k:=json.dumps([x['g'],x['k'],x['d'][:7]]))in seen or seen.add(k))]
 json.dump({'e':E,'b':B},open(ROOT+'/data/mazal.json','w'),ensure_ascii=False,separators=(',',':')); print(len(E),'engagements, with a father',sum(1 for x in E if x.get('gf') or x.get('kf')),'|',len(B),'births',dict(st))

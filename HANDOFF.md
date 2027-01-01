@@ -629,13 +629,13 @@ confusing".
   `parentsLink` says "his parents" / "הוריו" for a man, and the one leading a card has it on his own line. The owner's
   background (Chitrik sent one, Duchman the other) is not for the cards ("no need to include").
 
-## ▶ Dec 27: region lines end at the coast; Israeli houses in the wrong town (PARKED, half done)
+## ▶ Dec 27: region lines end at the coast; Israeli houses in the wrong town (DONE Dec 31: 34 fixed in data/extra-centers.json `fixes`, by the street addresses on their chabad.org pages, `https://www.chabad.org/jewish-centers/ID`)
 
 - Region lines (`sub-line`, `sub-line3`) now sit under the street map's water, like the shades: a line between two
   regions ends at the real coast instead of running out to where the coarser coast it was cut to lies offshore (owner,
   on Tel Aviv's: "a lot of stuff going into the C too much instead of ending at the border properly"). The borders
   between shetachim were checked (Rhode Island/Connecticut, New York Bay, Rosh HaNikra) and already end at the coast.
-- PARKED (owner, Dec 27: "Put the towns thing to the side for now. Save whatever you have."): chabad.org puts some
+- DONE Dec 31 (parked Dec 27: "Put the towns thing to the side for now. Save whatever you have."): chabad.org puts some
   Israeli houses in the wrong town, its geocoder matching a street name in another city. Found so far (fix each with a
   `fixes` entry in data/extra-centers.json, at its listed town or the neighbourhood its name gives, approx):
   Herzliya's flagship Chabad of Hertzliya 6675499 and Gan Chabad 119387 (both in Ra'anana), Gan Chabad 119386 (east of

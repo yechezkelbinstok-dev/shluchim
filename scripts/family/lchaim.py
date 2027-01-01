@@ -26,7 +26,7 @@ for x in MZ['e']:
         for z in('gf','kf'):
             if x.get(z) and len(x[z])>len(e.get(z,'')): e[z]=x[z]
         for z in 'gk':
-            if not e[z][2]: e[z][2]=x[z][2]
+            if x[z][2] and x[z][2] not in e[z][2]: e[z][2]=(e[z][2]+' / '+x[z][2]).strip(' /')   # (Stanford by the one site, Palo Alto by the other)
     if not h: x={'w':0,**x}; E.append(x); BK_[key2(x)].append(x)
 for x in sorted(MZ['b'],key=lambda x:x['d']):
     h=[e for e in BK_[key2(x)] if same_(e,x,None) and e['d']<=x['d']]
@@ -289,7 +289,16 @@ if __name__=='__main__':
     for e in E: BYK[key2(e)].append(e)
     cv=lambda w:re.sub(r'(.)\1',r'\1',re.sub('[aeiouyh ]','',w.lower().replace('ie','i')))
     alike=lambda a,b:abs(int(a['d'][:4])*12+int(a['d'][5:7])-int(b['d'][:4])*12-int(b['d'][5:7]))<=8 and sur(a['g'][1],b['g'][1]) and sur(a['k'][1],b['k'][1]) and any(ok(gk(a[z][0]),gk(b[z][0])) or cv(a[z][0])==cv(b[z][0]) for z in 'gk')   # (Dvori and Devorie, Shifra and Shiffy: the two families within the year)
-    SKIP_={id(min(a,b,key=lambda z:(bool(z['w']),len(twn(z['g'][2]))+len(twn(z['k'][2])),z['d']))) for v in BYK.values() for x,a in enumerate(v) for b in v[x+1:] if same_(a,b) or alike(a,b)}
+    SKIP_=set()
+    for v in BYK.values():
+        for x,a in enumerate(v):
+            for b in v[x+1:]:
+                if not(same_(a,b) or alike(a,b)): continue
+                q=min(a,b,key=lambda z:(bool(z['w']),len(twn(z['g'][2]))+len(twn(z['k'][2])),z['d'])); SKIP_.add(id(q)); o=b if q is a else a
+                # (what the one left out tells goes to the one kept: the fathers, and the town by its other name)
+                for z in 'gk':
+                    if q.get(z+'f') and not o.get(z+'f'): o[z+'f']=q[z+'f']
+                    if twn(q[z][2])-twn(o[z][2]): o[z][2]=(o[z][2]+' / '+q[z][2]).strip(' /')
     for n,e in enumerate(E):
         if id(e) in SKIP_: st['the same couple posted twice']+=1; continue
         y=ypost(e); done=False

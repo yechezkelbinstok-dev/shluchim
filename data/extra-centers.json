@@ -5873,6 +5873,198 @@
       "approx": true,
       "why": "chabad.org read its street (13 Sderot Yerushalayim, Kiryat Malachi) as the city of Jerusalem and pinned it there; moved to Sderot Yerushalayim in Kiryat Malachi's Chabad neighborhood (OpenStreetMap/Nominatim)"
     },
+    "6675499": {
+      "lat": 32.16187,
+      "lon": 34.84249,
+      "approx": true,
+      "why": "chabad.org's point is in Ra'anana; its address, Ben Gurion St 8, is in Herzliya (OpenStreetMap/Nominatim)"
+    },
+    "119387": {
+      "lat": 32.16539,
+      "lon": 34.84289,
+      "why": "chabad.org's point is in Ra'anana; its address, Ben Gurion St 13, is in Herzliya (OpenStreetMap/Nominatim)"
+    },
+    "119386": {
+      "lat": 32.16563,
+      "lon": 34.8469,
+      "approx": true,
+      "why": "chabad.org's point is in the fields between Herzliya and Hod Hasharon; its address, 14 Hadasim, 46151, is in Herzliya, whose middle it's put at (OpenStreetMap/Nominatim)"
+    },
+    "119499": {
+      "lat": 32.09056,
+      "lon": 34.88264,
+      "approx": true,
+      "why": "chabad.org's point is in Ra'anana; its address, Gutman 24, is in Petach Tikva (OpenStreetMap/Nominatim)"
+    },
+    "118275": {
+      "lat": 32.97087,
+      "lon": 35.49605,
+      "approx": true,
+      "why": "chabad.org's point is in the hills north of Tzfas; its address, Yerushalayim 33, is in Tzfas (OpenStreetMap/Nominatim)"
+    },
+    "119027": {
+      "lat": 32.1625,
+      "lon": 35.1343,
+      "approx": true,
+      "why": "chabad.org's point is in Netanya; its address, HaGra St, the Hakochav building, is in Emanuel, whose middle it's put at (OpenStreetMap/Nominatim)"
+    },
+    "118134": {
+      "lat": 32.16196,
+      "lon": 35.13297,
+      "approx": true,
+      "why": "chabad.org's point is in Tel Aviv; its address, Chatam Sofer St 26/1, is in Emanuel (OpenStreetMap/Nominatim)"
+    },
+    "2430402": {
+      "lat": 32.05466,
+      "lon": 34.78761,
+      "why": "chabad.org's point is in Ramat Gan; its address, Gush Etzion St 20/3, is in Yad Eliyahu, Tel Aviv (OpenStreetMap/Nominatim)"
+    },
+    "4544562": {
+      "lat": 32.06443,
+      "lon": 34.76877,
+      "why": "chabad.org's point is in Holon; its address, 6 HaShachar, is in Tel Aviv (OpenStreetMap/Nominatim)"
+    },
+    "5275428": {
+      "lat": 32.10727,
+      "lon": 34.94556,
+      "why": "chabad.org's point is in the west of the town; its address, Nachshol 8, is in Nofrim, Rosh HaAyin (OpenStreetMap/Nominatim)"
+    },
+    "7007140": {
+      "lat": 32.35082,
+      "lon": 34.85646,
+      "approx": true,
+      "why": "chabad.org's point is in the fields near Ashdod; its address, Levyatan St 4, is in Netanya (OpenStreetMap/Nominatim)"
+    },
+    "118164": {
+      "lat": 32.15041,
+      "lon": 34.84348,
+      "approx": true,
+      "why": "chabad.org's point is in Tel Aviv; its address, 8 HaShfela Alley, is in Ramat Hasharon (OpenStreetMap/Nominatim)"
+    },
+    "3492128": {
+      "lat": 31.78209,
+      "lon": 34.6592,
+      "why": "chabad.org's point is in Rishon Lezion; its address, Sderot Rishon Lezion 8, is in Rova Tes, Ashdod (OpenStreetMap/Nominatim)"
+    },
+    "817275": {
+      "lat": 32.00314,
+      "lon": 34.82702,
+      "approx": true,
+      "why": "chabad.org's point is in Rishon Lezion; its address, Menachem Begin 44, is in Beit Dagan (OpenStreetMap/Nominatim)"
+    },
+    "119185": {
+      "lat": 31.76738,
+      "lon": 35.18368,
+      "why": "chabad.org's point is in Beit Shemesh; its address, HaChida 1, is in Bayit Vegan, Yerushalayim (OpenStreetMap/Nominatim)"
+    },
+    "5702662": {
+      "lat": 31.78591,
+      "lon": 35.21767,
+      "why": "chabad.org's point is in Herzliya; its address, 12 Yeshayahu St, is in Yerushalayim (OpenStreetMap/Nominatim)"
+    },
+    "118155": {
+      "lat": 32.96822,
+      "lon": 35.54382,
+      "approx": true,
+      "why": "chabad.org's point is in Ramat Gan (its street's name); its address, 120/8 Ramat Gan St, is in Rosh Pina, whose middle it's put at (OpenStreetMap/Nominatim)"
+    },
+    "440053": {
+      "lat": 32.28853,
+      "lon": 34.94553,
+      "why": "chabad.org's point is in the Galil; its address, HaDolev 22/3, is in Tzoran (OpenStreetMap/Nominatim)"
+    },
+    "4238198": {
+      "lat": 32.33091,
+      "lon": 34.98973,
+      "approx": true,
+      "why": "chabad.org's point is in the Jezreel Valley; its address, Sderot HaYogev 78, is in Olesh (OpenStreetMap/Nominatim)"
+    },
+    "4941205": {
+      "lat": 31.9247,
+      "lon": 35.04842,
+      "why": "chabad.org's point is in Bnei Brak; its address, Ponovezh 7, is in Green Park, Modi'in Illit (OpenStreetMap/Nominatim)"
+    },
+    "118054": {
+      "lat": 32.06385,
+      "lon": 34.8678,
+      "approx": true,
+      "why": "chabad.org's point is in Hod Hasharon; its address, Derech HaMeshi 3, is in Ganei Tikva (OpenStreetMap/Nominatim)"
+    },
+    "118066": {
+      "lat": 31.99815,
+      "lon": 34.76728,
+      "approx": true,
+      "why": "chabad.org's point is in the airport named for Ben Gurion; its address, Ben Gurion 12/1, is in Kiryat Ben Gurion, Holon (OpenStreetMap/Nominatim)"
+    },
+    "7092878": {
+      "lat": 31.30135,
+      "lon": 34.63909,
+      "approx": true,
+      "why": "chabad.org's point is in the fields west of the town; its address, Orim 5, is in the Park neighbourhood, Ofakim (OpenStreetMap/Nominatim)"
+    },
+    "118157": {
+      "lat": 31.98651,
+      "lon": 34.78736,
+      "approx": true,
+      "why": "chabad.org's point is in the west of the city; its address, Zalman Shneur 18, is in Ramat Eliyahu, Rishon Lezion (OpenStreetMap/Nominatim)"
+    },
+    "118255": {
+      "lat": 32.00049,
+      "lon": 34.94579,
+      "approx": true,
+      "why": "chabad.org's point is in Modi'in; its address, Emek Ayalon 14A, is in Shoham (OpenStreetMap/Nominatim)"
+    },
+    "118704": {
+      "lat": 32.51888,
+      "lon": 35.01157,
+      "approx": true,
+      "why": "chabad.org's point is in Or Akiva; its address, 1 HaShaked St, is in Giv'at Ada (OpenStreetMap/Nominatim)"
+    },
+    "119089": {
+      "lat": 32.51672,
+      "lon": 35.00355,
+      "approx": true,
+      "why": "chabad.org's point is in Binyamina; its address, Ganei Alon, is in Giv'at Ada, whose middle it's put at (OpenStreetMap/Nominatim)"
+    },
+    "119190": {
+      "lat": 32.8064,
+      "lon": 35.00039,
+      "why": "chabad.org's point is in Kiryat Ata; its address, Frishman 1, 33125, is in Hadar, Haifa (OpenStreetMap/Nominatim)"
+    },
+    "119321": {
+      "lat": 31.75354,
+      "lon": 35.1705,
+      "approx": true,
+      "why": "chabad.org's point is in Mevaseret Zion; its address, Nurit 18, 96511, is in Ir Ganim, Yerushalayim (OpenStreetMap/Nominatim)"
+    },
+    "1008857": {
+      "lat": 31.88752,
+      "lon": 34.82935,
+      "why": "chabad.org's point is in Nes Tziona; its address, Laskov St 3, is in Rechovot (OpenStreetMap/Nominatim)"
+    },
+    "4576537": {
+      "lat": 31.78493,
+      "lon": 34.65192,
+      "why": "chabad.org's point is in the industrial side of the city; its address, HaSaifan 10, is in Rova 8, Ashdod (OpenStreetMap/Nominatim)"
+    },
+    "118170": {
+      "lat": 32.04329,
+      "lon": 34.77739,
+      "approx": true,
+      "why": "chabad.org gives only the city, and its point is on the beach; put in Kiryat Shalom, its own neighbourhood (OpenStreetMap/Nominatim)"
+    },
+    "118445": {
+      "lat": 31.65726,
+      "lon": 35.10319,
+      "approx": true,
+      "why": "chabad.org gives only Gush Etzion, and its point is east of it; put in Bat Ayin, its yishuv (OpenStreetMap/Nominatim)"
+    },
+    "5693038": {
+      "lat": 32.67657,
+      "lon": 35.24132,
+      "approx": true,
+      "why": "chabad.org gives no street, and its point is in Afula; put in the middle of Migdal HaEmek, its town (OpenStreetMap/Nominatim)"
+    },
     "6958605": {
       "lat": 39.16291,
       "lon": -84.45788,
