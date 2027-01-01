@@ -2908,6 +2908,25 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mycklcgupmn",
+   "t": "2027-01-01T05:46",
+   "at": "a:אברהם מיכאל פלינט>k:יעקב שמעון פלינט>k:מנחם מענדל פלינט",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "Avrohom Michoel",
+    "Flint",
+    "אברהם מיכאל",
+    "פלינט"
+   ],
+   "label": "Avrohom Michoel Flint, brother of Menachem Mendel Flint",
+   "b": 5781,
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
