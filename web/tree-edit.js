@@ -125,6 +125,10 @@
       }
       throw new Error('GitHub 409');
     }
+    // can this key write here? '' if it can. (a loose scrap of text is handed to GitHub, as no part of the site: nothing changes)
+    async function check(k) {
+      try { const r = await fetch(`https://api.github.com/repos/${REPO}/git/blobs`, { method: 'POST', headers: { Authorization: `Bearer ${k}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' }, body: '{"content":"ok","encoding":"utf-8"}' }); return r.ok ? '' : r.status === 401 ? 'key' : r.status === 403 || r.status === 404 ? 'rights' : `GitHub ${r.status}`; } catch (e) { return 'net'; }
+    }
     function sync() {
       if (running) return running;
       if (!key() || !waiting().length) { state = 'idle'; tell(); return Promise.resolve(); }
@@ -132,7 +136,7 @@
       running = push().then(() => { state = 'idle'; }, (err) => { state = 'error'; error = err.message || String(err); }).then(() => { running = null; tell(); if (state === 'idle' && waiting().length) return sync(); return undefined; });
       return running;
     }
-    return { load, sync, key, setKey, add(list) { read(); mine.push(...list); keep(); return sync(); }, forget(id) { read(); mine = mine.filter((e) => e.id !== id); keep(); },
+    return { load, sync, check, key, setKey, add(list) { read(); mine.push(...list); keep(); return sync(); }, forget(id) { read(); mine = mine.filter((e) => e.id !== id); keep(); },
       get list() { return [...file, ...mine]; }, get waiting() { return waiting(); }, get state() { return state; }, get error() { return error; } };
   }
   const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
