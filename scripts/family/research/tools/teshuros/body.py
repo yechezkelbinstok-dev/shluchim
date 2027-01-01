@@ -93,9 +93,12 @@ def run(t):
         o['kin'].append([a,rel,b] if shel else [b,rel,a])
     for m in BORN.finditer(t):
         a=back(t[max(0,m.start()-90):m.start()]); d=DATE.search(t[m.end():m.end()+70])
+        if not (ok(a) and len(a.split())>=2): a=fwd(t[m.end():m.end()+90])
         if ok(a) and len(a.split())>=2: o['born'].append([a,(d.group(0).strip() if d else re.sub(r'\s+',' ',t[m.end():m.end()+40]).strip())[:40]])
     for m in DIED.finditer(t):
+        # it is written both ways: "<name> נפטר" and "נפטר <name>"
         a=back(t[max(0,m.start()-90):m.start()]); d=DATE.search(t[m.end():m.end()+70])
+        if not (ok(a) and len(a.split())>=2): a=fwd(t[m.end():m.end()+90])
         if ok(a) and len(a.split())>=2: o['died'].append([a,(d.group(0).strip() if d else re.sub(r'\s+',' ',t[m.end():m.end()+40]).strip())[:40]])
     for m in WED.finditer(t):
         a=back(t[max(0,m.start()-90):m.start()]); b=fwd(t[m.end():m.end()+90])
