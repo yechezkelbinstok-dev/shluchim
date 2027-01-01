@@ -3238,6 +3238,24 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mydgtzqurk2",
+   "t": "2027-01-01T20:49",
+   "at": "a:שלמה לייקין",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "Berel Feivel Richard",
+    "Lakein",
+    "בערל פייבל ריחרד",
+    "לייקין"
+   ],
+   "label": "Berel Feivel Richard Lakein, brother of Shlomo Lakein",
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
