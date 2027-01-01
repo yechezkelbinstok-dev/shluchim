@@ -3056,6 +3056,25 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mycl1hlfofr",
+   "t": "2027-01-01T05:59",
+   "at": "e:myca16fk7yn",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "Yisroel Aryeh Leib",
+    "Levin",
+    "ישראל אריה לייב",
+    "לוין"
+   ],
+   "label": "Yisroel Aryeh Leib Levin, brother of Zalman Levin",
+   "b": 5786,
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
