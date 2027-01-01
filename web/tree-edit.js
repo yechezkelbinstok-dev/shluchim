@@ -73,7 +73,10 @@
         return true;
       }
       if (e.do === 'set') { const s = e.set || {}; if (s.n) named(p, s.n); facts(p, s); return true; }
-      if (e.do === 'of') { const f = e.f ? at(e.f) : -1, m = e.m ? at(e.m) : -1; if (e.f && f < 0 || e.m && m < 0) return false; setp(i, f, m); return true; }
+      if (e.do === 'of') { const f = e.f ? at(e.f) : -1, m = e.m ? at(e.m) : -1; if (e.f && f < 0 || e.m && m < 0) return false; setp(i, f, m);
+        // (only the father told, and he has one wife: she's the mother; and the same for a mother)
+        const q = P[i].p, o = q[0] < 0 ? 0 : q[1] < 0 ? 1 : -1, y = o < 0 ? [] : P[q[1 - o]].s || []; if (o >= 0 && y.length === 1 && y[0] !== i && !!P[y[0]].x === !!o) q[o] = y[0];
+        return true; }
       if (e.do === 'less') { if (!p.p) return false; p.p = [/f/.test(e.q) ? -1 : p.p[0], /m/.test(e.q) ? -1 : p.p[1]]; if (p.p[0] < 0 && p.p[1] < 0) delete p.p; return true; }
       if (e.do === 'drop') { gone(i); return true; }
       const j = at(e.to); if (j < 0 || !P[j] || P[j].gone) return false;
