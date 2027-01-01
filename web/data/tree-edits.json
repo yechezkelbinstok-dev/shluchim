@@ -3256,6 +3256,24 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mydguk3a2uh",
+   "t": "2027-01-01T20:49",
+   "at": "e:mydgtzqurk2",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "Moshe Aron Alan",
+    "Lakein",
+    "משה אהרן אלאן",
+    "לייקין"
+   ],
+   "label": "Moshe Aron Alan Lakein, brother of Berel Feivel Richard Lakein",
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
