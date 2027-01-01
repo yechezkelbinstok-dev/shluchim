@@ -148,12 +148,15 @@ def word(x):
     for top,en,he in WORDS:
         if x<top: return [en,he]
     return [WORDS[-1][1],WORDS[-1][2]]
-# Gezh is said of people of today. A man who passed away in 1919 had only four doros of Chassidus
-# Chabad behind him to begin with, and nobody asks how gezh he was, so he gets no meter at all.
+# The meter is for dor hashvii: those who lived in the Rebbe's nesius, and those born since. A man
+# who passed away before it is of another dor, and nobody asks how gezh he was - there were only a
+# few doros of Chassidus Chabad behind him to begin with - so he gets no meter at all.
+DOR=next((q['r'][0] for q in P if q.get('r') and q['n'][0]=='The Rebbe'),5710)
 def recent(i):
     b,d=P[i].get('b'),P[i].get('d')
-    if b: return b>=5680
-    return not d or d>=5740
+    if d: return d>=DOR                 # (he lived to see it)
+    if b: return b>=DOR-110             # (no passing year: he is of it unless he cannot be)
+    return True
 import glob
 done=0
 for f in glob.glob(R+'web/data/people/*.json'):
