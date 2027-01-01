@@ -82,8 +82,8 @@ WORTH={'chossid-russia':.9,'chossid-frierdiker':.6,'chossid':.15,
 # than that side having learned in Lubavitch or Nevel, which is about where it belongs.
 ONCE={'rebbeim'}
 def score(i,deep=14):
-    """doros back, by the share of each line, plus the small things"""
-    doros=0.0; extra=0.0; broke=0.0; seen=set()
+    """how much of his ancestry is anash, how far it is traced, and the small things"""
+    doros=0.0; extra=0.0; broke=0.0; traced=0.0; seen=set()
     front=[(i,1.0,0,frozenset())]
     while front:
         nxt=[]
@@ -92,6 +92,7 @@ def score(i,deep=14):
                 if a is None or a<0 or a>=len(P): continue
                 key=(a,g)
                 m,lub=mk(a)
+                traced+=w/2
                 ab=P[a].get('b')
                 if ab and ab<5550: continue          # (before Chassidus Chabad: yichus, not doros of anash)
                 if lub:
@@ -110,7 +111,12 @@ def score(i,deep=14):
                             q.append((y,left-1))
                     if back: broke+=w/2
         front=nxt
-    return doros,extra,broke
+    # A line that runs out of records is not a line that broke. What counts is how much of the
+    # ancestry anybody can show is anash, and that is worth the same whether the family was written
+    # down for four doros or for six; the doros still tell, but they stop telling much after a few.
+    pure = doros/traced if traced else 0.0
+    base = pure*5*(1-.6**doros)
+    return base,extra,broke
 OUT={}
 for i in range(len(P)):
     if not P[i].get('p'): continue
@@ -184,4 +190,4 @@ for want in sys.argv[1:]:
         m=set()
         for a in (P[i].get('p') or []):
             if a is not None and a>=0: m|=mk(a)[0]
-        print('  %-34s %5.2f   (doros %.2f, extra %.2f, broken %.2f)  %s'%((P[i]['n'][0])[:34],OUT.get(i,0),d,e,b,','.join(sorted(m&WORTH.keys()))))
+        print('  %-30s %5.2f   (anash %.2f, marks %.2f, broken %.2f)  %s'%((P[i]['n'][0])[:30],OUT.get(i,0),d,e,b,','.join(sorted(m&WORTH.keys()))))
