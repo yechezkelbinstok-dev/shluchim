@@ -2889,6 +2889,25 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "myckklrdxw0",
+   "t": "2027-01-01T05:45",
+   "at": "a:אברהם מיכאל פלינט>k:יעקב שמעון פלינט>k:מנחם מענדל פלינט",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "Tzvi Aryeh",
+    "Flint",
+    "צבי אריה",
+    "פלינט"
+   ],
+   "label": "Tzvi Aryeh Flint, brother of Menachem Mendel Flint",
+   "b": 5777,
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
