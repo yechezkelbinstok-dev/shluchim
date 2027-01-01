@@ -3018,6 +3018,25 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mycl0othr84",
+   "t": "2027-01-01T05:58",
+   "at": "e:myca16fk7yn",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "Levi",
+    "Levin",
+    "לוי",
+    "לוין"
+   ],
+   "label": "Levi Levin, brother of Zalman Levin",
+   "b": 5778,
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
