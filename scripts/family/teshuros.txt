@@ -2457,3 +2457,16 @@ yygr son Moshe|Grossman/משה|גרוסמן ; l Florida
 == yz-small | Chabadpedia, "מאיר גוטניק", "שלמה וישצקי" (copy of 24 Dec 2026) |
 [a:מאיר גוטניק>k:שפרינצא לאה>w:חיים שמואל] name Chaim Shmuel|Ladyov/חיים שמואל|לדיוב
 [a:שלום דובער רסקין>k:?שלמה וישצקי] name Risha|Vishetzky/רישא|וישצקי née Raskin/רסקין
+
+== futerfas-chaim | Chabadpedia, "חיים פוטרפס", "מענדל פוטערפאס" (copy of 24 Dec 2026) |
+[a:מענדל פוטערפאס>f] dad Chaim|Futerfas/חיים|פוטרפס =fut_chaim
+fut_chaim is [a:חיים פוטרפס]
+[a:חיים פוטרפס>w:בלומה פוטרפס] nee Alai/אלאי
+[a:חיים פוטרפס>w:בלומה פוטרפס] dad Moshe Boruch|Alai/משה ברוך|אלאי ; b 5577 =alai_mb
+alai_mb is [a:ישראל חנוביץ>w:רייכא>f]
+[a:חיים פוטרפס>w:בלומה פוטרפס] mom Tcherna|Alai/טשערניא|אלאי ; b 5580 =alai_tch
+alai_tch dad Kalman Wolf|Wolf/קלמן וואלף|וואלף ; l Dokshitz =alai_kw
+alai_mb son Yehoshua|Alai/יהושע|אלאי
+alai_mb dau Sheina|Alai/שיינא|אלאי
+alai_mb dau Rochel|Alai/רחל|אלאי
+alai_mb dau Sarah|Alai/שרה|אלאי
