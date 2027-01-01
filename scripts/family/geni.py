@@ -48,5 +48,33 @@ for name,fa,mo,b,d,who in Y:
         if P[i].get(f): c['the tree has one now']+=1; continue
         if not sits(i,f,y): c['quarrels with his family']+=1; continue
         P[i][f]=y; c['born added' if f=='b' else 'passing added']+=1; hit=True
-if hit: json.dump(F,open(R+'web/data/family.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 for k,v in sorted(c.items()): print('%-34s %d'%(k,v))
+
+# Parents Geni has for people on our tree who are missing one. Nearly all are mothers: the tree
+# often carries a man's father and not his mother, and a family tree that names only fathers is
+# half a tree. Only where that side is empty, never beside a parent already there, and Geni's empty
+# stand-ins - Unknown, a bare question mark, a single letter - are left out.
+A=json.load(open(R+'data/geni-parents.json'))['p']
+WHO=collections.defaultdict(list)
+for i,p in enumerate(P):
+    WHO[(nm(i),tuple(sorted(nm(z) for z in (p.get('p') or []) if z is not None and z>=0)))].append(i)
+a=collections.Counter()
+for child,had,g,h,x,b,d,who in A:
+    ids=WHO.get((child,tuple(sorted(had)))) or []
+    if len(ids)!=1: a['not one child of that name']+=1; continue
+    i=ids[0]; p=P[i]
+    pr=p.get('p')
+    if pr is None: pr=p['p']=[-1,-1]          # (a parent nobody knows is -1 here, not a blank)
+    slot=1 if x else 0
+    if pr[slot] is not None and pr[slot]>=0: a['that side is filled now']+=1; continue
+    j=len(P)
+    q={'n':[g,h]}
+    if x: q['x']=1
+    if b: q['b']=b
+    if d: q['d']=d
+    other=pr[1-slot]
+    if other is not None and other>=0:
+        q['s']=[other]; P[other].setdefault('s',[]).append(j)      # (his wife, and he hers)
+    P.append(q); pr[slot]=j; a['parent added']+=1; hit=True
+for k,v in sorted(a.items()): print('%-34s %d'%(k,v))
+if hit: json.dump(F,open(R+'web/data/family.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
