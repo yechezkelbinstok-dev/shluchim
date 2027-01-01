@@ -1,0 +1,13 @@
+# The gedolim the families come from, who came in with the yichus from Geni under the names Geni had for them.
+# Each is named here the way he is spoken of, as einikel.txt has him. Read after yichus.txt, so the labels there (=gNNN) work.
+# Each was matched by his years, and only where they agree: the Megaleh Amukos is left alone, because the two Nosson Nota
+# Shapiras on the tree have years that fit neither him nor his grandfather.
+== yichus | the yichus from Geni | https://www.geni.com
+g3323972 name The Maharshal/המהרש״ל
+g2417947 name The Rama/הרמ״א
+g7883532 name The Levush/בעל הלבוש
+g14068695 name The Bach/הב״ח
+g2417744 name The Maharam of Padua/מהר״ם פדואה
+g5073374 name The Chacham Tzvi/החכם צבי
+g4680946 name The Tosfos Yom Tov/בעל התוספות יום טוב
+g2842427 name The Vilna Gaon/הגר״א
