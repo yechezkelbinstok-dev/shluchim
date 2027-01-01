@@ -3446,6 +3446,29 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mydh666fasc",
+   "t": "2027-01-01T20:58",
+   "at": "e:mydh5mlzym3",
+   "do": "add",
+   "rel": "wife",
+   "n": [
+    "Rivka Miryam",
+    "Rosenfeld",
+    "רבקה מרים",
+    "רוזנפלד"
+   ],
+   "label": "Rivka Miryam Rosenfeld, wife of Levi Yitzchok Rosenfeld",
+   "m": [
+    "Brackman",
+    "ברקמן"
+   ],
+   "auto": [
+    "hg",
+    "hf",
+    "hm"
+   ]
   }
  ]
 }
