@@ -364,7 +364,8 @@ def tplace(v):
     return w[0] if w else None
 def teshura(o,v,p):
     for q in('b','d'):
-        z=dict(o.get(q) or {}); w=v.get(q) or {}
+        z=dict(o.get(q) or {}); w=v.get(q) or {}; own=v.get(q.upper())
+        if own: z.pop('d',None); z.pop('g',None)   # (the owner's own word, from the page)
         if w.get('d') and not z.get('d'):
             t=date(re.sub('Shushan Purim','15 Adar',re.sub(r'\bPurim','14 Adar',w['d'])))
             if t and (not t[2] or t[2]==p.get(q) or p.get(q) in(None,1)): z['d'],z['g']=t[0],t[1]
@@ -373,6 +374,7 @@ def teshura(o,v,p):
             if t: z['p']=t
         z={k:x for k,x in z.items() if x and x[0]}
         if z: o[q]=z
+        elif own: o.pop(q,None)
     if v.get('u') and 'u' not in o:
         t=SY.buried(v['u'])
         if t: o['u']=t

@@ -4,8 +4,8 @@
    built (scripts/family/teshuros.py) they're built into it, and family.json's "e" says which; those aren't laid over again.
    Everybody is named by the way to him from someone with an article or a listing on the map (data/tree-ways.json: "a:…>k:…"), or
    "e:ID", whoever the change ID added. A change: id, t (when), do, at (who), label (to read by), and
-     add      rel son dau bro sis wife husb dad mom; n [given, family, given in Hebrew, family in Hebrew]; m née [en, he]; b, d years (d 1: not known); l place [en, he]; by: the other parent
-     set      any of n, m, b, d, l, x (1 a woman, 0 a man); null: taken off
+     add      rel son dau bro sis wife husb dad mom; n [given, family, given in Hebrew, family in Hebrew]; m née [en, he]; b, d years (d 1: not known); bd, dd the day, when it's told (h in the Jewish calendar, g in the civil one, by: which of them he put in); l place [en, he]; by: the other parent
+     set      any of n, m, b, d, l, x, and bd with b, dd with d (1 a woman, 0 a man); null: taken off
      of       f, m: his father and mother, both on the tree already
      couple   to: his wife, her husband, on the tree already;   uncouple  to
      less     q "f", "m" or "fm": this isn't his father, his mother
@@ -29,6 +29,7 @@
     const facts = (p, e) => {
       for (const q of ['b', 'd', 'l']) if (q in e) p.ed = { ...(p.ed || {}), [q]: 1 };
       for (const q of ['b', 'd', 'm']) if (q in e) { if (e[q] == null || e[q] === '') delete p[q]; else p[q] = e[q]; }
+      for (const q of ['b', 'd']) if (q in e) { delete p[`${q}d`]; if (e[q] > 1 && e[`${q}d`]) p[`${q}d`] = e[`${q}d`]; } // (the day goes with its year)
       if ('l' in e) { if (e.l) p.l = town(e.l); else delete p.l; }
       if ('x' in e) { if (e.x) p.x = 1; else delete p.x; }
     };
@@ -43,6 +44,7 @@
       if ((P[j].c && !P[i].c) || (P[j].a && !P[i].a && !P[i].c) || !P[i].n[0] && P[j].n[0]) [i, j] = [j, i];
       const a = P[i], b = P[j];
       if (b.c) a.c = [...(a.c || []), ...b.c.filter((c) => !(a.c || []).some((z) => z.join() === c.join()))];
+      for (const q of ['b', 'd']) if (b[`${q}d`] && (a[q] == null || a[q] === b[q]) && !a[`${q}d`]) a[`${q}d`] = b[`${q}d`];
       for (const q of ['a', 'b', 'd', 'l', 'm', 'f', 'u', 'r']) if (a[q] == null && b[q] != null || q === 'd' && a.d === 1 && b.d) a[q] = b[q];
       const s = [...new Set([...(a.s || []), ...(b.s || [])])].filter((z) => z !== i && z !== j), q = b.p || [-1, -1];
       if (b.p) { const o = a.p || [-1, -1]; a.p = [o[0] >= 0 ? o[0] : q[0], o[1] >= 0 ? o[1] : q[1]]; }
@@ -64,7 +66,7 @@
         let k = -1;
         if (par) { k = (p.p || [-1, -1])[n]; if (k >= 0 && (P[k].n[0] || P[k].n[1])) return false; }
         if (k < 0) { P.push({ n: ['', ''], ...(x ? { x: 1 } : {}) }); k = P.length - 1; }
-        named(P[k], e.n || ['', '', '', '']); facts(P[k], { ...(e.m ? { m: e.m } : {}), ...(e.b ? { b: e.b } : {}), ...(e.d ? { d: e.d } : {}), ...(e.l ? { l: e.l } : {}) });
+        named(P[k], e.n || ['', '', '', '']); facts(P[k], { ...(e.m ? { m: e.m } : {}), ...(e.b ? { b: e.b, bd: e.bd } : {}), ...(e.d ? { d: e.d, dd: e.dd } : {}), ...(e.l ? { l: e.l } : {}) });
         made.set(e.id, k);
         if (e.rel === 'son' || e.rel === 'dau') { const s = p.s || [], by = e.by === '-' ? -1 : e.by ? at(e.by) : s.length === 1 ? s[0] : -1; P[k].p = p.x ? [by, i] : [i, by]; }
         else if (e.rel === 'bro' || e.rel === 'sis') { if (!p.p) return false; P[k].p = [...p.p]; }
@@ -141,6 +143,48 @@
   }
   const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 
+  // ---------- a day, in the Jewish calendar or the civil one (the day itself: born after nightfall, the Jewish date is the next one's)
+  const cal = (() => {
+    const H = [['Tishrei', 'תשרי'], ['Cheshvan', 'חשוון'], ['Kislev', 'כסלו'], ['Teves', 'טבת'], ['Shevat', 'שבט'], ['Adar', 'אדר'], ['Adar I', 'אדר א׳'], ['Adar II', 'אדר ב׳'], ['Nissan', 'ניסן'], ['Iyar', 'אייר'], ['Sivan', 'סיוון'], ['Tammuz', 'תמוז'], ['Menachem Av', 'מנחם אב'], ['Elul', 'אלול']];
+    const G = [['January', 'ינואר'], ['February', 'פברואר'], ['March', 'מרץ'], ['April', 'אפריל'], ['May', 'מאי'], ['June', 'יוני'], ['July', 'יולי'], ['August', 'אוגוסט'], ['September', 'ספטמבר'], ['October', 'אוקטובר'], ['November', 'נובמבר'], ['December', 'דצמבר']];
+    const DAY = 864e5, GREG = Math.round(Date.UTC(1582, 9, 15) / DAY), leap = (y) => (7 * y + 1) % 19 < 7;
+    // (the days to Rosh Hashana of a year, counted from Jan 1, 1970)
+    const rosh = (y) => {
+      const c = Math.floor((y - 1) / 19), r = (y - 1) % 19, m = 235 * c + 12 * r + Math.floor((7 * r + 1) / 19), p = 204 + 793 * (m % 1080), h = 5 + 12 * m + 793 * Math.floor(m / 1080) + Math.floor(p / 1080), q = (p % 1080) + 1080 * (h % 24);
+      let d = 1 + 29 * m + Math.floor(h / 24); if (q >= 19440 || (d % 7 === 2 && q >= 9924 && !leap(y)) || (d % 7 === 1 && q >= 16789 && leap(y - 1))) d += 1; if ([0, 3, 5].includes(d % 7)) d += 1;
+      return d - 2092591;
+    };
+    // (its months, with their days)
+    const months = (y) => { const n = (rosh(y + 1) - rosh(y)) % 10; return [[0, 30], [1, n === 5 ? 30 : 29], [2, n === 3 ? 29 : 30], [3, 29], [4, 30], ...(leap(y) ? [[6, 30], [7, 29]] : [[5, 29]]), [8, 30], [9, 29], [10, 30], [11, 29], [12, 30], [13, 29]]; };
+    const hebrew = (n) => { let y = new Date(n * DAY).getUTCFullYear() + 3762; while (rosh(y) > n) y -= 1; let k = n - rosh(y); for (const [m, l] of months(y)) { if (k < l) return { d: k + 1, m, y }; k -= l; } return null; };
+    const day = (d, m, y) => { let n = rosh(y); for (const [k, l] of months(y)) { if (k === m) return d >= 1 && d <= l ? n + d - 1 : null; n += l; } return null; };
+    const iso = (n) => new Date(n * DAY).toISOString().slice(0, 10), said = (d, m, y) => `${d ? `${d} ` : ''}${H[m][0]} ${y}`;
+    // what was put in: a day (or none), a month ("h5" Jewish, "g1" civil, or none) and a year, of either calendar whatever the month.
+    // -> { y: the Jewish year, h: "5 Shevat 5769", g: "2009-01-30", by: "h" or "g" }, or { bad: what's wrong }
+    function given(d, mo, yr, today = Math.floor(Date.now() / DAY)) {
+      const civil = yr >= 1500 && yr <= 2200;
+      if (yr == null) return d || mo ? { bad: 'noyear' } : {};
+      if (!Number.isInteger(yr) || yr < 1 || yr > 6000) return { bad: 'year' };
+      if (!mo) { if (d) return { bad: 'month' }; const y = civil ? yr + 3760 : yr; return rosh(y) > today ? { bad: 'future' } : { y }; }
+      if (d != null && (!Number.isInteger(d) || d < 1 || d > 31)) return { bad: 'day' };
+      let m = +mo.slice(1);
+      if (mo[0] === 'g') {
+        const at = (y) => { const t = new Date(Date.UTC(y, m, d || 15)); return t.getUTCMonth() === m ? Math.round(t / DAY) : null; };
+        const n = (civil ? [yr] : [yr - 3761, yr - 3760]).map(at).find((z) => z != null && (civil || hebrew(z).y === yr));
+        if (n == null) return { bad: 'day' }; if (n > today) return { bad: 'future' }; if (n < GREG) return { bad: 'year' };
+        const h = hebrew(n); return d ? { y: h.y, h: said(h.d, h.m, h.y), g: iso(n), by: 'g' } : { y: h.y, h: String(h.y), g: iso(n).slice(0, 7), by: 'g' }; // (a civil month alone is parts of two Jewish ones)
+      }
+      const ys = civil ? [yr + 3760, yr + 3761] : [yr], of = (y) => { const l = months(y); if (m > 5 && m < 8 && !leap(y)) return 5; return l.some(([k]) => k === m) ? m : -1; };
+      const fits = ys.filter((y) => !civil || new Date((day(d || 1, of(y), y) ?? day(1, of(y) < 0 ? 7 : of(y), y)) * DAY).getUTCFullYear() === yr), y = fits[0] ?? ys[0];
+      if (of(y) < 0) return { bad: 'adar' }; m = of(y);
+      const n = day(d || 1, m, y); if (n == null) return { bad: 'day' }; if (n > today) return { bad: 'future' };
+      return { y, h: said(d, m, y), ...(d && n >= GREG ? { g: iso(n) } : {}), by: 'h' };
+    }
+    // "5 Shevat 5769" -> { d, m, y }
+    const read = (t) => { const q = /^(?:(\d{1,2}) )?(\D+?) (\d{4})$/.exec(t || ''), m = q ? H.findIndex((z) => z[0] === q[2]) : -1; return m < 0 ? null : { d: q[1] ? +q[1] : null, m, y: +q[3] }; };
+    return { H, G, given, read, hebrew, day };
+  })();
+
   // ---------- a name in the other language: as others on the tree are written, or letter by letter
   function speller(P) {
     const T = [[new Map(), new Map()], [new Map(), new Map()]]; // [given, family][to Hebrew, to English]
@@ -169,6 +213,6 @@
   }
   // (the ways file: each person's own, or [whose way it goes on from, the next step])
   function ways(j) { const W = j.w, o = new Array(W.length), get = (i) => { if (o[i] !== undefined) return o[i]; const w = W[i]; return (o[i] = !w ? '' : typeof w === 'string' ? w : `${get(w[0])}>${w[1]}`); }; const by = new Map(); W.forEach((_, i) => { const w = get(i); if (w) by.set(w, i); }); return { of: get, by }; }
-  const api = { laid, left, store, id, speller, ways };
+  const api = { laid, left, store, id, speller, ways, cal };
   root.TreeEdit = api;
 })(globalThis);

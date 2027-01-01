@@ -62,7 +62,7 @@ def off(e):
     return o
 l=[e for e in E if e['do']!='undo' and e['id'] not in UN and (a[:1]==['all'] or 'ok' not in R.get(e['id'],{}))]
 for e in l:
-    print(f"{e['id']}  {e['t']}  {e['do']} {e.get('rel','')}  {e.get('label','')}",{k:v for k,v in (e.get('set') or e).items() if k in('n','m','b','d','l','q')} or ''); r=R.get(e['id'])
+    print(f"{e['id']}  {e['t']}  {e['do']} {e.get('rel','')}  {e.get('label','')}",{k:v for k,v in (e.get('set') or e).items() if k in('n','m','b','bd','d','dd','l','q')} or ''); r=R.get(e['id'])
     if r: print('    gone over:',json.dumps(r,ensure_ascii=False))
     for z in off(e): print('    -',z)
 print(len(l),'to go over' if a[:1]!=['all'] else 'in all',', taken back by himself',len(UN))
