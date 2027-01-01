@@ -3220,6 +3220,24 @@
      "Shterna Sarah Avtzon"
     ]
    }
+  },
+  {
+   "id": "mydgqalxqyc",
+   "t": "2027-01-01T20:46",
+   "at": "e:mycdqlx5pgj",
+   "do": "add",
+   "rel": "dad",
+   "n": [
+    "Kalman Zev Wolf",
+    "Lakein",
+    "קלמן זאב וואלף",
+    "לייקין"
+   ],
+   "label": "Kalman Zev Wolf Lakein, father of Yisroel Lakein",
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
