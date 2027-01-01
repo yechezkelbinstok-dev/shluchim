@@ -33,6 +33,18 @@ for e,baby in E:
         if len(l)==1:
             k=l[0][:2]; T=B if baby else W; T[k]=min(T.get(k,9999),y); c['baby' if baby else 'engaged']+=1; break
         if len(l)>1: c['more than one']+=1; break
+# The teshura booklets (data/teshuros-weddings.json): each is named for the chosson's family, the
+# kallah's family by birth and the year, which is the same key the couples above are held by. There
+# are no given names in a booklet's name, so one counts only where those two families meet in a
+# single couple on the whole tree.
+TSH=json.load(open(R+'data/teshuros-weddings.json'))['w']
+for his,hers,y,f in TSH:
+    l=BY.get((sk(last(his)),sk(last(hers))),[])
+    if len(l)!=1: c['teshura: not one couple' if l else 'teshura: nobody']+=1; continue
+    k=l[0][:2]
+    if k in W and W[k]!=y: c['teshura: another year already']+=1; continue
+    if k in W: c['teshura: the year we had']+=1; continue
+    W[k]=y; c['teshura']+=1
 for p in P: p.pop('w',None)
 for k in {**B,**W}:
     y=W.get(k) or B[k]-1

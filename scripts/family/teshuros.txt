@@ -2462,6 +2462,7 @@ yygr son Moshe|Grossman/משה|גרוסמן ; l Florida
 [a:מענדל פוטערפאס>f] dad Chaim|Futerfas/חיים|פוטרפס =fut_chaim
 fut_chaim is [a:חיים פוטרפס]
 [a:חיים פוטרפס>w:בלומה פוטרפס] nee Alai/אלאי
+[a:חיים פוטרפס>w:בלומה פוטרפס] : b 5606
 [a:חיים פוטרפס>w:בלומה פוטרפס] dad Moshe Boruch|Alai/משה ברוך|אלאי ; b 5577 =alai_mb
 alai_mb is [a:ישראל חנוביץ>w:רייכא>f]
 [a:חיים פוטרפס>w:בלומה פוטרפס] mom Tcherna|Alai/טשערניא|אלאי ; b 5580 =alai_tch
