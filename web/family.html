@@ -938,7 +938,7 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
     if (me && !near) { cc.beginPath(); cc.roundRect(me.x - 8 / k, me.y - 8 / k, me.w + 16 / k, me.h + 16 / k, 10 / k); cc.strokeStyle = acc; cc.lineWidth = 2.5 / k; cc.stroke(); }
     // the names: each one's own while there's room in his box, else those most people come from, as many as fit
     cc.setTransform(r, 0, 0, r, 0, 0); cc.textAlign = 'center'; cc.textBaseline = 'middle'; cc.direction = HE ? 'rtl' : 'ltr'; CH.said = [];
-    if (near) return;
+    if (near || px <= 14) return;   // (too small for a card is too small for a name: from that far out the chart is boxes alone)
     const font = HE ? 'Heebo' : 'Inter', big = w < 700 ? 26 : 60;
     for (const c of me && me.n.i === focus ? [me, ...CH.big] : CH.big) {
       if (CH.said.length >= big) break; const x = (c.x + c.w / 2) * k + V.x, y = (c.y + c.h / 2) * k + V.y; if (x < 0 || x > w || y < 0 || y > h || !P[c.i].n[0]) continue;
