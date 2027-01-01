@@ -3176,6 +3176,50 @@
      "Chaya Avtzon"
     ]
    }
+  },
+  {
+   "id": "mydg723jofi",
+   "t": "2027-01-01T20:31",
+   "at": "a:גרשון מנחם מענדל אבצן>k:יוסף יצחק אבצן",
+   "do": "join",
+   "to": "m:117557|Yosef Avtzon",
+   "one": 1,
+   "label": "Yosef Yitzchok Avtzon = Yosef Avtzon",
+   "was": {
+    "n": [
+     "Yosef Yitzchok Avtzon",
+     "יוסף יצחק אבצן"
+    ],
+    "p": [
+     "Gershon Menachem Mendel Avtzon",
+     "Shterna Sarah Avtzon"
+    ]
+   }
+  },
+  {
+   "id": "mydg723jh5n",
+   "t": "2027-01-01T20:31",
+   "at": "a:גרשון מנחם מענדל אבצן>k:יוסף יצחק אבצן",
+   "do": "set",
+   "set": {
+    "n": [
+     "Yosef Yitzchok",
+     "Avtzon",
+     "יוסף יצחק",
+     "אבצן"
+    ]
+   },
+   "label": "Yosef Yitzchok Avtzon = Yosef Avtzon",
+   "was": {
+    "n": [
+     "Yosef Yitzchok Avtzon",
+     "יוסף יצחק אבצן"
+    ],
+    "p": [
+     "Gershon Menachem Mendel Avtzon",
+     "Shterna Sarah Avtzon"
+    ]
+   }
   }
  ]
 }
