@@ -351,10 +351,11 @@ def shots(t):
     return r
 FACES=json.load(open(R+'data/family-photos.json'))
 NOPIC=re.compile(r'לוגו|logo|סמליל|עיתון[ _]הגאולה',re.I)   # (the block for the paper read ^עיתון הגאולה 38, which never matched: the file has underscores)
-# A Rebbe's page carries nothing of the mishichistim. A photo of a mishichist at his own doings
-# belongs on his own page, where it says something true about him; on the Rebbe it is the sonim
-# talking over him, which is not what his page is for.
-REBBE_NO=re.compile(r'משיח|גאולה|יחי|moshiach|geulah',re.I)
+# A Rebbe's page carries none of the hachrazah. That anash hold the Rebbe to be Moshiach is not the
+# mishichistim - that is simply what Lubavitchers hold, and the Rebbe asking for Moshiach is the
+# Rebbe's own inyan, so a photo of him urging it stays. What does not is the hachrazah itself, the
+# yechi and the mlech hamoshiach in print, which is the needless declaration, not the belief.
+REBBE_NO=re.compile(r'יחי[ _]אדוננו|מלך[ _]המשיח|חי[ _]וקיים|המשיח[ _]שליט',re.I)   # (their slogans, not the word Moshiach: the Rebbe asking for Moshiach is the Rebbe's own)
 REBBEIM={q['a'] for q in P if q.get('r') and q.get('a')}   # (read off the tree: whoever held a nesius)
 def pics(a):
     p=HPATH.get(a); e=(B.get(a) or {}).get('en'); q=EPATH.get(e)
