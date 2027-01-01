@@ -128,6 +128,28 @@ if v:
     print('  doros : lowest %.2f  quarter %.2f  middle %.2f  three-quarters %.2f  top tenth %.2f  highest %.2f'%(v[0],q(.25),q(.5),q(.75),q(.9),v[-1]))
     print('  of ten: lowest %.1f  quarter %.1f  middle %.1f  three-quarters %.1f  top tenth %.1f  highest 10'%tuple(x/TOP*10 for x in (v[0],q(.25),q(.5),q(.75),q(.9))))
     if J: print('  the joke:',', '.join('%s %s'%((P[i]['n'][0]),J[i][0]) for i in J))
+# onto the profiles, so the page has it without fetching anything more
+WORDS=[(1.5,'not gezh','לא געזשע'),(3,'a bit gezh','קצת געזשע'),(4.5,'somewhat gezh','די געזשע'),
+       (6,'gezh','געזשע'),(7.5,'very gezh','געזשע מאוד'),(9,'extremely gezh','געזשע ביותר'),
+       (99,'gezh shebegezh','געזשע שבגעזשע')]
+def word(x):
+    for top,en,he in WORDS:
+        if x<top: return [en,he]
+    return [WORDS[-1][1],WORDS[-1][2]]
+import glob
+done=0
+for f in glob.glob(R+'web/data/people/*.json'):
+    o=json.load(open(f,encoding='utf8')); hit=False
+    for k in list(o):
+        i=int(k)
+        if i in TEN:
+            o[k]['gz']=[TEN[i],OUT[i]]+word(TEN[i]); hit=True
+        if i in J:
+            o[k]['gzj']=J[i]; hit=True
+        o[k].pop('gz',None) if i not in TEN and 'gz' in o[k] else None
+    if hit: json.dump(o,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); done+=1
+print('profiles given a reading:',done,'files')
+
 NAME={}
 for i,p in enumerate(P):
     n=(p.get('n') or [''])[0]

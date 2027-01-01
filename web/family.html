@@ -178,6 +178,13 @@ html[dir="rtl"] #prof .hd { padding: 20px 18px 0 46px; }
 #prof dd > span { display: block; }
 #prof dd > span + span { margin-top: 2px; }
 #prof dd.li > span + span { margin-top: 6px; }
+#prof dd.gz { padding-top: 4px; }
+#prof .gzb { display: block; position: relative; height: 7px; border-radius: 99px; background: linear-gradient(90deg, var(--hair), var(--wire) 42%, var(--accent)); }
+html[dir="rtl"] #prof .gzb { background: linear-gradient(270deg, var(--hair), var(--wire) 42%, var(--accent)); }
+#prof .gzb i { position: absolute; top: 50%; inset-inline-start: var(--at); width: 14px; height: 14px; margin-top: -7px; margin-inline-start: -7px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--card), 0 1px 4px rgb(0 0 0 / .32); }
+#prof .gzw { margin-top: 10px !important; font-weight: 560; }
+#prof dd.gz.joke .gzb { opacity: .4; }
+#prof dd.gz.joke .gzw { color: var(--muted); }
 #prof dd .no { color: var(--muted); }
 #prof dd button, #prof .ev button { color: var(--accent); font-weight: 550; }
 #prof dd button:hover, #prof .ev button:hover, #prof .doc:hover span { text-decoration: underline; text-underline-offset: 2.5px; }
@@ -1100,6 +1107,10 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
     add(L('Successor', m ? 'יורשתה' : 'יורשו'), who(o.su));
     add(L('Chassid of', m ? 'מחסידות' : 'מחסידי'), who(v.era));
     add(L('Descends from', 'מצאצאי'), who(o.z));
+    // (how many doros the families have been anash, as a meter: the bar fades, the dot says where he is)
+    const gzr = (cl, at, word, sub) => rows.push(`<dt>${L('Gezh', 'געזשע')}</dt><dd class="gz${cl}"><span class="gzb"><i style="--at:${at}%"></i></span><span class="gzw">${esc(word)}</span><span class="no">${esc(sub)}</span></dd>`);
+    if (o.gzj) gzr(' joke', 100, L(`${o.gzj[0]} — a joke`, `${o.gzj[0]} — בדיחה`), L('Not a reading at all. The owner asked for it, to annoy a friend.', 'לא מדידה כלל. הבעלים ביקש, כדי להקניט חבר.'));
+    else if (o.gz) gzr('', Math.max(2.5, Math.min(97.5, o.gz[0] * 10)), o.gz[HE ? 3 : 2], L(`${o.gz[1]} doros back, averaged across every line`, `${o.gz[1]} דורות אחורה, בממוצע על פני כל הקווים`));
     // (his parents one family, or he and his wife: the nearest way of each, and a press shows it)
     const slf = selfRed(i), sn = [slf.findIndex((x) => x.red), slf.findIndex((x) => !x.red)].filter((n) => n >= 0);
     add(m ? L('Related to herself', 'קרובה של עצמה') : L('Related to himself', 'קרוב של עצמו'), sn.map((n) => `<button type="button" data-self="${n || ''}">${esc(slf[n].red ? words(i, i, slf[n].w)[1] : whose(i, slf[n].w))}</button>`), 1);
