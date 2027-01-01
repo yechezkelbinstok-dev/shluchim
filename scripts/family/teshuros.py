@@ -186,7 +186,8 @@ def apply(X,up,MP,text=None,quiet=0):
                 e={}
                 if re.search('[A-Za-z]',dt): e['d']=dt.replace('~','')
                 if pl: e['p']=pl
-                if e: o[k]=e
+                if force and T.src[:5]=='edit ': o[k]={'d':'',**e}; o[k.upper()]=1   # (the owner's own: before the article's; a year alone takes its day off)
+                elif e: o[k]=e
             elif k in('u','l','s','w'):
                 o[k]=v
                 if force: o[k.upper()]=1
@@ -308,6 +309,7 @@ def apply(X,up,MP,text=None,quiet=0):
     T.bad=bad; T.c=c; T.L=L; T.PRE=PRE; return T
 # ---- the owner's own changes, made on the page (web/data/tree-edits.json; what each says: web/tree-edit.js), as lines like the ones above
 EDITS=os.path.join(HERE,'../../web/data/tree-edits.json'); REVIEWED=os.path.join(HERE,'edits-reviewed.json')
+GMON='January February March April May June July August September October November December'.split()
 def edits():
     if not os.path.exists(EDITS): return []
     E=json.load(open(EDITS,encoding='utf8')).get('edits') or []; un={e.get('what') for e in E if e.get('do')=='undo'}; out=[]
@@ -318,8 +320,12 @@ def edits():
     R=lambda r:f'[{r}]'
     def fs(e,k=''):
         o=[]
-        if e.get('b'): o.append(f"b{k} {int(e['b'])}")
-        if e.get('d'): o.append(f'd{k} +' if e['d']==1 else f"d{k} {int(e['d'])}")
+        def day(q):   # (the civil day, if it's told, then the Jewish one: info.py date())
+            z=e.get(q+'d') or {}; h=c_(z.get('h')); g=re.fullmatch(r'(\d{4})-(\d\d)-(\d\d)',z.get('g') or '')
+            if not h.endswith(f" {int(e[q])}"): return str(int(e[q]))
+            return (f"{GMON[int(g[2])-1]} {int(g[3])} {g[1]} " if g else '')+h
+        if e.get('b'): o.append(f"b{k} {day('b')}")
+        if e.get('d'): o.append(f'd{k} +' if e['d']==1 else f"d{k} {day('d')}")
         if 'l' in e: o.append(f"l! {c_(e['l'][0])}|{c_(e['l'][1])}" if e['l'] else 'l! -')
         return o
     RV=json.load(open(REVIEWED,encoding='utf8')) if os.path.exists(REVIEWED) else {}

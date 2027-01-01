@@ -285,6 +285,20 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
 .fl > input:focus { outline: none; border-color: var(--accent); background: var(--bar); }
 .fl > input:disabled { opacity: .5; }
 .fl > input::placeholder { opacity: .55; }
+.fl .dt { display: grid; grid-template-columns: 64px minmax(0, 1fr) 88px; gap: 8px; }
+.fl .dt > * { width: 100%; min-width: 0; height: 44px; border: 1.5px solid transparent; border-radius: 11px; background: var(--field); color: var(--ink); font: inherit; font-size: 16px; padding: 0 12px; }
+.fl .dt > select { appearance: none; -webkit-appearance: none; padding-inline-end: 30px; text-overflow: ellipsis; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238a909c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E") right 11px center / 12px no-repeat; }
+html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
+.fl .dt > select:has(option[value=""]:checked) { color: var(--muted); }
+.fl .dt > select option, .fl .dt > select optgroup { color: var(--ink); background: var(--bar); }
+.fl .dt > *:focus { outline: none; border-color: var(--accent); background-color: var(--bar); }
+.fl .dt > input::placeholder { opacity: .55; }
+.fl .dt[hidden] { display: none; }
+.fl .is { margin: 5px 2px 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.fl .is:empty { display: none; }
+.fl .is.no { color: #c93a3f; }
+:root[data-theme="dark"] .fl .is.no { color: #f08a8d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fl .is.no { color: #f08a8d; } }
 .fl > input::-webkit-calendar-picker-indicator { display: none !important; }
 .ck { display: flex; align-items: center; gap: 7px; cursor: pointer; }
 .ck input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
@@ -376,7 +390,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
 <div id="veil" hidden></div>
 <div id="pic" role="dialog" aria-modal="true" hidden></div>
 <div id="toast" role="status" hidden></div>
-<script src="tree-edit.js"></script>
+<script src="tree-edit.js?v=2"></script>
 <script>
 (async () => {
   const HE = document.documentElement.lang === 'he';
@@ -1024,6 +1038,9 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
   const wide = matchMedia('(min-width: 900px)'), prof = $('#prof'), PACK = new Map(); // (data/people: the facts, in 128 packs)
   let PICS = [];
   let up = false, away = false; // on a phone: open; beside the tree: closed by hand
+  // (a day: "5 Shevat 5769", "2009-01-30" -> [in English, in Hebrew])
+  const hebDay = (t) => { const C = TreeEdit.cal, z = C.read(t); return z ? [t, `${z.d ? `${gem(z.d)} ב` : ''}${C.H[z.m][1]} ${gem(z.y % 1000)}`] : null; };
+  const civDay = (t) => { if (!t) return null; const [y, m, d] = t.split('-').map(Number), G = TreeEdit.cal.G[m - 1]; return d ? [`${G[0]} ${d}, ${y}`, `${d} ב${G[1]} ${y}`] : [`${G[0]} ${y}`, `${G[1]} ${y}`]; };
   const pack = (n) => { if (!PACK.has(n)) PACK.set(n, fetch(`data/people/${n}.json`).then((r) => r.json()).catch(() => { PACK.delete(n); return {}; }).then((j) => { if (PACK.has(n)) PACK.set(n, j); return j; })); return PACK.get(n); };
   const his = (j, i) => (j[i] && j[i].n === (NAME0[i] ?? P[i].n[0]) ? j[i] : {});
   function profile() {
@@ -1040,13 +1057,14 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
       <div class="hd">${face(i)}<div><h1>${esc(nm(i))}</h1>${other && other !== nm(i) ? `<div class="sub"><bdi>${esc(other)}</bdi></div>` : ''}${p.m ? `<div class="sub">${esc(nee(i))}</div>` : ''}</div></div>`;
     if (!o) { prof.innerHTML = `${top}<div class="acts">${acts(i)}</div>`; return; }
     const own = p.ed || {}, rows = [], add = (t, v, li) => { v = v.filter(Boolean); if (v.length) rows.push(`<dt>${t}</dt><dd${li ? ' class="li"' : ''}>${v.map((x) => `<span>${x}</span>`).join('')}</dd>`); };
+    const day = (q, z) => { const t = p[`${q}d`]; return { ...(t ? { d: hebDay(t.h), g: civDay(t.g) } : {}), p: (z || {}).p }; };
     const when = (z, y) => [z && z.d ? esc(one(z.d)) : y > 1 ? yr(y) : '', z && z.g && one(z.g) !== one(z.d) ? `<span class="no"><bdi>${esc(one(z.g))}</bdi></span>` : '', z && z.p ? esc(any(z.p)) : ''];
     const towns = new Set((p.c || []).map(([id]) => (H[id] || [])[0])), out = (o.w || []).filter((x) => !towns.has(x[0].split(',')[0]) && !(o.l || []).some((y) => y[0] === x[0]));
     const ev_ = (re) => (o.e || []).some((x) => re.test(x[2])); // (told in the years below: not twice)
     if (p.u) add(L('Full name', 'שם מלא'), [esc(one(p.u))]);
     add(L('Known as', 'כינוי'), [esc(one(o.k))]);
     if (p.r) add(L('Nesius', 'נשיאות'), [`${yr(p.r[0])}–${p.r[1] ? yr(p.r[1]) : ''}`]);
-    if (!reb) { add(L('Born', 'לידה'), when(own.b ? { p: (o.b || {}).p } : o.b, p.b)); add(L('Passed away', 'פטירה'), when(own.d ? { p: p.d ? (o.d || {}).p : null } : o.d, p.d)); if (o.u) add(L('Buried', 'קבורה'), [esc(any(o.u))]); }
+    if (!reb) { add(L('Born', 'לידה'), when(own.b ? day('b', o.b) : o.b, p.b)); add(L('Passed away', 'פטירה'), when(own.d ? day('d', p.d ? o.d : null) : o.d, p.d)); if (o.u) add(L('Buried', 'קבורה'), [esc(any(o.u))]); }
     // (whoever's on the tree is a press away; one name to a line)
     const who = (l) => (l || []).map((t) => (typeof t === 'number' ? `<button type="button" data-go="${t}">${esc(nm(t))}</button>` : esc(one(t)))), v = o.v || {}, m = p.x ? 1 : 0;
     add(L('From', 'במקור מ'), o.f && !(o.b && o.b.p) ? [esc(any(o.f))] : []);
@@ -1252,11 +1270,11 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
   const wayTo = (i) => (IDOF.has(i) && !(D.e && IDOF.get(i) in D.e) ? `e:${IDOF.get(i)}` : WAYS.of(i) || null);
   const ofWhom = (rel, i) => (HE ? `${REL[rel][0]} של ${nm(i)}` : `${REL[rel][0]} of ${mid(nm(i))}`);
   const clean_ = (t) => t.replace(/[|/;=+[\]<>"]/g, '').replace(/\s+/g, ' ').trim();
-  // (a year: 5769; 2009 is put as 5769; or in letters, תשס״ט)
+  // (a year as it's put in: 5769, or 2009, or in letters, תשס״ט)
   function year(t) {
     t = t.trim(); if (!t) return null;
     if (/[א-ת]/.test(t)) { const V_ = { א: 1, ב: 2, ג: 3, ד: 4, ה: 5, ו: 6, ז: 7, ח: 8, ט: 9, י: 10, כ: 20, ל: 30, מ: 40, נ: 50, ס: 60, ע: 70, פ: 80, צ: 90, ק: 100, ר: 200, ש: 300, ת: 400, ך: 20, ם: 40, ן: 50, ף: 80, ץ: 90 }; const m = /^([אבגדה])['׳]?(?=ת)/.exec(t), n = [...(m ? t.slice(m[0].length) : t)].reduce((a, c) => a + (V_[c] || 0), 0); return n ? n + (m ? V_[m[1]] * 1000 : 5000) : NaN; }
-    const n = +t; return !Number.isInteger(n) || n < 1 || n > 6000 ? NaN : n >= 1500 && n <= 2200 ? n + 3760 : n;
+    const n = +t; return !Number.isInteger(n) || n < 1 || n > 6000 ? NaN : n;
   }
   const refresh = () => { rekid(); rekey(); rehay(); GRP = null; LIST = [null, null, []]; };
   // the changes themselves: laid over at once, drawn, kept, and sent
@@ -1277,7 +1295,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
     return ok;
   }
   // (each keeps who it was about, and what stood there before: for whoever goes over them later, scripts/family/edits.py)
-  const stood = (i) => { const p = P[i], o = { n: p.n }; for (const q of ['m', 'b', 'd']) if (p[q]) o[q] = p[q]; if (p.l != null) o.l = D.pl[p.l]; const k = known(i).map((q) => P[q].n[0]), s = (p.s || []).map((q) => P[q].n[0]); if (k.length) o.p = k; if (s.length) o.s = s; return o; };
+  const stood = (i) => { const p = P[i], o = { n: p.n }; for (const q of ['m', 'b', 'd']) if (p[q]) o[q] = p[q]; for (const q of ['b', 'd']) { const z = dayOf(i, q); if (z) o[`${q}d`] = z.h; } if (p.l != null) o.l = D.pl[p.l]; const k = known(i).map((q) => P[q].n[0]), s = (p.s || []).map((q) => P[q].n[0]); if (k.length) o.p = k; if (s.length) o.s = s; return o; };
   const change = (at, d) => ({ id: TreeEdit.id(), t: new Date().toISOString().slice(0, 16), at: wayTo(at), ...d, ...(d.do === 'add' ? {} : { was: stood(at) }) });
   // (said for a moment, and taken back from there)
   const tst = $('#toast'); let tstT = 0;
@@ -1294,7 +1312,17 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
     const A = ['g', 'f', 'hg', 'hf'], F = [L('First name', 'שם פרטי'), L('Family name', 'שם משפחה')], O = HE ? ['First name', 'Family name'] : ['שם פרטי', 'שם משפחה'], a = HE ? 2 : 0, b = HE ? 0 : 2, at = [lat, lat, heb, heb];
     return `<div class="two">${inp(A[a], F[0], v[a], at[a])}${inp(A[a + 1], F[1], v[a + 1], at[a + 1])}${inp(A[b], O[0], v[b], at[b])}${inp(A[b + 1], O[1], v[b + 1], at[b + 1])}${x ? `${inp('m', L('Née', 'לבית'), née[HE ? 1 : 0], HE ? heb : lat)}${inp('hm', L('לבית', 'Née'), née[HE ? 0 : 1], HE ? lat : heb)}` : ''}</div>`;
   }
-  const yearFields = (b, d, l) => `<div class="two">${inp('b', L('Born', 'נולד'), b || '', 'inputmode="numeric" placeholder="5769"')}<div class="fl"><label class="ck"><input type="checkbox" name="dx"${d ? ' checked' : ''}><span>${L('Passed away', 'נפטר')}</span></label><input name="d" value="${d > 1 ? d : ''}" inputmode="numeric" autocomplete="off" aria-label="${L('Year of passing', 'שנת הפטירה')}"${d ? '' : ' disabled'}></div>${l == null ? '' : `<label class="fl wd"><span>${L('Lives in', 'מקום מגורים')}</span><input name="l" list="towns" value="${esc(l)}" autocomplete="off"></label>`}</div>`;
+  // (the day he was born, or passed away, as it stands: the owner's own, or the one in his profile)
+  const dayOf = (i, q) => { const p = P[i], k = `${q}d`; if (p[k]) return p[k]; if ((p.ed || {})[q]) return null; const j = PACK.get(i % 128), z = j && !(j instanceof Promise) ? his(j, i)[q] : null, t = z && z.d && TreeEdit.cal.read(z.d[0]); return t && t.y === p[q] ? { h: z.d[0], by: 'h' } : null; };
+  // (day, month and year; the months of both calendars, and whichever's put in, the other is worked out under it)
+  const dayFields = (q, y, z, t) => {
+    const C = TreeEdit.cal, r = z && (z.by === 'g' ? (([yy, m, d]) => ({ d: d || '', m: `g${m - 1}`, y: yy }))(z.g.split('-').map(Number)) : (({ d, m }) => ({ d: d || '', m: `h${m}`, y }))(C.read(z.h))) || { d: '', m: '', y: y > 1 ? y : '' };
+    const list = (k, l) => l.map((m, n) => `<option value="${k}${n}"${r.m === k + n ? ' selected' : ''}>${m[HE ? 1 : 0]}</option>`).join('');
+    return `<div class="dt"${q === 'd' && !y ? ' hidden' : ''}><input name="${q}1" value="${r.d}" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="${L('Day', 'יום')}" aria-label="${t}, ${L('day', 'יום')}"><select name="${q}2" aria-label="${t}, ${L('month', 'חודש')}"><option value="">${L('Month', 'חודש')}</option><optgroup label="${L('Jewish', 'עברי')}">${list('h', C.H)}</optgroup><optgroup label="${L('English', 'לועזי')}">${list('g', C.G)}</optgroup></select><input name="${q}" value="${r.y}" inputmode="${HE ? 'text' : 'numeric'}" autocomplete="off" placeholder="${L('Year', 'שנה')}" aria-label="${t}, ${L('year', 'שנה')}"></div><p class="is" data-is="${q}" aria-live="polite"></p>`;
+  };
+  const yearFields = (b, d, l, bz, dz) => `<div class="two"><div class="fl wd"><span>${L('Born', 'נולד')}</span>${dayFields('b', b, bz, L('Born', 'נולד'))}</div><div class="fl wd"><label class="ck"><input type="checkbox" name="dx"${d ? ' checked' : ''}><span>${L('Passed away', 'נפטר')}</span></label>${dayFields('d', d, dz, L('Passed away', 'נפטר'))}</div>${l == null ? '' : `<label class="fl wd"><span>${L('Lives in', 'מקום מגורים')}</span><input name="l" list="towns" value="${esc(l)}" autocomplete="off"></label>`}</div>`;
+  const dayIn = (e, q) => { const d = e[`${q}1`].value.trim(), y = year(e[q].value); return TreeEdit.cal.given(d ? +d || NaN : null, e[`${q}2`].value, y); };
+  const BAD = { year: ['', L('A year, like 5769 or 2009', 'שנה, למשל תשס״ט או 2009')], noyear: ['', L('Put in the year too', 'צריך גם את השנה')], month: ['2', L('Pick the month', 'צריך לבחור חודש')], adar: ['2', L('There were two Adars that year. Pick Adar I or Adar II', 'בשנה הזאת היו שני אדרים. צריך לבחור אדר א׳ או אדר ב׳')], day: ['1', L('There’s no such day in that month', 'אין יום כזה בחודש הזה')], future: ['', L('That hasn’t come yet', 'התאריך עוד לא הגיע')] };
   function follow(f, v0) {
     const e = f.elements, auto = new Map(), W = (t) => t.trim().split(/\s+/).filter(Boolean);
     const link = (a, b, fam, a0, b0, he) => {
@@ -1309,13 +1337,23 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
     const [g, fa, hg, hf] = v0 || [];
     f.auto = () => [...auto].filter(([b, y]) => y && e[b].value.trim() && (!v0 || e[b].value !== { g, f: fa, hg, hf }[b])).map(([b]) => b); // (filled in by the page, not by him)
     if (HE) { link('hg', 'g', 0, hg, g, true); link('hf', 'f', 1, hf, fa, true); link('m', 'hm', 1, '', '', true); } else { link('g', 'hg', 0, g, hg, false); link('f', 'hf', 1, fa, hf, false); link('m', 'hm', 1, '', '', false); }
-    for (const q of ['b', 'd']) if (e[q]) e[q].addEventListener('change', () => { const y = year(e[q].value); e[q].setCustomValidity(Number.isNaN(y) ? L('A year, like 5769', 'שנה, למשל תשס״ט') : ''); if (y) e[q].value = y; });
-    if (e.dx) e.dx.addEventListener('change', () => { e.d.disabled = !e.dx.checked; if (e.dx.checked) e.d.focus(); else e.d.value = ''; });
+    for (const q of ['b', 'd']) if (e[q]) {
+      const l = [e[`${q}1`], e[`${q}2`], e[q]], is = f.querySelector(`[data-is="${q}"]`);
+      const look_ = (end) => {
+        const on = q === 'b' || e.dx.checked, r = on ? dayIn(e, q) : {}, [at, say] = BAD[r.bad] || [], t = r.g && r.by === 'h' ? civDay(r.g) : r.h && r.by === 'g' ? hebDay(r.h) : null;
+        for (const z of l) z.setCustomValidity(''); if (say) e[`${q}${at}`].setCustomValidity(say);
+        // (what's wrong is said once he's gone on from there, not while he's typing)
+        const red = say && (end || is.classList.contains('no')); is.classList.toggle('no', !!red);
+        is.textContent = red ? say : say ? '' : t ? t[HE ? 1 : 0] : r.y && +e[q].value >= 1500 && +e[q].value <= 2200 ? (HE ? gem(r.y % 1000) : r.y) : '';
+      };
+      for (const z of l) { z.addEventListener('input', () => look_(0)); z.addEventListener('change', () => look_(l[2].value.trim() && (z !== l[0] || l[1].value))); } look_(0); f[`look_${q}`] = look_;
+    }
+    if (e.dx) e.dx.addEventListener('change', () => { e.d1.parentNode.hidden = !e.dx.checked; if (!e.dx.checked) e.d.value = e.d1.value = e.d2.value = ''; f.look_d(0); });
   }
   const took = (f, x) => {
     const e = f.elements, t = (n) => (e[n] ? clean_(e[n].value) : ''), o = { n: ['g', 'f', 'hg', 'hf'].map(t) };
     if (x) { const m = [t('m'), t('hm')]; o.m = HE ? [m[1] || spell(m[0], true, 1), m[0]] : [m[0], m[1] || (m[0] ? spell(m[0], false, 1) : '')]; if (!o.m[0] && !o.m[1]) o.m = null; }
-    o.b = year(e.b.value) || null; o.d = e.dx.checked ? year(e.d.value) || 1 : null;
+    for (const q of ['b', 'd']) { const r = q === 'b' || e.dx.checked ? dayIn(e, q) : {}; o[q] = r.y || (q === 'd' && e.dx.checked ? 1 : null); if (r.h) o[`${q}d`] = { h: r.h, ...(r.g ? { g: r.g } : {}), by: r.by }; }
     if (e.l) { const l = clean_(e.l.value), z = l ? D.pl.find((y) => y[HE ? 1 : 0] === l || y[HE ? 0 : 1] === l) : null; o.l = !l ? null : z ? [z[0], z[1]] : HE ? [spell(l, true, 1), l] : [l, spell(l, false, 1)]; }
     const by = (f.auto || (() => []))(); if (by.length) o.auto = by;
     return o;
@@ -1326,21 +1364,21 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
 
   async function edit(i) {
     if (!(await loadWays().catch(() => false))) { location.reload(); return; }
-    if (!wayTo(i)) return;
+    if (!wayTo(i)) return; await pack(i % 128);
     const p = P[i], v = parts(i), [f, m] = p.p || [-1, -1], has = (q) => q >= 0 && named(q), née = p.m || ['', ''];
     const adds = [has(f) ? '' : 'dad', has(m) ? '' : 'mom', p.x ? 'husb' : 'wife', 'son', 'dau', 'bro', 'sis'].filter(Boolean);
     const kin = [f, m].filter((q) => q >= 0).map((q) => [q, q === f ? REL.dad[0] : REL.mom[0], 'p']).concat((p.s || []).map((q) => [q, P[q].x ? L('Wife', 'אשתו') : L('Husband', 'בעלה'), 's']), kidsOf(i).map((q) => [q, P[q].x ? REL.dau[0] : REL.son[0], 'c']));
     open_(`<h2>${esc(nm(i))}</h2><div class="chips">${adds.map((r) => `<button type="button" data-add="${r}">${ic('plus')}${REL[r][0]}</button>`).join('')}</div>
-      <form>${nameFields(v, p.x, née)}${yearFields(p.b, p.d, p.c ? null : home(i))}<button class="do" disabled>${L('Save', 'שמירה')}</button></form>
+      <form>${nameFields(v, p.x, née)}${yearFields(p.b, p.d, p.c ? null : home(i), dayOf(i, 'b'), dayOf(i, 'd'))}<button class="do" disabled>${L('Save', 'שמירה')}</button></form>
       ${kin.length ? `<section>${kin.map(([q, w, k]) => `<div class="row">${face(q)}<span><b>${esc(named(q) ? nm(q) : w)}</b><span class="sub">${w}</span></span><button type="button" class="off" data-off="${k},${q}">${L('Unlink', 'ניתוק')}</button></div>`).join('')}</section>` : ''}
       <section class="lk"><button type="button" data-tie>${L('Connect to…', 'קישור אל…')}</button><button type="button" data-same>${L('Same person as…', 'אותו אדם כמו…')}</button><button type="button" data-drop>${L('Remove from the tree', 'הסרה מהאילן')}</button></section>
       <section class="st"></section>`, esc(nm(i)));
-    const fm = $('form', veil), go_ = $('.do', fm); towns(); follow(fm, v); status();
+    const fm = $('form', veil), go_ = $('.do', fm); towns(); follow(fm, v); status(); const o0 = took(fm, p.x);
     fm.addEventListener('input', () => { go_.disabled = false; });
     fm.addEventListener('submit', (e) => {
       e.preventDefault(); const o = took(fm, p.x), s = {};
       if (o.n.join('') && !same_(o.n, v)) s.n = o.n;
-      if (p.x && !same_(o.m, p.m)) s.m = o.m || ['', '']; if (o.b !== (p.b || null)) s.b = o.b; if (o.d !== (p.d || null)) s.d = o.d;
+      if (p.x && !same_(o.m, p.m)) s.m = o.m || ['', '']; for (const q of ['b', 'd']) { const k = `${q}d`, [z, z0] = [o, o0].map((r) => (r[k] ? `${r[k].h} ${r[k].g || ''}` : '')); if (o[q] !== o0[q] || z !== z0) { s[q] = o[q]; if (z || z0) s[k] = o[k] || null; } }
       if ('l' in o && (o.l ? o.l[HE ? 1 : 0] : '') !== home(i)) s.l = o.l;
       if (s.m && !s.m[0]) { if (p.m) s.m = null; else delete s.m; }
       if (!Object.keys(s).length || make([change(i, { do: 'set', set: s, label: nm(i), ...(o.auto && (s.n || s.m) ? { auto: o.auto } : {}) })], { at: i })) shut();
@@ -1397,7 +1435,7 @@ html[dir="rtl"] .chips button { padding: 0 10px 0 14px; }
       z.preventDefault(); const o = took(fm, x), more = z.submitter && z.submitter.value === 'more';
       if (!o.n[0] && !o.n[2]) { g.focus(); return; }
       if (!o.n[0]) o.n[0] = spell(o.n[2], true, 0); if (!o.n[2]) o.n[2] = spell(o.n[0], false, 0); if (o.n[1] && !o.n[3]) o.n[3] = spell(o.n[1], false, 1); if (o.n[3] && !o.n[1]) o.n[1] = spell(o.n[3], true, 1);
-      const d = { do: 'add', rel, n: o.n, label: `${[o.n[0], o.n[1]].filter(Boolean).join(' ')}, ${HE ? t : t[0].toLowerCase() + t.slice(1)}` }; for (const q of ['m', 'b', 'd', 'l', 'auto']) if (o[q]) d[q] = o[q]; Object.assign(d, by());
+      const d = { do: 'add', rel, n: o.n, label: `${[o.n[0], o.n[1]].filter(Boolean).join(' ')}, ${HE ? t : t[0].toLowerCase() + t.slice(1)}` }; for (const q of ['m', 'b', 'bd', 'd', 'dd', 'l', 'auto']) if (o[q]) d[q] = o[q]; Object.assign(d, by());
       done(make([...before(), change(i, d), ...(rel === 'husb' ? hers(i, o.n) : [])], o_()), more);
     });
     veil.onclick = (z) => { if (z.target.closest('[data-back]')) edit(i); };
