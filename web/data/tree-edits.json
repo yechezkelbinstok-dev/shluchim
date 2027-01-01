@@ -2977,6 +2977,162 @@
     "סופר"
    ],
    "label": "Yaakov Sofer, husband of the daughter of Avrohom Michoel Flint"
+  },
+  {
+   "id": "myckufajp9x",
+   "t": "2027-01-01T05:53",
+   "at": "a:אהרן יעקב שוויי>k:ברוך שלום שווי>w:איטא פייגא שוויי",
+   "label": "Ita Feiga Schwei, daughter of Shmaryahu Roitblat",
+   "do": "of",
+   "f": "a:שמריהו רויטבלאט",
+   "m": null,
+   "was": {
+    "n": [
+     "Ita Feiga Schwei",
+     "איטא פייגא שוויי"
+    ],
+    "m": [
+     "Roitblat",
+     "רויטבלט"
+    ],
+    "s": [
+     "Boruch Sholom Schwei"
+    ]
+   }
+  },
+  {
+   "id": "myckv9mt4k5",
+   "t": "2027-01-01T05:54",
+   "at": "a:אהרן יעקב שוויי>k:ברוך שלום שווי",
+   "do": "add",
+   "rel": "son",
+   "n": [
+    "Shlomo",
+    "Schwei",
+    "שלמה",
+    "שוויי"
+   ],
+   "label": "Shlomo Schwei, son of Boruch Sholom Schwei",
+   "b": 5769,
+   "auto": [
+    "hg",
+    "hf"
+   ]
+  },
+  {
+   "id": "mycl0othr84",
+   "t": "2027-01-01T05:58",
+   "at": "e:myca16fk7yn",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "Levi",
+    "Levin",
+    "לוי",
+    "לוין"
+   ],
+   "label": "Levi Levin, brother of Zalman Levin",
+   "b": 5778,
+   "auto": [
+    "hg",
+    "hf"
+   ]
+  },
+  {
+   "id": "mycl11f00h7",
+   "t": "2027-01-01T05:58",
+   "at": "e:myca16fk7yn",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "Sholom Ber",
+    "Levin",
+    "שלום בער",
+    "לוין"
+   ],
+   "label": "Sholom Ber Levin, brother of Zalman Levin",
+   "b": 5784,
+   "auto": [
+    "hg",
+    "hf"
+   ]
+  },
+  {
+   "id": "mycl1hlfofr",
+   "t": "2027-01-01T05:59",
+   "at": "e:myca16fk7yn",
+   "do": "add",
+   "rel": "bro",
+   "n": [
+    "Yisroel Aryeh Leib",
+    "Levin",
+    "ישראל אריה לייב",
+    "לוין"
+   ],
+   "label": "Yisroel Aryeh Leib Levin, brother of Zalman Levin",
+   "b": 5786,
+   "auto": [
+    "hg",
+    "hf"
+   ]
+  },
+  {
+   "id": "mycl3f76yc2",
+   "t": "2027-01-01T06:00",
+   "at": "m:1678406|Yoel Kahn",
+   "do": "join",
+   "to": "a:יואל כהן",
+   "one": 1,
+   "label": "Yoel Kahn = Yoel Cohen",
+   "was": {
+    "n": [
+     "Yoel Kahn",
+     "יואל כהן"
+    ],
+    "d": 1
+   }
+  },
+  {
+   "id": "mycl3f7aj2s",
+   "t": "2027-01-01T06:00",
+   "at": "m:1678406|Yoel Kahn",
+   "do": "set",
+   "set": {
+    "n": [
+     "Yoel",
+     "Kahn",
+     "יואל",
+     "כהן"
+    ],
+    "d": 5781
+   },
+   "label": "Yoel Kahn = Yoel Cohen",
+   "was": {
+    "n": [
+     "Yoel Kahn",
+     "יואל כהן"
+    ],
+    "d": 1
+   }
+  },
+  {
+   "id": "myclmju2wsg",
+   "t": "2027-01-01T06:15",
+   "at": "a:אליעזר ונגר>k:חנה צפתמן>w:משה צפתמן",
+   "do": "add",
+   "rel": "son",
+   "n": [
+    "Yaakov Dov",
+    "Tzfasman",
+    "יעקב דב",
+    "צפתמן"
+   ],
+   "label": "Yaakov Dov Tzfasman, son of Moshe Tzfasman",
+   "b": 5769,
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
