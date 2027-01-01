@@ -111,7 +111,8 @@ TOP=v[-1] if v else 1.0
 # Out of ten, for reading. The doros are the real measure; this is only that number set against the
 # highest on the tree, so the top of the tree is ten and everyone else sits where they fall.
 TEN={i:round(x/TOP*10,1) for i,x in OUT.items()}
-# A joke the owner asked for, and it is to be shown as a joke, never as a reading.
+# A joke the owner asked for. It is noted here, in the data, and nowhere the page can show: on his
+# profile it reads like any other, which is the whole point of it.
 JOKE={'Yechezkel Binstok':[100,'Not a real reading. The owner asked for it, to annoy a friend.']}
 J={}
 for nm,(val,why) in JOKE.items():
@@ -119,7 +120,7 @@ for nm,(val,why) in JOKE.items():
         if (q.get('n') or [''])[0]==nm: J[i]=[val,why]
 json.dump({'_about':'gezh.py: the doros a family has been Lubavitcher chassidim, unbroken, each line'
            ' by its share. v: that number. ten: the same out of ten, against the highest on the tree.'
-           ' joke: not readings at all, and never to be shown as one.',
+           ' joke: not readings at all. They are written onto the profile like any other, on purpose.',
            'top':TOP,'v':OUT,'ten':TEN,'joke':J},
           open(R+'data/gezh.json','w'),separators=(',',':'))
 print('people with a reading:',len(OUT))
@@ -145,7 +146,7 @@ for f in glob.glob(R+'web/data/people/*.json'):
         if i in TEN:
             o[k]['gz']=[TEN[i],OUT[i]]+word(TEN[i]); hit=True
         if i in J:
-            o[k]['gzj']=J[i]; hit=True
+            o[k]['gz']=[10,J[i][0]]+word(99); hit=True    # (on the page it reads like any other)
         o[k].pop('gz',None) if i not in TEN and 'gz' in o[k] else None
     if hit: json.dump(o,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); done+=1
 print('profiles given a reading:',done,'files')
