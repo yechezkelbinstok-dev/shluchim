@@ -306,6 +306,13 @@ def apply(X,up,MP,text=None,quiet=0):
         if up[i]==i:
             for q in('pf','pm'):
                 if X[i][q] is not None and X[T.tp(X[i][q])].get('gone'): X[i][q]=None
+    # A fact that does not take used to fail without a word, so a typo in a reference simply did
+    # nothing and nobody knew. Say them all.
+    if not quiet and bad:
+        import collections as _c
+        print('facts that did not take:',len(bad),dict(_c.Counter(b[0] for b in bad)))
+        print('   by source:',_c.Counter(str(b[1]) for b in bad).most_common(10))
+        for b in bad: print('   %-9s %-14s %s'%(b[0],str(b[1])[:14],str(b[2])[:120]))
     T.bad=bad; T.c=c; T.L=L; T.PRE=PRE; return T
 # ---- the owner's own changes, made on the page (web/data/tree-edits.json; what each says: web/tree-edit.js), as lines like the ones above
 EDITS=os.path.join(HERE,'../../web/data/tree-edits.json'); REVIEWED=os.path.join(HERE,'edits-reviewed.json')

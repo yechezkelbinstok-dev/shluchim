@@ -793,7 +793,7 @@ bo2947m dad Levi Yitzchok|of Berditchev/לוי יצחק|מברדיטשוב ; b 5
 [a:משה רובין>k:רחל דבורה>w:צבי הירש זאב זקלאס] isx [a:חיים יהושע זקלס (קליפורניה)>f]
 [a:שלום לישנר>k:חנה שטרסברג>w:פנחס הלוי הורביץ] isx [a:זושא הורביץ>f]
 [a:זוסיא פרידמן>k:גיטל>w:מרדכי שטרנברג] isx [a:מנחם נחום שטרנברג>f]
-[a:אברהם ביחובסקי>f] isx [a:יעקב (חותן אדמו"ר האמצעי)>k:רומא>w:אביגדור הכהן ביחובסקי]
+[a:אברהם ביחובסקי>f] isx [a:יעקב (חותן אדמו"ר האמצעי)>k:רומא>w:אביגדור הכהן ביחאווסקי]
 [a:אליהו ליפש>f] isx [a:יהושע ליפש (כפר חב"ד)>k:אברהם שמואל בנימין ליפש]
 [a:ניסן דוד דובוב (לונדון)>f] isx [a:יצחק דובוב>k:אברהם דובער דובוב]
 [a:ניסים אדרעי>f] isx [a:ישר אדרעי>f]
@@ -1263,7 +1263,7 @@ el_pinsker couple [a:יהודה לייב פינסקער>m]
 [a:רפאל אנדרוסייר] isx [m:1671465|Rafi Andrusier]
 [a:אייזיק בוימגרטן>f] isx [m:119792|Leibel Baumgarten]
 [a:מאניס פרידמן>k:זישא>w:אברהם הלוי בערנשטיין] isx [m:117654|Avraham Bernstein]
-[a:יהודה יצחק פריס>k:מנוחה>w:מענדל בלנק] isx [m:4060836|Menachem Blank]
+[a:יהודה יצחק פריס>k:מנוחה>w:מנחם מענדל הלוי בלאנק] isx [m:4060836|Menachem Blank]
 [a:יוסף יצחק פריימן>k:חנה>w:ישראל בלוי] isx [m:6984932|Israel Blau]
 [a:יאיר בורוכוב] isx [m:118151|Yair Borochov]
 [a:מאיר חיים בריקמן>k:איסר בריקמן] isx [m:7011141|Isser Brikman]
@@ -2076,7 +2076,7 @@ pal_m dau Chaya Mushka|Bronstein/חיה מושקא|ברונשטיין + Shlomo A
 pal_dv dau Mimi|Bastomski/מימי|בסטומסקי + Ari|Bastomski/ארי|בסטומסקי =pal_mb,bas_ari
 bas_ari dad Asher|Bastomski/אשר|בסטומסקי
 pal_y dau Mimi|Hoch/מימי|הוך + Ari|Hoch/ארי|הוך =pal_mh,hoch_ari
-hoch_ari of [a:שלום דובער שפירא (בן ליפמאן)>k:?אבא דייטש>k:ניסן דויטש>w:שיינא>f]
+hoch_ari of [a:שלום דובער שפירא (בן ליפמאן)>k:מינא בוניא דייטש>k:ניסן דויטש>w:שיינא>f]
 [a:חיים צבי וולוסוב>k:בערי וולוסוב>w:מרים>f] dau Mushka|Shemtov/מושקא|שם טוב + Mendel|Shemtov/מענדל|שם טוב =pal_mu,sht_me
 == newman-b | The Newman family: Rabbi Leibel Newman of Brooklyn, his father Pesach Chaim, and his son Mordechai of Alexandria, Virginia | https://crownheights.info/general/3217/dancing-rabbis-on-i-395/
 [m:118496|Mordechai Newman] of newm_lb
@@ -2561,7 +2561,7 @@ km_se of [a:חיים סרברנסקי>k:בנימין סרברנסקי]
 [m:4428829|Chana Caytak] of [m:117993|Levi Shemtov] [m:117993|Bassie Shemtov]
 == not-his | Put on another man of the name: the l'chaim names the father, or he has a son of that name with another wife | https://collive.com/mazel-tov/
 [a:בנימין שיימן>k:טייבל] of [a:בנימין שיימן>k:שניאור שיימן]
-[m:117662|Shea Harlig>k:מוטי הרליג] alone 
+[m:117662|Shea Harlig>k:@Motti Harlig] alone 
 [m:4669173|Moche Atlan>k:שטערנא] less f
 [a:אברהם חריטונוב>f>k:מרים חריטונוב] unwed [a:אברהם חריטונוב>f>k:מרים חריטונוב>w:ישעיה פינקלשטיין]
 [a:אברהם חריטונוב>f>k:מרים חריטונוב] unwed [a:אברהם חריטונוב>f>k:מרים חריטונוב>w:אליהו]

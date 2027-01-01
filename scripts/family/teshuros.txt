@@ -1,9 +1,9 @@
 == 2d53cc8150 | Pewzner, bar mitzvah of Berl, 17 Sivan 5782: the roots of the Pewzner family | https://files.anash.org/uploads/2022/06/Pewzner-teshura.pdf
 == d8be3be081 | Feldman–Mondshine, 17 Shevat 5783: chapter 24 of Beis Rabbi with Rabbi Yehoshua Mondshine's notes, and the descendants of the Alter Rebbe's brothers | https://col.org.il/files/uploads/original/2023/02/63e494883fb2e_1675924616.pdf
-[a:ברוך צדוק פוזנר>k:שרה>w:משה ניסן אזימוב] is [a:צבי הירש אזימוב>f]
+[a:ברוך צדוק פוזנר>k:חיה שרה אזימאוו>w:משה ניסן אזימוב] is [a:צבי הירש אזימוב>f]
 [a:צבי הירש אזימוב>f] name Moshe Nissan|Azimov/משה ניסן|אזימוב
-[a:ברוך צדוק פוזנר>k:שרה] unwed [a:צבי הירש אזימוב>f]
-[a:ברוך צדוק פוזנר>k:שרה] name Sarah/שרה née Posner/פוזנר
+[a:ברוך צדוק פוזנר>k:חיה שרה אזימאוו] unwed [a:צבי הירש אזימוב>f]
+[a:ברוך צדוק פוזנר>k:חיה שרה אזימאוו] nee Posner/פוזנר
 [a:ברוך צדוק פוזנר] wife Risha|Posner/רישא|פוזנר ; l Klimovitch =risha
 [a:צבי הירש אזימוב>m] of [a:ברוך צדוק פוזנר] risha
 [a:צבי הירש אזימוב>f] son Shlomo Menachem Mendel|Azimov/שלמה מנחם מענדל|אזימוב + Rochel|Azimov/רחל|אזימוב =az_shlomo
@@ -503,7 +503,7 @@ fp_zech dad Yechiel|Zecharyahu/יחיאל|זכריהו
 [a:חנניה יוסף הלפרין>w:בריינא הלפרין] dad Shmuel Elazar|Wartman/שמואל אלעזר|ווארטמן
 [a:יהודה יהושע צדקה>w:תמר צדקה] dad Maimon|Asudri/מיימון|אסודרי ; l Yerushalayim
 [a:יהודה לייב פריידין>w:גרוניא פריידין] dad Nosson Feitel|Alperowitz/נתן פייטל|אלפרוביץ׳
-[a:יהודה לייב פריידין>w:גרוניא פריידין] mom Malka|Alperowitz/מלכה|אלפרוביץ׳ ; née Schulman/שולמאן
+[a:יהודה לייב פריידין>w:גרוניא פריידין] mom Malka|Alperowitz/מלכה|אלפרוביץ׳ née Schulman/שולמאן
 [a:יוסף חיים מנקין>w:ברכה מנקין] dad Dovid|Kornfein/דוד|קורנפיין
 [a:יוסף פורטוביץ>w:גיטל פורטוביץ] dad Dov Ber|Thaler/דוב בער|טאלער
 [m:117785|Chana Weiser] dad Chaim|Greenfeld/חיים|גרינפלד ; l Vienna
@@ -526,7 +526,7 @@ fp_zech dad Yechiel|Zecharyahu/יחיאל|זכריהו
 [a:ניסן גורדון>w:שרה רייזל גורדון] dad Aharon|Berger/אהרון|ברגר
 [a:ניסן גורדון>w:שרה רייזל גורדון] mom Chaya Malka|Berger/חיה מלכה|ברגר
 [a:נתן קוק>w:רבקה רחל קוק] dad Meir Eliezer|Israelsky/מאיר אליעזר|ישראלסקי
-[a:נתן קוק>w:רבקה רחל קוק] mom Sarah|Israelsky/שרה|ישראלסקי ; née Schwartzberg/שוורצברג
+[a:נתן קוק>w:רבקה רחל קוק] mom Sarah|Israelsky/שרה|ישראלסקי née Schwartzberg/שוורצברג
 [a:עמרם בלוי>w:יהודית בלוי] dad Moshe Aharon|Bornstein/משה אהרן|בורנשטיין
 [a:פנחס יפה>w:רחל יפה] dad Yosef Mordechai|Shefer/יוסף מרדכי|שפר ; l Teveria
 [a:צבי אליהו מלוב>w:חנה רחל מלוב] dad Nechemia|Hamond/נחמיה|המונד
