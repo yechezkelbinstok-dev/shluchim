@@ -3158,6 +3158,24 @@
    "do": "undo",
    "what": "myd2ocpzjut",
    "label": "Undone: Chana- daughter of Gra, daughter of the Vilna Gaon"
+  },
+  {
+   "id": "mydg5n0nklf",
+   "t": "2027-01-01T20:30",
+   "at": "a:נחמן וילהלם>k:חיה>w:יוסף אבצן",
+   "do": "join",
+   "to": "m:117557|Yosef Avtzon",
+   "one": 1,
+   "label": "Yosef Avtzon = Yosef Avtzon",
+   "was": {
+    "n": [
+     "Yosef Avtzon",
+     "יוסף אבצן"
+    ],
+    "s": [
+     "Chaya Avtzon"
+    ]
+   }
   }
  ]
 }
