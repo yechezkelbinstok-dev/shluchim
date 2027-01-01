@@ -9,6 +9,3 @@ site/
 
 # the family tree: working files (Chabadpedia facts), scripts/family/run.sh
 work/family/
-
-# teshuros: the booklets themselves stay out of the public repo (the lists and the facts are in)
-data/teshuros/pdfs/
