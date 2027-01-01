@@ -3382,6 +3382,34 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mydgx34utb1",
+   "t": "2027-01-01T20:51",
+   "at": "e:mycdri49v72",
+   "do": "set",
+   "set": {
+    "n": [
+     "Shmuel sam",
+     "Lakein",
+     "שמואל סאם",
+     "לייקין"
+    ]
+   },
+   "label": "Shmuel Lakein",
+   "auto": [
+    "hg"
+   ],
+   "was": {
+    "n": [
+     "Shmuel Lakein",
+     "שמואל לייקין"
+    ],
+    "p": [
+     "Yisroel Lakein",
+     "Chana Ida Lakein"
+    ]
+   }
   }
  ]
 }
