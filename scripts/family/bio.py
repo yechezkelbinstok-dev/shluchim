@@ -350,7 +350,12 @@ def shots(t):
         r.append([md5path(f),f,x[-1] if x else ''])
     return r
 FACES=json.load(open(R+'data/family-photos.json'))
-NOPIC=re.compile(r'לוגו|logo|סמליל|^עיתון הגאולה 38',re.I)
+NOPIC=re.compile(r'לוגו|logo|סמליל|עיתון[ _]הגאולה',re.I)   # (the block for the paper read ^עיתון הגאולה 38, which never matched: the file has underscores)
+# A Rebbe's page carries nothing of the mishichistim. A photo of a mishichist at his own doings
+# belongs on his own page, where it says something true about him; on the Rebbe it is the sonim
+# talking over him, which is not what his page is for.
+REBBE_NO=re.compile(r'משיח|גאולה|יחי|moshiach|geulah',re.I)
+REBBEIM={q['a'] for q in P if q.get('r') and q.get('a')}   # (read off the tree: whoever held a nesius)
 def pics(a):
     p=HPATH.get(a); e=(B.get(a) or {}).get('en'); q=EPATH.get(e)
     h=shots(open(CH+p,encoding='utf8').read()) if p else []; en={k:c for k,f,c in shots(open(CB+q,encoding='utf8').read()) if c} if q else {}
@@ -361,6 +366,7 @@ def pics(a):
     if main: h=[[main,mf,str(bh.get('תיאור') or '')]]+h; en.setdefault(main,str(be.get('caption') or ''))
     for k,f,c in h:
         if NOPIC.search(f+c+en.get(k,'')) or k in seen: continue
+        if a in REBBEIM and REBBE_NO.search(f+c+en.get(k,'')): continue
         seen.add(k); z=fin_h(plain(c)); y=re.sub(r'(5[67]\d\d) \(\d{4}(?:-\d+)?\)',r'\1',fin_e(plain(en.get(k,''))))
         r.append([k,cap(y) if 3<len(y)<150 and not re.search('[א-ת]',y) else '',z if 3<len(z)<150 and not re.search(r'[{}]',z) else ''])
     return r

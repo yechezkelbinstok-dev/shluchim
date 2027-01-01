@@ -72,7 +72,8 @@ for _ in range(14):
         if MK[i][1]: continue
         b=P[i].get('b')
         if b and b<START: continue
-        if any(MK[k][1] for k in KID.get(i,())): MK[i]=(MK[i][0],True); more+=1
+        if any(MK[k][1] for k in KID.get(i,())) or any(MK[k][1] for k in (P[i].get('p') or ()) if k is not None and k>=0):
+            MK[i]=(MK[i][0],True); more+=1
     if not more: break
 # There is beis harav and there is gezh, and they are two things, not one scale. Gezh is doros of
 # being chassidim. Coming from the Rebbeim is yichus, and it counts for nothing here - not a little,
@@ -160,17 +161,46 @@ def word(x):
     for top,en,he in WORDS:
         if x<top: return [en,he]
     return [WORDS[-1][1],WORDS[-1][2]]
+KIDOF=collections.defaultdict(list)
+for i_,q_ in enumerate(P):
+    for z_ in (q_.get('p') or ()):
+        if z_ is not None and z_>=0: KIDOF[z_].append(i_)
+def guess(i,far=4):
+    # Roughly when he was born, from whoever near him has a year, a doiro taken as 28 years.
+    seen={i}; q=[(i,0)]
+    while q:
+        a,g=q.pop(0)
+        if g:
+            bb,dd=P[a].get('b'),P[a].get('d')
+            y=bb if bb else (dd-70 if dd else None)
+            if y: return y-28*g
+        if g>=far: continue
+        for z in (P[a].get('p') or ()):
+            if z is not None and z>=0 and z not in seen: seen.add(z); q.append((z,g-1))
+        for z in KIDOF.get(a,()):
+            if z not in seen: seen.add(z); q.append((z,g+1))
+    return None
+# Having no years of his own does not put a man in dor hashvii. Efraim Okunov of Mirgorod and Romen
+# has none, and his son was born in 5672, so he was gone long before 5710. Where the years are
+# missing the tree is asked instead: a doiro of 28 years up or down from whoever near him has one.
 # The meter is for dor hashvii: those who lived in the Rebbe's nesius, and those born since. A man
 # who passed away before it is of another dor, and nobody asks how gezh he was - there were only a
 # few doros of Chassidus Chabad behind him to begin with - so he gets no meter at all.
 DOR=next((q['r'][0] for q in P if q.get('r') and q['n'][0]=='The Rebbe'),5710)
+REBBEIM=set()
+for i_,q_ in enumerate(P):
+    if q_.get('r'):
+        REBBEIM.add(i_); REBBEIM.update(z for z in (q_.get('s') or ()) if z is not None and z>=0)
+# Nobody weighs a Rebbe for gezh. It is not a thing you say about the Rebbe, and a meter on him, or
+# on a Rebbetzin, reads as though he were being measured against his own chassidim. Neither gets one.
 def recent(i):
-    b,d=P[i].get('b'),P[i].get('d')
+    if i in REBBEIM: return False
+    d=P[i].get('d')
     if d: return d>=DOR                 # (he lived to see it)
-    if b: return b>=DOR-110             # (no passing year: he is of it unless he cannot be)
-    return True
+    b=P[i].get('b') or guess(i)
+    return b is None or b>=DOR-30       # (a grown man when the nesius began; those who were not are gone)
 import glob
-done=0
+done=0; SEEN=set()
 for f in glob.glob(R+'web/data/people/*.json'):
     o=json.load(open(f,encoding='utf8')); hit=False
     for k in list(o):
@@ -182,7 +212,18 @@ for f in glob.glob(R+'web/data/people/*.json'):
             o[k]['gz']=[10,J[i][0]]+word(99); hit=True    # (on the page it reads like any other)
         o[k].pop('gzj',None)
     if hit: json.dump(o,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); done+=1
-print('profiles given a reading:',done,'files')
+    SEEN.update(int(k) for k in o)
+# A man with no profile of his own still stands on the tree with a card, so he gets his reading too:
+# Dovid Okonov, born 5766, had none because nobody had written anything else about him.
+fresh=collections.defaultdict(dict)
+for i in TEN:
+    if i in SEEN or not recent(i): continue
+    fresh[i%128][str(i)]={'gz':[TEN[i],OUT[i]]+word(TEN[i])}
+for n,add in fresh.items():
+    f=R+'web/data/people/%d.json'%n
+    o=json.load(open(f,encoding='utf8')) if os.path.exists(f) else {}
+    o.update(add); json.dump(o,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+print('profiles given a reading:',done,'files;',sum(len(v) for v in fresh.values()),'who had no profile at all')
 
 NAME={}
 for i,p in enumerate(P):
