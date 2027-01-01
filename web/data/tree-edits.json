@@ -3428,6 +3428,24 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mydh5mlzym3",
+   "t": "2027-01-01T20:58",
+   "at": "a:יהושע בנימין רוזנפלד>k:אייזיק רוזנפלד",
+   "do": "add",
+   "rel": "son",
+   "n": [
+    "Levi Yitzchok",
+    "Rosenfeld",
+    "לוי יצחק",
+    "רוזנפלד"
+   ],
+   "label": "Levi Yitzchok Rosenfeld, son of Isaac Rosenfeld",
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
