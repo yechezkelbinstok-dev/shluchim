@@ -42,6 +42,10 @@ def marks(i):
     if any(w in t for w in ANASH): m.add('anash-rov')
     if any(w in places for w in OLD) and (p.get('b') or 9999)<5680: m.add('old-yishuv')
     if o.get('z'): m.add('rebbeim')            # descends from a tzaddik by a line on the tree
+    era=set((o.get('v') or {}).get('era') or [])     # whose chossid he was
+    if era & RUSSIA: m.add('chossid-russia')
+    elif era & FRIER: m.add('chossid-frierdiker')
+    elif era: m.add('chossid')
     lub = ('tt' in m) or any(w in t for w in CHB) or ('Lubavitch' in places or 'Kfar Chabad' in places
            or 'Crown Heights' in places) or bool(p.get('u')) or 'jail' in m or 'anash-rov' in m \
            or bool(p.get('c')) or bool(p.get('a')) or bool((o.get('v') or {}).get('era'))
