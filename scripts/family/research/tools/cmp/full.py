@@ -1,6 +1,6 @@
 # every person of OLD: who he is in NEW (by article, listing, then by spreading over the family), and what he lost
 import json,sys,collections,re
-D='/tmp/claude-0/s/934799549803/scratchpad/cmp/'
+D='/tmp/claude-0/s/933244837806/scratchpad/cmp/'
 def load(f):
     d=json.load(open(f)); p=d['p']; k=collections.defaultdict(list)
     for i,x in enumerate(p):

@@ -11,7 +11,7 @@
 # "== KEY | what | link": where the lines under it are from.
 # python3 -s teshuros.py add FILE: a file with the tree's numbers (#3648) in place of the ways, turned into ways and put at the end of teshuros.txt.
 import re,json,os,sys,collections
-HERE=os.path.dirname(os.path.abspath(__file__)); FILE=os.path.join(HERE,'teshuros.txt'); FILES=[FILE,os.path.join(HERE,'fixes.txt')]   # (fixes.txt: the same, for mistakes found by hand)
+HERE=os.path.dirname(os.path.abspath(__file__)); FILE=os.path.join(HERE,'teshuros.txt'); FILES=[FILE,os.path.join(HERE,'fixes.txt'),os.path.join(HERE,'yichus.txt')]   # (fixes.txt: the same, for mistakes found by hand; yichus.txt: the ancestors from Geni, made by scripts/family/research/geni/mk.py)
 n_=lambda s:re.sub(r'\s+',' ',re.sub(r"[\"'׳״’‎]",'',(s or '').replace('-',' '))).strip()
 class Tree:
     def __init__(s,X,up,MP):
