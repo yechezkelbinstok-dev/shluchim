@@ -1107,7 +1107,7 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
     add(L('Chassid of', m ? 'מחסידות' : 'מחסידי'), who(v.era));
     add(L('Descends from', 'מצאצאי'), who(o.z));
     // (how many doros the families have been anash, as a meter: the bar fades, the dot says where he is)
-    if (o.gz) rows.push(`<dt>${L('Gezh', 'געזשע')}</dt><dd class="gz"><span class="gzb"><i style="--at:${Math.max(2.5, Math.min(97.5, o.gz[0] * 10))}%"></i></span><span class="gzw">${esc(o.gz[HE ? 3 : 2])}</span><span class="no">${esc(L(`${o.gz[1]} doros`, `${o.gz[1]} דורות`))}</span></dd>`);
+    if (o.gz) rows.push(`<dt>${L('Gezh', 'געזשע')}</dt><dd class="gz"><span class="gzb"><i style="--at:${Math.max(2.5, Math.min(97.5, o.gz[0] * 10))}%"></i></span><span class="gzw">${esc(o.gz[HE ? 3 : 2])}</span></dd>`);
     // (his parents one family, or he and his wife: the nearest way of each, and a press shows it)
     const slf = selfRed(i), sn = [slf.findIndex((x) => x.red), slf.findIndex((x) => !x.red)].filter((n) => n >= 0);
     add(m ? L('Related to herself', 'קרובה של עצמה') : L('Related to himself', 'קרוב של עצמו'), sn.map((n) => `<button type="button" data-self="${n || ''}">${esc(slf[n].red ? words(i, i, slf[n].w)[1] : whose(i, slf[n].w))}</button>`), 1);
