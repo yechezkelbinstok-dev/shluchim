@@ -1,0 +1,122 @@
+# The gezh meter: how many doros a person's families have been Lubavitcher chassidim, unbroken.
+#
+# One number, not tiers. Every line counts for its share: a father's side is half, each grandparent
+# a quarter, and so on, so one descent on one of eight sides doesn't read the same as eight.
+# For each line the count stops at the first forebear who isn't known as a Lubavitcher chossid,
+# which is what "unbroken" means. So the number is the doros back that the families held, on average
+# across all the lines: 4 means roughly four doros on every side.
+#
+# Then the small things that go beyond merely being from anash: Tomchei Tmimim in Russia, standing
+# up to the Soviets, being a mashpia, a chozer or a rov of anash, the old yishuv of Chevron and
+# Tzfas, and the Rebbeim's own blood. Each is worth a fraction of a doiro and is counted by the same
+# shares, so a great-grandfather's mesiras nefesh counts for a quarter of what a father's would.
+#
+#   python3 -I scripts/family/gezh.py [NAME ...]    -> data/gezh.json, and a line for each name asked
+import json,os,sys,re,collections
+R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))+'/'
+P=json.load(open(R+'web/data/family.json'))['p']
+D={}
+for f in os.listdir(R+'web/data/people'):
+    if f.endswith('.json'):
+        for k,v in json.load(open(R+'web/data/people/'+f)).items(): D[int(k)]=v
+def s(v): return json.dumps(v,ensure_ascii=False) if v is not None else ''
+RUS=('Lubavitch','Nevel','Kremenchug','Vitebsk','Zhitomir','Samarkand','Poltava','Rostov','Warsaw','Otwock','Kutais','Charkov','Kharkov','Tashkent','Bukhara','Georgia','Russia','Soviet')
+OLD=('Chevron','Hebron','Tzfas','Safed','Teveria','Tiberias')
+ANASH=('Mashpia','Chozer','Rov of anash','Rav of anash','Beis Din Rabbonei Chabad','Vaad Rabbonei Lubavitch','Rabbonei Chabad','Mazkir','Machon Halacha Chabad')
+CHB=('Chabad','Lubavitch','Tomchei Temimim','Oholei Torah','Oholei Yosef Yitzchok','Achei Temimim','Beis Rivkah','Bais Rivkah','Machon Chana','Hadar Hatorah','Kfar Chabad','Crown Heights','770','Merkos','Tzach','Tzeirei Agudas Chabad','Reshet')
+def marks(i):
+    """what is known of this one person"""
+    o=D.get(i) or {}; p=P[i]
+    t=s(o.get('y'))+s(o.get('i'))+s(o.get('s'))+s(o.get('r'))+s(o.get('j'))+s(o.get('h'))+s(o.get('u'))
+    places=s(o.get('l'))+s((o.get('b') or {}).get('p'))+s((o.get('d') or {}).get('p'))
+    m=set()
+    if 'Tomchei Temimim' in t or 'Tomchei Tmimim' in t: m.add('tt')
+    if 'tt' in m and any(w in t or w in places for w in RUS): m.add('tt-russia')
+    if (o.get('v') or {}).get('jail'): m.add('jail')
+    if any(w in t for w in ANASH): m.add('anash-rov')
+    if any(w in places for w in OLD) and (p.get('b') or 9999)<5680: m.add('old-yishuv')
+    if o.get('z'): m.add('rebbeim')            # descends from a tzaddik by a line on the tree
+    lub = ('tt' in m) or any(w in t for w in CHB) or ('Lubavitch' in places or 'Kfar Chabad' in places
+           or 'Crown Heights' in places) or bool(p.get('u')) or 'jail' in m or 'anash-rov' in m \
+           or bool(p.get('c')) or bool(p.get('a'))     # (on chabad.org as a shliach; written of in Chabadpedia)
+    return m,lub
+MK={}
+def mk(i):
+    if i not in MK: MK[i]=marks(i)
+    return MK[i]
+# Someone whose child is anash and whose own parent is anash was anash too, whether or not anything
+# was written of him. Without this the line breaks at every forebear nobody wrote about.
+for i in range(len(P)): mk(i)
+KID=collections.defaultdict(list)
+for i,p in enumerate(P):
+    for a in (p.get('p') or []):
+        if a is not None and 0<=a<len(P): KID[a].append(i)
+# And a father of anash was anash, whether or not anybody wrote of him: these families are on this
+# tree because they are anash. It stops at the Alter Rebbe's own time, because before Chassidus
+# Chabad there was nobody to be a Lubavitcher chossid, so the yichus from further back is yichus,
+# not doros of anash.
+START=5550
+for _ in range(14):
+    more=0
+    for i in range(len(P)):
+        if MK[i][1]: continue
+        b=P[i].get('b')
+        if b and b<START: continue
+        if any(MK[k][1] for k in KID.get(i,())): MK[i]=(MK[i][0],True); more+=1
+    if not more: break
+WORTH={'tt-russia':.5,'jail':.6,'anash-rov':.35,'old-yishuv':.4,'rebbeim':.5}
+def score(i,deep=14):
+    """doros back, by the share of each line, plus the small things"""
+    doros=0.0; extra=0.0; broke=0.0; seen=set()
+    front=[(i,1.0,0)]
+    while front:
+        nxt=[]
+        for n,w,g in front:
+            for a in (P[n].get('p') or []):
+                if a is None or a<0 or a>=len(P): continue
+                key=(a,g)
+                m,lub=mk(a)
+                ab=P[a].get('b')
+                if ab and ab<5550: continue          # (before Chassidus Chabad: yichus, not doros of anash)
+                if lub:
+                    doros+=w/2
+                    for k in m&WORTH.keys(): extra+=WORTH[k]*(w/2)
+                    if g+1<deep: nxt.append((a,w/2,g+1))
+                else:
+                    # a line that stops being anash: see whether it comes back further up
+                    back=False; q=[(a,3)]
+                    while q and not back:
+                        z,left=q.pop()
+                        if left<=0: continue
+                        for y in (P[z].get('p') or []):
+                            if y is None or y<0: continue
+                            if mk(y)[1]: back=True; break
+                            q.append((y,left-1))
+                    if back: broke+=w/2
+        front=nxt
+    return doros,extra,broke
+OUT={}
+for i in range(len(P)):
+    if not P[i].get('p'): continue
+    d,e,b=score(i)
+    if d<=0 and e<=0: continue
+    OUT[i]=round(max(0.0,d+e-b*.5),2)
+json.dump(OUT,open(R+'data/gezh.json','w'),separators=(',',':'))
+v=sorted(OUT.values())
+print('people with a reading:',len(OUT))
+if v:
+    q=lambda f: v[int(len(v)*f)]
+    print('  spread: lowest %.2f  quarter %.2f  middle %.2f  three-quarters %.2f  top tenth %.2f  highest %.2f'%(v[0],q(.25),q(.5),q(.75),q(.9),v[-1]))
+NAME={}
+for i,p in enumerate(P):
+    n=(p.get('n') or [''])[0]
+    if n: NAME.setdefault(n.lower(),[]).append(i)
+for want in sys.argv[1:]:
+    hit=[i for n,l in NAME.items() if want.lower() in n for i in l]
+    hit.sort(key=lambda i:-OUT.get(i,0))
+    for i in hit[:6]:
+        d,e,b=score(i)
+        m=set()
+        for a in (P[i].get('p') or []):
+            if a is not None and a>=0: m|=mk(a)[0]
+        print('  %-34s %5.2f   (doros %.2f, extra %.2f, broken %.2f)  %s'%((P[i]['n'][0])[:34],OUT.get(i,0),d,e,b,','.join(sorted(m&WORTH.keys()))))
