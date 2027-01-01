@@ -3075,6 +3075,45 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mycl3f76yc2",
+   "t": "2027-01-01T06:00",
+   "at": "m:1678406|Yoel Kahn",
+   "do": "join",
+   "to": "a:יואל כהן",
+   "one": 1,
+   "label": "Yoel Kahn = Yoel Cohen",
+   "was": {
+    "n": [
+     "Yoel Kahn",
+     "יואל כהן"
+    ],
+    "d": 1
+   }
+  },
+  {
+   "id": "mycl3f7aj2s",
+   "t": "2027-01-01T06:00",
+   "at": "m:1678406|Yoel Kahn",
+   "do": "set",
+   "set": {
+    "n": [
+     "Yoel",
+     "Kahn",
+     "יואל",
+     "כהן"
+    ],
+    "d": 5781
+   },
+   "label": "Yoel Kahn = Yoel Cohen",
+   "was": {
+    "n": [
+     "Yoel Kahn",
+     "יואל כהן"
+    ],
+    "d": 1
+   }
   }
  ]
 }
