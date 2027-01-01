@@ -2852,6 +2852,24 @@
     ]
    },
    "after": 1
+  },
+  {
+   "id": "mycijilciy5",
+   "t": "2027-01-01T04:49",
+   "at": "m:5964928|Benjy Brackman>k:רייזי>w:דובי שריקי",
+   "do": "add",
+   "rel": "dau",
+   "n": [
+    "Chaya Dina",
+    "Chriqui",
+    "חיה דינה",
+    "שריקי"
+   ],
+   "label": "Chaya Dina Chriqui, daughter of Dovi Chriqui",
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
