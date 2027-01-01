@@ -3469,6 +3469,33 @@
     "hf",
     "hm"
    ]
+  },
+  {
+   "id": "mydh6wti6cn",
+   "t": "2027-01-01T20:59",
+   "at": "m:5964928|Benjy Brackman>k:רבקה מרים>w:לוי רוזנפלד",
+   "do": "set",
+   "set": {
+    "n": [
+     "Levi yitzchok",
+     "Rosenfeld",
+     "לוי יצחק",
+     "רוזנפלד"
+    ]
+   },
+   "label": "Levi Rosenfeld",
+   "auto": [
+    "hg"
+   ],
+   "was": {
+    "n": [
+     "Levi Rosenfeld",
+     "לוי רוזנפלד"
+    ],
+    "s": [
+     "Rivka Miriam Rosenfeld"
+    ]
+   }
   }
  ]
 }
