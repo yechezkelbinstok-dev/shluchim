@@ -64,14 +64,19 @@ for _ in range(14):
         if b and b<START: continue
         if any(MK[k][1] for k in KID.get(i,())): MK[i]=(MK[i][0],True); more+=1
     if not more: break
-WORTH={'tt-russia':.5,'jail':.6,'anash-rov':.35,'old-yishuv':.4,'rebbeim':.5}
+WORTH={'tt-russia':.5,'jail':.6,'anash-rov':.35,'old-yishuv':.4,'rebbeim':.55}
+# Coming from the Rebbeim is carried by everyone further up that line too, so it is counted once on
+# a line, at the nearest forebear who has it, and not again above him. Otherwise one descent would
+# be paid for at every doiro and drown out everything else. Counted once it is worth a little more
+# than that side having learned in Lubavitch or Nevel, which is about where it belongs.
+ONCE={'rebbeim'}
 def score(i,deep=14):
     """doros back, by the share of each line, plus the small things"""
     doros=0.0; extra=0.0; broke=0.0; seen=set()
-    front=[(i,1.0,0)]
+    front=[(i,1.0,0,frozenset())]
     while front:
         nxt=[]
-        for n,w,g in front:
+        for n,w,g,done in front:
             for a in (P[n].get('p') or []):
                 if a is None or a<0 or a>=len(P): continue
                 key=(a,g)
@@ -80,8 +85,8 @@ def score(i,deep=14):
                 if ab and ab<5550: continue          # (before Chassidus Chabad: yichus, not doros of anash)
                 if lub:
                     doros+=w/2
-                    for k in m&WORTH.keys(): extra+=WORTH[k]*(w/2)
-                    if g+1<deep: nxt.append((a,w/2,g+1))
+                    for k in (m&WORTH.keys())-done: extra+=WORTH[k]*(w/2)
+                    if g+1<deep: nxt.append((a,w/2,g+1,done|(m&ONCE)))
                 else:
                     # a line that stops being anash: see whether it comes back further up
                     back=False; q=[(a,3)]
