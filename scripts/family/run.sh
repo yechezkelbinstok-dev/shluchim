@@ -8,4 +8,4 @@ python3 -s fixtree.py >"$FAM/fx.log"; python3 -s wives.py >"$FAM/w.log"; python3
 NOSAME=1 python3 -s keep2.py >"$FAM/k1.log"; NOSAME=1 python3 -s export.py >"$FAM/e1.log"; python3 -s twice.py >"$FAM/tw.log"   # (a first pass, to find who stands on it twice)
 NOLCH=1 python3 -s keep2.py >"$FAM/k2.log"; NOLCH=1 python3 -s export.py >"$FAM/e2.log"; python3 -s lchaim.py >"$FAM/lc.log"   # (a second, for the l'chaims to be matched to)
 python3 -s keep2.py >"$FAM/k.log"; python3 -s export.py >"$FAM/e.log"
-python3 -s bio.py >"$FAM/bio.log"; python3 -s info.py >"$FAM/info.log"; python3 -s wed.py >"$FAM/wed.log"; python3 -s tsh.py >"$FAM/tsh.log"; python3 -s gezh.py >"$FAM/gezh.log"; python3 -s check.py   # (each one's profile: web/data/people)
+python3 -s bio.py >"$FAM/bio.log"; python3 -s info.py >"$FAM/info.log"; python3 -s wed.py >"$FAM/wed.log"; python3 -s tsh.py >"$FAM/tsh.log"; python3 -s geni.py >"$FAM/geni.log"; python3 -s gezh.py >"$FAM/gezh.log"; python3 -s check.py   # (each one's profile: web/data/people)
