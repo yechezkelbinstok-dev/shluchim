@@ -1,4 +1,323 @@
 {
  "_about": "The owner's own changes to the family tree, made on the tree itself (web/family.html, Edit) and written here by the page. What each says: web/tree-edit.js. Built into the tree by scripts/family/teshuros.py; gone over with scripts/family/edits.py.",
- "edits": []
+ "edits": [
+  {
+   "id": "myc9nkj9ocj",
+   "t": "2027-01-01T00:40",
+   "at": "a:לוי יצחק סטוליק",
+   "do": "add",
+   "rel": "son",
+   "n": [
+    "Menachem Mendel",
+    "Stolik",
+    "מנחם מענדל",
+    "סטוליק"
+   ],
+   "label": "Menachem Mendel Stolik, son of Levi Yitzchok Stolik",
+   "b": 5768,
+   "auto": [
+    "hg",
+    "hf"
+   ]
+  },
+  {
+   "id": "myc9nqqiiza",
+   "t": "2027-01-01T00:40",
+   "at": "e:myc9nkj9ocj",
+   "do": "set",
+   "set": {
+    "l": [
+     "Crown Heights",
+     "קראון הייטס"
+    ]
+   },
+   "label": "Menachem Mendel Stolik",
+   "was": {
+    "n": [
+     "Menachem Mendel Stolik",
+     "מנחם מענדל סטוליק"
+    ],
+    "b": 5768,
+    "p": [
+     "Levi Yitzchok Stolik",
+     "Sarah Pesel Stolik"
+    ]
+   }
+  },
+  {
+   "id": "myc9ovksqsa",
+   "t": "2027-01-01T00:41",
+   "at": "m:593562|Avraham Stolik",
+   "label": "Levi Yitzchok Stolik, brother of Avraham Stolik",
+   "do": "of",
+   "f": "a:לוי יצחק סטוליק>f",
+   "m": "a:צבי הירש שפריצר>k:גיטל לאה",
+   "was": {
+    "n": [
+     "Avraham Stolik",
+     "אברהם סטוליק"
+    ],
+    "s": [
+     "Chany Stolik"
+    ]
+   }
+  },
+  {
+   "id": "myc9q2godug",
+   "t": "2027-01-01T00:42",
+   "at": "m:427841|Leibel Stolik",
+   "label": "Levi Yitzchok Stolik, brother of Leibel Stolik",
+   "do": "of",
+   "f": "a:לוי יצחק סטוליק>f",
+   "m": "a:צבי הירש שפריצר>k:גיטל לאה",
+   "was": {
+    "n": [
+     "Leibel Stolik",
+     "לייבל סטוליק"
+    ],
+    "l": [
+     "Florida",
+     "פלורידה"
+    ],
+    "s": [
+     "Shaina Stolik"
+    ]
+   }
+  },
+  {
+   "id": "myc9qm18ebc",
+   "t": "2027-01-01T00:42",
+   "at": "m:643114|Menachem Stolik",
+   "do": "set",
+   "set": {
+    "n": [
+     "Menachem Mendel",
+     "Stolik",
+     "מנחם מענדל",
+     "סטוליק"
+    ]
+   },
+   "label": "Menachem Stolik",
+   "auto": [
+    "hg"
+   ],
+   "was": {
+    "n": [
+     "Menachem Stolik",
+     "מנחם סטוליק"
+    ],
+    "s": [
+     "Tzivia Stolik"
+    ]
+   }
+  },
+  {
+   "id": "myc9qwh3a0f",
+   "t": "2027-01-01T00:42",
+   "at": "m:643114|Menachem Stolik",
+   "label": "Levi Yitzchok Stolik, brother of Menachem Mendel Stolik",
+   "do": "of",
+   "f": "a:לוי יצחק סטוליק>f",
+   "m": "a:צבי הירש שפריצר>k:גיטל לאה",
+   "was": {
+    "n": [
+     "Menachem Mendel Stolik",
+     "מנחם מענדל סטוליק"
+    ],
+    "s": [
+     "Tzivia Stolik"
+    ]
+   }
+  },
+  {
+   "id": "myc9rmev9bm",
+   "t": "2027-01-01T00:43",
+   "at": "m:1901483|Bentzy Stolik",
+   "label": "Levi Yitzchok Stolik, brother of Bentzy Stolik",
+   "do": "of",
+   "f": "a:לוי יצחק סטוליק>f",
+   "m": "a:צבי הירש שפריצר>k:גיטל לאה",
+   "was": {
+    "n": [
+     "Bentzy Stolik",
+     "בנצי סטוליק"
+    ],
+    "l": [
+     "Olney",
+     "אולני"
+    ],
+    "s": [
+     "Devorah Stolik"
+    ]
+   }
+  },
+  {
+   "id": "myc9s1p3ynp",
+   "t": "2027-01-01T00:43",
+   "at": "m:2839784|Hershy Stolik",
+   "label": "Levi Yitzchok Stolik, brother of Hershy Stolik",
+   "do": "of",
+   "f": "a:לוי יצחק סטוליק>f",
+   "m": "a:צבי הירש שפריצר>k:גיטל לאה",
+   "was": {
+    "n": [
+     "Hershy Stolik",
+     "הערשל סטוליק"
+    ],
+    "s": [
+     "Sheva Stolik"
+    ]
+   }
+  },
+  {
+   "id": "myc9x4gx6oy",
+   "t": "2027-01-01T00:47",
+   "at": "a:לוי יצחק סטוליק",
+   "do": "set",
+   "set": {
+    "b": 5735
+   },
+   "label": "Levi Yitzchok Stolik",
+   "was": {
+    "n": [
+     "Levi Yitzchok Stolik",
+     "לוי יצחק סטוליק"
+    ],
+    "l": [
+     "Crown Heights",
+     "קראון הייטס"
+    ],
+    "p": [
+     "Yechezkel Eliyahu Stolik",
+     "Gittel Leah Stolik"
+    ],
+    "s": [
+     "Sarah Pesel Stolik"
+    ]
+   }
+  },
+  {
+   "id": "myc9yq7ugdm",
+   "t": "2027-01-01T00:49",
+   "at": "a:גימפל אברהם הירש>k:שניאור הירש>k:מנחם מענדל הירש",
+   "do": "set",
+   "set": {
+    "b": 5769
+   },
+   "label": "Menachem Mendel Hirsch",
+   "was": {
+    "n": [
+     "Menachem Mendel Hirsch",
+     "מנחם מענדל הירש"
+    ],
+    "p": [
+     "Schneur Hirsch",
+     "Devorah Leah Hirsch"
+    ]
+   }
+  },
+  {
+   "id": "myca0gqfi2v",
+   "t": "2027-01-01T00:50",
+   "at": "a:מנחם מענדל לוין (ווסצ'סטר)",
+   "do": "add",
+   "rel": "son",
+   "n": [
+    "Mottel",
+    "Levin",
+    "מאטל",
+    "לוין"
+   ],
+   "label": "Mottel Levin, son of Mendel Levin",
+   "b": 5781,
+   "auto": [
+    "hg",
+    "hf"
+   ]
+  },
+  {
+   "id": "myca0khe5fi",
+   "t": "2027-01-01T00:50",
+   "at": "e:myca0gqfi2v",
+   "do": "set",
+   "set": {
+    "b": 5771
+   },
+   "label": "Mottel Levin",
+   "was": {
+    "n": [
+     "Mottel Levin",
+     "מאטל לוין"
+    ],
+    "b": 5781,
+    "p": [
+     "Mendel Levin",
+     "Michla Rochel Levin"
+    ]
+   }
+  },
+  {
+   "id": "myca16fk7yn",
+   "t": "2027-01-01T00:50",
+   "at": "a:מנחם מענדל לוין (ווסצ'סטר)",
+   "do": "add",
+   "rel": "son",
+   "n": [
+    "Zalman",
+    "Levin",
+    "זלמן",
+    "לוין"
+   ],
+   "label": "Zalman Levin, son of Mendel Levin",
+   "auto": [
+    "hg",
+    "hf"
+   ]
+  },
+  {
+   "id": "mycadoncmp9",
+   "t": "2027-01-01T01:00",
+   "at": "a:שלמה מאייעסקי>k:משה מאייעסקי",
+   "do": "add",
+   "rel": "wife",
+   "n": [
+    "Miri",
+    "Majeski",
+    "מירי",
+    "מאייעסקי"
+   ],
+   "label": "Miri Majeski, wife of Moshe Majeski",
+   "m": [
+    "Stolik",
+    "סטוליק"
+   ],
+   "auto": [
+    "hg",
+    "hf",
+    "hm"
+   ]
+  },
+  {
+   "id": "mycae4fjz3u",
+   "t": "2027-01-01T01:00",
+   "at": "e:mycadoncmp9",
+   "do": "of",
+   "f": "a:לוי יצחק סטוליק>f",
+   "m": null,
+   "label": "Yechezkel Eliyahu Stolik, father of Miri Majeski",
+   "was": {
+    "n": [
+     "Miri Majeski",
+     "מירי מאייעסקי"
+    ],
+    "m": [
+     "Stolik",
+     "סטוליק"
+    ],
+    "s": [
+     "Moshe Majeski"
+    ]
+   }
+  }
+ ]
 }
