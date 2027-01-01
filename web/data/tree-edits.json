@@ -2927,6 +2927,56 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mycks10g7xsa",
+   "t": "2027-01-01T05:51",
+   "at": "a:אברהם מיכאל פלינט>k:?ישראל באראן>w:ישראל באראן",
+   "do": "set",
+   "set": {
+    "n": [
+     "Yisroel",
+     "Baron",
+     "ישראל",
+     "באראן"
+    ]
+   },
+   "label": "Yisroel Baron",
+   "was": {
+    "n": [
+     "Yisroel Brown",
+     "ישראל באראן"
+    ]
+   }
+  },
+  {
+   "id": "mycks10g85eb",
+   "t": "2027-01-01T05:51",
+   "at": "a:אברהם מיכאל פלינט",
+   "do": "add",
+   "rel": "dau",
+   "n": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "by": "a:אברהם מיכאל פלינט>w:ידידה",
+   "label": "Daughter of Avrohom Michoel Flint"
+  },
+  {
+   "id": "mycks10gu6gc",
+   "t": "2027-01-01T05:51",
+   "at": "e:mycks10g85eb",
+   "do": "add",
+   "rel": "husb",
+   "n": [
+    "Yaakov",
+    "Sofer",
+    "יעקב",
+    "סופר"
+   ],
+   "label": "Yaakov Sofer, husband of the daughter of Avrohom Michoel Flint"
   }
  ]
 }
