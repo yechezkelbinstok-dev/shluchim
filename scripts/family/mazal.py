@@ -6,7 +6,11 @@ import re,json,sys,collections
 PG=json.load(open(sys.argv[1])); ROOT=__file__.rsplit('/scripts/',1)[0]
 MON={m:i+1 for i,m in enumerate('January February March April May June July August September October November December'.split())}
 RB=r"(?:r['’`׳]?|reb|rabbi|rav|harav|horav|hagaon|hr['’`]|dr\.?|mr\.?|hatomim)"
-def cl(s): return re.sub(r'\s+',' ',re.sub(r'\*\*|\\|​',' ',(s or '').replace('\xa0',' ').replace('–','-').replace('—','-'))).strip(' ,.-:&')
+def cl(s):
+    s=re.sub(r'\[[^\]]*\]\([^)]*\)','',(s or ''))          # (the share links Anash puts at the end of a notice: WhatsApp, Facebook, X, Gmail)
+    s=re.sub(r'\[\s*(?:WhatsApp|Facebook|X|Twitter|Gmail|Telegram|Email|Print|Share)\s*\]','',s,flags=re.I)
+    s=re.sub(r'\s*(?:WhatsApp|Facebook|Gmail|Telegram|Email|Print|Share)\s*$','',s,flags=re.I)
+    return re.sub(r'\s+',' ',re.sub(r'\*\*|\\|​',' ',s.replace('\xa0',' ').replace('–','-').replace('—','-'))).strip(' ,.-:&')
 def day(b): m=re.search(r'\b([A-Z][a-z]+) (\d+), (20\d\d)',b); return '%s-%02d-%02d'%(m[3],MON[m[1]],int(m[2])) if m and m[1] in MON else ''
 def rb(s): return re.sub('^(?:'+RB+r'\s+)+(?=\S)','',s,flags=re.I)
 def fa(s):
