@@ -358,6 +358,8 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
 .steps li > form { margin: 0; }
 .sheet.ed .ksay { margin: 10px 0 0; font-size: 15.5px; line-height: 1.45; }
 .sheet.ed .ksay.or { margin: 18px 0 10px; }
+.sheet.ed .lnk { color: var(--accent); font: inherit; font-weight: 580; padding: 8px 0; }
+.sheet.ed .ksay + form { margin-top: 14px; }
 #toast { position: fixed; z-index: 70; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 24px); height: 46px; padding: 0 18px; border-radius: 13px; background: #1c2731; color: #fff; font-size: 14.5px; font-weight: 550; white-space: nowrap; box-shadow: 0 10px 30px rgb(10 18 26 / .35); animation: veil .2s; }
 #veil:not([hidden]) ~ #toast { bottom: auto; top: calc(12px + env(safe-area-inset-top)); }
 #toast button { color: #9cc4fb; font-weight: 640; min-height: 44px; }
@@ -390,7 +392,7 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
 <div id="veil" hidden></div>
 <div id="pic" role="dialog" aria-modal="true" hidden></div>
 <div id="toast" role="status" hidden></div>
-<script src="tree-edit.js?v=2"></script>
+<script src="tree-edit.js?v=3"></script>
 <script>
 (async () => {
   const HE = document.documentElement.lang === 'he';
@@ -1300,10 +1302,21 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
   // (said for a moment, and taken back from there)
   const tst = $('#toast'); let tstT = 0;
   let tstAt = 0;
-  function toast(ok) { tstAt = performance.now(); clearTimeout(tstT); tst.innerHTML = `<span>${ED.key() ? L('Saved', 'נשמר') : L('Saved on this device', 'נשמר במכשיר הזה')}</span><button type="button" data-undo="${ok.map((e) => e.id).join()}">${L('Undo', 'ביטול')}</button>`; tst.hidden = false; tstT = setTimeout(() => { tst.hidden = true; }, 6000); }
+  let tstOn = null, asked = false; // (the changes it's about)
+  function told() {
+    if (!tstOn) return; const k = ED.key(), bad = k && ED.state === 'error', code = !k || bad && /^(key|rights)$/.test(ED.error);
+    const t = !k ? L('Only on this device', 'רק במכשיר הזה') : ED.state === 'saving' ? L('Saving to the site…', 'נשמר באתר…') : !bad ? L('Saved to the site', 'נשמר באתר') : ED.error === 'net' ? L('No connection, it’ll go up later', 'אין חיבור, זה יעלה אחר כך') : L('Not on the site yet', 'עדיין לא באתר');
+    tst.innerHTML = `<span>${t}</span>${code ? `<button type="button" data-code>${k ? L('Fix', 'תיקון') : L('Put it on the site', 'העלאה לאתר')}</button>` : bad ? `<button type="button" data-again>${L('Try again', 'לנסות שוב')}</button>` : ''}${tstOn.length && !bad ? `<button type="button" data-undo="${tstOn.join()}">${L('Undo', 'ביטול')}</button>` : ''}`;
+    tst.hidden = false; clearTimeout(tstT); if (ED.state !== 'saving') tstT = setTimeout(() => { tst.hidden = true; tstOn = null; }, bad ? 12000 : 6000);
+  }
+  function toast(ok) {
+    tstAt = performance.now(); tstOn = ok.map((e) => e.id); told();
+    // (nothing goes up without his code: asked for the first time he saves, once he's done, not while he's adding one after another)
+    if (!ED.key() && !asked) setTimeout(() => { if (veil.hidden && !asked && !ED.key()) { asked = true; tst.hidden = true; tstOn = null; codeSheet(); } }, 30);
+  }
   // (taken back: the tree is laid out afresh from what was built)
   async function undo(ids) { for (const id of ids) { const e = ED.list.find((z) => z.id === id); if (e && ED.waiting.some((z) => z.id === id)) ED.forget(id); else await ED.add([{ id: TreeEdit.id(), t: new Date().toISOString().slice(0, 16), do: 'undo', what: id, label: `${L('Undone', 'בוטל')}: ${(e || {}).label || ''}` }]); } location.reload(); }
-  tst.addEventListener('click', (e) => { const b = e.target.closest('[data-undo]'); if (b) undo(b.dataset.undo.split(',')); });
+  tst.addEventListener('click', (e) => { const b = e.target.closest('[data-undo]'); if (b) undo(b.dataset.undo.split(',')); else if (e.target.closest('[data-code]')) codeSheet(); else if (e.target.closest('[data-again]')) ED.sync(); });
 
   const inp = (n, l, v, o = '') => `<label class="fl"><span${/dir="rtl"/.test(o) ? ' dir="rtl"' : /dir="ltr"/.test(o) ? ' dir="ltr"' : ''}>${l}</span><input name="${n}" value="${esc(v ?? '')}" autocomplete="off" autocorrect="off" spellcheck="false" ${o}></label>`;
   const heb = 'dir="rtl" lang="he"', lat = 'dir="ltr" lang="en" autocapitalize="words"';
@@ -1360,7 +1373,7 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
   };
   const same_ = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
   const backBt = `<button type="button" class="bk" data-back aria-label="${L('Back', 'חזרה')}">${ic('back')}</button>`;
-  const open_ = (html, label) => { const b = back; if (performance.now() - tstAt > 500) tst.hidden = true; sheet(html, label); if (b && !document.contains(back)) back = b; $('.sheet', veil).classList.add('ed'); };
+  const open_ = (html, label) => { const b = back; if (performance.now() - tstAt > 500) { tst.hidden = true; tstOn = null; } sheet(html, label); if (b && !document.contains(back)) back = b; $('.sheet', veil).classList.add('ed'); };
 
   async function edit(i) {
     if (!(await loadWays().catch(() => false))) { location.reload(); return; }
@@ -1535,23 +1548,37 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
   function status() {
     const el = $('.sheet .st', veil); if (!el) return; const n = ED.waiting.length, k = ED.key(), any_ = ED.list.length;
     const t = ED.state === 'saving' ? L('Saving…', 'שומר…') : ED.state === 'error' ? `${L('Not saved to the site', 'לא נשמר באתר')}: ${esc(why(ED.error))}` : n ? L(`${n} change${n === 1 ? '' : 's'} on this device only`, n === 1 ? 'שינוי אחד במכשיר הזה בלבד' : `${n} שינויים במכשיר הזה בלבד`) : any_ ? L('All changes saved to the site', 'הכול שמור באתר') : '';
-    el.innerHTML = `${t ? `<span>${t}</span>` : ''}${!k || ED.state === 'error' ? `<button type="button" data-key>${k ? L('Change the code', 'החלפת הקוד') : n ? L('Save to the site', 'שמירה באתר') : L('Set up saving', 'הגדרת השמירה')}</button>` : ''}${any_ ? `<button type="button" data-hist>${L('My changes', 'השינויים שלי')}</button>` : ''}`; el.hidden = !el.innerHTML;
+    el.innerHTML = `${t ? `<span>${t}</span>` : ''}${!k && n ? `<button type="button" data-key>${n > 1 ? L('Put them on the site', 'העלאה לאתר') : L('Put it on the site', 'העלאה לאתר')}</button>` : ED.state === 'error' ? (/^(key|rights)$/.test(ED.error) ? `<button type="button" data-key>${L('Change the code', 'החלפת הקוד')}</button>` : `<button type="button" data-again>${L('Try again', 'לנסות שוב')}</button>`) : ''}${any_ ? `<button type="button" data-hist>${L('My changes', 'השינויים שלי')}</button>` : ''}`; el.hidden = !el.innerHTML;
   }
-  edTell = status;
-  const more_ = (e) => { if (e.target.closest('[data-key]')) keySheet(); else if (e.target.closest('[data-hist]')) hist(); };
-  function keySheet() {
-    const t = L('Save to the site', 'שמירה באתר'), u = 'https://github.com/settings/personal-access-tokens/new?name=Shluchim+site&description=Saves+changes+made+on+the+site&target_name=yechezkelbinstok-dev&expires_in=366&contents=write', w = focus;
-    const n = ED.waiting.length, once = L('Do this one time, and from then on everything you change goes on the site for everybody.', 'עושים את זה פעם אחת, ומכאן ואילך כל שינוי נכנס לאתר לכולם.');
-    const lead = n ? `${n === 1 ? L('Your change is saved, but only on this device.', 'השינוי שמור, אבל רק במכשיר הזה.') : L(`Your ${n} changes are saved, but only on this device.`, `${n} השינויים שמורים, אבל רק במכשיר הזה.`)} ${once}` : once;
-    open_(`${backBt}<h2>${t}</h2><p class="ksay">${lead}</p><ol class="steps"><li><a class="do" href="${u}" target="_blank" rel="noopener">${L('Open GitHub', 'פתיחת GitHub')}</a></li><li><span>${L('Sign in if it asks. Under <b>Repository access</b> press <b>Only select repositories</b>, and pick <b>shluchim</b>', 'נכנסים לחשבון אם צריך. תחת <b>Repository access</b> לוחצים על <b>Only select repositories</b> ובוחרים <b>shluchim</b>')}</span></li><li><span>${L('At the bottom press <b>Generate token</b>, and again if it asks. Copy the code it gives you, which starts with <b>github_pat_</b>', 'למטה לוחצים על <b>Generate token</b>, ושוב אם צריך. מעתיקים את הקוד שמופיע, שמתחיל ב־<b dir="ltr">github_pat_</b>')}</span></li><li><form>${inp('k', L('Paste the code here', 'מדביקים כאן את הקוד'), '', 'type="password" dir="ltr"')}<button class="do">${L('Save', 'שמירה')}</button></form></li></ol><section class="st"></section>${n ? `<p class="ksay or">${L('Or without GitHub: copy your changes and send them to be put in.', 'או בלי GitHub: מעתיקים את השינויים ושולחים אותם כדי שיוכנסו.')}</p><button type="button" class="do alt" data-copy>${L('Copy my changes', 'העתקת השינויים שלי')}</button>` : ''}`, t);
-    const say = (x) => { const q = $('.st', veil); if (q) q.textContent = x; };
-    const f = $('form', veil); f.addEventListener('submit', async (e) => { e.preventDefault(); const k = f.elements.k.value.replace(/\s/g, ''); if (!k) return; if (!/^(github_pat_|ghp_)/.test(k)) { say(L('That isn’t the code. It starts with github_pat_', 'זה לא הקוד. הוא מתחיל ב־github_pat_')); return; } say(L('Trying it…', 'בבדיקה…')); const bad = await ED.check(k); if (bad) { say(`${L('It didn’t work', 'זה לא עבד')}: ${why(bad)}`); return; } ED.setKey(k); await ED.sync(); if (ED.state !== 'error') { shut(); toast([]); tst.innerHTML = `<span>${n ? L('Saved to the site', 'נשמר באתר') : L('It works. Your changes go on the site by themselves now', 'זה עובד. מעכשיו השינויים נכנסים לאתר לבד')}</span>`; } else say(`${L('Not saved to the site', 'לא נשמר באתר')}: ${why(ED.error)}`); });
+  edTell = () => { status(); told(); };
+  const more_ = (e) => { if (e.target.closest('[data-key]')) codeSheet(focus); else if (e.target.closest('[data-again]')) ED.sync(); else if (e.target.closest('[data-hist]')) hist(); };
+  // (the code he made on GitHub, put in once on each device: tried, and then what's waiting goes up)
+  const codeForm = `<form>${inp('k', L('Paste the code here', 'מדביקים כאן את הקוד'), '', 'type="password" dir="ltr"')}<button class="do">${L('Save', 'שמירה')}</button></form>`;
+  function takeCode() {
+    const say = (x) => { const q = $('.st', veil); if (q) { q.hidden = !x; q.textContent = x; } }, f = $('form', veil); say('');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); const k = f.elements.k.value.replace(/\s/g, ''); if (!k) return;
+      if (!/^(github_pat_|ghp_)/.test(k)) { say(L('That isn’t the code. It starts with github_pat_', 'זה לא הקוד. הוא מתחיל ב־github_pat_')); return; }
+      say(L('Trying it…', 'בבדיקה…')); const bad = await ED.check(k); if (bad) { say(`${L('It didn’t work', 'זה לא עבד')}: ${why(bad)}`); return; }
+      ED.setKey(k); await ED.sync(); if (ED.state === 'error') { say(`${L('Not saved to the site', 'לא נשמר באתר')}: ${why(ED.error)}`); return; }
+      shut(); tstOn = []; told();
+    });
+  }
+  function codeSheet(from) {
+    const t = L('Save to the site', 'שמירה באתר'), n = ED.waiting.length, er = ED.key() && ED.state === 'error' ? `${why(ED.error)}. ` : '';
+    open_(`${from != null ? backBt : ''}<h2>${t}</h2><p class="ksay">${er ? esc(er[0].toUpperCase() + er.slice(1)) : ''}${n > 1 ? L(`Paste the code you made on GitHub, and your ${n} changes go on the site.`, `מדביקים את הקוד שיצרתם ב־GitHub, ו־${n} השינויים נכנסים לאתר.`) : L('Paste the code you made on GitHub, and your change goes on the site.', 'מדביקים את הקוד שיצרתם ב־GitHub, והשינוי נכנס לאתר.')} ${L('It’s only this once on this device. After that, Save puts it straight on the site.', 'רק פעם אחת במכשיר הזה. אחר כך כל שמירה נכנסת ישר לאתר.')}</p>${codeForm}<section class="st"></section><p class="ksay or"><button type="button" class="lnk" data-steps>${L('I don’t have the code', 'אין לי את הקוד')}</button></p>`, t);
+    takeCode(); veil.onclick = (z) => { if (z.target.closest('[data-steps]')) keySheet(from); else if (z.target.closest('[data-back]') && from != null) edit(from); };
+  }
+  function keySheet(from) {
+    const t = L('Make the code', 'יצירת הקוד'), u = 'https://github.com/settings/personal-access-tokens/new?name=Shluchim+site&description=Saves+changes+made+on+the+site&target_name=yechezkelbinstok-dev&expires_in=366&contents=write', n = ED.waiting.length;
+    open_(`${backBt}<h2>${t}</h2><ol class="steps"><li><a class="do" href="${u}" target="_blank" rel="noopener">${L('Open GitHub', 'פתיחת GitHub')}</a></li><li><span>${L('Sign in if it asks. Under <b>Repository access</b> press <b>Only select repositories</b>, and pick <b>shluchim</b>', 'נכנסים לחשבון אם צריך. תחת <b>Repository access</b> לוחצים על <b>Only select repositories</b> ובוחרים <b>shluchim</b>')}</span></li><li><span>${L('At the bottom press <b>Generate token</b>, and again if it asks. Copy the code it gives you, which starts with <b>github_pat_</b>', 'למטה לוחצים על <b>Generate token</b>, ושוב אם צריך. מעתיקים את הקוד שמופיע, שמתחיל ב־<b dir="ltr">github_pat_</b>')}</span></li><li>${codeForm}</li></ol><section class="st"></section>${n ? `<p class="ksay or">${L('Or without GitHub: copy your changes and send them to be put in.', 'או בלי GitHub: מעתיקים את השינויים ושולחים אותם כדי שיוכנסו.')}</p><button type="button" class="do alt" data-copy>${L('Copy my changes', 'העתקת השינויים שלי')}</button>` : ''}`, t);
+    takeCode();
     const cb = $('[data-copy]', veil); if (cb) cb.onclick = async () => {
       const l = ED.waiting, x = `Changes to the family tree (${l.length}):\n${l.map((e) => e.label || e.do).join('\n')}\n\n${JSON.stringify(l)}`; let ok = false;
       try { await navigator.clipboard.writeText(x); ok = true; } catch (e) { const a = document.createElement('textarea'); a.value = x; a.style.cssText = 'position:fixed;opacity:0'; $('.sheet', veil).append(a); a.select(); try { ok = document.execCommand('copy'); } catch (z) { /* not copied */ } a.remove(); }
       cb.textContent = ok ? L('Copied', 'הועתק') : L('It didn’t copy', 'לא הועתק'); setTimeout(() => { cb.textContent = L('Copy my changes', 'העתקת השינויים שלי'); }, 2500);
     };
-    veil.onclick = (z) => { if (z.target.closest('[data-back]') && w != null) edit(w); };
+    veil.onclick = (z) => { if (z.target.closest('[data-back]')) codeSheet(from); };
   }
   function hist() {
     const t = L('My changes', 'השינויים שלי'), w = focus, un = new Set(ED.list.filter((e) => e.do === 'undo').map((e) => e.what)), KIND = { add: L('Added', 'נוסף'), set: L('Changed', 'שונה'), of: L('Added', 'נוסף'), couple: L('Added', 'נוסף'), uncouple: L('Unlinked', 'נותק'), less: L('Unlinked', 'נותק'), join: L('Joined', 'אוחד'), drop: L('Removed', 'הוסר') };
@@ -1559,6 +1586,10 @@ html[dir="rtl"] .fl .dt > select { background-position: left 11px center; }
     open_(`${backBt}<h2>${t}</h2><section>${l.map((e) => `<div class="row"><span hidden></span><span><b>${esc(e.label || '')}</b><span class="sub">${KIND[e.do] || ''}${MISSED.has(e.id) ? `, ${L('no longer fits the tree', 'אינו מתאים עוד לאילן')}` : ''}</span></span>${D.e && e.id in D.e ? '' : `<button type="button" class="off" data-un="${e.id}">${L('Undo', 'ביטול')}</button>`}</div>`).join('')}</section>`, t);
     veil.onclick = (z) => { const b = z.target.closest('[data-un]'); if (b) undo([b.dataset.un]); else if (z.target.closest('[data-back]') && w != null) edit(w); };
   }
+
+  // (what didn't get through, when the page was closed or the line was down, goes up by itself)
+  const again = () => { if (ED.key() && ED.waiting.length && ED.state !== 'saving') ED.sync(); };
+  window.addEventListener('online', again); document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); }); again();
 
   // ---------- the height left above a phone's keyboard
   if (window.visualViewport) { const vv = window.visualViewport, fit = () => document.documentElement.style.setProperty('--vv', `${Math.round(vv.height)}px`); vv.addEventListener('resize', fit); fit(); }

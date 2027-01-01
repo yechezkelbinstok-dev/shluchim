@@ -135,7 +135,7 @@
       if (running) return running;
       if (!key() || !waiting().length) { state = 'idle'; tell(); return Promise.resolve(); }
       state = 'saving'; error = ''; tell();
-      running = push().then(() => { state = 'idle'; }, (err) => { state = 'error'; error = err.message || String(err); }).then(() => { running = null; tell(); if (state === 'idle' && waiting().length) return sync(); return undefined; });
+      running = push().then(() => { state = 'idle'; }, (err) => { state = 'error'; error = err instanceof TypeError ? 'net' : err.message || String(err); }).then(() => { running = null; tell(); if (state === 'idle' && waiting().length) return sync(); return undefined; });
       return running;
     }
     return { load, sync, check, key, setKey, add(list) { read(); mine.push(...list); keep(); return sync(); }, forget(id) { read(); mine = mine.filter((e) => e.id !== id); keep(); },
