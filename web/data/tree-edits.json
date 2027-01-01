@@ -3274,6 +3274,24 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mydgv2jq0ib",
+   "t": "2027-01-01T20:49",
+   "at": "e:mydgtzqurk2",
+   "do": "add",
+   "rel": "wife",
+   "n": [
+    "Anett",
+    "Lakein",
+    "אנט",
+    "לייקין"
+   ],
+   "label": "Anett Lakein, wife of Berel Feivel Richard Lakein",
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
