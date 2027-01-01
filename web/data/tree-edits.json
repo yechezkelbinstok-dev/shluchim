@@ -3346,6 +3346,24 @@
     "hg",
     "hf"
    ]
+  },
+  {
+   "id": "mydgw5viyqo",
+   "t": "2027-01-01T20:50",
+   "at": "e:mydgvekdsme",
+   "do": "add",
+   "rel": "son",
+   "n": [
+    "Matan",
+    "Lakein",
+    "מאטאן",
+    "לייקין"
+   ],
+   "label": "Matan Lakein, son of Meyer Lakein",
+   "auto": [
+    "hg",
+    "hf"
+   ]
   }
  ]
 }
