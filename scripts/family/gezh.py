@@ -33,7 +33,9 @@ FRIER={83}
 def marks(i):
     """what is known of this one person"""
     o=D.get(i) or {}; p=P[i]
-    t=s(o.get('y'))+s(o.get('i'))+s(o.get('s'))+s(o.get('r'))+s(o.get('j'))+s(o.get('h'))+s(o.get('u'))
+    # The events are facts about him like any other field, and 39 men had their Tomchei Tmimim
+    # written only there, so the meter never saw it.
+    t=s(o.get('y'))+s(o.get('i'))+s(o.get('s'))+s(o.get('r'))+s(o.get('j'))+s(o.get('h'))+s(o.get('u'))+s(o.get('e'))
     places=s(o.get('l'))+s((o.get('b') or {}).get('p'))+s((o.get('d') or {}).get('p'))
     m=set()
     if 'Tomchei Temimim' in t or 'Tomchei Tmimim' in t: m.add('tt')

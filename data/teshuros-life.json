@@ -1,0 +1,1019 @@
+{
+ "_about": "Lines from the teshura booklets. jail: he was arrested or sat in Siberia. learn: he learned in Tomchei Tmimim. Each row is [the name the booklet gives, the booklet]. Who each one is on the tree is worked out at build time by scripts/family/tsh.py, from the name: tree numbers change at every build. The towns the booklets give are not kept - they come up as two-word names, which are not name enough to tell one man from another here.",
+ "jail": [
+  [
+   "יצחק גולדברג שמעתי מדודי",
+   "alfenbain-margolis-18-ma-5785"
+  ],
+  [
+   "דוד הלמן",
+   "alperovitz-oirechman-5765"
+  ],
+  [
+   "מנדל ירשין שהיה ידוע בכינויו",
+   "barda-guberg-5779"
+  ],
+  [
+   "זלמן משה היצחקי",
+   "barda-guberg-5779"
+  ],
+  [
+   "מענדל פוטרפס",
+   "ceitlin-brikman-5773"
+  ],
+  [
+   "אלחנן דוב מרוזוב",
+   "ceitlin-brikman-5773"
+  ],
+  [
+   "שמחה גורודצקי",
+   "chen-greenberg-5782"
+  ],
+  [
+   "עמו רשימות דברים'",
+   "cohen-5776"
+  ],
+  [
+   "חי' מושקא",
+   "cohen-blau-5771"
+  ],
+  [
+   "דובער ענה",
+   "cohen-blau-5771"
+  ],
+  [
+   "דוד לייב מרוזוב",
+   "farkash-feldman-5777"
+  ],
+  [
+   "זוסיא פרידמן ברחבי ברית המועצות",
+   "friedman-wartheimer-5785"
+  ],
+  [
+   "פנחס ב\"ר אלי' חיים",
+   "goldman-mondshine-5776"
+  ],
+  [
+   "מענדל פוטרפס שהיה",
+   "gruzman-landau-5775"
+  ],
+  [
+   "ישכר דוב",
+   "gruzman-landau-5775"
+  ],
+  [
+   "אלתר ורחל ניימרק שהלכו",
+   "gruzman-landau-5775"
+  ],
+  [
+   "שלום דובער שצייר",
+   "halprin-feldman-5768"
+  ],
+  [
+   "מענדל בנו",
+   "halprin-feldman-5768"
+  ],
+  [
+   "יהודה לייב",
+   "katz-rubin-wedding-excerpt-of-vavdi-dovid"
+  ],
+  [
+   "אברהם חיים לדיוב",
+   "ladayov-gutnick-5776"
+  ],
+  [
+   "ישראל נעוולער",
+   "langsam-laufer-5776"
+  ],
+  [
+   "שרה געלה שטרן",
+   "lazar-tiechtel-5777"
+  ],
+  [
+   "לוי יצחק שני ורס הן",
+   "leket-uperet-6"
+  ],
+  [
+   "יעקב והועמד לדין במשפט הודה",
+   "levin-belinow-reb-zalman-kursker-5784"
+  ],
+  [
+   "חי' מושקא",
+   "likut-kisvei-yad-kodesh-2-chof-beis-shevat"
+  ],
+  [
+   "אהרן הכהן",
+   "makovetsky-lerer-5776"
+  ],
+  [
+   "אברהם שמואל",
+   "marilus-lipsker-5768"
+  ],
+  [
+   "אליעזר צבי זאב צירקינד",
+   "mm-zaklas-23-ma-5785"
+  ],
+  [
+   "יצחק שלמה פבזנר הדפיקות בדלת",
+   "pewzner-shnur-5777"
+  ],
+  [
+   "אהרן לבין",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "עזריאל חייקין",
+   "rivkin-farkash-5775"
+  ],
+  [
+   "צבי שוסטרמאן",
+   "rivkin-farkash-5775"
+  ],
+  [
+   "ברוך גארליצער",
+   "rubin-paltiel-5776"
+  ],
+  [
+   "עזריאל זעליג סלונים",
+   "slonim-hecht-5777"
+  ],
+  [
+   "שמואל יעקב אברהם וזוגתו",
+   "teshura-32f0fac"
+  ],
+  [
+   "אלתר מספר",
+   "teshura-5bc72eb"
+  ],
+  [
+   "גרשון דובער ששמע מהרה\"צ",
+   "teshura-70dcd17"
+  ],
+  [
+   "יצחק מתמיד פעם ביקש",
+   "teshura-7681619"
+  ],
+  [
+   "שמואל ור' יוסף",
+   "teshura-7a080e5"
+  ],
+  [
+   "משה שפעם ביקש",
+   "teshura-9019399"
+  ],
+  [
+   "מענדל אז הלך",
+   "teshura-91d1cb1"
+  ],
+  [
+   "יצחק אייזיק מויטבסק רב אמיתי",
+   "teshura-9ba05bf"
+  ],
+  [
+   "חיים שאול ברוק",
+   "teshura-9d6464a"
+  ],
+  [
+   "אליעזר צבי זאב צירקינד",
+   "zirkind"
+  ]
+ ],
+ "learn": [
+  [
+   "שלמה חיים קסלמן",
+   "5780-nachlas-har-chabad-50th-anniversary-5780"
+  ],
+  [
+   "אפרים וולף",
+   "5780-nachlas-har-chabad-50th-anniversary-5780"
+  ],
+  [
+   "מרדכי הכהן ריבקין",
+   "a5-d"
+  ],
+  [
+   "שמעון אליטוב",
+   "asulin-banker-5771"
+  ],
+  [
+   "יחזקאל פייגין תר\"נ תש\"א מזכיר",
+   "barda-guberg-5779"
+  ],
+  [
+   "רבי אלכסנדר סנדר יודאסין",
+   "belinov-muzikant-5785"
+  ],
+  [
+   "רבי שלמה חיים קסלמן",
+   "belinov-muzikant-5785"
+  ],
+  [
+   "צדק שמעתי מפי",
+   "belinov-muzikant-5785"
+  ],
+  [
+   "ישעי' שנייבלג",
+   "belinov-muzikant-5785"
+  ],
+  [
+   "יוסף דוב הלוי סולובייציק",
+   "belinov-muzikant-5785"
+  ],
+  [
+   "יחזקאל גרובנר",
+   "belinov-muzikant-5785"
+  ],
+  [
+   "אלכסנדר יודאסין",
+   "belinov-muzikant-5785"
+  ],
+  [
+   "משה צבי הלוי סגל",
+   "blau-tuvia-leket-and-peret-5-5779"
+  ],
+  [
+   "אליהו פרוש",
+   "blau-tuvia-leket-and-peret-5-5779"
+  ],
+  [
+   "זעליג סלונים",
+   "blau-tuvia-leket-and-peret-5-5779"
+  ],
+  [
+   "חיים אורי פריינד",
+   "blau-tuvia-leket-uperet-1-2-5776-7-5776"
+  ],
+  [
+   "יעקב דב כץ",
+   "blau-tuvia-leket-uperet-1-2-5776-7-5776"
+  ],
+  [
+   "אוריאל צימר",
+   "blau-tuvia-leket-uperet-1-2-5776-7-5776"
+  ],
+  [
+   "רבי חיים שאול ברוק",
+   "blau-tuvia-leket-uperet-1-2-5776-7-5776"
+  ],
+  [
+   "מאיר ברנד בר",
+   "brand-halperin-5783"
+  ],
+  [
+   "הגדול ומפורסם איא\"ב כש\"ת",
+   "butler-lewenthal-5783"
+  ],
+  [
+   "חיים אליעזר קרסיק",
+   "ceitlin-brikman-5773"
+  ],
+  [
+   "ישראל דזייקאבסאהן שימש",
+   "ceitlin-brikman-5773"
+  ],
+  [
+   "יחזקאל פייגין",
+   "ceitlin-brikman-5773"
+  ],
+  [
+   "אלחנן דוב מרוזוב",
+   "ceitlin-brikman-5773"
+  ],
+  [
+   "מענדל פוטרפס\" המשפיע שלי",
+   "ceitlin-nemes-5770"
+  ],
+  [
+   "יוסף שי' וויינבערג\" המשפיעים באטוואצק",
+   "ceitlin-nemes-5770"
+  ],
+  [
+   "צבי הירש אזימוב",
+   "chafer-cohen-5784"
+  ],
+  [
+   "מיכאל טייטלבוים",
+   "chaskind-swerdlov-5767"
+  ],
+  [
+   "יהודה לייב זלמנוב",
+   "chazan-laufer-5778"
+  ],
+  [
+   "שמחה גורודצקי",
+   "chen-greenberg-5782"
+  ],
+  [
+   "לייב איידלמן",
+   "chesney-zajac-5777"
+  ],
+  [
+   "צמח גורעוויטש",
+   "cohen-5776"
+  ],
+  [
+   "יחזקאל הימלשטיין",
+   "cohen-5776"
+  ],
+  [
+   "חי' מושקא",
+   "cohen-blau-5771"
+  ],
+  [
+   "נפתלי גרינברג כאשר",
+   "doron-amzlak-5778"
+  ],
+  [
+   "יואל כהן כאשר",
+   "doron-tamori-5774"
+  ],
+  [
+   "עמנואל שוחט",
+   "doron-tamori-5774"
+  ],
+  [
+   "מענדל פוטרפס",
+   "elituv-ashraf-5784"
+  ],
+  [
+   "שמעון גד",
+   "elituv-vanfrog-5778"
+  ],
+  [
+   "הלל רבינוביץ",
+   "elituv-vanfrog-5778"
+  ],
+  [
+   "יצחק אביחצירא",
+   "elituv-vanfrog-5778"
+  ],
+  [
+   "יצחק מאיר",
+   "friedman-sosover-5774"
+  ],
+  [
+   "יעקב שלמה גולדברג",
+   "goldberg-cunin"
+  ],
+  [
+   "יהושע מונדשיין",
+   "goldman-mondshine-5776"
+  ],
+  [
+   "זאב דב",
+   "halperin-reinitz-5780"
+  ],
+  [
+   "ביילא חדש",
+   "halprin-feldman-5768"
+  ],
+  [
+   "יצחק דוד גרוסמן",
+   "henig-kirshenberg-5772"
+  ],
+  [
+   "יצחק דוד",
+   "henig-kirshenberg-5772"
+  ],
+  [
+   "ישראל גרוסמן",
+   "henig-kirshenberg-5772"
+  ],
+  [
+   "יהודה בוטראשוילי קולאשער",
+   "henig-schochat-5779"
+  ],
+  [
+   "מרדכי מענטליק",
+   "hey-teves-story"
+  ],
+  [
+   "חיה ציפורה",
+   "holtzman-mishulovin-5783"
+  ],
+  [
+   "אברהם מאיור דריזין",
+   "kahn-lantzitzki-5779"
+  ],
+  [
+   "פנחס אלטהויז",
+   "kaplan-volf-5769"
+  ],
+  [
+   "מרדכי שי' גרליק",
+   "kaplan-volf-5769"
+  ],
+  [
+   "יהודה לייב",
+   "katz-rubin-wedding-excerpt-of-vavdi-dovid"
+  ],
+  [
+   "אברהם אליהו פלוטקין",
+   "katz-rubin-wedding-excerpt-of-vavdi-dovid"
+  ],
+  [
+   "יצחק שלמה פבזנר",
+   "katz-rubin-wedding-excerpt-of-vavdi-dovid"
+  ],
+  [
+   "רבי לוי יצחק",
+   "katz-rubin-wedding-excerpt-of-vavdi-dovid"
+  ],
+  [
+   "נחום שמריהו ששונקין",
+   "kesselman-azimov-admurei-chabad-tzorfas-5775"
+  ],
+  [
+   "ניסן נמנוב",
+   "kesselman-azimov-admurei-chabad-tzorfas-5775"
+  ],
+  [
+   "שמואל יעקב רובינשטיין",
+   "kesselman-azimov-admurei-chabad-tzorfas-5775"
+  ],
+  [
+   "ישראל יצחק",
+   "klein-lazar-5766"
+  ],
+  [
+   "צבי יוסף קאטלארסקי",
+   "kotlarsky-hertz-5774"
+  ],
+  [
+   "שלמה שניאור זלמן קייזן",
+   "kotlarsky-hertz-5774"
+  ],
+  [
+   "צבי יוסף",
+   "kotlarsky-hertz-5774"
+  ],
+  [
+   "יהושע ליין",
+   "laine-st-5762"
+  ],
+  [
+   "שלום דובער",
+   "laine-st-5762"
+  ],
+  [
+   "זלמן סקאבלא",
+   "langsam-laufer-5776"
+  ],
+  [
+   "שילם קוראטין",
+   "langsam-laufer-5776"
+  ],
+  [
+   "דוד הורודוקער",
+   "langsam-laufer-5776"
+  ],
+  [
+   "ישראל נעוולער",
+   "langsam-laufer-5776"
+  ],
+  [
+   "שלום והכלה המהוללה",
+   "lazar-farkash-5778"
+  ],
+  [
+   "יוסי פאריז",
+   "lazar-farkash-5778"
+  ],
+  [
+   "רבי יששכר דב",
+   "leket-uperet-6"
+  ],
+  [
+   "יעקב מאיר שכטר",
+   "leket-uperet-6"
+  ],
+  [
+   "שי סוקניק",
+   "leket-uperet-6"
+  ],
+  [
+   "חיים אורי פריינד",
+   "leket-uprat-rabbi-tuvia-bloy-5776"
+  ],
+  [
+   "יעקב דב כץ",
+   "leket-uprat-rabbi-tuvia-bloy-5776"
+  ],
+  [
+   "אוריאל צימר",
+   "leket-uprat-rabbi-tuvia-bloy-5776"
+  ],
+  [
+   "חנה פעסיא",
+   "madantchik-lebenhartz-5778"
+  ],
+  [
+   "אברהם מקובצקי ולאמו",
+   "makowitzky-greenberg-5775"
+  ],
+  [
+   "אריה זאב",
+   "marilus-lipsker-5768"
+  ],
+  [
+   "אברהם שמואל",
+   "marilus-lipsker-5768"
+  ],
+  [
+   "מרדכי קוזלינר",
+   "marinovsky-gorelik-5777"
+  ],
+  [
+   "אלחנן דוב מרוזוב להלן",
+   "marosow-reinhold-5778"
+  ],
+  [
+   "שלום פלדמן",
+   "mm-shvicha-5786"
+  ],
+  [
+   "מאיר חיים חייקין וכן",
+   "mochkin-chein-adar-1-5774"
+  ],
+  [
+   "אהרן אליעזר צייטלין בשם",
+   "mochkin-chein-adar-1-5774"
+  ],
+  [
+   "חי' מושקא",
+   "mondshine-schmerling-5785"
+  ],
+  [
+   "שלום הורוויץ כאשר חסידי",
+   "notik-doron-5778"
+  ],
+  [
+   "אברהם וויינגארטען",
+   "okunov-5769"
+  ],
+  [
+   "יצחק שלמה פעווזנער",
+   "pewzner-shnur-5777"
+  ],
+  [
+   "אברהם ברוך",
+   "pewzner-shnur-5777"
+  ],
+  [
+   "אליעזר צירקינד",
+   "r-dovid-raskin-siyum-st"
+  ],
+  [
+   "לא הגיב כך בשיחה הראשונה",
+   "rabbi-am-steinmetz"
+  ],
+  [
+   "שלום פוזנר ולאמו",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "יצחק ולאימו",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "יצחק הלוי הורביץ נולד לאביו",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "יחזקאל נולד בירושלים לאביו",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "יונה כהן",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "יקותיאל פלדמן",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "מרדכי אליהו שווי ואמו",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "מרדכי נחשון ולאמו",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "יעקב יוסף ואמו",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "פנחס קארף הסביר הסיפור שכוונת",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "שמעון אהרן ולאמו",
+   "rimler-wilmovsky-wedding"
+  ],
+  [
+   "חיים שאול הכהן והכלה המהוללה",
+   "rivkin-farkash-5775"
+  ],
+  [
+   "אברהם וויינג רטן",
+   "rivkin-farkash-5775"
+  ],
+  [
+   "מרדכי ורעיתו",
+   "rivkin-farkash-5775"
+  ],
+  [
+   "מענדל פוטרפס",
+   "rivkin-strasburg-5775"
+  ],
+  [
+   "חיים מאיר והכלה",
+   "rivkinteshurahenglish-hebrewpdf"
+  ],
+  [
+   "עובדיה שטראקס נולד להריו",
+   "schtroks-goodman-5779"
+  ],
+  [
+   "יהושע שניאור זלמן סערעבריאנסקי מאת",
+   "serebriansky-cheruti-5786"
+  ],
+  [
+   "יהודא שמוטקין",
+   "shmotkin-moscowitz-5784"
+  ],
+  [
+   "יעקב שוויכה",
+   "shvicha-katurza-5785"
+  ],
+  [
+   "שלמה זלמן האוולין",
+   "skablo"
+  ],
+  [
+   "אליהו לנדא זכיתי שהחסיד",
+   "skablo"
+  ],
+  [
+   "יצחק מאיר הכהן",
+   "sosover-wolf-5775"
+  ],
+  [
+   "שלום דובער ליפשיץ",
+   "teshura-03d175e"
+  ],
+  [
+   "רבי שלום חסקינד",
+   "teshura-0734148"
+  ],
+  [
+   "רבי מאיר צבי גרוזמן",
+   "teshura-0734148"
+  ],
+  [
+   "מנחם מענדל קדנר ואשתו",
+   "teshura-0734148"
+  ],
+  [
+   "רבי יהושע זעליג פלדמן",
+   "teshura-0734148"
+  ],
+  [
+   "מנחם מענדל פוטרפאס",
+   "teshura-102387d"
+  ],
+  [
+   "יחיאל מ\"מ קלמנסון",
+   "teshura-1b42adf"
+  ],
+  [
+   "יוסף הכהן ראדאל",
+   "teshura-231942e"
+  ],
+  [
+   "משה שלמה",
+   "teshura-2e5e38f"
+  ],
+  [
+   "נחמן יוסף טווערסקי סיפר",
+   "teshura-33503cd"
+  ],
+  [
+   "שילם קוראטין",
+   "teshura-3e71925"
+  ],
+  [
+   "משולם קוראטין או בקצרה",
+   "teshura-3e71925"
+  ],
+  [
+   "ישראל טופאז",
+   "teshura-3e71925"
+  ],
+  [
+   "חיים מרדכי פרלוב",
+   "teshura-3e71925"
+  ],
+  [
+   "משה קנופוב",
+   "teshura-3e71925"
+  ],
+  [
+   "שניאור זלמן",
+   "teshura-3e71925"
+  ],
+  [
+   "ניסן נמנוב",
+   "teshura-41ded71"
+  ],
+  [
+   "מליובאוויטש שמעתי מהרה\"ג",
+   "teshura-48a85eb"
+  ],
+  [
+   "מאיר צבי גרוזמן",
+   "teshura-4b683c4"
+  ],
+  [
+   "שרה רבקה",
+   "teshura-4f73390"
+  ],
+  [
+   "אברהם יצחק ששונקין",
+   "teshura-4f73390"
+  ],
+  [
+   "אלתר שימחוביץ'",
+   "teshura-5bc72eb"
+  ],
+  [
+   "יוסף ישעי' ברוין",
+   "teshura-6c26f46"
+  ],
+  [
+   "חיים משה",
+   "teshura-702c190"
+  ],
+  [
+   "מנחם זאב הלוי גרינגלאס",
+   "teshura-702c190"
+  ],
+  [
+   "אהרן יצחק",
+   "teshura-7564f07"
+  ],
+  [
+   "פנחס טודרוס",
+   "teshura-78bb92b"
+  ],
+  [
+   "אליעזר ננס",
+   "teshura-78bb92b"
+  ],
+  [
+   "מענדל פוטרפס",
+   "teshura-78bb92b"
+  ],
+  [
+   "דוד ראסקין",
+   "teshura-8f8260c"
+  ],
+  [
+   "משה אקסלרוד",
+   "teshura-9019399"
+  ],
+  [
+   "שלום דובער ליפשיץ",
+   "teshura-9d6464a"
+  ],
+  [
+   "חיים שאול ברוק",
+   "teshura-9d6464a"
+  ],
+  [
+   "בצלאל ווילשאנסקי",
+   "teshura-9d6464a"
+  ],
+  [
+   "אברהם גם השקיע רבות בתלמידי",
+   "teshura-a9dfbfc"
+  ],
+  [
+   "שטערנא שרה תי'",
+   "teshura-a9dfbfc"
+  ],
+  [
+   "חי' מושקא",
+   "teshura-a9dfbfc"
+  ],
+  [
+   "שמריהו פלדמן",
+   "teshura-b43a13e"
+  ],
+  [
+   "שלמה רסקין צפת",
+   "teshura-b43a13e"
+  ],
+  [
+   "אלחנן יעקובוביץ'",
+   "teshura-bd7f1db"
+  ],
+  [
+   "שמואל יצחק",
+   "teshura-d099a56"
+  ],
+  [
+   "סעדיה ליברוב",
+   "teshura-d5fb558"
+  ],
+  [
+   "זלמן ור' לייבל פוזנר תולדות",
+   "teshura-d5fb558"
+  ],
+  [
+   "חיים הלוי סולובייצ'יק",
+   "teshura-db8f9fc"
+  ],
+  [
+   "הקדוש הרש\"ב",
+   "teshura-db8f9fc"
+  ],
+  [
+   "ציפא ולא",
+   "teshura-dcf026d"
+  ],
+  [
+   "רפאל בנימין לוין",
+   "teshura-e284a9d"
+  ],
+  [
+   "בערל בנין גדול שם",
+   "teshura-e353acb"
+  ],
+  [
+   "געצל געטשע",
+   "teshura-eaa5b8a"
+  ],
+  [
+   "פריידא רסקין",
+   "teshura-ef09ff5"
+  ],
+  [
+   "ישראל יצחק פיעקארסקי",
+   "teshura-f54c3b8"
+  ],
+  [
+   "יוסף ויגאן",
+   "teshura-f786fb4"
+  ],
+  [
+   "יעקב ישראל זובער",
+   "teshura-fce474d"
+  ],
+  [
+   "משולם קוראטין או בקצרה",
+   "teshura-fd34e12"
+  ],
+  [
+   "חיים מרדכי פרלוב",
+   "teshura-fd34e12"
+  ],
+  [
+   "משה קנופוב",
+   "teshura-fd34e12"
+  ],
+  [
+   "שניאור זלמן",
+   "teshura-fd34e12"
+  ],
+  [
+   "שי' ששמע מבעל המעשה",
+   "tiefenbrun"
+  ],
+  [
+   "משה לייב רודשטיין נשלח ע\"י",
+   "turen-sheiner-5776"
+  ],
+  [
+   "יצחק ווידרין",
+   "vidrin-botvinnikov-5769"
+  ],
+  [
+   "שאול בער זיסלין",
+   "vogel-huss-5773"
+  ],
+  [
+   "משה וובר",
+   "vogel-huss-5773"
+  ],
+  [
+   "אברהם פאריז",
+   "vogel-huss-5773"
+  ],
+  [
+   "רב הפעלים וכו'",
+   "volf-gevirtz-5770"
+  ],
+  [
+   "איסר יהודה אונטרמן",
+   "volf-gevirtz-5770"
+  ],
+  [
+   "מרכוס ממשרד הדתות הודיע",
+   "volf-gevirtz-5770"
+  ],
+  [
+   "שניאור זלמן גרליק",
+   "volf-gevirtz-5770"
+  ],
+  [
+   "יהושע וורנר",
+   "werner-chazan-5779"
+  ],
+  [
+   "המפורסם והמהולל",
+   "werner-lefkowitz"
+  ],
+  [
+   "רבי ברוך שמעון שניאורסון",
+   "wilhelm-segal-5779"
+  ],
+  [
+   "יהודה לייב אייגר",
+   "wilhelm-segal-5779"
+  ],
+  [
+   "מיכאל טייטלבוים",
+   "wilschansky-rendler-5778"
+  ],
+  [
+   "בצלאל ווילשאנסקי המוכר בכינויו",
+   "wilshanski-rosenblat-5770"
+  ],
+  [
+   "בצלאל ווילשאנסקי המוכר בכינויו",
+   "wilshansky-rosenbalt-5770"
+  ],
+  [
+   "אהרן מרדכי זילברשטרום",
+   "wolf-5776"
+  ],
+  [
+   "זושא לרבי הריי\"צ",
+   "wolf-5776"
+  ],
+  [
+   "שלח אפוא",
+   "wolf-cohen-5785"
+  ],
+  [
+   "דווארקין הג\"ר זלמן שמעון דווארקין",
+   "wolf-hecht-5770"
+  ],
+  [
+   "זלמן שמעון דווארקין",
+   "wolf-hecht-5770"
+  ],
+  [
+   "חדקוב שאל אותו",
+   "wolf-levi-5779"
+  ],
+  [
+   "קוק צה מספר",
+   "wolf-levi-5779"
+  ],
+  [
+   "מנחם מענדל",
+   "wolf-prus-5768"
+  ],
+  [
+   "שלום בלאנק ויופנה לנחלת",
+   "wolf-prus-5768"
+  ],
+  [
+   "משה קדנר ולאסקער מנחלת",
+   "wolf-prus-5768"
+  ],
+  [
+   "משה רובין",
+   "yuzevitz-zaltzman-5778"
+  ],
+  [
+   "לוי יצחק והכלה המהוללה",
+   "zalmanov-gruzman-5777"
+  ],
+  [
+   "מאיר צבי גרוזמן",
+   "zalmanov-gruzman-5777"
+  ],
+  [
+   "אלימלך ב\"ר צבי יעקב",
+   "zweibel-shloshim-5777"
+  ],
+  [
+   "יהודה שמוטקין",
+   "zweibel-shloshim-5777"
+  ]
+ ]
+}
