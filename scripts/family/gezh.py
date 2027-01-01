@@ -101,12 +101,28 @@ for i in range(len(P)):
     d,e,b=score(i)
     if d<=0 and e<=0: continue
     OUT[i]=round(max(0.0,d+e-b*.5),2)
-json.dump(OUT,open(R+'data/gezh.json','w'),separators=(',',':'))
 v=sorted(OUT.values())
+TOP=v[-1] if v else 1.0
+# Out of ten, for reading. The doros are the real measure; this is only that number set against the
+# highest on the tree, so the top of the tree is ten and everyone else sits where they fall.
+TEN={i:round(x/TOP*10,1) for i,x in OUT.items()}
+# A joke the owner asked for, and it is to be shown as a joke, never as a reading.
+JOKE={'Yechezkel Binstok':[100,'Not a real reading. The owner asked for it, to annoy a friend.']}
+J={}
+for nm,(val,why) in JOKE.items():
+    for i,q in enumerate(P):
+        if (q.get('n') or [''])[0]==nm: J[i]=[val,why]
+json.dump({'_about':'gezh.py: the doros a family has been Lubavitcher chassidim, unbroken, each line'
+           ' by its share. v: that number. ten: the same out of ten, against the highest on the tree.'
+           ' joke: not readings at all, and never to be shown as one.',
+           'top':TOP,'v':OUT,'ten':TEN,'joke':J},
+          open(R+'data/gezh.json','w'),separators=(',',':'))
 print('people with a reading:',len(OUT))
 if v:
     q=lambda f: v[int(len(v)*f)]
-    print('  spread: lowest %.2f  quarter %.2f  middle %.2f  three-quarters %.2f  top tenth %.2f  highest %.2f'%(v[0],q(.25),q(.5),q(.75),q(.9),v[-1]))
+    print('  doros : lowest %.2f  quarter %.2f  middle %.2f  three-quarters %.2f  top tenth %.2f  highest %.2f'%(v[0],q(.25),q(.5),q(.75),q(.9),v[-1]))
+    print('  of ten: lowest %.1f  quarter %.1f  middle %.1f  three-quarters %.1f  top tenth %.1f  highest 10'%tuple(x/TOP*10 for x in (v[0],q(.25),q(.5),q(.75),q(.9))))
+    if J: print('  the joke:',', '.join('%s %s'%((P[i]['n'][0]),J[i][0]) for i in J))
 NAME={}
 for i,p in enumerate(P):
     n=(p.get('n') or [''])[0]
