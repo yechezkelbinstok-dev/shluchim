@@ -101,7 +101,13 @@ def score(i,deep=14):
                 m,lub=mk(a)
                 traced+=w/2
                 ab=P[a].get('b')
-                if ab and ab<5550: continue          # (before Chassidus Chabad: yichus, not doros of anash)
+                # A forebear from before Chassidus Chabad is where the line stops, because that is
+                # where Chabad itself starts - there are only so many doros to be had. It used to be
+                # counted as traced and not as anash, which made the Alter Rebbe and the Tzemach
+                # Tzedek count against their own descendants: the Tzemach Tzedek read 0.00, both his
+                # parents being born before the floor. A line that reaches back that far has gone as
+                # far as it can go, so it counts for a doiro and ends there.
+                if ab and ab<START: doros+=w/2; continue
                 if lub:
                     doros+=w/2
                     for k in (m&WORTH.keys())-done: extra+=WORTH[k]*(w/2)
