@@ -24,6 +24,12 @@ RUS=('Lubavitch','Nevel','Kremenchug','Vitebsk','Zhitomir','Samarkand','Poltava'
 OLD=('Chevron','Hebron','Tzfas','Safed','Teveria','Tiberias')
 ANASH=('Mashpia','Chozer','Rov of anash','Rav of anash','Beis Din Rabbonei Chabad','Vaad Rabbonei Lubavitch','Rabbonei Chabad','Mazkir','Machon Halacha Chabad')
 CHB=('Chabad','Lubavitch','Tomchei Temimim','Oholei Torah','Oholei Yosef Yitzchok','Achei Temimim','Beis Rivkah','Bais Rivkah','Machon Chana','Hadar Hatorah','Kfar Chabad','Crown Heights','770','Merkos','Tzach','Tzeirei Agudas Chabad','Reshet')
+# Whose chossid a man was. Being a chossid in Russia of the Rebbeim is the thing itself, so it is
+# worth more than anything else counted here. The Frierdiker Rebbe's nesius began in Russia and
+# ended in America, so it stands a little below them; being a chossid of the Rebbe is what everyone
+# in Lubavitch is, so it counts for little.
+RUSSIA={52,16,72,53,66}     # the Alter Rebbe, the Mitteler Rebbe, the Tzemach Tzedek, the Maharash, the Rashab
+FRIER={83}
 def marks(i):
     """what is known of this one person"""
     o=D.get(i) or {}; p=P[i]
@@ -38,7 +44,7 @@ def marks(i):
     if o.get('z'): m.add('rebbeim')            # descends from a tzaddik by a line on the tree
     lub = ('tt' in m) or any(w in t for w in CHB) or ('Lubavitch' in places or 'Kfar Chabad' in places
            or 'Crown Heights' in places) or bool(p.get('u')) or 'jail' in m or 'anash-rov' in m \
-           or bool(p.get('c')) or bool(p.get('a'))     # (on chabad.org as a shliach; written of in Chabadpedia)
+           or bool(p.get('c')) or bool(p.get('a')) or bool((o.get('v') or {}).get('era'))
     return m,lub
 MK={}
 def mk(i):
@@ -64,7 +70,8 @@ for _ in range(14):
         if b and b<START: continue
         if any(MK[k][1] for k in KID.get(i,())): MK[i]=(MK[i][0],True); more+=1
     if not more: break
-WORTH={'tt-russia':.5,'jail':.6,'anash-rov':.35,'old-yishuv':.4,'rebbeim':.55}
+WORTH={'chossid-russia':.9,'chossid-frierdiker':.6,'chossid':.15,
+       'tt-russia':.5,'jail':.6,'anash-rov':.35,'old-yishuv':.4,'rebbeim':.55}
 # Coming from the Rebbeim is carried by everyone further up that line too, so it is counted once on
 # a line, at the nearest forebear who has it, and not again above him. Otherwise one descent would
 # be paid for at every doiro and drown out everything else. Counted once it is worth a little more
@@ -137,17 +144,24 @@ def word(x):
     for top,en,he in WORDS:
         if x<top: return [en,he]
     return [WORDS[-1][1],WORDS[-1][2]]
+# Gezh is said of people of today. A man who passed away in 1919 had only four doros of Chassidus
+# Chabad behind him to begin with, and nobody asks how gezh he was, so he gets no meter at all.
+def recent(i):
+    b,d=P[i].get('b'),P[i].get('d')
+    if b: return b>=5680
+    return not d or d>=5740
 import glob
 done=0
 for f in glob.glob(R+'web/data/people/*.json'):
     o=json.load(open(f,encoding='utf8')); hit=False
     for k in list(o):
         i=int(k)
-        if i in TEN:
+        if i in TEN and recent(i):
             o[k]['gz']=[TEN[i],OUT[i]]+word(TEN[i]); hit=True
+        elif 'gz' in o[k]: del o[k]['gz']; hit=True
         if i in J:
             o[k]['gz']=[10,J[i][0]]+word(99); hit=True    # (on the page it reads like any other)
-        o[k].pop('gz',None) if i not in TEN and 'gz' in o[k] else None
+        o[k].pop('gzj',None)
     if hit: json.dump(o,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); done+=1
 print('profiles given a reading:',done,'files')
 
